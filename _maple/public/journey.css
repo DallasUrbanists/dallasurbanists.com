@@ -5,10 +5,6 @@
 .crumb a,.jumps a,.history-status a{text-decoration:none}
 .crumb a:hover,.textbtn:hover,.jumps a:hover,.history-status a:hover{text-decoration:underline}
 .crumb span{color:#736e62}
-.mast .wrap{gap:clamp(14px,2vw,30px)}
-.mast nav{gap:clamp(14px,2vw,32px)}
-#language{padding-left:18px}#find{display:grid;place-items:center;min-width:38px;min-height:42px}
-#find:hover{color:var(--gold)}
 #finder{max-width:720px;width:94vw;background:var(--paper);color:var(--ink);border-radius:12px;top:6vh;margin:0 auto;max-height:88dvh;overflow:hidden}
 #finder[open]{display:flex;flex-direction:column}
 #finder h2{font-size:27px}
@@ -70,14 +66,7 @@ body:has(dialog[open]){overflow:hidden}
 .scene[open] summary:after{content:'−'}
 .scene summary::-webkit-details-marker{display:none}
 #locator{margin-bottom:30px}
-@media(max-width:1280px){.mast .mini{display:none}.mast .wrap,.mast nav{gap:16px}}
 @media(max-width:1070px){
- .mast .wrap{min-height:74px;gap:16px}.mast .brand img{width:122px;height:48px}
- #find{margin-left:auto}#language{border:none;margin-left:0;padding:0}
- .menu{display:flex;padding:9px 2px}.menu svg{width:24px;height:24px}
- .mast nav{display:none}.mast.open{background:#161c1b}
- .mast.open nav{position:absolute;top:100%;left:0;right:0;display:grid;gap:0;background:#161c1b;padding:10px var(--gutter) 26px}
- .mast nav a{padding:11px 0;border-bottom:1px solid #ffffff50}
  .pathgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:800px){
@@ -93,7 +82,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:600px){
  .heading{margin-bottom:18px}.crumb{font-size:14px;gap:5px 8px;margin-bottom:12px}
- .mast .wrap{gap:10px}#language{font-size:14px}#find{min-width:32px}
  .paths{padding-block:24px}.pathgrid{grid-template-columns:1fr;gap:0}
  .paths h2{font-size:25px;margin-bottom:12px}
  .path{padding:12px 0;font-size:17px}.path small{margin-bottom:2px}
@@ -108,5 +96,4 @@ body:has(dialog[open]){overflow:hidden}
  #finder .search{margin:0 12px 10px}
  .findmain{padding-inline:15px}
 }
-@media(max-width:370px){.mast .brand img{width:105px}#language svg{display:none}}
 @media print{.history-status{position:static}.hub,.history-tools{display:none}}

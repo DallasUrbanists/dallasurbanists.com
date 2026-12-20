@@ -33,6 +33,11 @@ for (const file of files){
  const ids=[...txt.matchAll(/ id="([^"]*)"/g)].map(m=>m[1])
  assert.equal(ids.length,new Set(ids).size,file+' duplicate IDs')
  for(const id of ['find','finder','lookup','language','mainnav'])assert(ids.includes(id),file+' missing '+id)
+ const header=txt.match(/<header class="mast">([\s\S]*?)<\/header>/)?.[1]
+ assert(header?.includes('href="'+(spanish?'/maple/es/':'/maple/')+'" class="brand"'),file+' brand destination')
+ assert(header.includes('/assets/branding/brand%20logo%20gold.svg')&&header.includes('>Maple Ave</a>'),file+' Maple logo')
+ const menu=header.match(/<nav id="mainnav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+ assert(menu?.includes('href="https://dallasurbanists.org/">'+(spanish?'Ir a':'Go to')+' DallasUrbanists.org'),file+' main site link')
  for(const [,url] of txt.matchAll(/ (?:src|href|poster)="([^"]+)"/g)){
   const u=new URL(url.replaceAll('&amp;','&'),'https://example.org/maple/'+file)
   if(u.host!=='example.org'||!u.pathname.startsWith('/maple/'))continue

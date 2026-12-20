@@ -27,7 +27,7 @@ export function navigation({t,name,url,icon,chapters,media,time,es,escape,sectio
   t('What can Maple learn from Lower Greenville?','¿Qué puede aprender Maple de Lower Greenville?')
  ]
  const destination=[
-  [['playback/#lucas','See the Lucas reconstruction','Ver la reconstrucción de Lucas'],['playback/','Compare the five crash scenes','Comparar las cinco escenas'],['math/#deaths','See how we counted 19 deaths','Cómo contamos las 19 muertes']],
+  [], // The annotated first chapter embeds its exhibits.
   [['map/?layers=walk','Explore the 15-minute walk','Explorar el recorrido de 15 minutos'],['map/?layers=crossings,transit','Locate stops and crossings','Ubicar paradas y cruces'],['map/?layers=crossings','Compare all 12 crossing counts','Comparar los 12 conteos']],
   [['street/?model=3','Compare lane layouts in 3D','Comparar carriles en 3D'],['street/?model=island','Watch the crossing change','Ver cómo cambia el cruce'],['playback/#ambulance','See both ambulance scenarios','Ver los dos casos de ambulancias']],
   [['pickup/','Compare school pickup scenarios','Comparar escenarios de salida escolar'],['capacity/','Compare evening travel times','Comparar tiempos de viaje por la tarde'],['drive/','Trace the three lunch trips','Seguir los tres viajes para comer']],

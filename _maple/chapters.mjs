@@ -3,17 +3,7 @@ export const chapters=[
 ['crash-course',108,'night','Crash Course','El costo de los choques',
 'When a person dies crossing Maple, the first question is often who was at fault. We ask what made a mistake so costly in the first place.',
 'Cuando alguien muere al cruzar Maple, la primera pregunta suele ser quién tuvo la culpa. Nosotros preguntamos por qué un error pudo costar tanto.',
-[
-['A few seconds near Lucas Drive','Unos segundos cerca de Lucas Drive',
-'On August 7, 2026, Fermín Torres Durán was struck near Lucas Drive. Much of the coverage focused on a Waymo vehicle. We went back to the crash report and the street itself. A stopped vehicle, a second approach and a person crossing all occupied a very small space. Where could each person see the others?',
-'El 7 de agosto de 2026 atropellaron a Fermín Torres Durán cerca de Lucas Drive. Buena parte de la cobertura se centró en un vehículo de Waymo. Volvimos al informe del choque y a la calle. Un vehículo detenido, otro que se acercaba y una persona que cruzaba coincidieron en muy poco espacio. ¿Desde dónde podía cada persona ver a las demás?'],
-['What the images can tell us','Qué revelan las imágenes',
-'We used police diagrams, reporting and site measurements to illustrate several fatal crashes. The camera can show how a vehicle blocks a sight line. It cannot recover an unknown signal phase, the exact path of a person on foot or the exact speed of a car. In the Lucas scene, even the precise vehicle model is uncertain.',
-'Usamos diagramas policiales, reportajes y medidas del lugar para ilustrar varios choques mortales. La cámara muestra cómo un vehículo bloquea la vista. No puede recuperar la fase de un semáforo, la trayectoria exacta de un peatón ni la velocidad exacta de un auto. En la escena de Lucas, hasta el modelo preciso del vehículo es incierto.'],
-['Count people and crashes separately','Contar personas y choques por separado',
-'The film follows 19 people in its historical fatality graphic. A single collision can kill more than one person. The annual chart and the earlier corridor map also used different cutoffs. The costs also reach people who were never at the scene. A national study of 2019 crashes found that people outside the crashes bore roughly three quarters of the economic cost, including insurance, emergency response and delays. That national share cannot be assigned to an individual crash here. Each mark represents someone whose family and friends lived with the consequences.',
-'La gráfica histórica de muertes de la película representa a 19 personas. Un solo choque puede matar a más de una persona. La gráfica anual y el mapa anterior también usan distintas fechas de corte. Los costos también alcanzan a quienes nunca estuvieron allí. Un estudio nacional de 2019 concluyó que quienes no participaron en los choques asumieron alrededor de tres cuartas partes del costo económico, incluidos seguros, emergencias y demoras. Esa proporción nacional no se puede asignar a un choque individual. Cada marca representa a alguien cuya familia y amistades vivieron las consecuencias.']
-],['playback','math','map'],[18,19,8,23,24]],
+[],['playback','math','map'],[]],
 ['neighborhood',418,'canopy','Neighborhood Context','La vida en el barrio',
 'A street looks different from a bus stop. On Maple, getting home, buying dinner and making a connection often start with the same task. You have to cross.',
 'La calle se ve distinta desde una parada de autobús. En Maple, volver a casa, comprar la cena y hacer un transbordo suelen empezar con la misma tarea. Hay que cruzar.',

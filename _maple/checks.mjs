@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
+import {chapters} from './chapters.mjs'
 import path from 'node:path'
 const root=fileURLToPath(new URL('./public/',import.meta.url))
 const load=p=>fs.readFileSync(path.join(root,p),'utf8')
@@ -55,6 +56,23 @@ assert(rows.every((r,i)=>r.es&&r.en&&(!i||rows[i-1].t<r.t)))
 for(const folder of ['','es/']){
  const base='/maple/'+folder
  const home=load(folder+'index.html')
+ const first=load(folder+'crash-course/index.html')
+ const library=load(folder+'playback/index.html')
+ const chapterLines=rows.filter(row=>row.t>=chapters[0][1]&&row.t<chapters[1][1])
+ const spoken=[...first.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1])
+ assert.deepEqual(spoken,chapterLines.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
+ for(const key of ['lucas','kings','turn','bus']){
+  for(const page of [first,library]){
+   for(const asset of [key+'.mp4','diagrams/'+key+'.png','diagrams/'+key+'.pdf'])
+    assert(page.includes('/maple/media/'+asset),folder+asset)
+  }
+  assert.equal(fs.readFileSync(path.join(root,'media/diagrams/'+key+'.pdf')).subarray(0,5).toString(),'%PDF-')
+ }
+ for(const key of ['lucas-angles','blame','hazards','sequence','costs','vacancies','memorial','coverage','crossing']){
+  assert(first.includes('media/course/'+key+'.mp4')&&first.includes('media/course/'+key+'.webp'),key)
+ }
+ assert(first.includes('data-chapter-map')&&first.includes('media/chapter-map/crashes.mp4'))
+ assert(!first.includes('media/hudnall.mp4')&&library.includes('media/hudnall.mp4'))
  const paths=Array.from(home.matchAll(/class="path" href="([^"]+)"/g),m=>m[1])
  assert.deepEqual(paths,['faq','map','math','downloads'].map(k=>base+k+'/'))
  const watch=load(folder+'watch/index.html')

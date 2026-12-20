@@ -1,3 +1,4 @@
+import {course} from './course.mjs'
 import {faq} from './faq.mjs'
 import {navigation} from './navigation.mjs'
 import {tools} from './tools.mjs'
@@ -39,9 +40,10 @@ for(const lang of ['en','es']){
  const link=(key,label=name(key),cls='trace',sfx='')=>`<a class="${cls}" href="${url(key)}${sfx}">${label} ${icon('arrow')}</a>`
  const ref=(i,title=sources[i][Number(es)])=>`<a class="ref" href="${escape(sources[i][2])}"><span>${escape(title)}</span>${icon('out')}</a>`
  const related=keys=>`<nav class="related" aria-label="${t('Keep exploring','Sigue explorando')}">${keys.map(k=>link(k)).join('')}</nav>`
+ const first=course({t,es,base,escape,icon,chapters,time,sources,transcript,videos})
  const questions=faq({t,base,time,icon,escape})
  const {chapterList,chapterLink,cards,starts,explore,parent,breadcrumb,mainSearch,searchDialog,index}=navigation({t,name,url,icon,chapters,media,time,es,escape,sections,transcript,events,sources,files,base,exhibits,videos})
- fs.writeFileSync(dir+'data/find-'+lang+'.json',JSON.stringify([...index,...questions.index]))
+ fs.writeFileSync(dir+'data/find-'+lang+'.json',JSON.stringify([...first.index,...index,...questions.index]))
  const exhibitLink=route=>`<a href="${base}${escape(route)}">${name(route.split('/')[0])} ↗</a>`
  const historyHTML=events.map(([a,b,c,d,e,f,y,topic],i)=>{
   const links=context[i].map(n=>typeof n==='number'?`<a href="${escape(sources[n][2])}">${escape(sources[n][Number(es)].split(' · ')[0])} ↗</a>`:exhibitLink(n))
@@ -56,14 +58,14 @@ for(const lang of ['en','es']){
  const actionBand=`<aside class="rally"><div class="wrap"><h2>${t('Which crossing would you change?','¿Qué cruce cambiarías?')}</h2>${link('action',t('Speak up for Maple','Alza la voz por Maple'),'pill ink')}</div></aside>`
  function page(k,body,opts={}){
   const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':name(k),desc=opts.desc||t('A Dallas Urbanists documentary about safety, access and the future of Maple Avenue. Explore the film, maps, traffic models and source documents.','Un documental de Dallas Urbanists sobre la seguridad, el acceso y el futuro de Maple Avenue. Explora la película, mapas, modelos de tráfico y documentos.')
-  const css=k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
+  const css=['crash-course','playback'].includes(k)?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
   const metaTitle=title+' · '+(root?'':'Maple Avenue · ')+'Dallas Urbanists'
   const dest=dir+(es?'es/':'')+(k?k+'/':'')
   fs.mkdirSync(dest,{recursive:true})
   fs.writeFileSync(dest+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${metaTitle}</title>
 <meta name="description" content="${escape(desc)}"><meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${escape(desc)}"><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
-<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css"><script type="module" src="/maple/app.js"></script></head>
+<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}<script type="module" src="/maple/app.js"></script></head>
 <body data-page="${k}" class="${root?'home':'inner'}"><a class="skip" href="#main">${t('Skip to content','Saltar al contenido')}</a>
 <header class="mast"><div class="wrap"><a href="${base}" class="brand" aria-label="${t('Maple Ave home','Inicio de Maple Ave')} · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="${t('Main','Principal')}">${nav.map(([key,l])=>`<a href="${url(key)}" ${key===k?'aria-current="page"':key===parent(k)?'aria-current="location"':''}>${l}</a>`).join('')}
@@ -93,7 +95,8 @@ ${k==='action'?'':actionBand}
  <p class="fine">${t('Survival includes people with injuries. These estimates describe the historical study population. Individual outcomes vary, and we did not measure survival on Maple.','La supervivencia incluye a personas lesionadas. Estas estimaciones describen a la población del estudio histórico. Los resultados individuales varían y no medimos la supervivencia en Maple.')}</p>${ref(21)}${ref(22)}</section>`
  chapters.forEach(([slug,sec,photo,en,sp,a,b,blocks,keys,refs],i)=>{
   const stamp=Math.floor(transcript.find(c=>c.t>=sec).t)
-  page(slug,`<img class="chapterphoto" src="${media(photo)}" alt=""><div class="story"><article class="prose">${blocks.map(([h,j,p,q],n)=>`<section id="s${n+1}"><h2>${t(h,j)}</h2><p>${t(p,q)}</p>${chapterLink(i,n)}</section>`).join('')}${slug==='road-diet'?speed:''}</article><aside><h3>${name('sources')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(sec)+' · '+name('transcript'),'trace','#t'+stamp)}</aside></div><nav class="related" aria-label="${name('chapters')}">${i?link(chapters[i-1][0],t('Previous · ','Anterior · ')+name(chapters[i-1][0])):''}${link('chapters',t('All chapters','Todos los capítulos'))}${i===4?link('action'):link(chapters[i+1][0],t('Next · ','Siguiente · ')+name(chapters[i+1][0]))}</nav>`,{eyebrow:t('Chapter','Capítulo')+' 0'+(i+1)+' / 05',desc:t(a,b)})})
+  const body=slug==='crash-course'?first.html:`<img class="chapterphoto" src="${media(photo)}" alt=""><div class="story"><article class="prose">${blocks.map(([h,j,p,q],n)=>`<section id="s${n+1}"><h2>${t(h,j)}</h2><p>${t(p,q)}</p>${chapterLink(i,n)}</section>`).join('')}${slug==='road-diet'?speed:''}</article><aside><h3>${name('sources')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(sec)+' · '+name('transcript'),'trace','#t'+stamp)}</aside></div>`
+  page(slug,body+`<nav class="related" aria-label="${name('chapters')}">${i?link(chapters[i-1][0],t('Previous · ','Anterior · ')+name(chapters[i-1][0])):''}${link('chapters',t('All chapters','Todos los capítulos'))}${i===4?link('action'):link(chapters[i+1][0],t('Next · ','Siguiente · ')+name(chapters[i+1][0]))}</nav>`,{eyebrow:t('Chapter','Capítulo')+' 0'+(i+1)+' / 05',desc:t(a,b)})})
  for(const k of ['map','capacity','pickup','drive','street'])page(k,`<div id="exhibit"></div><noscript>${t('Enable JavaScript to use the exhibit. The chapters and datasets are available below.','Activa JavaScript para usar la exhibición. Los capítulos y los datos están disponibles abajo.')}</noscript>${related([k==='map'?'neighborhood':k==='street'?'road-diet':'pushback','experiments','downloads'])}`,{eyebrow:t('Interactive exhibit','Exhibición interactiva')})
  const {math,timeline,steps}=tools({t,es,url,ref,link,icon,historyHTML,related,name,page})
  const links=`<div class="hub">${['faq','math','methodology','downloads','corrections'].map(k=>link(k)).join('')}</div>`
@@ -109,7 +112,7 @@ ${k==='action'?'':actionBand}
   [t('Bilingual film text','Texto bilingüe de la película'),[14],['transcript']]
  ]
  page('downloads',`${links.replace(link('downloads'),link('sources'))}<div class="paper">${datasets.map(([heading,indices,targets])=>`<section class="download-set"><h2>${heading}</h2>${indices.map(i=>{const [path,a,b]=files[i];return `<a id="file-${i}" class="ref" download href="/maple/data/${path}"><span>${t(a,b)}</span><small>${path.split('.')[1].toUpperCase()}</small>${icon('down')}</a>`}).join('')}<div class="contextlinks">${targets.map(k=>link(k)).join('')}</div></section>`).join('')}</div>`,{desc:t('Choose a topic, then open the exhibit for context or download a file. CSV tables open in a spreadsheet. JSON files contain structured text.','Elige un tema y abre la exhibición o descarga los datos. Los archivos CSV se abren en una hoja de cálculo. Los JSON contienen texto estructurado.')})
- page('playback',`${steps.playback}<div class="paper"><nav class="jumps"><a href="#crashes">${t('Crash reconstructions','Reconstrucciones')}</a><a href="#ambulance">${t('Ambulance scenarios','Casos de ambulancias')}</a></nav><h2 id="crashes">${t('Crash reconstructions','Reconstrucciones de choques')}</h2>
- <p class="notice">${t('These animations depict fatal crashes. We used police reports and news coverage to illustrate possible movements.','Estas animaciones muestran choques mortales. Ilustramos movimientos posibles a partir de informes policiales y noticias.')}</p>${videos.map(([slug,a,b,c,d],i)=>`${i===5?`<h2 id="ambulance">${t('Emergency access','Acceso de emergencias')}</h2>`:''}<details id="${slug}" class="scene" name="maple-scene"><summary>${t(a,b)}</summary><p>${t(c,d)}</p><video controls playsinline preload="none" aria-label="${t(a,b)}" src="/maple/media/${slug}.mp4"></video></details>`).join('')}</div>${related(['crash-course','road-diet','sources'])}`)
+ page('playback',`${steps.playback}<div class="paper course-library"><nav class="jumps"><a href="#crashes">${t('Crash reconstructions','Reconstrucciones')}</a><a href="#ambulance">${t('Ambulance scenarios','Casos de ambulancias')}</a></nav><h2 id="crashes">${t('Crash reconstructions','Reconstrucciones de choques')}</h2>
+ ${first.playback}</div>${related(['crash-course','road-diet','sources'])}`)
  extra({math,timeline,steps,historyHTML,page,link,related,ref,icon,t,es,url,media,name})
 }

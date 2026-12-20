@@ -31,7 +31,7 @@ export async function mount(root,es,options={}){
  ${items.length===1?'':`<div class="choices modelset" role="group" aria-label="${t('Scenes','Escenas')}">${items.map(([id,a,b])=>`<button type="button" data-model="${id}">${t(a,b)}</button>`).join('')}</div>`}
  <div class="modelbox">
   <p class="question" aria-live="polite"></p>
-  <div class="stage"><span role="status"></span></div>
+  <div class="stage"><span role="status"></span><small class="swipe-tip">${t('Swipe sideways to rotate','Desliza de lado para girar')}</small></div>
   <div class="transport">
     <button class="control play3d"${inline?'':' id="play3d"'} disabled>${t('Play','Reproducir')}</button>
     <button class="restart" data-view="restart" title="${t('Back to the start','Volver al inicio')}" aria-label="${t('Back to the start','Volver al inicio')}" disabled><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 3v7h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

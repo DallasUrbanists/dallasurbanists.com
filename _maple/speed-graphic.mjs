@@ -8,19 +8,34 @@ const cars = {
   40:`<path d="M54 68 L106 68" fill="none" stroke="#c8c1b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 80 L100 80" fill="none" stroke="#c8c1b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 92 L94 92" fill="none" stroke="#c8c1b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 104 L88 104" fill="none" stroke="#c8c1b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 100 Q61 96 65 82 L69 66 Q71 57 83 54 L103 48 C129 40 140 17 187 17 Q221 17 252 43 C264 53 278 51 300 60 Q319 68 321 88 Q323 102 309 102 L296 102 A26 26 0 0 0 244 102 L143 102 A26 26 0 0 0 91 102 L76 102 Q68 102 65 100Z" fill="#a1988c"/><path d="M119 52 Q144 28 177 28 L179 52Z M187 28 Q215 28 241 52 L189 52Z" fill="#fcfbf8"/><circle cx="117" cy="102" r="21" fill="#a1988c"/><circle cx="270" cy="102" r="21" fill="#a1988c"/>`
 }
 
-// New vector silhouettes for the two split figures. The original raster
-// silhouettes had no established republication terms.
-const split30 = `<g fill="url(#sg-split)">
-  <circle cx="50" cy="15" r="12"/>
-  <path d="M37 42Q37 30 50 30T63 42V72H37Z"/>
-  <path d="M18 61L35 34H65L82 60M42 69L34 121M57 70L73 90L57 108" fill="none" stroke="url(#sg-split)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M17 45 28 45M21 46 9 124M71 45H82M77 46 90 124" fill="none" stroke="#566775" stroke-width="5" stroke-linecap="round"/>
-</g>`
-const split40 = `<g fill="url(#sg-split)">
-  <circle cx="50" cy="18" r="12"/>
-  <path d="M46 38L52 80H78L92 112M47 45L61 59H80" fill="none" stroke="url(#sg-split)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M30 66A30 30 0 1 0 69 93" fill="none" stroke="url(#sg-split)" stroke-width="9" stroke-linecap="round"/>
-</g>`
+// Original vector drawings of the two poses in Scene 5 v6. Its 124-unit
+// square starts four units down. The color break at 256 maps to x=50 in
+// the figure's local coordinates, directly over the final bar boundary.
+function pose(drawing) {
+  return `<g transform="translate(-12 4) scale(0.2421875)" fill="url(#sg-split)">${drawing}</g>`
+}
+const split30 = pose(`
+  <circle cx="365" cy="51" r="50"/>
+  <path d="M322 118Q326 83 293 79C265 74 245 94 226 124Q192 171 185 211Q181 234 193 258L222 346Q232 372 255 366Q285 357 275 320L255 263L266 224L251 163L235 156L242 137Q252 107 276 105Q303 101 322 118Z"/>
+  <path d="M270 367L253 488A28 28 0 0 1 197 480L210 392Q233 390 250 376Z"/>
+  <path d="M207 324L227 371L176 343ZM170 350L217 378L188 392ZM162 346L172 382L126 361ZM122 368L170 397L139 411ZM113 368L132 418Q109 426 98 403Q90 380 113 368Z"/>
+  <path d="M237 152L246 126Q252 113 264 112L274 111Q308 106 319 121L329 134Q332 142 320 144L313 137L301 127Q291 105 274 114Q264 119 257 140L256 154Q246 161 237 152Z"/>
+  <g fill="none" stroke="url(#sg-split)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M283 130L311 265" stroke-width="37"/>
+    <path class="sg-crutch" d="M256 150L292 313L328 348L345 305L313 145M286 274L298 271M324 265L337 262" stroke-width="11"/>
+    <path d="M328 348L358 487" stroke-width="19"/>
+  </g>`)
+const split40 = pose(`
+  <circle cx="286" cy="55" r="55"/>
+  <path d="M137 322L116 192H92A17 17 0 0 1 92 158H130Q147 158 149 175L167 286Q148 302 137 322Z"/>
+  <path d="M180 279V176Q180 124 232 124H291Q318 124 318 154V247Q309 245 305 233L294 202Q287 186 278 199L250 185L237 203V258Q204 261 180 279Z"/>
+  <path d="M310 243H389Q413 243 410 264Q409 279 395 281L409 294L436 414H385L368 353Q357 318 350 312L318 278Z"/>
+  <g fill="none" stroke="url(#sg-split)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M255 181L271 256L336 323" stroke-width="41"/>
+    <path d="M346 353A103 103 0 1 1 253 289L266 303" stroke-width="31" stroke-linecap="butt"/>
+    <circle cx="393" cy="468" r="30" stroke-width="24"/>
+  </g>
+  <circle cx="250" cy="393" r="26"/>`)
 const dents = {
   20:`<path d="M65 100 Q61 96 65 82 L69 66 Q71 57 83 54 L103 48 C129 40 140 17 187 17 Q221 17 252 43 Q263 53 274 53 L286 58 Q292 60 298 59 Q312 63 319 77 L316 86 L320 94 Q320 102 309 102 L296 102 A26 26 0 0 0 244 102 L143 102 A26 26 0 0 0 91 102 L76 102 Q68 102 65 100Z" fill="#a1988c"/><path d="M119 52 Q144 28 177 28 L179 52Z M187 28 Q215 28 241 52 L189 52Z" fill="#fcfbf8"/><circle cx="117" cy="102" r="21" fill="#a1988c"/><circle cx="270" cy="102" r="21" fill="#a1988c"/><path d="M315 82 L307 84 L313 88" fill="none" stroke="#fcfbf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
   30:`<path d="M65 100 Q61 96 65 82 L69 66 Q71 57 83 54 L103 48 C129 40 140 17 187 17 Q221 17 252 43 Q260 51 267 49 L280 59 L291 62 L302 57 L313 68 L307 79 L316 84 L313 92 L317 99 L309 102 L296 102 A26 26 0 0 0 244 102 L143 102 A26 26 0 0 0 91 102 L76 102 Q68 102 65 100Z" fill="#a1988c"/><path d="M119 52 Q144 28 177 28 L179 52Z M187 28 Q215 28 241 52 L189 52Z" fill="#fcfbf8"/><circle cx="117" cy="102" r="21" fill="#a1988c"/><circle cx="270" cy="102" r="21" fill="#a1988c"/><path d="M302 75 L295 70 L284 71 L273 64" fill="none" stroke="#fcfbf8" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M311 85 L304 88 L311 92" fill="none" stroke="#fcfbf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -48,7 +63,7 @@ function symbols({mph, fatal, mid}) {
   return `<svg class="sg-pictures" viewBox="0 0 1488 132" aria-hidden="true" focusable="false">
     ${mph===20?`<defs>
      <g id="sg-walker">${walker}</g><g id="sg-neutral">${standing}</g>
-     <linearGradient id="sg-split" gradientUnits="userSpaceOnUse" x1="0" x2="100"><stop offset="50%" stop-color="#e54f3b"/><stop offset="50%" stop-color="#007db6"/></linearGradient>
+     <linearGradient id="sg-split" gradientUnits="userSpaceOnUse" x1="0" x2="512"><stop offset="50%" stop-color="#e54f3b"/><stop offset="50%" stop-color="#007db6"/></linearGradient>
     </defs>`:''}
     <g class="sg-car" transform="translate(-445 0)"><g class="sg-approach">${cars[mph]}</g><g class="sg-impact-car">${dents[mph]}</g></g>
     ${figures.join('')}
@@ -87,21 +102,21 @@ export function speedGraphic({t,es,escape,sources}) {
         ${rows.map((row,i)=>{
           const {mph,fatal,approach,fill}=row
           return `<button class="sg-row" type="button" data-speed="${mph}" data-mph="${mph}" data-fatal="${fatal}" data-approach="${approach}" data-fill="${fill}"
-            data-result="${mph} mph · ${outcome(fatal)}" aria-label="${t('Show impact at','Ver impacto a')} ${mph} mph">
+            data-result="${mph} mph · ${outcome(fatal)}" aria-label="${t('Play impact at','Ver impacto a')} ${mph} mph" data-replay="${t('Replay impact at','Repetir impacto a')} ${mph} mph">
             <span class="sg-scene" aria-hidden="true">
               ${symbols(row)}
               <span class="sg-chart">
                 <b class="sg-speed">${mph} <small>MPH</small></b>
                 <span class="sg-track">
                   <span class="sg-lost"><span class="sg-amount"><b></b><span>${t('killed','murió')}</span></span></span>
-                  <span class="sg-alive"><span class="sg-amount"><b>100%</b><span>${t('survive','sobrevivió')}</span></span></span>
-                  <span class="sg-start">100% ${t('alive','con vida')}</span>
+                  <span class="sg-alive"><span class="sg-amount"><b></b><span>${t('survive','sobrevivió')}</span></span></span>
+                  <span class="sg-start"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="M4 2 17 10 4 18Z"/></svg>${t('Play impact','Ver impacto')}</span>
                 </span>
               </span>
             </span>
             <span class="sg-caption" aria-hidden="true">
-              <span class="sg-play"><svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M13 9.5 23 16 13 22.5Z" fill="#fff"/></svg>${t('Play','Ver')}</span>
               <strong>${labels[i]}</strong>
+              <span class="sg-play">↻ ${t('Replay','Repetir')}</span>
             </span>
           </button>`
         }).join('')}

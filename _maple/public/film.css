@@ -106,8 +106,11 @@
  .film-tools h2{font-size:22px}
  .film-selects{grid-template-columns:repeat(2,minmax(0,1fr))}
  .film-passages{max-width:none}
- .ready .film-top{display:block;position:sticky;bottom:10px;margin:12px 0 0 auto;background:var(--ink);padding:8px 15px;font-size:14px;color:white;text-decoration:none;font-weight:600;width:fit-content;border-radius:25px;box-shadow:0 3px 10px #0002;z-index:2}
- .film-passages [data-time]{scroll-margin-bottom:64px}
+ .ready .film-top{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--green);font-size:15px;text-decoration:none;font-weight:650;white-space:nowrap;padding-inline:5px}
+ .reader-actions .close-film{width:44px;height:44px}
+ .reader-actions :is(.follow,.on-youtube){min-height:44px;align-content:center}
+ .film-passages .cuelinks a,.film-passages .in-context,.reader-links :is(a,summary){min-height:44px;align-content:center}
+ .reader-links a{display:inline-flex;align-items:center}
  .film-feature:has(iframe){display:contents}
  .film-feature #player:has(iframe){position:sticky;top:0;z-index:3;background:var(--paper);max-width:65svh;margin-inline:auto}
  .film-reader.watching .film-tools{display:contents}
@@ -126,15 +129,17 @@
  .film-guide li{padding:13px 0}
  .film-chapter{gap:10px}
  .group-title h2{font-size:22px}
- .group-title{padding:12px 0 10px;gap:6px 16px}
- .group-title .trace{font-size:14px}
+ .group-title{padding:6px 0;gap:0 10px}
+ .group-title:has(.trace) h2{width:100%}
+ .group-title .trace{font-size:15px;min-height:44px}
+ .film-reader:not(.watching) .film-passages [data-time]{scroll-margin-top:125px}
  .film-passages [data-time]{display:block;position:relative;padding:12px 0}
- .film-reader .stamp{position:static;font-size:14px;line-height:32px}
+ .film-reader .stamp{position:static;font-size:15px;line-height:44px}
  .film-passages .speaker{display:inline;font-size:15px;line-height:32px;margin-left:10px}
- .film-passages .share-cue{position:absolute;top:10px;right:0}
+ .film-passages .share-cue{position:absolute;top:16px;right:0;width:44px;height:44px}
  .film-passages .cue-body{display:contents}
  .film-passages [data-time]:has(.speaker.repeated):not(.current){padding-top:12px;border-top-color:var(--rule)}
- .film-passages .speaker{padding-right:23px}
+ .film-passages .speaker{padding-right:44px}
  .film-reader.matching [data-time]:not(:first-of-type){padding-top:12px}
  .spoken{margin-top:4px}
  .film-passages .cuelinks{margin-top:6px}

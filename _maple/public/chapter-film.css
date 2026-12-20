@@ -64,13 +64,16 @@
  .chapter-tip{display:inline}
  .chapter-view .passage-tools{display:inline-flex;flex-direction:row;gap:4px;vertical-align:middle;margin-right:6px}
  .chapter-view .passage .voice{display:inline;margin-right:6px}
- .passage-tools .stamp,.passage-tools .share-cue{min-height:36px}
+ .passage-tools .stamp,.passage-tools .share-cue{min-height:44px}
+ .passage-tools .share-cue{width:44px}
+ .chapter-view .reader-actions :is(label,button,a){min-height:44px}
+ .chapter-view .close-film{min-width:44px}
  .chapter-view .reader-actions{font-size:14px;gap:4px 9px}
  .chapter-view .reader-actions label{gap:5px}
 }
 @media(max-width:380px){
  .chapter-view .reader-actions{gap:2px 6px;font-size:13px}
- .chapter-view .close-film{width:28px}
+ .chapter-view .close-film{width:44px}
 }
 @media(max-width:1199px) and (max-height:540px){
  .chapter-view.watching .reader-player{position:static}

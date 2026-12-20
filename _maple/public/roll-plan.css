@@ -20,7 +20,10 @@
 .roll-frame{position:relative}
 .roll-north{position:absolute;left:8px;top:8px;width:42px;pointer-events:none}
 .ready .roll-scroll:active{cursor:grabbing}
-@media(pointer:coarse){.ready .roll-scroll{overflow-y:auto}}
+@media(pointer:coarse){
+ .ready .roll-scroll{overflow-y:auto}
+ .roll-box :is(button,select),.roll-tools label,.roll-box .roll-key summary{min-height:44px}
+}
 .roll-scroll:focus-visible{outline:3px solid #1755ae;outline-offset:-3px}
 .roll-world{width:calc(var(--length)*var(--z)*1px);height:calc(1043px * var(--z));position:relative}
 .roll-piece,.roll-pin{position:absolute;left:calc(var(--x)*var(--z)*1px);top:calc(var(--y)*var(--z)*1px)}
@@ -77,7 +80,7 @@
 @media(max-width:850px){
  .roll-tools{padding:10px;gap:6px 10px}
  .roll-streets{min-width:100%;max-width:none}
- .roll-zoom button:not(.roll-pin){width:40px}
+ .roll-zoom button:not(.roll-pin){width:44px}
  .roll-zoom button[data-home]{width:58px}
  .roll-key,.roll-crashes{padding-inline:10px}
  .roll-key ul,.roll-key details ul{gap:7px}
@@ -89,10 +92,11 @@
  .roll-tools label{font-size:14px}
  .roll-filter span{gap:4px}
  .roll-streets select{padding-inline:4px}
- .roll-scale input{height:40px}
+ .roll-scale input{height:44px}
  .roll-key li{font-size:14px;gap:3px}
  .roll-key details ul{grid-template-columns:1fr}
  .roll-docs{gap:2px 14px}
+ .roll-docs a{min-height:44px}
  .roll-filter i{width:19px;height:19px;font-size:12px}
  .ready #roll-records{padding:12px 10px}
  #roll-records h4{padding-right:38px}

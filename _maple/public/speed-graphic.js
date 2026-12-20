@@ -117,7 +117,7 @@ function createRow(row) {
     row.classList.remove('sg-hit','sg-complete','sg-running','sg-narrow','sg-wide','sg-tiny')
     row.style.removeProperty('--loss')
     lost.textContent=''
-    alive.textContent='100%'
+    alive.textContent=''
     figures.forEach(el=>delete el.dataset.state)
     prior=-1
     paint(0)
@@ -146,6 +146,7 @@ function createRow(row) {
 
 function mountImpact(root) {
   const rows=Array.from(root.querySelectorAll('[data-speed]'))
+  const playLabels=rows.map(row=>row.getAttribute('aria-label'))
   const players=rows.map(createRow)
   const reset=root.querySelector('.sg-reset')
   const result=root.querySelector('.sg-outcome')
@@ -161,7 +162,10 @@ function mountImpact(root) {
   }
   function clear(){
     players.forEach(player=>player.reset())
-    rows.forEach(row=>row.removeAttribute('aria-description'))
+    rows.forEach((row,i)=>{
+      row.removeAttribute('aria-description')
+      row.setAttribute('aria-label',playLabels[i])
+    })
     result.textContent=''
     reset.disabled=true
     select(null)
@@ -172,6 +176,7 @@ function mountImpact(root) {
     players.forEach((player,j)=>{if(j!==i)player.settle()})
     players[i].run(instant)
     reset.disabled=false
+    row.setAttribute('aria-label',row.dataset.replay)
     row.setAttribute('aria-description',row.dataset.result)
     result.textContent=row.dataset.result
     select(row.dataset.speed)

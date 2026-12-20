@@ -44,7 +44,7 @@
 .nc-selection button{background:var(--green);color:white;font-size:22px}
 .nc-player{background:#171815;color:white}
 .nc-player button{background:#ffde12;color:#171815;min-width:98px}
-.nc-player input{flex:1;min-width:40px;width:100%;height:42px;accent-color:var(--gold);cursor:pointer}
+.nc-player input{flex:1;min-width:44px;width:100%;height:44px;accent-color:var(--gold);cursor:pointer}
 .nc-player output{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
 .nc-paired{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:clamp(22px,3vw,50px);align-items:start}
 .nc-district .nc-paired,.nc-places .nc-paired{margin-top:12px}

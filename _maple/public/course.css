@@ -4,7 +4,7 @@
 .course-nav{display:flex;gap:2px 24px;position:sticky;top:0;z-index:3;background:var(--paper);border-block:1px solid var(--ink);flex-wrap:wrap}
 .course-nav a{color:var(--ink);text-decoration:none;font-size:16px;font-weight:650;padding:12px 0;border-bottom:4px solid transparent}
 .course-nav a:is(:hover,[aria-current]){border-color:var(--green);color:var(--green)}
-.course-nav select{display:none}
+.course-nav select,.course-top{display:none}
 .course-guide,.report-note,.case-file figcaption,.course figcaption{color:var(--soft);font-size:16px;line-height:1.47}
 .course-guide{margin:16px 0 32px}
 .course-guide b{color:var(--ink);margin-right:.45em}
@@ -136,6 +136,9 @@
  .course-nav{position:static;gap:0 19px}
  .course-nav:has(select){position:sticky}
  .course-nav:has(select) a{display:none}
+ .course-nav:has(select){flex-wrap:nowrap;align-items:center;gap:8px}
+ .course-nav:has(select) select{flex:1;min-width:0;padding:0}
+ .course-nav .course-top{display:block;flex:none;min-height:44px;padding:0 5px 0 12px;border-left:1px solid var(--rule);font-size:15px;color:var(--green);font-weight:650}
  .course-nav select{display:block;background:var(--paper);border:0;min-height:48px;font-size:17px;color:var(--green);font-weight:650;width:100%}
  .course-part,.course [id]{scroll-margin-top:68px}
  .course-split{grid-template-columns:1fr}
@@ -146,6 +149,8 @@
  .course-guide b{display:block;margin-bottom:6px}
 }
 @media(max-width:700px){
+ .clip-cues button,.diagram-controls :is(button,a){min-height:44px}
+ .case-pdf{display:inline-flex;align-items:center;min-height:44px}
  .case-grid,.interview{grid-template-columns:1fr;gap:20px}
  .case-image{height:clamp(235px,74vw,380px)}
  .case-header h3{font-size:22px}

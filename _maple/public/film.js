@@ -24,7 +24,9 @@ export function init(){
   }
   if(scroll&&row&&!row.hidden){
    const box=row.getBoundingClientRect()
-   const offset=mobilePlayerHeight()+68
+   const heading=row.closest('.film-group')?.querySelector('.group-title')
+   const sticky=heading&&getComputedStyle(heading).position==='sticky'?heading.offsetHeight:0
+   const offset=mobilePlayerHeight()+Math.max(68,sticky+12)
    if(box.top<offset||box.bottom>innerHeight-52){
     const start=offset+Math.max(0,(innerHeight-offset-box.height-52)/3)
     window.scrollBy({top:box.top-start,behavior:'instant'})
@@ -223,6 +225,8 @@ export function init(){
  })
  q.addEventListener('keydown',event=>{
   if(event.key!=='Enter'||event.isComposing)return
+  event.preventDefault()
+  q.blur()
   const first=rows.find(row=>!row.hidden)
   if(first){
    first.querySelector('.stamp').focus({preventScroll:true})
@@ -240,14 +244,7 @@ export function init(){
  }
  restore()
  window.addEventListener('hashchange',restore)
- const back=$('.film-top')
- if('IntersectionObserver' in window){
-  const visible=new IntersectionObserver(([entry])=>{
-   back.hidden=entry.isIntersecting||entry.boundingClientRect.top>0
-  })
-  visible.observe($('#find-passage'))
- }
- back.onclick=e=>{
+ for(const back of document.querySelectorAll('.film-top'))back.onclick=e=>{
   if(!plain(e))return
   e.preventDefault()
   followOff()

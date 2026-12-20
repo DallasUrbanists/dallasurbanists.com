@@ -12,6 +12,14 @@
  .street-lab .restart{border:1px solid var(--rule);border-radius:50%;width:42px;flex:none;display:grid;place-items:center}
  .street-lab :is(button,input):disabled{cursor:default;opacity:.5}
  .street-lab .stage canvas:focus-visible{outline:3px solid #1755ae;outline-offset:-4px}
+ /* OrbitControls sets touch-action:none inline. Let a vertical swipe scroll the page. */
+ @media(pointer:coarse){
+  .street-lab .stage canvas{touch-action:pan-y!important}
+  .street-lab .stage[aria-busy=false]:has(canvas[tabindex="0"]):has(span:empty) .swipe-tip{display:block}
+  .street-lab .camera button,.street-lab .transport button,.street-lab .transport input{min-height:44px}
+  .street-lab .transport .restart{width:44px}
+ }
+ .street-lab .stage .swipe-tip{display:none;position:absolute;inset:auto 0 0;margin:0;background:#fffdf7e6;text-align:center;color:var(--ink);font-size:14px;line-height:1.4;padding:3px 0;pointer-events:none}
  .street-lab .stage canvas[tabindex="-1"],.street-lab .stage[aria-busy=true] canvas{visibility:hidden}
  .street-lab .stage span{max-width:90%;text-align:center;line-height:1.3;font-size:16px}
  .street-lab .stage span:empty{display:none}

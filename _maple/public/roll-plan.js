@@ -6,6 +6,7 @@ function startRoll(root){
  const back=one('[data-back]'),next=one('[data-next]'),reset=one('[data-home]')
  const minus=one('[data-minus]'),plus=one('[data-plus]'),slider=one('[data-position]')
  const pins=all('[data-site]'),groups=all('[data-group]'),menu=one('[data-incident-menu]')
+ const markers=pins.map(pin=>['--x','--y','--side'].map(k=>Number(pin.style.getPropertyValue(k))))
  const clear=one('[data-clear]'),show=one('[data-show]'),layer=one('.roll-pins')
  const streets=Array.from(street.options,o=>({x:+o.value,y:+o.dataset.y,name:o.text}))
  const heights=[...streets,{x:7093,y:684},{x:7205,y:579}].sort((a,b)=>a.x-b.x)
@@ -43,7 +44,20 @@ function startRoll(root){
   let top=y-height/2
   if(mid<6610)top=bounds(top,Math.min(610,1043-height),Math.max(610,1043-height))
   if(height>433&&mid<6610)top=610-(height-433)/2
-  if(!drag)pane.scrollTop=top*scale
+  // Marker stems stay 83 CSS pixels long at every zoom. Fit the buttons too,
+  // especially on short phones where the road alone fills the panel.
+  let scroll=top*scale
+  if(show.checked&&!refocus){
+   let min=0,max=Infinity
+   for(const [x,y,side] of markers){
+    if(Math.abs(x-mid)*scale>pane.clientWidth/2)continue
+    const button=y*scale+side*83
+    min=Math.max(min,button+26-pane.clientHeight)
+    max=Math.min(max,button-26)
+   }
+   if(min<=max)scroll=bounds(scroll,min,max)
+  }
+  if(!drag)pane.scrollTop=scroll
   if(selected>=0&&!refocus&&Math.abs(siteX(selected)-mid)*scale>pane.clientWidth/2+20)details(-1)
  }
  function zoom(i,x=center()){
@@ -87,6 +101,8 @@ function startRoll(root){
  show.onchange=()=>{
   layer.hidden=one('.roll-crashes').hidden=!show.checked
   if(!show.checked)details(-1)
+  lastX=-1
+  sync()
  }
  street.onchange=()=>jump(street.selectedIndex)
  back.onclick=()=>jump(street.selectedIndex-1)

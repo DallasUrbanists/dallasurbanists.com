@@ -144,7 +144,9 @@
 @media(max-width:560px){
  .pb .pb-panel,.pb .pb-photos,.pb .pb-note,.pb .pb-questions,.pb .pb-split{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
  .pb .pb-panel .choices{gap:6px;margin-bottom:14px}
- .pb .pb-panel .choices button,.pb .pb-gallery button{font-size:14px;min-height:42px;padding:6px 11px}
+ .pb .pb-panel .choices button,.pb .pb-gallery button{font-size:14px;min-height:44px;padding:6px 11px}
+ .pb .pb-gallery select{font-size:16px}
+ .pb .moments button,.pb .pb-budget input{min-height:44px}
  .pb .pb-yearline span{font-size:13px}
  .pb .pb-dates{columns:1}
  .pb .pb-key{font-size:15px}

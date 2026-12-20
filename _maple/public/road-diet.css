@@ -88,6 +88,7 @@
  .rd-embed .moments button{font-size:14px}
 }
 @media(max-width:700px){
+ .rd-embed .moments button,.rd-scrub :is(button,input){min-height:44px}
  .rd-ambulances,.rd-quotes{grid-template-columns:1fr}
  .rd-types li{grid-template-columns:56px 1fr 2em 2.5em;gap:6px 8px}
  .rd-types img,.rd-types li>span:first-child{grid-row:1/3}

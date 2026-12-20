@@ -1,9 +1,25 @@
 const $=s=>document.querySelector(s)
 const es=document.documentElement.lang==='es'
 const input=$('#question-search'),clear=$('#reset-faq')
-const menu=$('#faq-topics')
-menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
-$('#faq-nav').addEventListener('click',()=>menu.setAttribute('aria-expanded','false'))
+const menu=$('#faq-topics'),nav=$('#faq-nav')
+const expanded=()=>menu.getAttribute('aria-expanded')==='true'
+function closeTopics(){menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>{
+ if(expanded())return closeTopics()
+ menu.setAttribute('aria-expanded','true')
+ nav.scrollTop=0
+ if(nav.getBoundingClientRect().bottom>innerHeight)$('#questions').scrollIntoView({block:'start'})
+}
+nav.addEventListener('click',closeTopics)
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+ if(expanded()&&!menu.contains(e.target)&&!nav.contains(e.target))closeTopics()
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&expanded()){
+  closeTopics()
+  menu.focus({preventScroll:true})
+ }
+})
 const groups=[...document.querySelectorAll('.faq-group')]
 const answers=[...document.querySelectorAll('details.answer')]
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase()
@@ -36,7 +52,7 @@ const omit=new Set(words('a about also an and any are as at be by can could did 
 const dictionary=answers.map(a=>new Set(words([
  a.closest('.faq-group').querySelector('h2').textContent,a.querySelector('summary').textContent,
  a.dataset.tags,...[...a.querySelectorAll('.faq-short,.cityanswer p:last-child,.filmanswer p:last-child')].map(el=>el.textContent)
-].join(' ')).map(key)))
+].join(' ')).flatMap(w=>[w,key(w)])))
 function filter(){
  const q=input.value.trim(), all=words(q)
  const useful=all.filter(word=>!omit.has(word))
@@ -64,11 +80,20 @@ function clearHash(){
  if(location.hash)history.replaceState(history.state,'',location.pathname)
 }
 function top(){
- if($('.faqresults').getBoundingClientRect().top<0)$('.faqresults').scrollIntoView()
+ const results=$('.faqresults')
+ const head=matchMedia('(max-width: 880px)').matches?$('#questions').getBoundingClientRect().height:0
+ if(results.getBoundingClientRect().top<head)results.scrollIntoView({block:'start'})
 }
 $('.faq-search').hidden=false
 clear.onclick=()=>{clearHash();reset();top();input.focus({preventScroll:true})}
 input.oninput=()=>{clearHash();filter();top()}
+input.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing||!input.value.trim())return
+ e.preventDefault()
+ const first=$('.answer:not([hidden]) > summary')||$('#search-more')
+ first.focus({preventScroll:true})
+ first.scrollIntoView({block:'start'})
+})
 $('#search-more').onclick=()=>{$('#lookup').value=input.value;$('#find').click()}
 function show(){
  const target=document.getElementById(location.hash.slice(1))
@@ -229,18 +254,38 @@ for(const a of answers){
   }
  })
  const share=a.querySelector('.answer-share')
+ share.setAttribute('aria-live','polite')
  const label=share.textContent
  let timer
  share.addEventListener('click',async e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
-  const href=new URL('#'+a.id,location.origin+location.pathname).href
+  const url=new URL('#'+a.id,location.origin+location.pathname)
+  // Copy only this answer's selected exhibit settings.
+  const speed=a.querySelector('.sg-row[aria-pressed=true]')?.dataset.speed
+  if(speed)url.searchParams.set('speed',speed)
+  // Read the visible choices. Another open answer may have changed the URL.
+  function setting(control,key,values){
+   const i=a.querySelector('[data-controls="'+control+'"] [aria-pressed=true]')?.dataset.i
+   if(values[i])url.searchParams.set(key,values[i])
+  }
+  if(graphic?.dataset.widget==='school'){
+   setting('campus','school',['montessori',null])
+   setting('demand','traffic',[null,'same'])
+   setting('metric','metric',[null,'five','line','wait'])
+  }
+  if(graphic?.dataset.widget==='routes'){
+   setting('speed','mph',[null,18,15,10])
+   if(a.querySelector('.tr-bars[aria-pressed=true]'))url.searchParams.set('view','bars')
+  }
+  const href=url.href
   history.replaceState(history.state,'',href)
   try{
    await navigator.clipboard.writeText(href)
+   share.classList.add('copied')
    share.textContent=es?'Enlace copiado':'Link copied'
    clearTimeout(timer)
-   timer=setTimeout(()=>share.textContent=label,2200)
+   timer=setTimeout(()=>{share.textContent=label;share.classList.remove('copied')},2200)
   }catch{window.prompt(label,href)}
  })
 }

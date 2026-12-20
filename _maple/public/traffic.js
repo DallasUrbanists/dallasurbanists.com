@@ -327,9 +327,26 @@ async function capacity(el,t) {
     const rect=plot.getBoundingClientRect()
     time(Math.max(0,Math.min(1439,Math.round((e.clientX-rect.left)/rect.width*1439))))
   }
-  plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);move(e)}
-  plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))move(e)}
-  plot.onlostpointercapture=save
+  // A vertical scroll through the chart must not change the selected minute.
+  let gesture
+  plot.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,drag:e.pointerType!=='touch'}
+   plot.setPointerCapture(e.pointerId)
+   if(gesture.drag)move(e)
+  }
+  plot.onpointermove=e=>{
+   if(gesture?.id!==e.pointerId)return
+   const dx=Math.abs(e.clientX-gesture.x)
+   if(!gesture.drag&&dx>8&&dx>Math.abs(e.clientY-gesture.y))gesture.drag=true
+   if(gesture.drag)move(e)
+  }
+  plot.onpointerup=e=>{
+   if(gesture?.id!==e.pointerId)return
+   if(gesture.drag||Math.abs(e.clientY-gesture.y)<9){move(e);save()}
+   gesture=null
+  }
+  plot.onlostpointercapture=e=>{if(gesture?.id===e.pointerId)gesture=null}
   update()
   const buttons=[...el.querySelectorAll('[data-bin]')]
   function displayUnits(unit){

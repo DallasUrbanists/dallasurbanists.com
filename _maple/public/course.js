@@ -53,21 +53,38 @@ if(links.length){
  const parts=links.map(link=>document.getElementById(link.hash.slice(1)))
  const menu=document.createElement('select')
  menu.setAttribute('aria-label',es?'Ir a una parte del capítulo':'Jump within the chapter')
- links.forEach((link,i)=>menu.add(new Option((es?'Cap. ':'Ch. ')+link.parentNode.dataset.number+' · '+link.textContent,link.hash,i===0)))
+ // A reader can jump back to the start of the section already in view.
+ const label=new Option('','',true,true)
+ label.disabled=label.hidden=true
+ menu.add(label)
+ links.forEach(link=>menu.add(new Option(link.textContent,link.hash)))
  menu.addEventListener('change',()=>{
-  const section=parts[menu.selectedIndex]
+  if(!menu.value)return
+  const section=parts[menu.selectedIndex-1]
   location.hash=menu.value
+  menu.selectedIndex=0
+  section.scrollIntoView({block:'start'})
   section.tabIndex=-1
   section.focus({preventScroll:true})
  })
- links[0].parentNode.append(menu)
+ const back=document.createElement('button')
+ back.className='course-top'
+ back.type='button'
+ back.textContent=es?'↑ Inicio':'↑ Top'
+ back.setAttribute('aria-label',es?'Volver arriba':'Back to top')
+ back.onclick=()=>{
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)
+  window.scrollTo(0,0)
+  document.querySelector('.mast .menu').focus({preventScroll:true})
+ }
+ links[0].parentNode.append(menu,back)
  let current=-1
  function mark(){
   const which=Math.max(0,parts.findLastIndex(part=>part.getBoundingClientRect().top<=130))
   if(which===current)return
   links[current]?.removeAttribute('aria-current')
   links[which].setAttribute('aria-current','location')
-  menu.selectedIndex=which
+  label.textContent=(es?'Cap. ':'Ch. ')+links[which].parentNode.dataset.number+' · '+links[which].textContent
   current=which
  }
  mark()

@@ -247,9 +247,9 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   <div class="faqintro"><p>${t('Explore the City’s 10 answers from November 2024 alongside our film and research.','Explora las 10 respuestas municipales de noviembre de 2024 junto con nuestra película e investigación.')}</p>
    <a href="${pdf}">${t('City FAQ (PDF)','Preguntas de la Ciudad (PDF en inglés)')} ↗</a> <a href="${project}">${t('Project page','Proyecto municipal')} ↗</a></div>
   <div class="faqtools" id="questions">
-   <div class="faq-search" hidden><label class="search">${icon('search')}<input type="search" id="question-search" autocomplete="off" aria-label="${t('Search questions and answers','Buscar preguntas y respuestas')}" placeholder="${t('Search the FAQ','Buscar preguntas')}"><span role="status" aria-live="polite"></span></label>
+   <div class="faq-search" hidden><label class="search">${icon('search')}<input type="search" id="question-search" autocomplete="off" enterkeyhint="search" aria-label="${t('Search questions and answers','Buscar preguntas y respuestas')}" placeholder="${t('Search the FAQ','Buscar preguntas')}"><span role="status" aria-live="polite"></span></label>
     <button class="textbtn" hidden id="reset-faq">${t('Clear','Borrar')}</button></div>
-   <button id="faq-topics" class="faq-topic-toggle" aria-expanded="false" aria-controls="faq-nav" hidden>${t('Browse by topic','Explorar por tema')}</button>
+   <button id="faq-topics" class="faq-topic-toggle" aria-expanded="false" aria-controls="faq-nav" hidden>${t('Topics','Temas')}</button>
    <nav id="faq-nav" aria-label="${t('FAQ topics','Temas de las preguntas')}">${groups.map(g=>`<a href="#${g.id}">${g.title}<span>${g.items.length}</span></a>`).join('')}</nav>
   </div>
   <div class="faqresults">

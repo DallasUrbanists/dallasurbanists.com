@@ -15,11 +15,15 @@ if(!language.hasAttribute('data-home-language'))language.addEventListener('click
  language.hash=location.hash
 })
 const menu=$('.menu'),chapters=$('.chapter-menu'),summary=chapters.querySelector('summary')
+const menuLabel=menu.getAttribute('aria-label')
 const mobile=matchMedia('(max-width:1239px)')
 function nav(on){
+ if(!on&&menu.getAttribute('aria-expanded')==='false'&&!chapters.open)return
+ menu.setAttribute('aria-label',on?t('Close menu','Cerrar menú'):menuLabel)
  menu.setAttribute('aria-expanded',String(on))
  $('.mast').classList.toggle('open',on)
  chapters.open=on&&mobile.matches
+ if(on)$('#mainnav').scrollTop=0
 }
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape')return
@@ -33,7 +37,7 @@ document.addEventListener('click',e=>{
 menu.onclick=()=>{
  const on=menu.getAttribute('aria-expanded')!=='true'
  nav(on)
- if(on)summary.focus()
+ if(on)summary.focus({preventScroll:true})
 }
 document.addEventListener('focusin',e=>{
  if(!e.target.closest('.mast'))nav(false)
@@ -59,6 +63,15 @@ if(search){
  }
  search.value=params().get('q')||''
  search.oninput=filter;filter()
+ search.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.isComposing)return
+  event.preventDefault()
+  search.blur()
+  const first=rows.find(row=>!row.hidden)
+  const target=first||$('.empty')
+  target.scrollIntoView({block:'start'})
+  first?.focus({preventScroll:true})
+ })
  function clear(){search.value='';filter()}
  $('#clear-docs').onclick=()=>{clear();search.focus()}
  $('#widen').onclick=()=>{$('#lookup').value=search.value;$('#find').click()}

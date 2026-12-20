@@ -92,7 +92,9 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
   }).join('')
   return `<section class="film-group">
    <div class="group-title"><h2>${number?`<span class="num">${number}</span> `:''}${title}</h2>
-    ${number?link(slug,t('Explore chapter','Explorar capítulo')):''}</div>${body}
+    ${number?link(slug,t('Explore chapter','Explorar capítulo')):''}
+    <a class="film-top film-js" href="#find-passage" aria-label="${find}">↑ ${t('Find','Buscar')}</a>
+   </div>${body}
    </section>`
  }).join('')
  writeText(download,text.join('\n').trimEnd()+'\n')
@@ -127,7 +129,6 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
     <p>${t('Try a shorter phrase, a timestamp like 16:53 or a different speaker.','Prueba una frase más corta, un minuto como 16:53 u otra voz.')}</p>
     <button data-clear class="control">${clear}</button> ${link('sources')}</div>
    ${rows}
-   <a class="film-top film-js" href="#find-passage">↑ ${find}</a>
   </div>
   <span class="copy-status" role="status"></span>
  </div>${related(['faq','sources','downloads'])}`,{desc:readerDesc})

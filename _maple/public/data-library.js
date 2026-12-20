@@ -38,7 +38,9 @@ function filter(sync=true){
   const opt=topic.options[i]
   opt.textContent=opt.textContent.replace(/\(\d+\)$/,`(${counts.get(key)})`)
  })
- status.querySelector('span').textContent=t(`${total} of ${records.length} datasets`,`${total} de ${records.length} conjuntos`)+(topic.value?' · '+topic.selectedOptions[0].text.replace(/ \(\d+\)$/,''):'')
+ const count=status.querySelector('span')
+ count.textContent=t(`${total} of ${records.length} datasets`,`${total} de ${records.length} conjuntos`)
+ if(topic.value)count.append(node('span',' · '+topic.selectedOptions[0].text.replace(/ \(\d+\)$/,''),'dl-topic-name'))
  status.querySelector('button').hidden=![q,topic,chapter,kind].some(d=>d.value)
  document.querySelector('.dl-empty').hidden=total!==0
  if(sync){
@@ -65,15 +67,35 @@ function restore(){
    filter()
    history.replaceState(null,'',location.pathname+url.hash)
   }
-  requestAnimationFrame(()=>target.scrollIntoView())
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
  }
 }
 form.hidden=false
+form.id='dl-filters'
+form.tabIndex=-1
 status.hidden=false
+status.tabIndex=-1
 document.querySelector('.dl-library').classList.add('dl-ready')
 form.addEventListener('input',()=>filter())
-form.addEventListener('submit',e=>{e.preventDefault();filter()})
+form.addEventListener('submit',e=>{
+ e.preventDefault()
+ filter()
+ status.focus({preventScroll:true})
+ status.scrollIntoView({block:'start'})
+})
 status.querySelector('button').addEventListener('click',()=>{form.reset();filter();q.focus()})
+const returnLink=node('a',t('↑ Filters','↑ Filtros'),'dl-return')
+status.append(returnLink)
+for(const link of [returnLink,document.querySelector('.dl-top')]){
+ link.href='#dl-filters'
+ link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  history.replaceState(null,'',location.pathname+location.search)
+  form.focus({preventScroll:true})
+  form.scrollIntoView({block:'start'})
+ })
+}
 nav.forEach(a=>a.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  e.preventDefault()
@@ -136,7 +158,8 @@ function preview(details,headers,rows,pairs){
   for(const row of rows)row.push(String(Number(row[3])-Number(row[2])))
  }
  const numbers=headers.map((_,i)=>rows.every(r=>!r[i]||/^-?\d+(\.\d+)?$/.test(r[i])))
- const terms=rows.map(r=>fold(r.join(' ')))
+ const display=(v,i)=>pairs&&i>=2?(i===4&&+v>0?'+':'')+digits.format(+v):v
+ const terms=rows.map(r=>fold(r.join(' ')+(pairs?' '+r.map(display).join(' '):'')))
  let shown,sort=-1,direction=1,page=0
  const tools=node('div','','dl-tabletools')
  const search=node('input')
@@ -168,6 +191,8 @@ function preview(details,headers,rows,pairs){
   const th=head.cells[i]||node('th')
   if(!th.parentElement){th.scope='col';head.append(th)}
   const button=node('button',name)
+  const long=rows.some(row=>row[i]?.length>40)
+  if(long)th.classList.add('dl-long')
   button.type='button'
   th.replaceChildren(button)
   button.addEventListener('click',()=>{
@@ -177,6 +202,36 @@ function preview(details,headers,rows,pairs){
   })
   return th
  })
+ // Native column navigation avoids repeated swipes on wide tables. Account
+ // for the pinned first column when moving by touch or tabbing the headings.
+ const chooser=node('label',t('Jump to column','Ir a la columna'),'dl-columns')
+ const column=node('select')
+ headers.forEach((name,i)=>column.add(new Option(name,i)))
+ chooser.append(column)
+ tools.after(chooser)
+ function reveal(i){
+  const offset=labels[i].getBoundingClientRect().left-labels[0].closest('table').getBoundingClientRect().left
+  const pinned=getComputedStyle(labels[0]).position==='sticky'?labels[0].offsetWidth:0
+  scroll.scrollLeft=i?offset-pinned:0
+ }
+ column.addEventListener('change',()=>reveal(column.selectedIndex))
+ labels.forEach((th,i)=>{
+  th.querySelector('button').addEventListener('focus',e=>{
+   if(e.target.matches(':focus-visible'))reveal(i)
+  })
+ })
+ function resize(){
+  chooser.hidden=scroll.scrollWidth<=scroll.clientWidth+1
+ }
+ resize()
+ new ResizeObserver(resize).observe(scroll)
+ scroll.addEventListener('scroll',()=>{
+  const pinned=getComputedStyle(labels[0]).position==='sticky'?labels[0].offsetWidth:0
+  const left=scroll.getBoundingClientRect().left+pinned+2
+  if(scroll.scrollLeft<1){column.selectedIndex=0;return}
+  const index=labels.findIndex((th,i)=>i>0&&th.getBoundingClientRect().right>left)
+  if(index>0&&document.activeElement!==column)column.selectedIndex=index
+ },{passive:true})
  function update(){
   const keys=fold(search.value.trim()).split(/\s+/)
   shown=rows.filter((_,i)=>keys.every(k=>terms[i].includes(k)))
@@ -202,8 +257,7 @@ function preview(details,headers,rows,pairs){
   table.tBodies[0].replaceChildren(...chunk.map(r=>{
    const tr=node('tr')
    r.forEach((value,i)=>{
-    const display=pairs&&i>=2?(i===4&&+value>0?'+':'')+digits.format(+value):value
-    const td=node('td',display||'—',numbers[i]?'dl-num':'')
+    const td=node('td',display(value,i)||'—',numbers[i]?'dl-num':'')
     if(pairs&&i===4)td.classList.add('dl-diff')
     tr.append(td)
    })

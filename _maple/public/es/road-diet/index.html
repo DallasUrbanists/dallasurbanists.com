@@ -277,12 +277,12 @@
         </div>
         <span class="sg-outcome estimate" role="status" aria-live="polite" aria-atomic="true"></span>
         <button class="sg-row" type="button" data-speed="20" data-mph="20" data-fatal="5" data-approach="30" data-fill="56"
-            data-result="20 mph · 95 % sobrevivió · 5 % murió" aria-label="Ver impacto a 20 mph">
+            data-result="20 mph · 95 % sobrevivió · 5 % murió" aria-label="Ver impacto a 20 mph" data-replay="Repetir impacto a 20 mph">
             <span class="sg-scene" aria-hidden="true">
               <svg class="sg-pictures" viewBox="0 0 1488 132" aria-hidden="true" focusable="false">
     <defs>
      <g id="sg-walker"><circle cx="55" cy="15" r="12.5" fill="#007db6"/><path d="M20 57 Q33 33 50 38 Q58 40 67 49 Q72 53 81 53" fill="none" stroke="#007db6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 37 L42 68 L74 121 M44 69 L28 121" fill="none" stroke="#007db6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 41 L40 65" fill="none" stroke="#007db6" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g id="sg-neutral"><circle cx="50" cy="15" r="12" fill="#b6c3c9"/><path d="M36 43 Q36 30 50 30 Q64 30 64 43 L64 75 L36 75 Z" fill="#b6c3c9"/><path d="M28 68 Q27 36 50 36 Q73 36 72 68" fill="none" stroke="#b6c3c9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 70 L42 121 M58 70 L58 121" fill="none" stroke="#b6c3c9" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
-     <linearGradient id="sg-split" gradientUnits="userSpaceOnUse" x1="0" x2="100"><stop offset="50%" stop-color="#e54f3b"/><stop offset="50%" stop-color="#007db6"/></linearGradient>
+     <linearGradient id="sg-split" gradientUnits="userSpaceOnUse" x1="0" x2="512"><stop offset="50%" stop-color="#e54f3b"/><stop offset="50%" stop-color="#007db6"/></linearGradient>
     </defs>
     <g class="sg-car" transform="translate(-445 0)"><g class="sg-approach"><path d="M65 100 Q61 96 65 82 L69 66 Q71 57 83 54 L103 48 C129 40 140 17 187 17 Q221 17 252 43 C264 53 278 51 300 60 Q319 68 321 88 Q323 102 309 102 L296 102 A26 26 0 0 0 244 102 L143 102 A26 26 0 0 0 91 102 L76 102 Q68 102 65 100Z" fill="#a1988c"/><path d="M119 52 Q144 28 177 28 L179 52Z M187 28 Q215 28 241 52 L189 52Z" fill="#fcfbf8"/><circle cx="117" cy="102" r="21" fill="#a1988c"/><circle cx="270" cy="102" r="21" fill="#a1988c"/></g><g class="sg-impact-car"><path d="M65 100 Q61 96 65 82 L69 66 Q71 57 83 54 L103 48 C129 40 140 17 187 17 Q221 17 252 43 Q263 53 274 53 L286 58 Q292 60 298 59 Q312 63 319 77 L316 86 L320 94 Q320 102 309 102 L296 102 A26 26 0 0 0 244 102 L143 102 A26 26 0 0 0 91 102 L76 102 Q68 102 65 100Z" fill="#a1988c"/><path d="M119 52 Q144 28 177 28 L179 52Z M187 28 Q215 28 241 52 L189 52Z" fill="#fcfbf8"/><circle cx="117" cy="102" r="21" fill="#a1988c"/><circle cx="270" cy="102" r="21" fill="#a1988c"/><path d="M315 82 L307 84 L313 88" fill="none" stroke="#fcfbf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 
@@ -351,17 +351,17 @@
                 <b class="sg-speed">20 <small>MPH</small></b>
                 <span class="sg-track">
                   <span class="sg-lost"><span class="sg-amount"><b></b><span>murió</span></span></span>
-                  <span class="sg-alive"><span class="sg-amount"><b>100%</b><span>sobrevivió</span></span></span>
-                  <span class="sg-start">100% con vida</span>
+                  <span class="sg-alive"><span class="sg-amount"><b></b><span>sobrevivió</span></span></span>
+                  <span class="sg-start"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="M4 2 17 10 4 18Z"/></svg>Ver impacto</span>
                 </span>
               </span>
             </span>
             <span class="sg-caption" aria-hidden="true">
-              <span class="sg-play"><svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M13 9.5 23 16 13 22.5Z" fill="#fff"/></svg>Ver</span>
               <strong>Suele <br>sobrevivir</strong>
+              <span class="sg-play">↻ Repetir</span>
             </span>
           </button><button class="sg-row" type="button" data-speed="30" data-mph="30" data-fatal="45" data-approach="20" data-fill="76"
-            data-result="30 mph · 55 % sobrevivió · 45 % murió" aria-label="Ver impacto a 30 mph">
+            data-result="30 mph · 55 % sobrevivió · 45 % murió" aria-label="Ver impacto a 30 mph" data-replay="Repetir impacto a 30 mph">
             <span class="sg-scene" aria-hidden="true">
               <svg class="sg-pictures" viewBox="0 0 1488 132" aria-hidden="true" focusable="false">
 
@@ -402,12 +402,17 @@
     <g transform="translate(800 0)" data-figure>
       <use class="sg-ready" href="#sg-neutral"/>
       <use class="sg-survivor" href="#sg-walker"/>
-      <g class="sg-boundary"><g fill="url(#sg-split)">
-  <circle cx="50" cy="15" r="12"/>
-  <path d="M37 42Q37 30 50 30T63 42V72H37Z"/>
-  <path d="M18 61L35 34H65L82 60M42 69L34 121M57 70L73 90L57 108" fill="none" stroke="url(#sg-split)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M17 45 28 45M21 46 9 124M71 45H82M77 46 90 124" fill="none" stroke="#566775" stroke-width="5" stroke-linecap="round"/>
-</g></g>
+      <g class="sg-boundary"><g transform="translate(-12 4) scale(0.2421875)" fill="url(#sg-split)">
+  <circle cx="365" cy="51" r="50"/>
+  <path d="M322 118Q326 83 293 79C265 74 245 94 226 124Q192 171 185 211Q181 234 193 258L222 346Q232 372 255 366Q285 357 275 320L255 263L266 224L251 163L235 156L242 137Q252 107 276 105Q303 101 322 118Z"/>
+  <path d="M270 367L253 488A28 28 0 0 1 197 480L210 392Q233 390 250 376Z"/>
+  <path d="M207 324L227 371L176 343ZM170 350L217 378L188 392ZM162 346L172 382L126 361ZM122 368L170 397L139 411ZM113 368L132 418Q109 426 98 403Q90 380 113 368Z"/>
+  <path d="M237 152L246 126Q252 113 264 112L274 111Q308 106 319 121L329 134Q332 142 320 144L313 137L301 127Q291 105 274 114Q264 119 257 140L256 154Q246 161 237 152Z"/>
+  <g fill="none" stroke="url(#sg-split)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M283 130L311 265" stroke-width="37"/>
+    <path class="sg-crutch" d="M256 150L292 313L328 348L345 305L313 145M286 274L298 271M324 265L337 262" stroke-width="11"/>
+    <path d="M328 348L358 487" stroke-width="19"/>
+  </g></g></g>
 
     </g>
     <g transform="translate(916 0)" data-figure>
@@ -445,17 +450,17 @@
                 <b class="sg-speed">30 <small>MPH</small></b>
                 <span class="sg-track">
                   <span class="sg-lost"><span class="sg-amount"><b></b><span>murió</span></span></span>
-                  <span class="sg-alive"><span class="sg-amount"><b>100%</b><span>sobrevivió</span></span></span>
-                  <span class="sg-start">100% con vida</span>
+                  <span class="sg-alive"><span class="sg-amount"><b></b><span>sobrevivió</span></span></span>
+                  <span class="sg-start"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="M4 2 17 10 4 18Z"/></svg>Ver impacto</span>
                 </span>
               </span>
             </span>
             <span class="sg-caption" aria-hidden="true">
-              <span class="sg-play"><svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M13 9.5 23 16 13 22.5Z" fill="#fff"/></svg>Ver</span>
               <strong>Casi <br>50/50</strong>
+              <span class="sg-play">↻ Repetir</span>
             </span>
           </button><button class="sg-row" type="button" data-speed="40" data-mph="40" data-fatal="85" data-approach="15" data-fill="57"
-            data-result="40 mph · 15 % sobrevivió · 85 % murió" aria-label="Ver impacto a 40 mph">
+            data-result="40 mph · 15 % sobrevivió · 85 % murió" aria-label="Ver impacto a 40 mph" data-replay="Repetir impacto a 40 mph">
             <span class="sg-scene" aria-hidden="true">
               <svg class="sg-pictures" viewBox="0 0 1488 132" aria-hidden="true" focusable="false">
 
@@ -528,11 +533,17 @@
     <g transform="translate(1264 0)" data-figure>
       <use class="sg-ready" href="#sg-neutral"/>
       <use class="sg-survivor" href="#sg-walker"/>
-      <g class="sg-boundary"><g fill="url(#sg-split)">
-  <circle cx="50" cy="18" r="12"/>
-  <path d="M46 38L52 80H78L92 112M47 45L61 59H80" fill="none" stroke="url(#sg-split)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M30 66A30 30 0 1 0 69 93" fill="none" stroke="url(#sg-split)" stroke-width="9" stroke-linecap="round"/>
-</g></g>
+      <g class="sg-boundary"><g transform="translate(-12 4) scale(0.2421875)" fill="url(#sg-split)">
+  <circle cx="286" cy="55" r="55"/>
+  <path d="M137 322L116 192H92A17 17 0 0 1 92 158H130Q147 158 149 175L167 286Q148 302 137 322Z"/>
+  <path d="M180 279V176Q180 124 232 124H291Q318 124 318 154V247Q309 245 305 233L294 202Q287 186 278 199L250 185L237 203V258Q204 261 180 279Z"/>
+  <path d="M310 243H389Q413 243 410 264Q409 279 395 281L409 294L436 414H385L368 353Q357 318 350 312L318 278Z"/>
+  <g fill="none" stroke="url(#sg-split)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M255 181L271 256L336 323" stroke-width="41"/>
+    <path d="M346 353A103 103 0 1 1 253 289L266 303" stroke-width="31" stroke-linecap="butt"/>
+    <circle cx="393" cy="468" r="30" stroke-width="24"/>
+  </g>
+  <circle cx="250" cy="393" r="26"/></g></g>
 
     </g>
     <g transform="translate(1380 0)" data-figure>
@@ -546,14 +557,14 @@
                 <b class="sg-speed">40 <small>MPH</small></b>
                 <span class="sg-track">
                   <span class="sg-lost"><span class="sg-amount"><b></b><span>murió</span></span></span>
-                  <span class="sg-alive"><span class="sg-amount"><b>100%</b><span>sobrevivió</span></span></span>
-                  <span class="sg-start">100% con vida</span>
+                  <span class="sg-alive"><span class="sg-amount"><b></b><span>sobrevivió</span></span></span>
+                  <span class="sg-start"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="M4 2 17 10 4 18Z"/></svg>Ver impacto</span>
                 </span>
               </span>
             </span>
             <span class="sg-caption" aria-hidden="true">
-              <span class="sg-play"><svg viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M13 9.5 23 16 13 22.5Z" fill="#fff"/></svg>Ver</span>
               <strong>Suele <br>morir</strong>
+              <span class="sg-play">↻ Repetir</span>
             </span>
           </button>
       </div>

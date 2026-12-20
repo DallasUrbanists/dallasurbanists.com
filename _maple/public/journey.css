@@ -51,6 +51,12 @@ body:has(dialog[open]){overflow:hidden}
 .sourcegrid .fine{margin-top:0}
 .topicpicker{display:none}
 .filterlist section{scroll-margin-top:90px}
+.sourcegrid .empty{scroll-margin-top:90px}
+@media(max-width:800px){
+ .sourcegrid .search{position:sticky;top:0;z-index:2}
+ .sourcegrid .search input{font-size:16px}
+ .sourcegrid .textbtn,.findmain .textbtn{min-height:44px}
+}
 .empty{padding-block:14px}.empty .textbtn{margin-right:24px}
 .contextlinks{font-size:15px;margin-top:14px}
 .download-set{margin:34px 0}

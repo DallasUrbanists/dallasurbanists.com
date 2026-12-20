@@ -86,6 +86,17 @@ body[data-page=downloads] .heading{margin-bottom:20px}
 .dl-scroll .dl-num{text-align:right;white-space:nowrap}
 .dl-scroll .dl-diff{font-weight:700;color:var(--green)}
 .dl-top{display:inline-block;margin:18px 0}
+.dl-filters{scroll-margin-top:12px}
+.dl-return,.dl-columns{display:none}
+.dl-library :is(.dl-file,.dl-utilities summary,.dl-copy,.dl-context,.dl-top,.dl-status button,.dl-tabletools button,.dl-tabletools input,.dl-scroll th button){min-height:44px}
+.dl-top,.dl-extras a{display:inline-flex;align-items:center}
+.dl-scroll th.dl-long{min-width:260px}
+.dl-scroll th:first-child{min-width:100px}
+.dl-scroll td{overflow-wrap:anywhere}
+.dl-scroll{scrollbar-gutter:stable}
+.dl-tabletools button{padding-inline:4px}
+.dl-tabletools button:disabled{opacity:.66}
+.dl-utilities .dl-context svg{flex:none}
 @media(max-width:980px){
  .dl-library.dl-ready .dl-nav{display:none}
  .dl-filters .dl-mobile{display:grid}
@@ -94,6 +105,23 @@ body[data-page=downloads] .heading{margin-bottom:20px}
  .dl-grid{grid-template-columns:minmax(0,1fr)}
  .dl-nav{position:static;max-height:none;grid-template-columns:repeat(2,1fr)}
  .dl-nav h2{grid-column:1/-1}
+ .dl-library .dl-extras a,.dl-library .dl-notebody li a{display:inline-block;min-height:44px;padding-block:11px}
+ .dl-extras{row-gap:0}
+ .dl-filters select,.dl-columns select{max-width:100%;text-overflow:ellipsis}
+ .dl-return{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+ .dl-status{align-items:center;line-height:1.2;column-gap:14px}
+ .dl-status>span{flex:1}
+ .dl-status .dl-topic-name{display:none}
+ .dl-status button{white-space:normal}
+ .dl-columns{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px;font-size:14px;font-weight:650}
+ .dl-columns select{width:100%;min-width:0;background:var(--panel);border:1px solid #979589;border-radius:5px;padding:7px;min-height:44px;font-size:16px}
+ .dl-scroll{scrollbar-gutter:auto}
+ .dl-scroll th.dl-long{min-width:min(65vw,280px)}
+ .dl-scroll th button{min-height:44px}
+}
+@media(max-width:980px) and (min-height:520px){
+ .dl-status{position:sticky;top:0;z-index:3;background:#f8f5eb;border-bottom:1px solid var(--rule)}
+ #dl-results :is(.dl-card,.dl-section h2,summary,button,input,select,a,.dl-scroll){scroll-margin-top:68px}
 }
 @media(max-width:660px){
  body[data-page=downloads] h1{font-size:clamp(32px,8.9vw,42px)}
@@ -101,7 +129,7 @@ body[data-page=downloads] .heading{margin-bottom:20px}
  .dl-mainfiles .dl-file{font-size:14px;padding:8px 4px;gap:3px;align-content:center}
  .dl-mainfiles .dl-file small{width:100%;text-align:center}
  .dl-mainfiles .dl-file svg{display:none}
- .dl-extras{gap:7px 13px;font-size:13px}
+ .dl-extras{gap:0 13px;font-size:14px}
  .dl-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0;padding:12px 0 15px}
  .dl-mobile{grid-column:1/-1}
  .dl-status{font-size:14px}
@@ -114,10 +142,10 @@ body[data-page=downloads] .heading{margin-bottom:20px}
  .dl-formats{order:3}
  .dl-alternates{order:4;gap:6px}
  .dl-alternates .dl-file{font-size:14px;padding:7px}
- .dl-utilities{order:5;gap:2px 14px;font-size:14px}
+ .dl-utilities{order:5;gap:2px 14px;font-size:15px}
  .dl-copy{margin-left:0}
  .dl-tabletools input{width:100%}
- .dl-tabletools{gap:3px 10px;justify-content:space-between}
+ .dl-tabletools{gap:3px 8px;justify-content:space-between}
  .dl-tabletools span{flex-grow:1}
  .dl-notebody dl>div{display:block}
  .dl-notebody dt{font-weight:bold}
@@ -127,4 +155,12 @@ body[data-page=downloads] .heading{margin-bottom:20px}
  .dl-scroll th:first-child{background:#daebe3;z-index:2}
  .dl-scroll :is(th,td):first-child{overflow-wrap:anywhere}
  .dl-nav{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+ .dl-tabletools{display:grid;grid-template-columns:1fr 1fr}
+ .dl-tabletools input,.dl-tabletools span{grid-column:1/-1}
+ .dl-tabletools button{border:1px solid var(--rule);border-radius:5px}
+ .dl-columns{grid-template-columns:1fr;gap:4px}
+ .dl-status{column-gap:9px}
+ .dl-scroll th.dl-long{min-width:calc(100vw - 175px)}
 }

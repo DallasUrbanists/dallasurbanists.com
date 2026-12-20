@@ -2,7 +2,7 @@
 
 ## Chapter-first navigation · December 20, 2026
 
-The homepage is the starting point for the player and chapter list. Open Chapters from any page to reach the five chapters directly. FAQ, transcript, sources, data downloads and action remain in the main menu. The footer site map separates the 12 active entries, including home and the directory itself, from 15 unlisted pages in each language.
+The homepage is the starting point for the player and chapter list. Open Chapters from any page to reach the five chapters directly. FAQ, transcript, sources, data downloads and action remain in the main menu. The review directory lists the 11 active pages and 15 pages under review in each language. It has its own unlisted URL.
 
 | Visitor task | Route |
 | --- | --- |
@@ -11,7 +11,7 @@ The homepage is the starting point for the player and chapter list. Open Chapter
 | Read the film in order | Chapter menu → previous or next chapter → FAQ after Chapter 5 |
 | Check a claim | Sources → filter by title or publisher → original publication |
 | Work with the data | Data downloads → topic → file or chapter context |
-| Review an unlisted page | Footer → Site map → Under review → original URL |
+| Review an unlisted page | Open `/maple/sitemap/` or `/maple/es/sitemap/` directly → Under review → original URL |
 
 Tests cover the generated links, matching language editions, search entries, chapter menu, keyboard dismissal, FAQ and transcript filters, source lookup, file links, directory and language switching. Repeat the browser checks on narrow and wide screens. Original links remain accessible to anyone who knows or shares them.
 

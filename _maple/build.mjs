@@ -79,7 +79,9 @@ for(const lang of ['en','es']){
   const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':name(k),desc=opts.desc||t('A Dallas Urbanists documentary about safety, access and the future of Maple Avenue. Explore the film, maps, traffic models and source documents.','Un documental de Dallas Urbanists sobre la seguridad, el acceso y el futuro de Maple Avenue. Explora la película, mapas, modelos de tráfico y documentos.')
   const css=['crash-course','neighborhood','road-diet','worth-the-drive','playback'].includes(k)?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
   const hidden=isHidden(k)
-  const languageHref=hidden?(es?'/maple/':'/maple/es/')+'sitemap/#page-'+k:alt
+  const toHome=hidden&&k!=='sitemap'
+  const languageHref=toHome?(es?'/maple/':'/maple/es/'):alt
+  const languageLabel=toHome?t('Inicio en español','English home'):t('Español','English')
   const metaTitle=title+' · '+(root?'':'Maple Avenue · ')+'Dallas Urbanists'
   const dest=dir+(es?'es/':'')+(k?k+'/':'')
   fs.mkdirSync(dest,{recursive:true})
@@ -91,7 +93,7 @@ ${hidden?'<meta name="robots" content="noindex">':''}<meta name="description" co
 <header class="mast"><div class="wrap"><a href="${base}" class="brand" aria-label="${t('Maple Ave home','Inicio de Maple Ave')} · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="${t('Main','Principal')}">${mainMenu(k)}
 <a class="main-site" href="https://dallasurbanists.org/">${t('Go to DallasUrbanists.org','Ir a DallasUrbanists.org')} ${icon('out')}</a></nav>
-${mainSearch}<a id="language" href="${languageHref}"${hidden?` aria-label="${t('Español · Mapa del sitio','English · Site map')}"`:''} lang="${es?'en':'es'}">${icon('globe')}${t('Español','English')}</a><button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="${t('Menu','Menú')}">${icon('menu')}</button></div></header>${searchDialog}
+${mainSearch}<a id="language" href="${languageHref}"${toHome?' data-home-language':''} lang="${es?'en':'es'}">${icon('globe')}${languageLabel}</a><button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="${t('Menu','Menú')}">${icon('menu')}</button></div></header>${searchDialog}
 <main id="main">${root?body:`<div class="wrap page"><header class="heading">${breadcrumb(k,opts.eyebrow)}<h1>${title}</h1>${opts.desc?`<p class="intro">${opts.desc}</p>`:''}</header>${body}</div>`}</main>
 ${['','faq'].includes(k)?actionBand:''}
 <footer><div class="wrap"><div><a href="/">Dallas Urbanists ↗</a><p>${t('An independent neighborhood documentary.','Un documental comunitario independiente.')}</p></div><nav aria-label="${t('Footer','Pie de página')}">${footerLinks}</nav></div></footer></body></html>`.replace(/[ \t]+$/gm,''))

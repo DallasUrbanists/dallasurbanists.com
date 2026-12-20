@@ -1,11 +1,11 @@
-// The site map is a footer utility. Only this chapter and resource list feeds
-// ordinary navigation and site search. Unlisted routes still build at their URLs.
+// Only the chapters and listed resources feed ordinary navigation and search.
+// The review directory and unlisted routes keep their direct URLs.
 import {chapters} from './chapters.mjs'
 
 export const chapterKeys=chapters.map(([slug])=>slug)
 export const resources=['faq','transcript','sources','downloads','action']
 export const listed=new Set(['',...chapterKeys,...resources])
-export const isHidden=k=>!listed.has(k)&&k!=='sitemap'
+export const isHidden=k=>!listed.has(k)
 
 export function menus({t,name,icon,url}){
  const short=k=>k==='faq'?t('FAQ','Preguntas'):name(k)
@@ -18,7 +18,7 @@ export function menus({t,name,icon,url}){
    ${resources.map(key=>`<a href="${url(key)}"${current===key?' aria-current="page"':''}>${short(key)}</a>`).join('')}`
  }
  const footerLinks=`<a href="${url('')}#chapters">${name('chapters')}</a>`+
-  [...resources,'sitemap'].map(k=>`<a href="${url(k)}">${name(k)}</a>`).join('')
+  resources.map(k=>`<a href="${url(k)}">${name(k)}</a>`).join('')
  function pager(i){
   const cell=(slug,top,body)=>`<a href="${url(slug)}"><small>${top}</small><strong>${body} ${icon('arrow')}</strong></a>`
   const prev=i?cell(chapterKeys[i-1],t('Previous chapter','Capítulo anterior'),name(chapterKeys[i-1])):''
@@ -31,7 +31,7 @@ export function menus({t,name,icon,url}){
 }
 
 export function directory({sections,name,url,icon,t,detail,time,aims}){
- const hidden=Object.keys(sections).filter(isHidden)
+ const hidden=Object.keys(sections).filter(k=>isHidden(k)&&k!=='sitemap')
  const reviewGroups=[
   [t('Film and chapter guides','Guías de la película y los capítulos'),['watch','chapters','experiments']],
   [t('Maps, models and comparisons','Mapas, modelos y comparaciones'),['map','street','pickup','capacity','drive','playback','timeline','compare','math']],
@@ -48,10 +48,11 @@ export function directory({sections,name,url,icon,t,detail,time,aims}){
   return `<section><h3>${title}</h3><ul>${links}</ul></section>`
  }
  return `<div class="directory">
-  <nav class="jumps" aria-label="${t('Page groups','Grupos de páginas')}"><a href="#active">${t('Active pages','Páginas activas')} (${listed.size+1})</a>
+  <nav class="jumps" aria-label="${t('Page groups','Grupos de páginas')}"><a href="#active">${t('Active pages','Páginas activas')} (${listed.size})</a>
   <a href="#review">${t('Under review','En revisión')} (${hidden.length})</a></nav>
+  ${group(t('Review directory','Directorio de revisión'),item('sitemap','',t('You are here. Keep this address for future reviews.','Estás aquí. Guarda esta dirección para futuras revisiones.')))}
   <section id="active"><h2>${t('Active pages','Páginas activas')}</h2>
-  ${group(t('Start here','Para empezar'),item('','',t('Watch the film or choose a chapter.','Mira la película o elige un capítulo.'))+item('sitemap','',t('You are here.','Estás aquí.')))}
+  ${group(t('Start here','Para empezar'),item('','',t('Watch the film or choose a chapter.','Mira la película o elige un capítulo.')))}
   ${group(name('chapters'),chapters.map(([slug,sec],i)=>item(slug,`<em>0${i+1}</em> `,time(sec)+' · '+aims[i])).join(''))}
   ${group(t('Questions, evidence and action','Preguntas, datos y participación'),resources.map(k=>item(k)).join(''))}
   </section>

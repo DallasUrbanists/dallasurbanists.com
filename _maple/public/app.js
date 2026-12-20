@@ -9,8 +9,8 @@ function param(k,v){
  history.replaceState(null,'',u)
 }
 const language=$('#language')
-// Hidden pages switch languages through their matching site map entry.
-if(!language.hash)language.addEventListener('click',()=>{
+// Only carry filters and anchors to a translation of the same page.
+if(!language.hasAttribute('data-home-language'))language.addEventListener('click',()=>{
  language.search=location.search
  language.hash=location.hash
 })

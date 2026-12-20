@@ -17,7 +17,7 @@ npx @11ty/eleventy
 
 ## Navigation and page visibility
 
-`publication.mjs` defines the five chapter routes and the listed resources. The home page contains the player and chapter list. The footer site map at `/maple/sitemap/` or `/maple/es/sitemap/` catalogs every route from the section registry. To promote a resource after review, add its key to `resources` and check both languages. All other routes keep their files and URLs, carry `noindex`, and are excluded from menus and search. This is for discovery, not access control. Keep private material off the public server.
+`publication.mjs` defines the five chapter routes and the listed resources. The home page contains the player and chapter list. For internal review, open `/maple/sitemap/` or `/maple/es/sitemap/` directly. Each directory catalogs every route. Keep the directory out of navigation, search, breadcrumbs and links from other pages. To promote a resource after review, add its key to `resources` and check both languages. All other routes keep their files and URLs, carry `noindex`, and are excluded from menus and search. Anyone with the URL can view the directory and its pages. Keep private material off the public server.
 
 When a chapter replaces a standalone tool, update targeted links in `navigation.mjs`, `build.mjs`, `faq.mjs` and `cues.mjs`. Check both the interactive and static fallback links. The build checks reject navigation to unlisted pages outside the site map.
 

@@ -48,7 +48,7 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
  ].map(([title,keys])=>`<section class="exgroup"><h2>${title}</h2>${cards(keys)}</section>`).join('')
  function breadcrumb(k,eyebrow){
   const current=chapterKeys.includes(k)?`<span>›</span><a href="${base}#chapters">${name('chapters')}</a><span>›</span>${eyebrow}`:
-   isHidden(k)?`<span>›</span><a href="${url('sitemap')}#page-${k}">${name('sitemap')}</a><span>›</span>${t('Under review','En revisión')}`:''
+   isHidden(k)&&k!=='sitemap'?`<span>›</span>${t('Under review','En revisión')}`:''
   return `<nav class="crumb" aria-label="${t('Breadcrumb','Ruta de navegación')}"><a href="${base}">Maple Avenue</a>${current}</nav>`
  }
  const mainSearch=`<button id="find" aria-label="${t('Search this site','Buscar en el sitio')}" aria-haspopup="dialog" title="${t('Search this site','Buscar en el sitio')}">${icon('search')}</button>`

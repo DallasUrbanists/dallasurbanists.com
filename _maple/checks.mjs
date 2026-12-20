@@ -19,6 +19,9 @@ for (const file of files){
  }
  if(!/\.(html|js|csv|json|css)$/.test(file))continue
  const txt=load(file)
+ if(file.endsWith('.html')||file.startsWith('data/find-')){
+  assert(!/\b(?:km\s*\/\s*h|kmh|kph|m\/s)\b/i.test(txt),file+' has a metric speed')
+ }
  assert(!/(?:[A-Z]:\\(?:Users|Shared drives)|file:\/\/\/|localhost:|127\.0\.0\.1:)/i.test(txt),file+' contains a local reference')
  if(file.endsWith('.json'))JSON.parse(txt)
  if(!file.endsWith('.html'))continue
@@ -58,7 +61,9 @@ for(const folder of ['','es/']){
  assert(faq.includes('id="question-search"'))
  assert.equal(faq.match(/class="answer"/g)?.length,19)
  for(const n of [2,4,7,8,9,11,12,13])assert(faq.includes('FAQ_Maple-Ave_11192024.pdf#page='+n))
- assert(home.includes(base+'faq/#lanes'))
+ assert(!home.includes('class="homefaq"')&&!home.includes(base+'faq/#'))
+ const neighborhood=load(folder+'neighborhood/index.html')
+ assert(neighborhood.includes('3 mph')&&neighborhood.includes(folder?'tres cuartos de milla':'three-quarters of a mile'))
  assert(math.includes(folder?'de forma independiente':'independently'))
  const transcript=load(folder+'transcript/index.html')
  assert.equal(transcript.match(/class="cue"/g).length,rows.length)

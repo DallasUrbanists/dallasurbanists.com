@@ -6,7 +6,6 @@ const csv = async name => {
   // The model tables contain only simple fields. Full route notes are a separate download.
   return (await res.text()).trim().split(/\r?\n/).map(row => row.split(','))
 }
-const clock = m => [Math.floor(((m + 1440) % 1440) / 60), (m + 1440) % 60].map(n => String(n).padStart(2, '0')).join(':')
 const link = (url,label) => `<a href="${url}">${label} ↗</a>`
 const file = (name,label,ext='csv') => `<a href="${data}${name}.${ext}" download>↓ ${label} <small>${ext.toUpperCase()}</small></a>`
 const group = (id,label,options,value=0) => `<fieldset data-controls="${id}"><legend>${label}</legend><div>${options.map((o,i) => `<button type="button" data-i="${i}" aria-pressed="${i===value}">${o}</button>`).join('')}</div></fieldset>`
@@ -75,6 +74,8 @@ export async function mount(root,es,topic) {
 }
 
 async function pickup(el,t) {
+  // Original simulation cutoff in meters per second, converted only for display.
+  const slowMph=(1.4*3600/1609.344).toFixed(1)
   const [, ...rows]=await csv('pickup')
   const metrics=[
     [t('Over 1 minute','Más de 1 minuto'),t('Trips delayed by more than a minute','Viajes con más de un minuto de retraso'),t('trips','viajes')],
@@ -113,7 +114,7 @@ async function pickup(el,t) {
   <p>${t('On the three-lane street, the center lane normally serves left turns. We tested using it as a second southbound lane through Inwood during pickup. Traffic merges back before Butler. We assumed the lane was already open. This test says nothing about how to switch it safely.','En la vía de tres carriles, el central suele usarse para giros a la izquierda. Probamos usarlo como segundo carril hacia el sur por Inwood a la salida de clases. El tráfico vuelve a un solo carril antes de Butler. Supusimos que el carril ya estaba abierto. El estudio no evalúa cómo hacer el cambio de manera segura.')}</p>
   <details><summary>${t('What we counted and assumed','Qué contamos y qué supusimos')}</summary>
   <p>${t('We assumed 104 Montessori cars and, on shared days, 38 Knight cars. We compared each ordinary trip starting from 2:50 to just before 4 p.m. with the same trip without pickup on that layout. We excluded buses and pickup cars from delay counts. A trip delayed over five minutes also counts in the one-minute group.','Supusimos 104 autos de Montessori y, en días compartidos, 38 de Knight. Comparamos cada viaje regular que empezó entre las 2:50 y antes de las 4 p. m. con el mismo viaje sin recogida en ese diseño. Excluimos autobuses y autos de recogida del conteo de retrasos. Los viajes con más de cinco minutos de retraso también cuentan en el grupo de más de un minuto.')}</p>
-  <p>${t('Every four seconds we counted pickup vehicles moving at 1.4 m/s or less, including stopped cars. One car waiting for two minutes equals two vehicle-minutes. Gaps in the line were possible. These counts cannot show continuous blockage.','Cada cuatro segundos contamos los autos de recogida que avanzaban a 1.4 m/s o menos, incluidos los detenidos. Un auto que espera dos minutos equivale a dos vehículo-minutos. Podía haber espacios entre autos. El conteo no demuestra un bloqueo continuo.')}</p>
+  <p>${t(`Every four seconds we counted pickup vehicles that were stopped or moving at about ${slowMph} mph or less. One car waiting for two minutes equals two vehicle-minutes. Gaps in the line were possible. These counts cannot show continuous blockage.`,`Cada cuatro segundos contamos los autos de recogida que estaban detenidos o circulaban a unas ${slowMph} mph o menos. Un auto que espera dos minutos equivale a dos vehículo-minutos. Podía haber espacios entre autos. El conteo no demuestra un bloqueo continuo.`)}</p>
   <p>${t('With diversion, we removed 10% of southeast and 5% of northwest regular corridor demand from both three-lane cases, using the city’s 2045 assumptions. Four lanes always keep full demand. We excluded time on other streets. We assumed 43 seconds of green for Maple at Inwood in a 100-second cycle.','Con desvíos, quitamos el 10 % de los viajes regulares al sureste y el 5 % al noroeste en ambos casos de tres carriles, según los supuestos municipales para 2045. Con cuatro carriles se mantiene toda la demanda. Excluimos el tiempo en otras calles. En Inwood supusimos 43 segundos de luz verde para Maple por ciclo de 100 segundos.')}</p>
   ${scenarios(t)}</details>
   ${sources(t,[file('pickup',t('All 50 pickup runs','Las 50 simulaciones')),link('https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=52',t('Montessori pickup plan · p. 52','Plan de salida de Montessori · pág. 52')),link(city+'Maple-Roll-Plot_Prop_reduced_040124.pdf',t('City concept plan','Plano preliminar de la ciudad')),...modelLinks(t)],`<p>${t('Dallas Urbanists · Full corridor school pickup model · December 17, 2026','Dallas Urbanists · Modelo de salida escolar del corredor completo · 17 de diciembre de 2026')}</p>`)}`
@@ -183,9 +184,17 @@ async function capacity(el,t) {
   const state=choices(['window','approach','time','period','units','bin'])
   let win=state.index('window',['60','15']),col=approaches.indexOf(state.params.get('approach')),series
   let period=state.index('period',['noon','peak']),units=state.index('units',['trips','100']),selected=13
-  let minute=Array.from({length:1440},(_,n)=>clock(n)).indexOf(state.params.get('time'))
+  // Preserve the source table's local HH:mm keys in shared links.
+  const timeKeys=hour.slice(1).map(row=>row[0])
+  const clock=value=>{
+    const m=(value+1440)%1440
+    const h=Math.floor(m/60)%12||12
+    const period=m<720?t('a.m.','a. m.'):t('p.m.','p. m.')
+    return h+':'+String(m%60).padStart(2,'0')+' '+period
+  }
+  let minute=timeKeys.indexOf(state.params.get('time'))
   if(minute<0)minute=1065
-  const save=()=>state.save([win?'15':null,approaches[col],minute===1065?null:clock(minute),period?'peak':null,units?'100':null,selected===13?null:String(selected)])
+  const save=()=>state.save([win?'15':null,approaches[col],minute===1065?null:timeKeys[minute],period?'peak':null,units?'100':null,selected===13?null:String(selected)])
   el.innerHTML=`<p class="tr-intro">${t('In our four-lane model, even the busiest hour reached only <strong>58.8% of capacity</strong>. Drivers could still wait at a light.','En el modelo de cuatro carriles, la hora de mayor demanda alcanzó el <strong>58.8 % de la capacidad</strong>. Aun así, los conductores podían esperar en un semáforo.')}</p>
     ${guide([
       ['day',t('Find the peak','Busca el máximo'),t('Choose an intersection and compare noon with its peak.','Elige una intersección y compara el mediodía con su hora pico.')],
@@ -207,17 +216,17 @@ async function capacity(el,t) {
         </svg>
         <span class="tr-guide"></span>
       </div>
-      <div class="tr-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <div class="tr-ticks" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
       <input type="range" min="0" max="1439" value="${minute}" step="1" class="tr-time" aria-label="${t('Center of time window in Dallas','Centro del intervalo en Dallas')}" aria-describedby="tr-time-help">
       <div class="tr-actions"><button type="button" class="tr-noon">${t('Noon','Mediodía')}</button><button type="button" class="tr-peak"></button></div>
-      <p class="tr-note" id="tr-time-help">${t('Dallas time, 00 to 24 hours. Tap the graph or drag the slider to center the interval. Arrow keys move one minute.','Hora de Dallas, de 00 a 24 horas. Toca la gráfica o mueve el control para centrar el intervalo. Las flechas avanzan un minuto.')}</p>
+      <p class="tr-note" id="tr-time-help">${t('Dallas time, midnight to midnight. Tap the graph or drag the slider to center the interval. Arrow keys move one minute.','Hora de Dallas, de medianoche a medianoche. Toca la gráfica o mueve el control para centrar el intervalo. Las flechas avanzan un minuto.')}</p>
       <p class="tr-note">${t('100% means arrivals equal the number of vehicles the signal can serve if the road ahead is clear. Short queues are still possible below that line.','El 100 % significa que llegan tantos vehículos como el semáforo permite pasar si hay espacio del otro lado. Puede haber filas breves aun por debajo de esa línea.')}</p>
     </section>
     <section class="tr-period" id="rush" tabindex="-1">
       <h2>${t('What does rush hour add?','¿Cuánto se tarda de más en hora pico?')}</h2>
       <p>${t('With four lanes, the southeast drive from Mockingbird to Oak Lawn averaged 13 seconds longer at rush hour. Switch between the two periods to see how many trips reached eight minutes.','Con cuatro carriles, el viaje al sureste de Mockingbird a Oak Lawn duró en promedio 13 segundos más en hora pico. Alterna entre ambos horarios para ver cuántos viajes duraron al menos ocho minutos.')}</p>
       <div class="tr-figure">
-        ${group('period',t('Trips per 100 on four lanes','Viajes de cada 100 con cuatro carriles'),[t('Noon to 1 p.m.','12:00 a 13:00'),t('5:15 to 6:15 p.m.','17:15 a 18:15')],period)}
+        ${group('period',t('Trips per 100 on four lanes','Viajes de cada 100 con cuatro carriles'),[t('Noon to 1 p.m.','Mediodía a 1 p. m.'),t('5:15 to 6:15 p.m.','5:15 a 6:15 p. m.')],period)}
         <div class="tr-dots" aria-hidden="true">${'<span></span>'.repeat(100)}</div>
         <div class="tr-dot-values"></div>
         <div class="tr-dot-thresholds" aria-hidden="true">${bins.map(k=>`<span>${k.replace('–','–<wbr>').replace('< ','&lt; ')}</span>`).join('')}</div>
@@ -269,7 +278,7 @@ async function capacity(el,t) {
     minute=value
     range.value=minute
     const [a,r]=series[minute]
-    const window=win?`15 min · ${t("centered at","centro a las")} ${clock(minute)}`:`${clock(minute-30)}–${clock(minute+30)} · ${t('center','centro')} ${clock(minute)}`
+    const window=win?`15 min · ${t("centered at","centro")} ${clock(minute)}`:`${clock(minute-30)}–${clock(minute+30)} · ${t('center','centro')} ${clock(minute)}`
     el.querySelector('.tr-stat').innerHTML=`<strong>${pct(r)}</strong><div><b>${approach(a)}</b><br>${window}</div>`
     range.setAttribute('aria-valuetext',clock(minute)+' · '+approach(a)+' · '+pct(r))
     el.querySelector('.tr-guide').style.cssText=`left:${100*minute/1439}%;top:${100-100*r}%`

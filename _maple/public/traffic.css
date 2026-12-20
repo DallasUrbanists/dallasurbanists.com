@@ -65,7 +65,9 @@
 .tr-line{fill:none;stroke:var(--green);stroke-width:2;vector-effect:non-scaling-stroke}
 .tr-guide{position:absolute;bottom:0;border-left:2px solid var(--ink);pointer-events:none}
 .tr-guide:before{content:"";width:.9rem;height:.9rem;background:var(--sun);border:2px solid var(--ink);position:absolute;top:0;left:-1px;border-radius:50%;transform:translate(-50%,-50%)}
-.tr-ticks{display:flex;justify-content:space-between;margin:.4rem 0 0 2.75rem}
+.tr-ticks{display:flex;justify-content:space-between;margin:.4rem .7rem 0 3.2rem;font-size:clamp(11px,3.6cqw,14px);white-space:nowrap}
+.tr-ticks span{width:0;display:flex;justify-content:center}
+.tr-ticks span:last-child{justify-content:flex-end;transform:translateX(.7rem)}
 .tr-exhibit .tr-time{width:calc(100% - 2.75rem);margin:0 0 .5rem 2.75rem}
 .tr-focus-run>th,.tr-focus-run>td:first-of-type{background:var(--sun);font-weight:700}
 .tr-film{margin-bottom:1.2rem}

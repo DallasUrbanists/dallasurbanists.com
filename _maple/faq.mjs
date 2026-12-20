@@ -110,8 +110,6 @@ function renderFAQ(groups,{t,base,time,icon,escape}){
  ${film?`<div class="filmanswer"><p class="attribution">Dallas Urbanists <a href="${base}transcript/#t${film.cue}">${t('Transcript','Transcripción')} · ${time(film.cue)}</a></p><p>${escape(film.copy)}</p></div>`:''}
  <div class="answerlinks"><a class="trace" href="${base}${route}">${label} ${icon('arrow')}</a><a class="answer-share" href="#${id}">${t('Copy link','Copiar enlace')}</a></div>
  </div></details>`
- const heading=t('Frequently asked questions','Preguntas frecuentes')
- const home=`<div class="homefaq"><h3><a href="${base}faq/">${heading} ${icon('arrow')}</a></h3><div>${['lanes','delay','ambulances'].map(id=>`<a href="${base}faq/#${id}">${rows.find(r=>r.id===id).title}</a>`).join('')}</div></div>`
  const body=`<div class="faqpage">
  <div class="faqintro"><p>${t('We’ve summarized all ten questions from the City’s November 2024 FAQ and added questions from the film. Open a question to see who said what and check the sources.','Resumimos las diez preguntas de la Ciudad de noviembre de 2024 y añadimos otras de la película. Abre una pregunta para ver quién respondió y consultar las fuentes.')}</p>
  <p><a href="${pdf}">${t('Original City FAQ (PDF)','Documento municipal (PDF en inglés)')} ↗</a> <a href="${project}">${t('City project page','Página del proyecto municipal')} ↗</a></p></div>
@@ -124,5 +122,5 @@ function renderFAQ(groups,{t,base,time,icon,escape}){
  ${groups.map(g=>`<section id="${g.id}"><h2>${g.title}</h2>${g.items.map(entry).join('')}</section>`).join('')}
  <a class="faqback" href="#questions">↑ ${t('Find another question','Buscar otra pregunta')}</a>
  </div></div>`
- return {home,body,index}
+ return {body,index}
 }

@@ -47,7 +47,7 @@
 .maple-atlas .ma-locator {position:absolute;left:15px;bottom:14px;display:flex;align-items:center;gap:13px;background:#f8f5ebf2;padding:5px 10px;border-radius:3px;font-size:13px;font-weight:650}
 .maple-atlas .ma-locator span {display:flex;align-items:center;gap:6px}
 .maple-atlas .ma-sample {display:inline-block;width:24px;height:8px;background:#ffde12;border:2px solid #171815;border-radius:8px}
-.maple-atlas .ma-scale {font-size:12px;display:inline-block;min-width:52px;border:solid #171815;border-width:0 1px 2px;text-align:center;line-height:1.1}
+.maple-atlas .ma-scale {font-size:12px;display:inline-block;flex:none;white-space:nowrap;border:solid #171815;border-width:0 1px 2px;text-align:center;line-height:1.1}
 .maple-atlas .ma-caption {display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr);align-items:center;gap:16px;padding:18px 22px;border-top:1px solid var(--ma-rule);background:#fffdf7}
 .maple-atlas .ma-caption h3 {font-size:clamp(19px,2.4cqw,25px);font-weight:750;line-height:1.15;letter-spacing:-.025em}
 .maple-atlas .ma-caption p {margin-top:5px;font-size:15px;color:#4c483f}

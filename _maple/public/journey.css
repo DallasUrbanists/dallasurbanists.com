@@ -24,12 +24,6 @@
 .suggest a{display:flex;align-items:center;justify-content:space-between;font-weight:650}
 body:has(dialog[open]){overflow:hidden}
 .paths{padding-block:34px 38px}
-.homefaq{display:flex;gap:12px 42px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid var(--rule);align-items:center}
-.homefaq h3{font-size:23px}
-.homefaq a{color:var(--green);text-decoration:none}
-.homefaq a:hover{text-decoration:underline}
-.homefaq h3 a{display:flex;align-items:center;gap:8px}
-.homefaq div{display:flex;gap:10px 28px;flex-wrap:wrap;font-weight:600;font-size:16px;line-height:1.35}
 .paths h2{font-size:29px;margin-bottom:20px}
 .pathgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
 .path{font-size:19px;letter-spacing:-.018em;line-height:1.27;padding:16px 0 0;gap:12px;align-items:start;color:var(--green)}

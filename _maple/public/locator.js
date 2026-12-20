@@ -15,7 +15,7 @@ export async function mount(root,es){
       name:'Greenville Ave',id:'greenville',color:'#007c64',x:963,y:220,angle:-90,
       title:t('Lowest Greenville went from four lanes to two','Lowest Greenville pasó de cuatro carriles a dos'),
       dates:[t('Before 2011','Antes de 2011'),t('Rebuilt street','Vía renovada')],
-      intro:t('Work began in 2011. The city widened sidewalks, added crossings and kept one travel lane each way. Later phases extended the work through 2018. Late-night zoning rules changed too.','Las obras comenzaron en 2011. La ciudad amplió las aceras, añadió cruces y dejó un carril por sentido. Las obras continuaron por etapas hasta 2018. También cambiaron las normas sobre horarios nocturnos.'),
+      intro:t('Work began in 2011. The city widened sidewalks, added crossings and kept one travel lane each way. Later phases extended the work through 2018. Late-night zoning rules changed too.','Las obras comenzaron en 2011. La ciudad amplió las banquetas, añadió cruces y dejó un carril por sentido. Las obras continuaron por etapas hasta 2018. También cambiaron las normas sobre horarios nocturnos.'),
       limits:t('The map highlights Greenville south of Mockingbird Ln. The redesign covered a shorter stretch between Ross Ave and Belmont Ave.','El mapa destaca Greenville al sur de Mockingbird Ln. La obra abarcó un tramo más corto entre Ross Ave y Belmont Ave.'),
       source:'https://www3.dallascityhall.com/council_Briefings/Briefings0112/CapitalBond2012_010412.pdf#page=26',
       credit:t('Dallas briefing · 2012, p. 26','Informe de Dallas · 2012, pág. 26')

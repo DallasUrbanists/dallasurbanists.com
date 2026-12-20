@@ -59,14 +59,14 @@ function layersFor(A, t, year) {
     },
     walk:{
       label:t('15-min walk','A 15 min a pie'),color:'#007c64',
-      description:t('We traced a 15-minute walk from the park corner at Maple and Hawthorne. Both estimates place more than 17,000 residents within reach. We used the boundary of the saved December 14 run, which estimated 17,371 using a 2020 grid. The earlier estimate was 17,452. Sidewalk conditions, crossing delays and walking speeds vary.','Trazamos una caminata de 15 minutos desde la esquina del parque en Maple y Hawthorne. Ambas estimaciones sitúan a más de 17,000 residentes dentro de esa zona. Usamos el límite del análisis del 14 de diciembre, que estimó 17,371 residentes con datos de 2020. La estimación anterior fue de 17,452. Varían el estado de las aceras, las esperas para cruzar y el ritmo de cada persona.'),
-      source:src('HorizonMapper','https://horizonmapper.com/app')+' · 2026-12-14',
+      description:t('We traced a 15-minute walk from the park corner at Maple and Hawthorne. Both estimates place more than 17,000 residents within reach. We used the boundary of the saved December 14 run, which estimated 17,371 using a 2020 grid. The earlier estimate was 17,452. Sidewalk conditions, crossing delays and walking speeds vary.','Trazamos una caminata de 15 minutos desde la esquina del parque en Maple y Hawthorne. Ambas estimaciones sitúan a más de 17,000 residentes dentro de esa zona. Usamos el límite del análisis del 14 de diciembre, que estimó 17,371 residentes con datos de 2020. La estimación anterior fue de 17,452. Varían el estado de las banquetas, las esperas para cruzar y el ritmo de cada persona.'),
+      source:src('HorizonMapper','https://horizonmapper.com/app')+' · '+t('Dec 14, 2026','14 dic 2026'),
       features:[pin('Maple Ave × Hawthorne Ave',...A.start,t('15 minutes on foot from the east corner by Maria Luna Park.','15 minutos a pie desde la esquina este junto al parque Maria Luna.'))]
     },
     shops:{
       label:t('Businesses','Negocios'),color:'#077d95',file:'places',
       description:t('Our November 18, 2026 inventory marked 87 businesses as verified along the corridor. This snapshot includes offices and businesses with limited public access. Multiple tenants may share a pin. Choose a name to isolate it on the map. Check current hours before visiting.','En nuestro inventario del 18 de noviembre de 2026 marcamos 87 negocios verificados en la avenida. La lista incluye oficinas y negocios con acceso limitado al público. Varios locales pueden compartir un punto. Elige un nombre para ubicarlo. Consulta el horario actual antes de ir.'),
-      source:methods+' · 2026-11-18',
+      source:methods+' · '+t('Nov 18, 2026','18 nov 2026'),
       features:A.shops.map(p=>pin(...p)),
       table:[[t('Business','Negocio'),t('Address','Dirección')],...A.shops.map(([n,,,address])=>[n,address])]
     },
@@ -80,7 +80,7 @@ function layersFor(A, t, year) {
     parking:{
       label:t('Parking','Estacionar'),color:'#895619',file:'parking',
       description:t('We mapped 69 parking features, including surface lots, garages and covered spaces. Each dot marks a feature, regardless of the number of stalls. The inventory is incomplete and does not establish whether the public can park there.','Identificamos 69 elementos de estacionamiento, entre ellos lotes al aire libre, edificios y cocheras. Cada punto indica un elemento sin importar el número de cajones. El inventario es parcial y no indica si hay acceso público.'),
-      source:`${methods} · ${osm} · 2026-11`,
+      source:`${methods} · ${osm} · ${t('Nov 2026','nov 2026')}`,
       features:A.parking.map(([k,rings],i)=>{
         const r=rings[0]
         return pin(`${parkTypes[k]} · ${i+1}`,sum(r.map(p=>p[0]))/r.length,sum(r.map(p=>p[1]))/r.length,geographic)
@@ -210,10 +210,13 @@ export async function mount(root,es=false) {
     if(view && view.mobile!==(width<=700)){panX=panY=0;zoom=1}
     const opt={focus,active,selected,layers,zoom,panX,panY,width,height,t}
     view=renderMap(svg,A,basePaths,opt)
-    const units=[1000,500,250,100,50,25,10].find(n=>n*view.scale<=Math.min(120,width*.28))||10
-    $('.ma-scale').textContent=units===1000?'1 km':units+' m'
-    $('.ma-scale').style.width=(units*view.scale)+'px'
-    $('.ma-scale').style.minWidth='0'
+    // The projection is in meters. Size the bar from the exact number of feet it represents.
+    const pxPerFoot=view.scale*0.3048
+    const feet=[5280,2640,1320,660,500,300,200,150,100,75,50,25].find(n=>n*pxPerFoot<=Math.min(120,width*.28))||25
+    const miles={5280:'1',2640:'½',1320:'¼',660:'⅛'}
+    const scaleBar=$('.ma-scale')
+    scaleBar.textContent=miles[feet]?miles[feet]+' mi':feet+t(' ft',' pies')
+    scaleBar.style.width=(feet*pxPerFoot)+'px'
     $('[data-act="minus"]').disabled=zoom<=1
     $('[data-act="plus"]').disabled=zoom>=8
     svg.style.touchAction=zoom===1?'pan-y pinch-zoom':'pinch-zoom'

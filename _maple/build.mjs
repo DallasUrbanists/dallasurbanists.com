@@ -79,7 +79,6 @@ ${k==='action'?'':actionBand}
  <a class="location" href="${url('map')}">${icon('pin')} ${t('Open the corridor map','Abrir el mapa del corredor')}</a></div></section>
  <dialog id="cinema"><div class="cin-top"><strong>Maple Avenue</strong><button aria-label="${t('Close','Cerrar')}">${icon('close')}</button></div>${player}${id?'':`<p>${awaiting}</p>`}${link('experiments',t('Explore the interactive exhibits','Explorar las exhibiciones'))}</dialog>
  ${starts}
- <div class="wrap">${questions.home}</div>
  <section class="wrap home-section"><div class="sectiontop"><h2>${t('Explore the story','Explora la historia')}</h2>${link('experiments',t('All exhibits','Todas las exhibiciones'))}</div>
  ${cards(['map','street','capacity'])}</section>
  <section class="wrap home-section split"><div><p class="eyebrow">${t('The documentary','El documental')}</p><h2>${t('Five chapters','Cinco capítulos')}</h2><p>${t('Read our account from Oak Lawn Avenue to Mockingbird Lane. Each chapter links the scenes to the records behind them.','Lee nuestro recorrido desde Oak Lawn Avenue hasta Mockingbird Lane. Cada capítulo conecta las escenas con los documentos que las respaldan.')}</p></div>${chapterList()}</section>

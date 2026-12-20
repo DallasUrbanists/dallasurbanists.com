@@ -42,7 +42,7 @@ export function navigation({t,name,url,icon,chapters,media,time,es,escape,sectio
  }
  const cards=keys=>`<div class="deck">${keys.map(k=>`<a class="excard" href="${url(k)}"><img loading="lazy" src="${media(sections[k][2])}" alt=""><span>${name(k)} ${icon('arrow')}</span><p>${detail[k]}</p></a>`).join('')}</div>`
  const paths=[
-  ['experiments','I watched the film','Ya vi la película','Try the interactive exhibits','Probar las exhibiciones interactivas'],
+  ['faq','I watched the film','Ya vi la película','Read the FAQ','Leer las preguntas frecuentes'],
   ['map','I live or work here','Vivo o trabajo aquí','Find my block on the map','Encontrar mi cuadra en el mapa'],
   ['math','I want to check a number','Quiero verificar una cifra','Find the figures and sources','Consultar cifras y fuentes'],
   ['downloads','I’m researching Maple','Investigo Maple','Get the data and methods','Consultar los datos y métodos']

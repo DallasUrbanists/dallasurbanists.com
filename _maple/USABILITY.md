@@ -2,11 +2,11 @@
 
 December 20, 2026 · English and Spanish · 26 pages per language
 
-We walked through the site from four starting points. Someone who watched the film wants to explore a scene. A neighbor wants to find a crossing or ask about a driveway. A viewer checking a number wants its date range and original source. A researcher wants the tables and methods.
+We walked through the site from four starting points. Someone who watched the film has follow-up questions. A neighbor wants to find a crossing or ask about a driveway. A viewer checking a number wants its date range and original source. A researcher wants the tables and methods.
 
 | Area | What got in the way | What changed |
 | --- | --- | --- |
-| Home and navigation | The link for people who had watched the film took them back to the player. It was hard to tell which section a page belonged to. | Four links describe their destinations. The first opens the exhibits, grouped by question. Breadcrumbs, active navigation and search follow visitors around the site. |
+| Home and navigation | The link for people who had watched the film took them back to the player. It was hard to tell which section a page belonged to. | Four links describe their destinations. The first opens the FAQ. Breadcrumbs, active navigation and search follow visitors around the site. |
 | Frequently asked questions | Answers to the same question were scattered across a City PDF and different parts of the film. | Nineteen searchable answers cover all ten topics in the November 2024 City FAQ and questions from the film. City summaries have page links. Dallas Urbanists commentary has transcript links. Each answer has its own shareable URL. |
 | Film, transcript and chapters | The player and transcript pages repeated the same long document. Several chapter links led to unrelated exhibits. | The film page has a chapter guide. The reader opens with search and filters for chapter and speaker. Chapter links open the relevant map layer, scene or explanation. |
 | Numbers, sources, credits, methods, downloads and updates | The calculator obscured the reason for citing the city's crash counts. Source search was limited to titles. | The calculator was removed. Each figure has a direct link. The crash summary includes the original table and CSV. Search covers questions, exhibits, sources, dates and passages. Downloads are grouped by subject and linked back to exhibits. |

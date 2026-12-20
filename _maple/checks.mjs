@@ -48,7 +48,7 @@ for(const folder of ['','es/']){
  const base='/maple/'+folder
  const home=load(folder+'index.html')
  const paths=Array.from(home.matchAll(/class="path" href="([^"]+)"/g),m=>m[1])
- assert.deepEqual(paths,['experiments','map','math','downloads'].map(k=>base+k+'/'))
+ assert.deepEqual(paths,['faq','map','math','downloads'].map(k=>base+k+'/'))
  const watch=load(folder+'watch/index.html')
  assert(watch.includes('class="film-guide"')&&!watch.includes('class="cue"'))
  const math=load(folder+'math/index.html')

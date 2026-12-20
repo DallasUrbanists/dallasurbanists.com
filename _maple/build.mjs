@@ -1,3 +1,4 @@
+import {worth} from './worth.mjs'
 import {roadDiet} from './road-diet.mjs'
 import {neighborhood} from './neighborhood.mjs'
 import {course} from './course.mjs'
@@ -44,10 +45,11 @@ for(const lang of ['en','es']){
  const related=keys=>`<nav class="related" aria-label="${t('Keep exploring','Sigue explorando')}">${keys.map(k=>link(k)).join('')}</nav>`
  const chapterOptions={t,es,base,escape,icon,chapters,time,sources,transcript,videos}
  const first=course(chapterOptions), second=neighborhood(chapterOptions), third=roadDiet(chapterOptions)
- const articles={'crash-course':first.html,neighborhood:second.html,'road-diet':third.html}
+ const fifth=worth({...chapterOptions,id})
+ const articles={'worth-the-drive':fifth.html,'crash-course':first.html,neighborhood:second.html,'road-diet':third.html}
  const questions=faq({t,base,time,icon,escape})
  const {chapterList,chapterLink,cards,starts,explore,parent,breadcrumb,mainSearch,searchDialog,index}=navigation({t,name,url,icon,chapters,media,time,es,escape,sections,transcript,events,sources,files,base,exhibits,videos})
- fs.writeFileSync(dir+'data/find-'+lang+'.json',JSON.stringify([...first.index,...second.index,...third.index,...index,...questions.index]))
+ fs.writeFileSync(dir+'data/find-'+lang+'.json',JSON.stringify([...first.index,...fifth.index,...second.index,...third.index,...index,...questions.index]))
  const exhibitLink=route=>`<a href="${base}${escape(route)}">${name(route.split('/')[0])} ↗</a>`
  const historyHTML=events.map(([a,b,c,d,e,f,y,topic],i)=>{
   const links=context[i].map(n=>typeof n==='number'?`<a href="${escape(sources[n][2])}">${escape(sources[n][Number(es)].split(' · ')[0])} ↗</a>`:exhibitLink(n))
@@ -62,21 +64,21 @@ for(const lang of ['en','es']){
  const actionBand=`<aside class="rally"><div class="wrap"><h2>${t('Which crossing would you change?','¿Qué cruce cambiarías?')}</h2>${link('action',t('Speak up for Maple','Alza la voz por Maple'),'pill ink')}</div></aside>`
  function page(k,body,opts={}){
   const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':name(k),desc=opts.desc||t('A Dallas Urbanists documentary about safety, access and the future of Maple Avenue. Explore the film, maps, traffic models and source documents.','Un documental de Dallas Urbanists sobre la seguridad, el acceso y el futuro de Maple Avenue. Explora la película, mapas, modelos de tráfico y documentos.')
-  const css=['crash-course','neighborhood','road-diet','playback'].includes(k)?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
+  const css=['crash-course','neighborhood','road-diet','worth-the-drive','playback'].includes(k)?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
   const metaTitle=title+' · '+(root?'':'Maple Avenue · ')+'Dallas Urbanists'
   const dest=dir+(es?'es/':'')+(k?k+'/':'')
   fs.mkdirSync(dest,{recursive:true})
   fs.writeFileSync(dest+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${metaTitle}</title>
 <meta name="description" content="${escape(desc)}"><meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${escape(desc)}"><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
-<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${(k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}<script type="module" src="/maple/app.js"></script></head>
+<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${(k==='worth-the-drive'?['neighborhood','roll-plan','drive-locator','greenville-change','worth']:k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}<script type="module" src="/maple/app.js"></script></head>
 <body data-page="${k}" class="${root?'home':'inner'}"><a class="skip" href="#main">${t('Skip to content','Saltar al contenido')}</a>
 <header class="mast"><div class="wrap"><a href="${base}" class="brand" aria-label="${t('Maple Ave home','Inicio de Maple Ave')} · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="${t('Main','Principal')}">${nav.map(([key,l])=>`<a href="${url(key)}" ${key===k?'aria-current="page"':key===parent(k)?'aria-current="location"':''}>${l}</a>`).join('')}
 <a class="main-site" href="https://dallasurbanists.org/">${t('Go to DallasUrbanists.org','Ir a DallasUrbanists.org')} ${icon('out')}</a></nav>
 ${mainSearch}<a id="language" href="${alt}" lang="${es?'en':'es'}">${icon('globe')}${t('Español','English')}</a><button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="${t('Menu','Menú')}">${icon('menu')}</button></div></header>${searchDialog}
 <main id="main">${root?body:`<div class="wrap page"><header class="heading">${breadcrumb(k,opts.eyebrow)}<h1>${title}</h1>${opts.desc?`<p class="intro">${opts.desc}</p>`:''}</header>${body}</div>`}</main>
-${k==='action'?'':actionBand}
+${['action','worth-the-drive'].includes(k)?'':actionBand}
 <footer><div class="wrap"><div><a href="/">Dallas Urbanists ↗</a><p>${t('An independent neighborhood documentary.','Un documental comunitario independiente.')}</p></div><nav>${['faq','transcript','map','methodology','downloads','credits','corrections'].map(key=>`<a href="${url(key)}">${name(key)}</a>`).join('')}</nav></div></footer></body></html>`.replace(/[ \t]+$/gm,''))
  }
  page('',`<section class="hero"><img class="cover" src="${media('sky')}" alt="${t('Maple Avenue leading toward the Dallas skyline at dusk','Maple Avenue al atardecer con el centro de Dallas al fondo')}" fetchpriority="high">

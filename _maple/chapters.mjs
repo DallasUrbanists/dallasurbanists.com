@@ -27,17 +27,7 @@ export const chapters=[
 'El pronóstico municipal de hora pico futura no dice cuánto dura un viaje a comer hoy. Trazamos tres rutas a Avila’s para separar el tiempo en Maple del resto del trayecto. Para Sunshine Cleaners, acceder a una entrada específica puede importar más que la velocidad. Acortar el camellón podría permitir un giro, pero se perdería la franja de separación ciclista en un punto. Hace falta una revisión del diseño.']
 ],['pickup','capacity','drive','math'],[7,2,37,39,40,43,44,45,46]],
 ['worth-the-drive',1842,'greenville','Worth the Drive','Vale la pena el viaje',
-'Would you drive an extra minute for a favorite restaurant? We went to Lower Greenville to see what makes people choose a street as a destination.',
-'¿Manejarías un minuto más para llegar a tu restaurante favorito? Fuimos a Lower Greenville para entender por qué la gente elige una calle como destino.',
-[
-['Maple has been a destination before','Maple ya ha sido un destino',
-'In 1953, the federal business census counted 73 retail businesses between Oak Lawn and Inwood. There were theaters, local shops and family restaurants. The street has seen decades of revitalization efforts. Follow the plans from the 1980s, the Main Street effort of the 1990s and the bilingual business outreach in 2008.',
-'En 1953 el censo federal de negocios contó 73 comercios entre Oak Lawn e Inwood. Había cines, tiendas locales y restaurantes familiares. Durante décadas se ha intentado revitalizar la calle. Sigue los planes de los años ochenta, el programa Main Street de los noventa y las visitas bilingües a negocios en 2008.'],
-['What changed on Greenville?','¿Qué cambió en Greenville?',
-'Lower Greenville faced its own fears about traffic and access. In 2011 the first phase between Bell and Alta converted four lanes to two. Zoning, public investment, policing and the mix of businesses also changed over time. Project for Public Spaces reported a 212% increase in development without defining that measure. We cannot interpret it as a sales increase. The photographs and sales records cannot separate the effect of each change.',
-'En Lower Greenville también hubo inquietudes sobre tráfico y acceso. En 2011 la primera fase entre Bell y Alta pasó de cuatro a dos carriles. También cambiaron la zonificación, la inversión pública, la vigilancia y la mezcla de negocios. Project for Public Spaces informó de un aumento del 212% en el desarrollo sin definir la medida. No podemos interpretarlo como un aumento de ventas. Las fotos y los registros de ventas no permiten aislar el efecto de cada cambio.'],
-['What we want for Maple','Lo que queremos para Maple',
-'We want a street where people can arrive by bus, bicycle, car or on foot and feel welcome staying. We support moving forward with safer crossings, continuous sidewalks and a three-lane design that addresses school pickup and business access. Tell the city which crossing or driveway you use and what needs attention there.',
-'Queremos una calle a la que podamos llegar en autobús, bicicleta, auto o a pie y donde dé gusto quedarse. Apoyamos cruces más seguros, banquetas continuas y un diseño de tres carriles que resuelva la salida escolar y el acceso a los negocios. Cuéntale a la ciudad qué cruce o entrada usas y qué hace falta allí.']
-],['compare','timeline','action'],[52,51,53,54,55,58,63,64]]
+'One car took more than ten minutes to travel a tenth of a mile on Lower Greenville. What makes people keep coming back? And what would bring them to Maple?',
+'Un auto tardó más de diez minutos en recorrer una décima de milla en Lower Greenville. ¿Qué hace que la gente vuelva? ¿Y qué la atraería a Maple?',
+[],['compare','timeline','action'],[]]
 ]

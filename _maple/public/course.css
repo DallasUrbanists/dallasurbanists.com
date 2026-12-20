@@ -1,6 +1,6 @@
 /* Annotated chapters and the shared reconstruction plates. */
-:is([data-page="crash-course"],[data-page="neighborhood"],[data-page="road-diet"]) .page,.paper.course-library{max-width:1140px}
-:is([data-page="crash-course"],[data-page="neighborhood"],[data-page="road-diet"]) .intro{max-width:68ch}
+:is([data-page="crash-course"],[data-page="neighborhood"],[data-page="road-diet"],[data-page="worth-the-drive"]) .page,.paper.course-library{max-width:1140px}
+:is([data-page="crash-course"],[data-page="neighborhood"],[data-page="road-diet"],[data-page="worth-the-drive"]) .intro{max-width:68ch}
 .course-nav{display:flex;gap:2px 24px;position:sticky;top:0;z-index:3;background:var(--paper);border-block:1px solid var(--ink);flex-wrap:wrap}
 .course-nav a{color:var(--ink);text-decoration:none;font-size:16px;font-weight:650;padding:12px 0;border-bottom:4px solid transparent}
 .course-nav a:is(:hover,[aria-current]){border-color:var(--green);color:var(--green)}

@@ -1,4 +1,4 @@
-const chapter=document.querySelector('.neighborhood')
+const chapter=document.querySelector('.neighborhood,.worth')
 const es=document.documentElement.lang==='es'
 const t=(a,b)=>es?b:a
 const all=(el,q)=>Array.from(el.querySelectorAll(q))
@@ -58,6 +58,8 @@ function mountCounts(root){
  for(const b of all(root,'[data-shift]'))b.onclick=()=>choose(active+Number(b.dataset.shift))
 }
 mountCounts(chapter.querySelector('.nc-cross'))
+
+if(chapter.matches('.neighborhood')){
 
 // Two views share a small, user-controlled clock. Nothing runs in the background.
 function mountWalk(fig){
@@ -159,3 +161,4 @@ traces.forEach((btn,i)=>btn.onclick=()=>{
   if(seen&&!reduce.matches)line.querySelector('path').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:800,easing:'ease-out'})
  }
 })
+}

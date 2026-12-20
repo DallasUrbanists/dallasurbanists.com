@@ -31,7 +31,7 @@ export function navigation({t,name,url,icon,chapters,media,time,es,escape,sectio
   [], // The neighborhood maps accompany the transcript.
   [], // The street models, speed and ambulance scenarios are inline.
   [['pickup/','Compare school pickup scenarios','Comparar escenarios de salida escolar'],['capacity/','Compare evening travel times','Comparar tiempos de viaje por la tarde'],['drive/','Trace the three lunch trips','Seguir los tres viajes para comer']],
-  [['timeline/?topic=commerce','Follow Maple’s business history','Seguir la historia comercial de Maple'],['compare/','Compare the two streets','Comparar las dos calles'],['action/','Write to your council member','Escribir a tu representante']]
+  [] // Chapter 5 embeds these exhibits.
  ]
  function chapterLink(i,n){
   const [path,a,b]=destination[i][n]

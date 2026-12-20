@@ -81,7 +81,7 @@ if(page==='playback'){
  if(initial){initial.open=true;initial.scrollIntoView()}
  window.addEventListener('hashchange',()=>{const scene=scenes.find(s=>s.id===location.hash.slice(1));if(scene){scene.open=true;scene.scrollIntoView()}})
 }
-if(page==='action'){
+if($('#copy')&&$('#letter')){
  $('#copy').onclick=async()=>{
  const box=$('#letter')
  try{await navigator.clipboard.writeText(box.value);$('#copy-info').textContent=t('Copied. Paste it into a message to your council member.','Texto copiado. Pégalo en un mensaje para tu representante.')}

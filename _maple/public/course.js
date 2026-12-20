@@ -38,9 +38,13 @@ for(const video of videos){
 }
 for(const group of all('.clip-cues')){
  const video=group.closest('figure').querySelector('video')
+ const primary=video.getAttribute('src')
  group.hidden=false
  for(const btn of group.querySelectorAll('button'))btn.addEventListener('click',()=>{
+  const src=btn.dataset.view||primary
+  if(src!==video.getAttribute('src'))video.src=src
   video.currentTime=Number(btn.dataset.seek)
+  if(video.getBoundingClientRect().top<58)video.scrollIntoView({block:'center'})
   video.play().catch(()=>video.focus())
  })
 }
@@ -76,12 +80,10 @@ if('IntersectionObserver' in window){
    if(intersectionRatio<.34)continue
    once.unobserve(target)
    if(reduced.matches)continue
-   if(target.matches('[data-motion]')){
-    if(target.currentTime===0&&!videos.some(v=>!v.paused))target.play().catch(()=>{})
-   }else target.classList.add('revealed')
+   target.classList.add('revealed')
   }
  },{threshold:.34})
- for(const target of all('[data-reveal],[data-motion]'))once.observe(target)
+ for(const target of all('[data-reveal]'))once.observe(target)
  const visibility=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries)if(!isIntersecting&&!target.paused&&document.pictureInPictureElement!==target&&!document.fullscreenElement)target.pause()
  })

@@ -12,7 +12,7 @@ export function reconstructions({t,escape,videos,icon}){
  const diagramDir='/maple/media/diagrams/'
  const reportNote=`<p class="report-note">${t('Dallas Urbanists removed additional personal details from these redacted copies. Use the report number to','En Dallas Urbanists ocultamos más datos personales en estas copias ya censuradas. Usa el número de informe para')} <a href="https://www.txdot.gov/data-maps/crash-reports-records.html">${t('request a copy from TxDOT','solicitar una copia a TxDOT')} ↗</a>.</p>`
  const warning=t('These reconstructions depict fatal crashes. We used police reports and news footage to illustrate possible movements.','Estas reconstrucciones representan choques mortales. Usamos informes policiales y videos de noticias para ilustrar posibles movimientos.')
- function scene(key,library=false){
+ function scene(key,library=false,view){
   const report=reports[key],{title,copy}=records.get(key)
   if(!report)return `<p>${copy}</p><video controls playsinline preload="none" aria-label="${escape(title)}" src="/maple/media/${key}.mp4"></video>`
   const [number,pg,clock,a,b]=report
@@ -21,8 +21,11 @@ export function reconstructions({t,escape,videos,icon}){
   return `<div class="case-file" ${library?'':'id="'+key+'"'} data-reveal>
    <div class="case-header">${library?'':`<h3>${title}</h3>`}<time class="case-time">${clock}</time></div>
    <div class="case-grid">
-    <figure><video controls playsinline muted preload="none" aria-label="${escape(t('Reconstruction','Reconstrucción')+' · '+title)}" poster="/maple/media/course/${key}.webp" src="/maple/media/${key}.mp4"></video>
-     <figcaption><b>${key==='lucas'?t('Continuous view','Toma continua'):t('Reconstruction','Reconstrucción')}</b> · ${copy}</figcaption></figure>
+    <figure>
+     <video controls playsinline muted preload="none" aria-label="${escape(t('Reconstruction','Reconstrucción')+' · '+title)}" poster="/maple/media/course/${view?.poster||key}.webp" src="/maple/media/${view?.file||key+'.mp4'}"></video>
+     <figcaption><b>${view?.label||(key==='lucas'?t('Continuous view','Toma continua'):t('Reconstruction','Reconstrucción'))}</b> · ${view?.caption||copy}</figcaption>
+     ${view?`<div class="clip-cues" role="group" aria-label="${t('Play from','Reproducir desde')}" hidden>${view.cues.map(([sec,label,file])=>`<button type="button" data-seek="${sec}" ${file?`data-view="/maple/media/${file}"`:''}>${icon('play')}${label}</button>`).join('')}</div>`:''}
+    </figure>
     <figure class="case-paper"><a href="${png}" class="case-image" data-diagram="${escape(title)}" aria-label="${action} · ${escape(title)}"><img loading="lazy" src="${png}" alt="${escape(t(a,b))}"><span>${icon('search')} ${action}</span></a>
     <figcaption>${label} · p. ${pg}<br><a class="case-pdf" href="${pdf}">${t('Crash report','Informe de choque')} #${number} (PDF)</a></figcaption></figure>
    </div>

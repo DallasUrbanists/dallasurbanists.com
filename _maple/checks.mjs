@@ -39,7 +39,7 @@ for (const file of files){
  assert(header.includes('/assets/branding/brand%20logo%20gold.svg')&&header.includes('>Maple Ave</a>'),file+' Maple logo')
  const menu=header.match(/<nav id="mainnav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
  assert(menu?.includes('href="https://dallasurbanists.org/">'+(spanish?'Ir a':'Go to')+' DallasUrbanists.org'),file+' main site link')
- for(const [,url] of txt.matchAll(/ (?:src|href|poster)="([^"]+)"/g)){
+ for(const [,url] of txt.matchAll(/ (?:src|href|poster|data-view)="([^"]+)"/g)){
   const u=new URL(url.replaceAll('&amp;','&'),'https://example.org/maple/'+file)
   if(u.host!=='example.org'||!u.pathname.startsWith('/maple/'))continue
   const p=u.pathname.slice(7)+(u.pathname.endsWith('/')?'index.html':'')
@@ -68,9 +68,12 @@ for(const folder of ['','es/']){
   }
   assert.equal(fs.readFileSync(path.join(root,'media/diagrams/'+key+'.pdf')).subarray(0,5).toString(),'%PDF-')
  }
- for(const key of ['lucas-angles','blame','hazards','sequence','costs','vacancies','memorial','coverage','crossing']){
+ for(const key of ['lucas-angles','crossing']){
   assert(first.includes('media/course/'+key+'.mp4')&&first.includes('media/course/'+key+'.webp'),key)
  }
+ assert.equal(first.match(/<video /g).length,6)
+ assert(first.includes('class="cost-share"')&&first.includes('class="study-comparison"'))
+ assert(first.includes('75¢')&&first.includes('58%')&&first.includes('47%'))
  assert(first.includes('data-chapter-map')&&first.includes('media/chapter-map/crashes.mp4'))
  assert(!first.includes('media/hudnall.mp4')&&library.includes('media/hudnall.mp4'))
  const paths=Array.from(home.matchAll(/class="path" href="([^"]+)"/g),m=>m[1])

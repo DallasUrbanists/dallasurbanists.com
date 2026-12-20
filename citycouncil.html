@@ -1,48 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Find your City Council representative</title>
-    <link href="./styles/citycouncil.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find your Dallas City Council member | Dallas Urbanists</title>
+  <meta name="description" content="Look up your Dallas City Council district by street address or location. Find office phone numbers, email addresses and staff contacts.">
+  <link rel="preload" href="/assets/citycouncil/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/citycouncil.css">
+  <script type="module" src="/plugins/citycouncil/index.js"></script>
 </head>
 <body>
-    <main>
-        <p>Search your address to find your representative on City Council.</p>
-        <form action="" id="street-address-form">
-            <input type="text" name="street-address" class="form-control" placeholder="Search address...">
-            <button type="submit">Search</button>
+  <header class="container site-header">
+    <a class="brand" href="/">
+      <img src="/assets/branding/brand%20logo%20small.svg" width="48" height="48" alt="">
+      Dallas Urbanists
+    </a>
+    <nav aria-label="Council links">
+      <a href="#directory">Council directory</a>
+      <a href="https://dallascityhall.com/government/citymayor/Pages/contact.aspx">Mayor’s office <svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#external"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <img class="city" src="/assets/skyline-silhouette.svg" fetchpriority="high" alt="">
+      <div class="container">
+        <h1 id="page-title">Find your Dallas<br>council member</h1>
+        <p>Enter your street address to find your district and contact your representative.</p>
+        <form id="street-address-form" role="search" hidden>
+          <label for="address" class="sr-only">Dallas street address</label>
+          <svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#pin"/></svg>
+          <input type="search" id="address" maxlength="950" placeholder="Street address" autocomplete="street-address" enterkeyhint="search" required>
+          <button class="primary" type="submit">Search <svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#arrow"/></svg></button>
         </form>
-        <div id="search-results">
-            <p class="subtle"><i>Search results for <span class="street-address"></span>:</i></p>
-            <img class="rep-photo" alt="City Councilmember" />
-            <h2>Your representative is <span class="rep-name"></span></h2>
-            <p style="margin-top: 0;">
-                <span class="district"></span><br />
-                Email: <span class="rep-email"></span><br />
-                Phone: <span class="rep-phone"></span>
-            </p>
+        <button id="location" hidden><svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#locate"/></svg>Use my location</button>
+        <p id="feedback" role="status"></p>
+        <noscript>Turn on JavaScript for address lookup or <a href="https://dallascityhall.com/government/Pages/contact_mcc.aspx">visit the City Hall directory</a>.</noscript>
+      </div>
+    </section>
+
+    <section id="result" class="container" aria-labelledby="result-heading" hidden>
+      <div class="row">
+        <h2 id="result-heading" tabindex="-1"></h2>
+        <button class="icon-button" aria-label="Clear search result"><svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#close"/></svg></button>
+      </div>
+      <ul class="cards"></ul>
+    </section>
+
+    <section id="directory" class="container" aria-labelledby="dallas-city-council">
+      <div class="row tools">
+        <h2 id="dallas-city-council">Council directory</h2>
+        <div id="filters" hidden>
+          <label class="filter">
+            <svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#search"/></svg>
+            <input id="filter" type="search" placeholder="Name or district" aria-label="Filter by name or district">
+          </label>
+          <button id="choose" class="outline" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#select"/></svg>Select</button>
         </div>
+      </div>
+      <div id="selection" hidden>
+        <label><input type="checkbox" id="all">Select all shown</label>
+        <span id="count" role="status"></span>
+        <button id="copy" class="primary">Copy emails</button>
+        <button id="done">Done</button>
+        <p id="copy-feedback" role="status"></p>
+      </div>
+      <p class="sr-only" role="status" id="filter-count"></p>
+      <ul class="cards" id="members" data-members="{{ councilSnapshot | escape }}"></ul>
+      <p id="directory-status" role="status"></p>
+      <button class="outline" id="retry" hidden>Try again</button>
+    </section>
+  </main>
 
-        <h2>Dallas City Council</h2>
+  <footer class="container">
+    <span>District contacts from Urbanists Cloud</span>
+    <a href="https://dallascityhall.com/government/Pages/contact_mcc.aspx">City Hall directory <svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#external"/></svg></a>
+  </footer>
 
-        <table style="clear: both;" class="standard" id="city-council-table">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>District</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </main>
-    <script src="./plugins/citycouncil/CityCouncil.js"></script>
-    <script src="./plugins/citycouncil/CityGIS.js"></script>
-    <script src="./plugins/citycouncil/index.js"></script>
+  <template id="member">
+    <li class="card">
+      <div class="identity">
+        <div class="portrait" aria-hidden="true">
+          <span></span>
+          <img width="72" height="72" loading="lazy" decoding="async" alt="">
+        </div>
+        <div>
+          <p class="district"></p>
+          <h3><button class="details"></button></h3>
+        </div>
+        <svg class="chevron" aria-hidden="true"><use href="/assets/citycouncil/icons.svg#chevron"/></svg>
+        <input type="checkbox" hidden>
+      </div>
+      <div class="contacts">
+        <a class="email"><svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#mail"/></svg><span></span></a>
+        <a class="phone"><svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#phone"/></svg><span></span></a>
+      </div>
+    </li>
+  </template>
+
+  <dialog aria-labelledby="office">
+    <div class="row">
+      <h2 id="office"></h2>
+      <button class="icon-button" aria-label="Close contacts" autofocus><svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#close"/></svg></button>
+    </div>
+    <div id="office-contacts"></div>
+    <a class="website">City Hall profile <svg aria-hidden="true"><use href="/assets/citycouncil/icons.svg#external"/></svg></a>
+  </dialog>
 </body>
 </html>

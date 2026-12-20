@@ -34,4 +34,8 @@ features:
     speaker_org: 12 Steps of Town Making
     cover: https://ik.imagekit.io/dallasurbanists/Speaker%20Covers/Screen+Shot+2024-09-09+at+6.01.46+PM.png
     summary: Peter will introduce a group of neighborhood-scale developers sharing knowledge and support for locally owned, community-supported development.
+  - title: ULI DFW Transit-Oriented and Placemaking Council Update
+    speaker_name: Brandon Palanker
+    speaker_org: ULI DFW
+    summary: Brandon, chair of the ULI DFW Transit-Oriented and Placemaking Council, will share a brief update.
 ---

@@ -1,3 +1,4 @@
+import {rollPlan} from './roll-plan.mjs'
 import {readFileSync} from 'node:fs'
 import {chapterReader} from './chapter-reader.mjs'
 import {reconstructions} from './reconstructions.mjs'
@@ -53,14 +54,6 @@ function model({t,escape},ids,title,instruction,moments,caption,start=0){
   <figcaption>${caption}</figcaption>
  </figure>`
 }
-function plan({t},source){
- const stops=[['',t('Whole plan','Plano completo')],[.213,'Lucas Dr'],[.545,'Hawthorne Ave'],[.932,'Kings Rd']]
- return `<figure class="rd-plan">
-  <div class="choices" hidden role="group" aria-label="${t('Enlarge part of the plan','Ampliar una parte del plano')}">${stops.map(([x,name])=>`<button type="button" data-point="${x}">${name}</button>`).join('')}</div>
-  <div class="rd-window" tabindex="0" role="region" aria-label="${t('Dallas street plan. Scroll sideways for details.','Plano de Dallas. Desplázate a los lados para ver los detalles.')}"><img src="${media}plan.webp" width="5340" height="1266" alt="${t('City plan of Maple from Arroyo to Kings. Green bike lanes run along both curbs. The marked crossing near Hawthorne connects the two bus stops beside Maria Luna Park.','Plano de Maple de Arroyo a Kings. Las ciclovías verdes bordean la calle. El cruce marcado cerca de Hawthorne conecta las dos paradas junto al parque Maria Luna.')}"></div>
-  <figcaption>${t('Choose a street to zoom in, then scroll sideways. Look for the bus symbols on either side of Maple near Hawthorne.','Elige una calle para ampliarla y desplázate a los lados. Busca los símbolos de autobús a ambos lados de Maple cerca de Hawthorne.')} ${source(25,t('Full City plan · April 2024','Plano municipal completo · Abril de 2024'))}</figcaption>
- </figure>`
-}
 function changes({t}){
  const list=[
   ['model-4',t('Restripe Maple','Redistribuir carriles'),t('Three car lanes and two bike lanes','Tres carriles para autos y dos ciclovías')],
@@ -113,7 +106,7 @@ export function roadDiet(options){
  <p class="course-guide"><b>${t('Annotated transcript','Transcripción comentada')} · 10:20–14:19</b> ${t('Choose a timestamp to share a passage. In each 3D scene, press Play, drag to rotate or select a moment below the model.','Elige un minuto para compartir ese pasaje. En cada escena 3D, pulsa Reproducir, arrastra para girar o selecciona un momento debajo del modelo.')}</p>
  ${part('proposal')}
  ${through(630)}
- ${plan(options,source)}
+ ${rollPlan(options)}
  ${through(652)}
  ${changes(options)}
  ${model(options,['4','3'],t('The same 44 feet, curb to curb','Los mismos 44 pies de borde a borde'),
@@ -160,5 +153,7 @@ export function roadDiet(options){
  <figcaption>${source(27,t('City of Dallas · November 2024 FAQ, question 7','Ciudad de Dallas · Pregunta 7, noviembre de 2024'))}</figcaption></figure>
  </div>
  </section></article>`
+ index.push(['page',t('Full Maple Avenue roll map and fatal crashes','Plano de Maple Avenue y choques mortales'),options.base+'road-diet/#roll-map','Oak Lawn · Mockingbird'],
+  ['page',t('City boards, FAQ, presentation and roll map','Paneles, preguntas frecuentes, presentación y plano municipal'),options.base+'road-diet/#city-docs','Dallas · 2024'])
  return {html,index}
 }

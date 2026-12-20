@@ -10,16 +10,9 @@
 .sg [hidden] {display:none!important}
 .sg .sg-panel {background:#fcfbf8; border:1px solid #c6c8c6; padding:clamp(.55rem,2.8cqi,1.5rem)}
 .sg svg {display:block; width:100%; height:auto; font-family:"Segoe UI",sans-serif}
-.sg .sg-gauges {max-width:660px; margin-inline:auto}
-.sg .sg-labels {display:grid; grid-template-columns:40% 40%; justify-content:space-between; max-width:660px; margin-inline:auto; text-align:center; line-height:1.24; color:#006451; font-weight:650; font-size:clamp(.89rem,3cqi,1.12rem)}
-.sg-labels strong {display:block; margin-bottom:.1rem; color:var(--sg-ink); font-size:clamp(1.23rem,5.65cqi,2.35rem); font-weight:800; letter-spacing:-.03em}
-.sg .sg-run {margin-top:1rem; display:flex; align-items:center; gap:1rem; border-top:1px solid #cdd3d3; padding-top:1rem}
-.sg .sg-run input {width:100%; flex:1 1 auto; min-width:42px; margin:0; height:44px; cursor:pointer; accent-color:#006951}
-.sg .sg-run button,.sg .sg-choice button {min-height:44px; line-height:1.25; font-size:1rem; font-weight:700; border:1px solid var(--sg-ink); background:#fcfbf8; color:var(--sg-ink); padding:.5rem .8rem}
-.sg .sg-run button {flex:0 0 auto; max-width:60%; background:#ffde12}
+.sg .sg-choice button {min-height:44px; line-height:1.25; font-size:1rem; font-weight:700; border:1px solid var(--sg-ink); background:#fcfbf8; color:var(--sg-ink); padding:.5rem .8rem}
 .sg button:hover {text-decoration:underline; text-underline-offset:3px}
-.sg .sg-motion,.sg .sg-note {font-size:.96rem; color:var(--sg-muted); line-height:1.45}
-.sg .sg-motion {margin:.6rem 0 0}
+.sg .sg-note {font-size:.96rem; color:var(--sg-muted); line-height:1.45}
 .sg figcaption {font:inherit; margin-top:.8rem; color:inherit}
 .sg figcaption p,.sg .sg-help {font-size:1.05rem; line-height:1.48; margin:0 0 .65rem}
 .sg .sg-choice {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin:.8rem 0}
@@ -44,8 +37,6 @@
   .sg .sg-row {padding-inline:.4rem}
   .sg .sg-choice button {font-size:.95rem; padding-inline:.12rem}
   .sg .sg-help {font-size:1rem}
-  .sg .sg-run {gap:.65rem}
-  .sg .sg-run button {font-size:.94rem; padding-inline:.48rem}
 }
 @media (prefers-reduced-motion:no-preference) {
   .sg .sg-changed .sg-car {animation:sg-arrive .4s ease-out both}

@@ -17,6 +17,10 @@ npx @11ty/eleventy
 
 ## Maintaining the edition
 
+The Chapter 3 viewer in `roll-plan.mjs` places the two City drawings in one coordinate system with the center markings aligned at Matchline A. Its dimensions and controls use PDF points from the top left. The site serves 16 WebP tiles and the original legend symbols. It links to the four 2024 documents at Dallas City Hall. If the City changes the plan, recalibrate the street centers, junction and legend before replacing the artwork. The extraction script and calibration notes are in the shared companion research guide.
+
+`plan-crashes.json` follows the later Part Four selection. Keep one record per crash, including the 2004 crash with two deaths. Published pins represent approximate areas grouped by status and cross street. The report-based alley correction takes precedence over the 2017 coded point. Check the documented, nearby and possible totals when updating the selection. FARS links give annual archives and the matching federal case numbers.
+
 Chapter 3 uses `road-diet.mjs` and the same annotated reader as Chapters 1 and 2. Keep caption times and `cues.mjs` aligned. The chart reads `public/data/types.csv` directly. The two study groups and pooled result come from FHWA Table 2. The four embedded viewers share `public/street.js` and `street.css` with the standalone exhibit. Their cue times are seconds within each GLB, independent of the film time. Recheck them after replacing a model. The bus-stop sequence uses the v11 movement cues. The three driving examples use the v4 motion curves in `public/media/conflicts/model.mjs`. Both ambulance examples reuse the existing playback library. A chapter rebuild requires no video processing.
 
 The first two chapters share `chapter-reader.mjs` for speaker names, time links, section search and navigation. Set the chapter boundaries in `chapters.mjs` and the placement of each exhibit in `course.mjs` or `neighborhood.mjs`. Both editions read the full transcript directly.

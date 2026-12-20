@@ -94,8 +94,23 @@ for(const folder of ['','es/']){
  assert.deepEqual([...diet.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
   passages.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
  for(const row of passages)assert(diet.includes('id="t'+Math.floor(row.t)+'"'))
- for(const marker of ['data-number="3"','data-speed-dials','data-speed-impact','data-clara-walk','379','463','29%','47%','pdf#page=11','pdf#page=4'])
+ for(const marker of ['data-number="3"','data-roll','sg-traffic','data-speed-impact','data-clara-walk','379','463','29%','47%','pdf#page=11','pdf#page=4'])
   assert(diet.includes(marker),marker)
+ assert(!/data-speed-dials|Run the dials|Ver los diales|sg-needle|data-point=|media\/road-diet\/plan\.webp/.test(diet))
+ const plan=diet.split('id="roll-map"')[1].split('</figure>')[0]
+ assert.equal(plan.match(/media\/roll\/[ab]\d\.webp/g).length,16)
+ assert.equal(new Set([...plan.matchAll(/data-incident="([^"]+)"/g)].map(m=>m[1])).size,18)
+ assert.equal(plan.match(/class="roll-pin rp-maple"/g).length,8)
+ assert.equal(plan.match(/class="roll-pin rp-nearby"/g).length,3)
+ assert.equal(plan.match(/class="roll-pin rp-possible"/g).length,1)
+ assert.equal(plan.match(/href="https:\/\/static.nhtsa.gov\/nhtsa\/downloads\/FARS\//g).length,14)
+ assert.equal(plan.match(/href="\/maple\/media\/diagrams\/\w+.pdf"/g).length,4)
+ for(const asset of ['key.png',...['a','b'].flatMap((k,i)=>Array.from({length:i?9:7},(_,j)=>k+j+'.webp'))])assert(files.includes('media/roll/'+asset))
+ const docs=plan.split('id="city-docs"')[1]
+ for(const name of ['Boards_073124','PPT_073124','FAQ_Maple-Ave_11192024','Maple-Roll-Plot_Prop_reduced_040124']){
+  assert(docs.includes(name+'.pdf"'))
+ }
+ assert.equal(docs.match(/href="https:\/\/dallascityhall\.com\//g).length,4)
  const models=[...diet.matchAll(/data-models="([^"]+)"/g)].flatMap(m=>m[1].split(','))
  assert.deepEqual(models,['4','3','lip','flat','clara','island'])
  for(const id of models)assert(files.includes('media/street-'+id+'.glb'))

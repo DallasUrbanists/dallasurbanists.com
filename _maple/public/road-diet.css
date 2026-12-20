@@ -4,11 +4,6 @@
 .diet mark{color:var(--ink);padding:0 .1em;background:linear-gradient(transparent 58%,var(--gold) 58%,var(--gold) 94%,transparent 94%);font-weight:750}
 .diet .course-split{margin:0 0 2em}
 .rd-plan,.rd-demo,.rd-plate,.rd-ambulances,.rd-result,.rd-quotes{margin-block:clamp(25px,3.3vw,46px)}
-.rd-plan .choices{margin:0 0 12px}
-.rd-window{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--green) var(--rule);border:1px solid var(--rule);background:#d8d3c8}
-.rd-window img{width:100%;height:auto;max-width:none}
-.rd-window.rd-detail img{width:clamp(1550px,188%,2290px)}
-.rd-window:focus-visible{outline:3px solid #1755ae}
 .rd-four{display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:28px 0 48px;list-style:none;counter-reset:change;gap:12px}
 .rd-four li{counter-increment:change;border-top:2px solid var(--ink)}
 .rd-four a{display:block;text-decoration:none;line-height:1.35;padding:8px 5px;height:100%}

@@ -37,18 +37,6 @@ for(const el of scenes){
  el.addEventListener('keydown',solo)
 }
 
-const plan=document.querySelector('.rd-plan')
-const pane=plan.querySelector('.rd-window')
-const points=plan.querySelectorAll('[data-point]')
-function center(button){
- for(const b of points)b.setAttribute('aria-pressed',String(button===b))
- pane.classList.toggle('rd-detail',!!button.dataset.point)
- pane.scrollLeft=pane.scrollWidth*Number(button.dataset.point)-pane.clientWidth/2
-}
-for(const b of points)b.onclick=()=>center(b)
-plan.querySelector('.choices').hidden=false
-center(points[0])
-
 const photos=document.querySelector('.rd-photos')
 const images=Array.from(photos.querySelectorAll('img'))
 const range=photos.querySelector('input'),play=photos.querySelector('button')

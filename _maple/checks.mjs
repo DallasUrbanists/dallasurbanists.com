@@ -1,3 +1,4 @@
+import {listed,isHidden,resources,chapterKeys} from './publication.mjs'
 // Run with node _maple/checks.mjs after generating the pages.
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -38,6 +39,18 @@ for (const file of files){
  assert(header?.includes('href="'+(spanish?'/maple/es/':'/maple/')+'" class="brand"'),file+' brand destination')
  assert(header.includes('/assets/branding/brand%20logo%20gold.svg')&&header.includes('>Maple Ave</a>'),file+' Maple logo')
  const menu=header.match(/<nav id="mainnav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+ const own=txt.match(/<body data-page="([^"]*)"/)[1]
+ assert.equal(txt.includes('<meta name="robots" content="noindex">'),isHidden(own),file)
+ const prefix=spanish?'/maple/es/':'/maple/'
+ for(const target of [...chapterKeys,...resources])assert(menu.includes('href="'+prefix+target+'/"'),file+' missing '+target)
+ for(const [,href] of txt.matchAll(/<a [^>]*?href="([^"]+)"/g)){
+  if(href.startsWith('#'))continue
+  const dest=new URL(href,'https://dallasurbanists.org/maple/'+file)
+  if(dest.hostname!=='dallasurbanists.org'||!dest.pathname.startsWith('/maple/'))continue
+  const slug=dest.pathname.replace(/^\/maple\/(?:es\/)?/,'').split('/')[0]
+  if(['media','data','three-license.txt'].includes(slug))continue
+  if(own!=='sitemap')assert(!isHidden(slug),file+' links to hidden page '+href)
+ }
  assert(menu?.includes('href="https://dallasurbanists.org/">'+(spanish?'Ir a':'Go to')+' DallasUrbanists.org'),file+' main site link')
  for(const [,url] of txt.matchAll(/ (?:src|href|poster|data-view)="([^"]+)"/g)){
   const u=new URL(url.replaceAll('&amp;','&'),'https://example.org/maple/'+file)
@@ -77,7 +90,13 @@ for(const folder of ['','es/']){
  assert(first.includes('data-chapter-map')&&first.includes('media/chapter-map/crashes.mp4'))
  assert(!first.includes('media/hudnall.mp4')&&library.includes('media/hudnall.mp4'))
  const paths=Array.from(home.matchAll(/class="path" href="([^"]+)"/g),m=>m[1])
- assert.deepEqual(paths,['faq','map','math','downloads'].map(k=>base+k+'/'))
+ assert.deepEqual(paths,['faq/','road-diet/#roll-map','sources/','downloads/'].map(k=>base+k))
+ assert(home.includes('id="film"')&&home.includes('id="chapters"'))
+ const sitemap=load(folder+'sitemap/index.html').split('<div class="directory">')[1].split('</main>')[0]
+ const allRoutes=pages.filter(p=>p.startsWith('es/')===!!folder).map(p=>base+p.slice(folder.length,-'index.html'.length))
+ const entries=Array.from(sitemap.matchAll(/<li id="page-[^"]+"><a href="([^"]+)"/g),m=>m[1])
+ assert.deepEqual(entries.sort(),allRoutes.sort(),'The site map must list every page once')
+ for(const [,route] of sitemap.split('id="review"')[1].matchAll(/href="([^"]+)"/g))assert(isHidden(route.slice(base.length).split('/')[0]),route)
  const watch=load(folder+'watch/index.html')
  assert(watch.includes('class="film-guide"')&&!watch.includes('class="cue"'))
  const math=load(folder+'math/index.html')
@@ -151,6 +170,7 @@ for(const folder of ['','es/']){
  const targets=new Map()
  for(const [kind,title,link] of index){
   assert(kind&&title&&link.startsWith(base),link)
+  assert(listed.has(link.slice(base.length).split('/')[0]),'Unlisted search link '+link)
   const [route,hash]=link.slice('/maple/'.length).replace(/\?[^#]*/,'').split('#')
   if(!targets.has(route))targets.set(route,load(route+'index.html'))
   if(hash)assert(targets.get(route).includes('id="'+hash+'"'),link)

@@ -2,8 +2,8 @@ export function init(){
  const $=sel=>document.querySelector(sel)
  const all=sel=>[...document.querySelectorAll(sel)]
  const es=document.documentElement.lang==='es',t=(en,span)=>es?span:en
- const player=$('#player'),code=player?.dataset.film
  const reader=$('.film-reader')
+ const player=$('.film-feature #player'),code=player?.dataset.film
  const rows=all(reader?'.cue':'.film-guide li')
  const stamp=node=>Number(node.dataset.time)
  const isLinkClick=e=>!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0
@@ -35,9 +35,7 @@ export function init(){
     send({event:'command',func:'seekTo',args:[sec,true]})
     send({event:'command',func:'playVideo',args:[]})
    }else{
-    if(!reader){
-     fetch('/maple/data/transcript.json').then(r=>r.json()).then(data=>{seconds=data.map(c=>c.t)}).catch(()=>{})
-    }
+    fetch('/maple/data/transcript.json').then(r=>r.json()).then(data=>{seconds=data.map(c=>c.t)}).catch(()=>{})
     frame=document.createElement('iframe')
     frame.title='Maple Avenue · Dallas Urbanists'
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
@@ -66,23 +64,18 @@ export function init(){
    if(!Number.isFinite(info?.currentTime))return
    clearInterval(listenTimer)
    const active=rows.findLast(row=>stamp(row)<=info.currentTime)
-   if(active&&current!==active&&!active.hidden){
-    select(active,!!$('#follow')?.checked)
-   }
+   if(active&&current!==active)select(active)
    if(now){
     const s=seconds.findLast(sec=>sec<=info.currentTime)??0
     now.hash='t'+Math.floor(s)
     now.hidden=false
    }
   })
-  $('.loadfilm').onclick=()=>seek(current?stamp(current):0)
-  all('[data-play]').forEach(a=>a.addEventListener('click',e=>{
+  player.querySelector('.loadfilm').onclick=()=>seek(current?stamp(current):0)
+  all('.film-guide [data-play]').forEach(a=>a.addEventListener('click',e=>{
    if(!isLinkClick(e))return
    e.preventDefault()
    const row=a.closest('[data-time]')
-   const u=new URL(location.href)
-   u.hash=row.id
-   history.replaceState(null,'',u)
    select(row)
    seek(stamp(row))
   }))
@@ -160,10 +153,8 @@ export function init(){
  const update=()=>{
   filter()
   syncURL()
-  if(!code){
-   current?.classList.remove('current')
-   current=null
-  }
+  current?.classList.remove('current')
+  current=null
   const top=$('.film-passages')
   if(top.getBoundingClientRect().top<0)top.scrollIntoView({block:'start'})
  }
@@ -184,7 +175,7 @@ export function init(){
  }
  restore()
  window.addEventListener('hashchange',restore)
- if(!code)all('.stamp').forEach(a=>a.onclick=e=>{
+ all('.film-reader .stamp[href^="#t"]').forEach(a=>a.onclick=e=>{
   if(!isLinkClick(e))return
   e.preventDefault()
   const row=a.closest('.cue')

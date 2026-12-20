@@ -1,6 +1,21 @@
 # Maple Avenue usability audit
 
-December 20, 2026 · English and Spanish · 26 pages per language
+## Chapter-first navigation · December 20, 2026
+
+The homepage is the starting point for the player and chapter list. Open Chapters from any page to reach the five chapters directly. FAQ, transcript, sources, data downloads and action remain in the main menu. The footer site map separates the 12 active entries, including home and the directory itself, from 15 unlisted pages in each language.
+
+| Visitor task | Route |
+| --- | --- |
+| Follow up after watching | Home → I watched the film → FAQ → chapter section or transcript cue |
+| Find a block | Home → I live or work here → proposed roll map in Chapter 3 |
+| Read the film in order | Chapter menu → previous or next chapter → FAQ after Chapter 5 |
+| Check a claim | Sources → filter by title or publisher → original publication |
+| Work with the data | Data downloads → topic → file or chapter context |
+| Review an unlisted page | Footer → Site map → Under review → original URL |
+
+Tests cover the generated links, matching language editions, search entries, chapter menu, keyboard dismissal, FAQ and transcript filters, source lookup, file links, directory and language switching. Repeat the browser checks on narrow and wide screens. Original links remain accessible to anyone who knows or shares them.
+
+## Previous review · 26 pages per language
 
 We walked through the site from four starting points. Someone who watched the film has follow-up questions. A neighbor wants to find a crossing or ask about a driveway. A viewer checking a number wants its date range and original source. A researcher wants the tables and methods.
 

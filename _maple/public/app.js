@@ -9,34 +9,67 @@ function param(k,v){
  history.replaceState(null,'',u)
 }
 const language=$('#language')
-language.addEventListener('click',()=>{language.search=location.search;language.hash=location.hash})
-const menu=$('.menu')
-function nav(on){menu.setAttribute('aria-expanded',String(on));$('.mast').classList.toggle('open',on)}
-document.addEventListener('keydown',event=>{
- if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){nav(false);menu.focus()}
+// Hidden pages switch languages through their matching site map entry.
+if(!language.hash)language.addEventListener('click',()=>{
+ language.search=location.search
+ language.hash=location.hash
 })
-document.addEventListener('click',e=>{if(!menu.contains(e.target))nav(false)})
-menu.onclick=()=>{const on=menu.getAttribute('aria-expanded')!=='true';nav(on);if(on)$('#mainnav a').focus()}
-document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))nav(false)})
+const menu=$('.menu'),chapters=$('.chapter-menu'),summary=chapters.querySelector('summary')
+const mobile=matchMedia('(max-width:1239px)')
+function nav(on){
+ menu.setAttribute('aria-expanded',String(on))
+ $('.mast').classList.toggle('open',on)
+ chapters.open=on&&mobile.matches
+}
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return
+ if(menu.getAttribute('aria-expanded')==='true'){nav(false);menu.focus()}
+ else if(chapters.open){chapters.open=false;summary.focus()}
+})
+document.addEventListener('click',e=>{
+ if(menu.contains(e.target)||summary.contains(e.target))return
+ if(!e.target.closest('#mainnav')||e.target.closest('a'))nav(false)
+})
+menu.onclick=()=>{
+ const on=menu.getAttribute('aria-expanded')!=='true'
+ nav(on)
+ if(on)summary.focus()
+}
+document.addEventListener('focusin',e=>{
+ if(!e.target.closest('.mast'))nav(false)
+ else if(!mobile.matches&&!chapters.contains(e.target))chapters.open=false
+})
+mobile.addEventListener('change',()=>nav(false))
 if(['watch','transcript'].includes(page)){
  import('./film.js').then(m=>m.init())
 }
 const modal=$('#cinema')
 if(modal){
  const player=$('#player')
- $('#openfilm').onclick=()=>{
+ function openFilm(play){
+  if(modal.open)return
   modal.showModal()
+  if(!play&&!player.dataset.film)return
   if(!player.dataset.film){player.querySelector('video').play().catch(()=>{});return}
   const frame=document.createElement('iframe')
   frame.title='Maple Avenue'
   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
   frame.allowFullscreen=true
-  frame.src=`https://www.youtube-nocookie.com/embed/${player.dataset.film}?autoplay=1&playsinline=1&hl=${es?'es':'en'}`
+  frame.src=`https://www.youtube-nocookie.com/embed/${player.dataset.film}?autoplay=${Number(play)}&playsinline=1&hl=${es?'es':'en'}`
   player.replaceChildren(frame)
  }
+ $('#openfilm').onclick=()=>openFilm(true)
+ // Shared film links open the player. Playback requires an explicit click.
+ function openFromLink(){if(location.hash==='#film')openFilm(false)}
+ openFromLink()
+ window.addEventListener('hashchange',openFromLink)
  modal.querySelector('button').onclick=()=>modal.close()
  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
- modal.onclose=()=>{player.querySelector('video')?.pause();player.querySelector('iframe')?.remove()}
+ modal.onclose=()=>{
+  player.querySelector('video')?.pause()
+  player.querySelector('iframe')?.remove()
+  if(location.hash==='#film')history.replaceState(history.state,'',location.pathname+location.search)
+ }
 }
 const normalize=str=>str.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'')
 const search=$('.sourcegrid .search input')

@@ -13,7 +13,13 @@ node _maple/checks.mjs
 npx @11ty/eleventy
 ```
 
-3. Preview the generated site over HTTP. Test both languages, the transcript around 16:53 and 27:32, and three other timestamps near the beginning, middle and end. The player loads after a click. Enabling transcript following scrolls to the current cue. Publish the ID and the generated pages through the normal site workflow.
+3. Preview the generated site over HTTP. Test both languages, the transcript around 16:53 and 27:32, and three other timestamps near the beginning, middle and end. The home player opens from `#film`. Transcript timestamps link to YouTube when an ID is present. Publish the ID and the generated pages through the normal site workflow.
+
+## Navigation and page visibility
+
+`publication.mjs` defines the five chapter routes and the listed resources. The home page contains the player and chapter list. The footer site map at `/maple/sitemap/` or `/maple/es/sitemap/` catalogs every route from the section registry. To promote a resource after review, add its key to `resources` and check both languages. All other routes keep their files and URLs, carry `noindex`, and are excluded from menus and search. This is for discovery, not access control. Keep private material off the public server.
+
+When a chapter replaces a standalone tool, update targeted links in `navigation.mjs`, `build.mjs`, `faq.mjs` and `cues.mjs`. Check both the interactive and static fallback links. The build checks reject navigation to unlisted pages outside the site map.
 
 ## Maintaining the edition
 
@@ -25,7 +31,7 @@ Chapter 5 uses `worth.mjs` and the shared caption reader. Its closing nine credi
 
 Chapter 3 uses `road-diet.mjs` and the same annotated reader as Chapters 1 and 2. Keep caption times and `cues.mjs` aligned. The chart reads `public/data/types.csv` directly. The two study groups and pooled result come from FHWA Table 2. The four embedded viewers share `public/street.js` and `street.css` with the standalone exhibit. Their cue times are seconds within each GLB, independent of the film time. Recheck them after replacing a model. The bus-stop sequence uses the v11 movement cues. The three driving examples use the v4 motion curves in `public/media/conflicts/model.mjs`. Both ambulance examples reuse the existing playback library. A chapter rebuild requires no video processing.
 
-The first two chapters share `chapter-reader.mjs` for speaker names, time links, section search and navigation. Set the chapter boundaries in `chapters.mjs` and the placement of each exhibit in `course.mjs` or `neighborhood.mjs`. Both editions read the full transcript directly.
+Annotated chapters share `chapter-reader.mjs` for speaker names, time links, section search and navigation. Set the chapter boundaries in `chapters.mjs` and the placement of each exhibit in `course.mjs` or `neighborhood.mjs`. Both editions read the full transcript directly.
 
 Chapter 2 uses the projected coordinates from the film’s Neighborhood Context study. `neighborhood-maps.mjs` shares the corridor’s `public/data/map.json` and reads additional study layers from `neighborhood-data.json`. Keep the registered aerial images centered on Maple and Hawthorne. The saved walking paths in `public/media/neighborhood/walk.svg` group connected streets by minute for illustration. Population estimates apply only to the full 15-minute area. The transit and bicycle maps have separate source geometry and controls. Test without audio or video assets.
 

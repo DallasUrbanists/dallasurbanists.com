@@ -31,6 +31,6 @@ export function chapterMap({t,es}) {
     </div>
     <div class="cm-copy" id="cm-copy" aria-live="polite" aria-atomic="true">${stops.map(([,,title,copy])=>`<p><b>${title}. </b>${copy}</p>`).join('')}</div>
     <p class="cm-source">${t('Locations are approximate. Crash records from NHTSA FARS and TxDOT CRIS.','Las ubicaciones son aproximadas. Datos de choques de NHTSA FARS y TxDOT CRIS.')} © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap ${t('contributors','y sus colaboradores')}</a>.</p>
-    <a href="/maple/${es?'es/':''}map/?layers=crashes">${t('Compare nonfatal crashes by year and street section','Compara los choques sin víctimas mortales por año y por tramo')} →</a>
+    <a href="/maple/${es?'es/':''}downloads/#file-1">${t('Get the nonfatal crash data by year and street section','Consulta los datos de choques sin víctimas mortales por año y por tramo')} →</a>
   </section>`
 }

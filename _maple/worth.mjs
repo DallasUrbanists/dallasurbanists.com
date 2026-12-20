@@ -67,7 +67,7 @@ export function worth(options){
  const changes=greenvilleChange(options)
  const part=(i,body)=>`<section class="course-part" id="${stops[i][0]}"><h2>${stops[i][3]}</h2>${body}</section>`
  const pair=(left,right)=>`<div class="wd-split"><div>${left}</div>${right}</div>`
- const filmUrl=id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'watch/'
+ const filmUrl=id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'#film'
  const html=`<article class="course worth">${nav}
  <p class="course-guide"><b>30:47 – 38:53</b> ${t('Read along with the film or jump to a topic above. Select a time to link to a passage. Use the arrows on photos and documents to enlarge them.','Sigue el texto de la película o elige un tema arriba. Selecciona un minuto para enlazar al pasaje. Usa las flechas en las fotos y documentos para ampliarlos.')}</p>
  ${part(0,`

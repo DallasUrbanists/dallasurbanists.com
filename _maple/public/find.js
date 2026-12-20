@@ -2,7 +2,7 @@ const es=document.documentElement.lang==='es',t=(a,b)=>es?b:a
 const dialog=document.getElementById('finder'), field=dialog.querySelector('input')
 const pane=dialog.querySelector('.matches'),status=dialog.querySelector('[role=status]')
 const button=document.getElementById('find')
-const names={faq:t('Frequently asked questions','Preguntas frecuentes'),page:t('Pages & exhibits','Páginas y exhibiciones'),doc:t('Sources & data','Fuentes y datos'),event:t('Timeline','Cronología'),line:t('Transcript','Transcripción')}
+const names={faq:t('Frequently asked questions','Preguntas frecuentes'),page:t('Chapters & pages','Capítulos y páginas'),doc:t('Sources & data','Fuentes y datos'),line:t('Transcript','Transcripción')}
 const normalize=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').replace(/(\d),(\d{3})/g,'$1$2')
 let index
 const load=()=>index??=fetch('/maple/data/find-'+(es?'es':'en')+'.json').then(r=>{
@@ -17,7 +17,7 @@ async function find(){
  pane.replaceChildren()
  const suggest=dialog.querySelector('.suggest')
  suggest.hidden=false
- status.textContent=t('Find a page, document, historical event or passage in the film.','Busca una página, documento, evento histórico o parte de la película.')
+ status.textContent=t('Find a chapter, question, source, dataset or passage in the film.','Busca un capítulo, pregunta, fuente, conjunto de datos o fragmento de la película.')
  if(!term)return
  status.textContent=t('Searching…','Buscando…')
  let list
@@ -28,7 +28,7 @@ async function find(){
  }
  if(action!==generation)return
  const words=term.split(/\s+/)
- const results={faq:[],page:[],doc:[],event:[],line:[]}
+ const results={faq:[],page:[],doc:[],line:[]}
  const matches=term.match(/^(\d{1,2}):([0-5]\d)$/)
  let nearest
  if(matches){

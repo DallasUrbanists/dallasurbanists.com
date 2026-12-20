@@ -1,5 +1,5 @@
 /** Render both film pages. The transcript stays readable without JavaScript. */
-export function film({page,t,es,base,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,exhibitLink,related}){
+export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related}){
  const draft=t('From the December 20, 2026 edit. We lightly edited an automated transcript and translated it into Spanish. Times are approximate. Check the film for exact wording.','Basada en la edición del 20 de diciembre de 2026. Revisamos ligeramente la transcripción automática y la tradujimos al español. Los tiempos son aproximados. Consulta la película para verificar las palabras exactas.')
  const yt=sec=>'https://www.youtube.com/watch?v='+id+'&amp;t='+Math.floor(sec)+'s'
  const watchAt=sec=>t('Play from','Reproducir desde')+' '+time(sec)
@@ -28,31 +28,39 @@ export function film({page,t,es,base,url,name,link,escape,time,player,id,awaitin
    <div class="film-feature">
     ${player}
     <p class="fine">${id?label+' · <a href="'+yt(0)+'">'+t('Open on YouTube','Ver en YouTube')+' ↗</a>':awaiting}</p>
-    <div class="film-actions">${transcriptLink}${id?`<a id="read-now" href="${readURL(0)}" class="trace" hidden>${t('Read this moment','Leer este momento')}</a>`:link('playback',t('Watch individual scenes','Ver escenas individuales'))}</div>
+    <div class="film-actions">${transcriptLink}${id?`<a id="read-now" href="${readURL(0)}" class="trace" hidden>${t('Read this moment','Leer este momento')}</a>`:''}</div>
    </div>
    <section class="film-guide" aria-labelledby="guide-title">
     <h2 id="guide-title">${t('Chapter guide','Guía de capítulos')}</h2>
     <p class="fine">${id?t('Pick a time to play the film.','Elige un minuto para reproducir la película.'):t('Times open the matching passage in the full transcript. Select a chapter title to read our notes.','Los tiempos abren el pasaje correspondiente de la transcripción completa. Elige un capítulo para leer nuestras notas.')}</p>
     <ol>${guide}</ol>
    </section>
-  </div>${related(['experiments','sources','credits'])}`,{desc:watchDesc,eyebrow:'Maple Avenue · Dallas Urbanists'})
+  </div>${related(['faq','sources','action'])}`,{desc:watchDesc,eyebrow:'Maple Avenue · Dallas Urbanists'})
 
  const notes=new Map([
-  [1013,`${t('We searched TxDOT data independently of the city and found seven crashes classified as suspected serious. The news report cited eight serious injuries. Slight differences in search criteria, such as how intersection crashes are filed, may explain the gap.','Consultamos los datos de TxDOT de forma independiente de la ciudad y encontramos siete choques con lesiones presuntamente graves. El reportaje citó ocho lesiones graves. Pequeñas diferencias de búsqueda, como la calle bajo la que se registra un choque en una intersección, podrían explicar la diferencia.')} ${link('math',name('math'),'trace','#injuries')}`],
-  [1652,`${t('With the rounded downtown distances, 84.4% of that drive is on other streets.','Con las distancias redondeadas de la ruta desde el centro, el 84.4% del trayecto se hace por otras calles.')} ${link('drive')}`]
+  [1013,t('We searched TxDOT data independently of the city and found seven crashes classified as suspected serious. The news report cited eight serious injuries. Slight differences in search criteria, such as how intersection crashes are filed, may explain the gap.','Consultamos los datos de TxDOT de forma independiente de la ciudad y encontramos siete choques con lesiones presuntamente graves. El reportaje citó ocho lesiones graves. Pequeñas diferencias de búsqueda, como la calle bajo la que se registra un choque en una intersección, podrían explicar la diferencia.')],
+  [1652,t('With the rounded downtown distances, 84.4% of that drive is on other streets.','Con las distancias redondeadas de la ruta desde el centro, el 84.4% del trayecto se hace por otras calles.')]
  ])
+ const contextLink=(route,sec)=>{
+  const [chapter,anchor]=route.split('/#')
+  // The earlier, short version of Chapter 4 has only its numbered sections.
+  const blocks=chapters[3][7]
+  const fallback=chapter==='pushback'&&blocks?.length
+  const target=fallback&&!/^s[123]$/.test(anchor)?'':anchor
+  const title=sec===2284?t('Conversation during the credits','Conversación durante los créditos'):name(chapter)
+  return `<a href="${url(chapter)}${target?'#'+target:''}">${escape(title)} →</a>`
+ }
  const copy=t('Copy link','Copiar enlace')
  const renderRow=({en,es:span,t:stamp,speaker},slug)=>{
   const sec=Math.floor(stamp)
   const [,route,src]=cues.findLast(([from])=>stamp>=from)
   const cite=src===null?'':`<a class="cue-source" href="${escape(sources[src][2])}" title="${escape(sources[src][Number(es)])}" aria-label="${t('Related source','Fuente relacionada')} · ${escape(sources[src][Number(es)])}">${t('Source','Fuente')} · ${escape(sources[src][Number(es)].split(' · ')[0])} ↗</a>`
-  const open=id?` data-play="${stamp}"`:''
   return `<article class="cue" id="t${sec}" data-time="${stamp}" data-speaker="${escape(speaker)}" data-chapter="${slug}">
-    <a class="stamp" href="#t${sec}"${open} aria-label="${id?watchAt(sec):readAt(sec)}">${time(sec)}</a>
+    <a class="stamp" href="${id?yt(sec):'#t'+sec}" aria-label="${id?watchAt(sec)+' · YouTube':readAt(sec)}">${time(sec)}</a>
     <div><div class="cue-line"><strong>${escape(speaker)}</strong><button class="share-cue film-js" aria-label="${copy} · ${time(sec)}">${copy}</button></div>
      <p class="spoken">${escape(t(en,span))}</p>
      ${notes.has(sec)?`<aside class="notice"><strong>${t('Editor’s note','Nota de edición')}</strong>${notes.get(sec)}</aside>`:''}
-     <div class="cuelinks">${exhibitLink(route)}${cite}${id?`<a href="${yt(sec)}">YouTube ↗</a>`:''}</div>
+     <div class="cuelinks">${contextLink(route,sec)}${cite}</div>
     </div>
    </article>`
  }
@@ -71,10 +79,9 @@ export function film({page,t,es,base,url,name,link,escape,time,player,id,awaitin
  const clear=t('Clear filters','Quitar filtros')
  const find=t('Find a passage','Busca un pasaje')
  const quickNav=`<nav class="jump" aria-label="${t('Jump to a chapter','Ir a un capítulo')}">${chapterList.map(({start,title})=>`<a href="#t${Math.floor(start)}"><time>${time(start)}</time>${title}</a>`).join('')}</nav>`
- const readerDesc=id?t('Search for a topic, choose a speaker or jump to a chapter. Select a time to play that passage.','Busca un tema, elige una voz o ve a un capítulo. Selecciona un tiempo para reproducir ese pasaje.'):t('Search by topic, speaker or chapter. Select a time to open a passage in context or copy its link to share it.','Busca por tema, voz o capítulo. Selecciona un tiempo para leer el pasaje en contexto o copia su enlace para compartirlo.')
+ const readerDesc=id?t('Search by topic, speaker or chapter. Select a time to watch that passage on YouTube.','Busca por tema, voz o capítulo. Selecciona un tiempo para ver ese pasaje en YouTube.'):t('Search by topic, speaker or chapter. Select a time to open a passage in context or copy its link to share it.','Busca por tema, voz o capítulo. Selecciona un tiempo para leer el pasaje en contexto o copia su enlace para compartirlo.')
  page('transcript',`<div class="film-reader">
   <aside class="film-tools" id="find-passage">
-   ${id?`<div class="reader-video">${player}<label class="autofollow film-js"><input id="follow" type="checkbox"> ${t('Follow playback','Seguir la reproducción')}</label></div>`:''}
    <div class="film-js film-filters">
     <h2>${find}</h2>
     ${search(find,t('Try “school” or “Avila’s”','Prueba “escuela” o “Avila’s”'))}
@@ -86,7 +93,7 @@ export function film({page,t,es,base,url,name,link,escape,time,player,id,awaitin
    </div>
    <noscript>${quickNav}</noscript>
    <p class="fine">${draft}</p>
-   ${link('watch',id?name('watch'):t('Watch the preview','Ver el avance'))}
+   ${link('',id?t('Watch the film','Ver la película'):t('Watch the preview','Ver el avance'),'trace','#film')}
   </aside>
   <div class="filterlist film-passages">
    <div id="no-passages" hidden><h2>${t('No matching passages','No hay coincidencias')}</h2>
@@ -96,5 +103,5 @@ export function film({page,t,es,base,url,name,link,escape,time,player,id,awaitin
    <a class="film-top film-js" href="#find-passage">↑ ${find}</a>
   </div>
   <span class="copy-status" role="status"></span>
- </div>${related(['watch','sources','corrections'])}`,{desc:readerDesc})
+ </div>${related(['faq','sources','downloads'])}`,{desc:readerDesc})
 }

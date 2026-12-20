@@ -26,7 +26,7 @@ program:
     title: Welcome and introductions
   - time: "1:08 PM"
     title: Community partner updates
-    detail: Hear from four speakers about housing, neighborhood development, transit and street safety.
+    detail: Adair Aranda, Peter Cioe and Brandon Palanker will share updates on housing, neighborhood development and transit.
   - time: "1:30 PM"
     title: Hyperlocal Conversations in 2026
     detail: See photos and highlights from at least 35 gatherings across seven neighborhood groups.
@@ -63,8 +63,4 @@ features:
     speaker_name: Brandon Palanker
     speaker_org: ULI DFW
     summary: What makes a station area a good place to live? Brandon will introduce the council he chairs and explain how to get involved.
-  - title: What Happens After the Crash? — Rethinking Roadway Safety and Accountability in Texas
-    speaker_name: Heather McNair
-    speaker_org: BikeDFW
-    summary: Heather will explain how public reviews of serious crashes could help communities spot street hazards and prevent future crashes.
 ---

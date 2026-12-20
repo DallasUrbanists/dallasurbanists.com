@@ -1,3 +1,4 @@
+import {creditCues} from './closing-captions.mjs'
 import {listed,isHidden,resources,chapterKeys} from './publication.mjs'
 // Run with node _maple/checks.mjs after generating the pages.
 import fs from 'node:fs'
@@ -8,6 +9,7 @@ import path from 'node:path'
 const root=fileURLToPath(new URL('./public/',import.meta.url))
 const load=p=>fs.readFileSync(path.join(root,p),'utf8')
 const files=fs.readdirSync(root,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>fs.statSync(path.join(root,s)).isFile())
+const youtubeID=process.env.MAPLE_YOUTUBE_ID||fs.readFileSync(new URL('./youtube.txt',import.meta.url),'utf8').trim()
 const pages=files.filter(s=>s.endsWith('.html'))
 let anchors=0,searchLinks=0
 for (const file of files){
@@ -168,6 +170,26 @@ for(const folder of ['','es/']){
  assert.equal(transcript.match(/class="cue"/g).length,rows.length)
  assert(transcript.includes(folder?'de forma independiente':'independently'))
  assert.equal(load(folder+'timeline/index.html').match(/data-topic="/g).length,86)
+ const captions=rows.concat(creditCues.map(([t,en,es])=>({t,en,es})))
+ const textFile='data/maple-avenue-'+(folder?'es':'en')+'.txt'
+ const plain=load(textFile)
+ assert(transcript.includes('/maple/'+textFile))
+ assert.equal(transcript.match(/class="credit-cue"/g)?.length,creditCues.length)
+ assert.equal(transcript.match(/class="share-cue film-js"/g)?.length,captions.length)
+ assert.equal(transcript.match(/class="group-title"/g)?.length,7)
+ const links=[...transcript.matchAll(/<a class="stamp" href="([^"]+)"/g)].map(m=>m[1])
+ assert.equal(links.length,captions.length)
+ if(youtubeID){
+  for(const page of [home,watch,transcript])assert(page.includes('data-film="'+youtubeID+'"'))
+  assert(worth.includes('https://youtu.be/'+youtubeID))
+  assert(transcript.includes('id="follow-film"')&&!transcript.includes('<iframe'))
+ }
+ for(const [i,c] of captions.entries()){
+  const sec=Math.floor(c.t)
+  assert(plain.includes(folder?c.es:c.en))
+  assert(transcript.includes('id="t'+sec+'" data-time="'+c.t+'"'))
+  assert.equal(links[i],youtubeID?'https://www.youtube.com/watch?v='+youtubeID+'&amp;t='+sec+'s':'#t'+sec)
+ }
  const index=JSON.parse(load('data/find-'+(folder?'es':'en')+'.json'))
  assert.equal(index.filter(row=>row[0]==='faq').length,19)
  assert.equal(index.filter(row=>row[0]==='line').length,rows.length)

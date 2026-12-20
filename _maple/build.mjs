@@ -103,7 +103,7 @@ ${['','faq'].includes(k)?actionBand:''}
  <p class="dek">${t('What would it take to make Maple Avenue safer to cross without losing the businesses we love?','¿Cómo podemos cruzar Maple con seguridad sin perder los negocios que tanto queremos?')}</p>
  <div class="ctas"><button class="pill gold" id="openfilm">${icon('play')} ${preview}</button><a href="${url('transcript')}" class="translink">${icon('text')}${name('transcript')}</a></div>
  <a class="location" href="#chapters">${icon('down')} ${t('Browse the five chapters','Ver los cinco capítulos')}</a></div></section>
- <dialog id="cinema"><div class="cin-top"><strong>Maple Avenue</strong><button aria-label="${t('Close','Cerrar')}">${icon('close')}</button></div>${player}${id?'':`<p>${awaiting}</p>`}${link('transcript',t('Read the transcript','Leer la transcripción'))}</dialog>
+ <dialog id="cinema"><div class="cin-top"><strong>Maple Avenue</strong><button aria-label="${t('Close','Cerrar')}">${icon('close')}</button></div>${player}${id?`<a class="trace" href="https://youtu.be/${id}" target="_blank" rel="noopener">${t('Open on YouTube','Ver en YouTube')} ↗</a>`:`<p>${awaiting}</p>`}${link('transcript',t('Read the transcript','Leer la transcripción'))}</dialog>
  ${starts}
  <section class="wrap home-section split" id="chapters"><div><p class="eyebrow">${t('The documentary','El documental')}</p><h2>${t('Five chapters','Cinco capítulos')}</h2><p>${t('Follow the film in order or choose a question. Each chapter pairs the transcript with maps, illustrations and original documents. Times show where each chapter starts in the film.','Sigue la película en orden o elige una pregunta. Cada capítulo reúne la transcripción, mapas, ilustraciones y documentos originales. Los tiempos indican el inicio de cada capítulo.')}</p></div>${chapterList()}</section>
  `)
@@ -111,7 +111,8 @@ ${['','faq'].includes(k)?actionBand:''}
  page('chapters',chapterList()+related(['transcript','faq']),{desc:t('Choose a chapter to read its story and see the evidence. Times mark where each chapter begins in the film.','Elige un capítulo para leer la historia y consultar las fuentes. Los tiempos indican el inicio de cada capítulo en la película.')})
  page('faq',questions.body)
  page('experiments',explore+related(['faq','sources','downloads','action']))
- film({page,t,es,lang,base,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related})
+ film({page,t,es,lang,base,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related,
+  writeText:(filename,text)=>fs.writeFileSync(dir+'data/'+filename,text)})
  chapters.forEach(([slug,sec,photo,en,sp,a,b,blocks,keys,refs],i)=>{
   const stamp=Math.floor(transcript.find(c=>c.t>=sec).t)
   const body=articles[slug]??`<img class="chapterphoto" src="${media(photo)}" alt=""><div class="story"><article class="prose">${blocks.map(([h,j,p,q],n)=>`<section id="s${n+1}"><h2>${t(h,j)}</h2><p>${t(p,q)}</p></section>`).join('')}</article><aside><h3>${name('sources')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(sec)+' · '+name('transcript'),'trace','#t'+stamp)}</aside></div>`

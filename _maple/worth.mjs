@@ -1,3 +1,4 @@
+import {creditCues} from './closing-captions.mjs'
 import {chapterReader} from './chapter-reader.mjs'
 import {driveLocator} from './drive-locator.mjs'
 import {greenvilleChange} from './greenville-change.mjs'
@@ -31,22 +32,10 @@ function funding(t,source){
  </figure>`
 }
 
-// The film's final subtitle cues accompany the credits, after the last narration.
 function credits(t,time){
- const cues=[
-  [2289.60,'[Piano music continues]','[Continúa la música de piano]'],
-  [2309.61,'Good, good.','Bien, bien.'],
-  [2310.93,'Enjoying the cooler weather?','¿Qué tal el clima más fresco?'],
-  [2313.18,'Nice. Yeah.','Qué bien. Sí.'],
-  [2315.96,'Yeah, have a nice Sunday.','Sí, que tenga un buen domingo.'],
-  [2317.26,'Thank you.','Gracias.'],
-  [2318.36,'[chuckles]','[ríe]'],
-  [2319.66,'[Street sounds and piano music]','[Ruido de la calle y música de piano]'],
-  [2329.60,'[Music fades out]','[La música se desvanece]']
- ]
- return `<aside class="wd-credits"><h3>${t('During the credits','Durante los créditos')}</h3>
+ return `<aside class="wd-credits" id="credits"><h3>${t('During the credits','Durante los créditos')}</h3>
  <p>${t('A sidewalk conversation during our interview with Jacob Marek.','Una conversación en la banqueta durante nuestra entrevista con Jacob Marek.')}</p>
- ${cues.map(([sec,en,es])=>`<p><time datetime="PT${sec}S">${time(Math.floor(sec))}</time> ${t(en,es)}</p>`).join('')}</aside>`
+ ${creditCues.map(([sec,en,es])=>`<p><time datetime="PT${sec}S">${time(Math.floor(sec))}</time> ${t(en,es)}</p>`).join('')}</aside>`
 }
 
 export function worth(options){

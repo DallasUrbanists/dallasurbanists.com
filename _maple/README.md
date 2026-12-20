@@ -13,7 +13,9 @@ node _maple/checks.mjs
 npx @11ty/eleventy
 ```
 
-3. Preview the generated site over HTTP. Test both languages, the transcript around 16:53 and 27:32, and three other timestamps near the beginning, middle and end. The home player opens from `#film`. Transcript timestamps link to YouTube when an ID is present. Publish the ID and the generated pages through the normal site workflow.
+3. Preview the generated site over HTTP. Test both languages, the transcript around 16:53 and 27:32, and three other timestamps near the beginning, middle and end. The home player opens from `#film`. Transcript timestamps start the embedded film or open YouTube directly without JavaScript. No third-party player loads until a visitor chooses playback. Check the sync after the final upload is public. Make sure closing and retrying the player works on phones.
+
+The transcript uses the same 249 spoken passages and existing `#t` links as the chapter reader. `closing-captions.mjs` shares nine credit captions with Chapter 5. The build also writes two plain-text downloads beside the original JSON data. Keep the context labels in `passage-topics.mjs` aligned with the destinations in `cues.mjs`. The [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) handles in-page seeking and optional scrolling.
 
 ## Navigation and page visibility
 

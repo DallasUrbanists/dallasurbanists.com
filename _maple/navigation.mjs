@@ -29,7 +29,7 @@ export function navigation({t,name,url,icon,chapters,media,time,es,escape,sectio
  const destination=[
   [], // The annotated first chapter embeds its exhibits.
   [], // The neighborhood maps accompany the transcript.
-  [['street/?model=3','Compare lane layouts in 3D','Comparar carriles en 3D'],['street/?model=island','Watch the crossing change','Ver cómo cambia el cruce'],['playback/#ambulance','See both ambulance scenarios','Ver los dos casos de ambulancias']],
+  [], // The street models, speed and ambulance scenarios are inline.
   [['pickup/','Compare school pickup scenarios','Comparar escenarios de salida escolar'],['capacity/','Compare evening travel times','Comparar tiempos de viaje por la tarde'],['drive/','Trace the three lunch trips','Seguir los tres viajes para comer']],
   [['timeline/?topic=commerce','Follow Maple’s business history','Seguir la historia comercial de Maple'],['compare/','Compare the two streets','Comparar las dos calles'],['action/','Write to your council member','Escribir a tu representante']]
  ]
@@ -79,7 +79,6 @@ export function navigation({t,name,url,icon,chapters,media,time,es,escape,sectio
   ['distance','27:32 · 84.4% or 85% off Maple?','27:32 · ¿84.4% u 85% fuera de Maple?'],
   ['forecast','Traffic forecasts for Maple','Pronósticos de tráfico en Maple']
  ])add('page',t(en,sp),url('math')+'#'+anchor,anchor==='injuries'?t('We found 7 suspected serious injury crashes among 109 injury crashes in TxDOT CRIS. The news report cited 8 serious injuries.','En TxDOT CRIS encontramos 7 choques con posibles lesiones graves entre 109 choques con lesiones. El reportaje mencionó 8 lesiones graves.'):'')
- add('page',t('Impact speed and survival','Velocidad de impacto y supervivencia'),url('road-diet')+'#speed')
  add('page',t('Emergency access · Ambulance playback','Acceso de emergencias · Ambulancia'),url('playback')+'#ambulance')
  for(const [layer,en,sp] of [
   ['crossings','Crossing counts at 12 locations','Conteos en 12 cruces'],

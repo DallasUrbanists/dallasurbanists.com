@@ -14,7 +14,10 @@ export function reconstructions({t,escape,videos,icon}){
  const warning=t('These reconstructions depict fatal crashes. We used police reports and news footage to illustrate possible movements.','Estas reconstrucciones representan choques mortales. Usamos informes policiales y videos de noticias para ilustrar posibles movimientos.')
  function scene(key,library=false,view){
   const report=reports[key],{title,copy}=records.get(key)
-  if(!report)return `<p>${copy}</p><video controls playsinline preload="none" aria-label="${escape(title)}" src="/maple/media/${key}.mp4"></video>`
+  if(!report){
+   const preview={four:'ambulance',three:'road-diet/ambulance-three'}[key]
+   return `<p>${copy}</p><video controls playsinline preload="none" ${preview?`poster="/maple/media/${preview}.webp" `:''}aria-label="${escape(title)}" src="/maple/media/${key}.mp4"></video>`
+  }
   const [number,pg,clock,a,b]=report
   const png=diagramDir+key+'.png',pdf=diagramDir+key+'.pdf'
   const action=t('Enlarge diagram','Ampliar diagrama')

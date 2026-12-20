@@ -11,17 +11,7 @@ export const chapters=[
 ['road-diet',620,'crossing','The Road Diet','La redistribución de carriles',
 'What happens if two lanes in each direction become one through lane each way and a shared turning lane in the middle?',
 '¿Qué pasa si dos carriles por sentido se convierten en uno por sentido y un carril central compartido para dar vuelta?',
-[
-['A place to wait for a left turn','Un espacio para esperar y girar',
-'On four-lane Maple, a driver waiting to turn left can stop through traffic in the inside lane. A following driver must decide whether to wait or change lanes. The three-lane proposal gives that turn a dedicated space. In our separate two-lane illustration, the driver waits in the through lane again. Try pausing all three layouts at the same second.',
-'En Maple con cuatro carriles, quien espera para girar a la izquierda puede detener el tráfico en el carril interior. Quien viene detrás decide si espera o cambia de carril. La propuesta de tres carriles reserva un espacio para el giro. En nuestra ilustración de dos carriles se vuelve a esperar en el carril de circulación. Compara las tres opciones en el mismo segundo.'],
-['Crossings, sidewalks and stops','Cruces, banquetas y paradas',
-'A driver in one lane may stop for someone crossing while blocking the view from the next lane. Reducing the number of through lanes changes that conflict. The design also includes bicycle space and crossing improvements. Our models let you examine the refuge, the sidewalk joint and a change in bus stop placement separately.',
-'Un conductor puede detenerse para dejar pasar a alguien y taparle la vista a quien viene por el carril de al lado. Reducir los carriles de paso cambia ese conflicto. El diseño también incluye espacio para bicicletas y mejoras en los cruces. Nuestros modelos muestran la isla de refugio, la junta de la banqueta y el cambio de parada por separado.'],
-['How much safer?','¿Cuánto mejoraría la seguridad?',
-'A federal study estimated a 47% reduction in total crashes at the Iowa sites and 29% across the combined study sites. Those are findings about the streets studied. We cannot promise either result on Maple. The same distinction matters for emergency vehicles. Our two ambulance scenes illustrate how drivers might yield. The Dallas FAQ and the Cedar Rapids study address the evidence separately.',
-'Un estudio federal estimó una reducción del 47% en el total de choques en los sitios de Iowa y del 29% al combinar todos los sitios. Los resultados corresponden a las calles estudiadas. No podemos prometer esas cifras en Maple. Lo mismo ocurre con los vehículos de emergencia. Las dos escenas de ambulancias ilustran cómo se podría ceder el paso. Las preguntas frecuentes de Dallas y el estudio de Cedar Rapids aportan la evidencia.']
-],['street','playback','math'],[25,27,28,29,30,31]],
+[],['street','playback','math'],[]],
 ['pushback',865,'shops','The Pushback','Las objeciones',
 'Business owners asked how customers would reach them. Families asked where the school pickup line would go. Those questions deserve more than an average travel time.',
 'Los comerciantes preguntaron cómo llegarían sus clientes. Las familias preguntaron dónde se formaría la fila de la escuela. Un tiempo promedio de viaje no basta para responderles.',

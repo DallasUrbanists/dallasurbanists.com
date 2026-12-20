@@ -94,17 +94,6 @@ async function ready(){
  const module=await import(page==='map'?'./map.js':page==='street'?'./street.js':'./traffic.js')
  await module.mount(root,es,page)
  }
- if(page==='road-diet'){
-  const show=mph=>{
-   param('speed',mph)
-   const fatal=({20:5,30:45,40:85})[mph]
-   all('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.speed===mph))
-   $('.speedbar i').style.width=(100-fatal)+'%'
-   $('.estimate').textContent=`${100-fatal}% ${t('survival','supervivencia')} · ${fatal}% ${t('fatality','mortalidad')}`
-  }
-  all('[data-speed]').forEach(b=>b.onclick=()=>show(b.dataset.speed))
-  show(['20','30','40'].includes(params().get('speed'))?params().get('speed'):'20')
- }
  if(page==='timeline'){
  const labels={all:t('All','Todo'),community:t('Community','Comunidad'),commerce:t('Commerce','Comercio'),design:t('Street design','Diseño vial'),crashes:t('Crash records','Choques'),greenville:'Greenville',future:t('Projections','Proyecciones')}
  $('#topics').innerHTML=Object.entries(labels).map(([k,v])=>`<button data-id="${k}">${v}</button>`).join('')

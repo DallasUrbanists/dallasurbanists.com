@@ -1,0 +1,37 @@
+.clara-walk{
+  margin-block:1.5rem;
+  color:var(--ink,#171815);
+  font:1rem/1.5 "Segoe UI",Arial,sans-serif;
+  container-type:inline-size;
+  min-width:0
+}
+.clara-walk figcaption{margin:0 0 1em}
+.clara-walk figcaption h3{margin:0 0 .4em}
+.clara-walk figcaption p,.clara-walk .cw-note{margin:0;font-size:1em;line-height:1.5;max-width:75ch}
+.clara-walk .cw-panel{border:1px solid var(--rule,#cfcabf);background:#fffefa;border-radius:10px;overflow:hidden}
+.clara-walk .cw-strip{width:100%;max-width:890px;height:auto;display:block;margin:auto}
+.clara-walk .cw-strip text{font-family:"Segoe UI",Arial,sans-serif;font-weight:700;text-anchor:middle}
+.clara-walk .cw-tools{border-top:1px solid var(--rule,#cfcabf);padding:1em}
+.clara-walk .cw-playback{display:flex;align-items:center;gap:1em;margin-bottom:.8em}
+.clara-walk .cw-playback input{flex:1;min-width:0;width:100%;height:40px;margin:0;cursor:pointer;accent-color:#006951}
+.clara-walk .cw-play{background:#142934;color:white;border:0;border-radius:6px;min-height:44px;min-width:7.4em;font-weight:700}
+.clara-walk .cw-play:hover{background:#006951}
+.clara-walk .cw-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35em;margin:0 0 .8em}
+.clara-walk .cw-steps button{min-height:44px;border:1px solid #cbc6b8;border-radius:5px;line-height:1.2;font-size:.93em;font-weight:650;background:#f9f7f0;padding:.36em .15em}
+.clara-walk .cw-steps button:hover{border-color:#006951}
+.clara-walk .cw-steps button[aria-pressed=true]{color:white;background:#006951;border-color:#006951}
+.clara-walk .cw-note{min-height:3em}
+.clara-walk .cw-credit{margin:.55em 0 0;color:var(--soft,#58574e);font-size:.875em;line-height:1.45}
+@container (max-width:500px){
+  .clara-walk .cw-tools{padding:.75em}
+  .clara-walk .cw-steps{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .clara-walk .cw-steps button{grid-column:span 2}
+  .clara-walk .cw-steps button:nth-child(n+4){grid-column:span 3}
+  .clara-walk .cw-note{min-height:4.5em}
+  .clara-walk .cw-strip text{font-size:30px}
+  .clara-walk .cw-strip text[x="95"]{font-size:26px}
+}
+@media print{
+  .clara-walk .cw-tools{display:none}
+  .clara-walk{break-inside:avoid}
+}

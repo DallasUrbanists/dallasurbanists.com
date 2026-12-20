@@ -1,0 +1,55 @@
+.sg {
+  --sg-ink:#152b39;
+  --sg-muted:#465661;
+  --sg-red:#e54f3b;
+  --sg-blue:#007db6;
+  container:speed / inline-size;
+  margin:1.5rem 0 2.15rem;
+  color:var(--sg-ink);
+}
+.sg [hidden] {display:none!important}
+.sg .sg-panel {background:#fcfbf8; border:1px solid #c6c8c6; padding:clamp(.55rem,2.8cqi,1.5rem)}
+.sg svg {display:block; width:100%; height:auto; font-family:"Segoe UI",sans-serif}
+.sg .sg-gauges {max-width:660px; margin-inline:auto}
+.sg .sg-labels {display:grid; grid-template-columns:40% 40%; justify-content:space-between; max-width:660px; margin-inline:auto; text-align:center; line-height:1.24; color:#006451; font-weight:650; font-size:clamp(.89rem,3cqi,1.12rem)}
+.sg-labels strong {display:block; margin-bottom:.1rem; color:var(--sg-ink); font-size:clamp(1.23rem,5.65cqi,2.35rem); font-weight:800; letter-spacing:-.03em}
+.sg .sg-run {margin-top:1rem; display:flex; align-items:center; gap:1rem; border-top:1px solid #cdd3d3; padding-top:1rem}
+.sg .sg-run input {width:100%; flex:1 1 auto; min-width:42px; margin:0; height:44px; cursor:pointer; accent-color:#006951}
+.sg .sg-run button,.sg .sg-choice button {min-height:44px; line-height:1.25; font-size:1rem; font-weight:700; border:1px solid var(--sg-ink); background:#fcfbf8; color:var(--sg-ink); padding:.5rem .8rem}
+.sg .sg-run button {flex:0 0 auto; max-width:60%; background:#ffde12}
+.sg button:hover {text-decoration:underline; text-underline-offset:3px}
+.sg .sg-motion,.sg .sg-note {font-size:.96rem; color:var(--sg-muted); line-height:1.45}
+.sg .sg-motion {margin:.6rem 0 0}
+.sg figcaption {font:inherit; margin-top:.8rem; color:inherit}
+.sg figcaption p,.sg .sg-help {font-size:1.05rem; line-height:1.48; margin:0 0 .65rem}
+.sg .sg-choice {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin:.8rem 0}
+.sg .sg-choice button[aria-pressed=true] {color:#fff; background:var(--sg-ink); box-shadow:inset 0 -4px #ffde12}
+.sg .sg-outcome {margin:0 0 .9rem; padding:0; line-height:1.35; font-size:clamp(1rem,3.6cqi,1.35rem); font-weight:700; color:var(--sg-ink); text-align:center}
+.sg .sg-key {display:flex; justify-content:space-between; padding:.35rem .7rem; font-size:.95rem; font-weight:650}
+.sg .sg-key span {display:inline-flex; gap:.42rem; align-items:center}
+.sg .sg-key span::before {width:.9rem; height:.9rem; content:""; background:var(--sg-red); border-radius:50%}
+.sg .sg-key span+span::before {background:var(--sg-blue)}
+.sg .sg-row {box-sizing:border-box; border-top:1px solid #cdd3d3; padding:.55rem .7rem .48rem}
+.sg .sg-row.sg-selected {box-shadow:inset 4px 0 var(--sg-ink); background:#f1eee5}
+.sg .sg-chart {display:grid; grid-template-columns:22.043% 1fr; row-gap:.3rem; margin-top:.25rem; align-items:stretch; line-height:1.15; font-size:clamp(.94rem,3.4cqi,1.32rem); font-variant-numeric:tabular-nums}
+.sg .sg-chart>b {white-space:nowrap; text-align:center; background:#625e56; padding:.22rem 0; color:white}
+.sg .sg-track {background:var(--sg-blue); overflow:hidden}
+.sg .sg-track i {display:block; background:var(--sg-red); height:100%; transform-origin:left}
+.sg .sg-values {display:flex; justify-content:space-between; grid-column:2; color:#005f8f}
+.sg .sg-values b:first-child {color:#ad301f}
+.sg .sg-reports {display:flex; flex-wrap:wrap; gap:.3rem 1.15rem; font-size:1rem}
+.sg .sg-reports a {display:inline-flex; align-items:center; min-height:44px}
+@container speed (width < 430px) {
+  .sg .sg-chart {font-size:.82rem}
+  .sg .sg-row {padding-inline:.4rem}
+  .sg .sg-choice button {font-size:.95rem; padding-inline:.12rem}
+  .sg .sg-help {font-size:1rem}
+  .sg .sg-run {gap:.65rem}
+  .sg .sg-run button {font-size:.94rem; padding-inline:.48rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sg .sg-changed .sg-car {animation:sg-arrive .4s ease-out both}
+  .sg .sg-changed .sg-track i {animation:sg-reveal .58s ease-out both}
+}
+@keyframes sg-arrive {from{transform:translateX(-58px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@keyframes sg-reveal {from{transform:scaleX(0)}to{transform:scaleX(1)}}

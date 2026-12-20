@@ -171,6 +171,21 @@ for(const folder of ['','es/']){
  assert(transcript.includes(folder?'de forma independiente':'independently'))
  assert.equal(load(folder+'timeline/index.html').match(/data-topic="/g).length,86)
  const captions=rows.concat(creditCues.map(([t,en,es])=>({t,en,es})))
+ for(const [i,[slug,start]] of chapters.entries()){
+  const chapter=load(folder+slug+'/index.html')
+  const end=chapters[i+1]?.[1]
+  const expected=captions.filter(c=>c.t>=start&&(!end||c.t<end))
+  const stamps=[...chapter.matchAll(/id="t(\d+)" class="passage" data-time="([\d.]+)"/g)]
+  assert.deepEqual(stamps.map(m=>[+m[1],+m[2]]),expected.map(c=>[Math.floor(c.t),c.t]),slug)
+  if(youtubeID){
+   assert(chapter.includes('class="chapter-view" data-start="'+start+'"'+(end?' data-end="'+end+'"':'')))
+   assert(chapter.includes('data-film="'+youtubeID+'"')&&!chapter.includes('<iframe'))
+   assert(chapter.includes('id="follow-film"')&&chapter.includes('/maple/chapter-film.js'))
+   assert.equal(chapter.match(/class="share-cue film-js"/g)?.length,expected.length)
+   assert.deepEqual([...chapter.matchAll(/<a class="stamp" href="([^"]+)"/g)].map(m=>m[1]),
+    expected.map(c=>'https://www.youtube.com/watch?v='+youtubeID+'&amp;t='+Math.floor(c.t)+'s'))
+  }
+ }
  const textFile='data/maple-avenue-'+(folder?'es':'en')+'.txt'
  const plain=load(textFile)
  assert(transcript.includes('/maple/'+textFile))

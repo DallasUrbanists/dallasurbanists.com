@@ -1,4 +1,4 @@
-import {attachFilm} from './film-player.js'
+import {attachFilm,manualReading,copyPassage,playerError} from './film-player.js'
 export function init(){
  const $=sel=>document.querySelector(sel)
  const all=sel=>Array.from(document.querySelectorAll(sel))
@@ -85,9 +85,7 @@ export function init(){
     if(!reader)return
     problem.hidden=false
     if(reason==='film'&&pane.getBoundingClientRect().bottom<0)pane.scrollIntoView({block:'start'})
-    problem.textContent=reason==='film'
-     ?t('The film isn’t available here yet. Try YouTube or keep reading below.','La película aún no está disponible aquí. Prueba YouTube o sigue leyendo.')
-     :t('Automatic scrolling is unavailable. Use the time links to play each passage.','El desplazamiento automático no está disponible. Usa los tiempos para ver cada pasaje.')
+    problem.textContent=playerError(reason,t)
    }
   })
   function seek(row){
@@ -131,11 +129,7 @@ export function init(){
     }
     select(playing,true)
    }
-   // Stop automatic scrolling as soon as someone starts reading elsewhere.
-   for(const event of ['wheel','touchmove'])window.addEventListener(event,followOff,{passive:true})
-   window.addEventListener('keydown',e=>{
-    if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key))followOff()
-   })
+   manualReading(followOff)
   }
  }
  if(!reader){
@@ -262,8 +256,7 @@ export function init(){
   $('#find-passage').scrollIntoView({block:'start'})
   q.focus({preventScroll:true})
  }
- let timeout
- $('.film-passages').addEventListener('click',async e=>{
+ $('.film-passages').addEventListener('click',e=>{
   const button=e.target.closest('.share-cue,.in-context,.stamp[href^="#t"]')
   if(!button||!plain(e))return
   e.preventDefault()
@@ -277,13 +270,6 @@ export function init(){
    row.querySelector('.stamp').focus({preventScroll:true})
    return
   }
-  const url=location.origin+location.pathname+'#'+row.id
-  const status=$('.copy-status')
-  try{
-   await navigator.clipboard.writeText(url)
-   status.textContent=t('Passage link copied','Enlace al pasaje copiado')+' · '+row.querySelector('time').textContent
-   clearTimeout(timeout)
-   timeout=setTimeout(()=>status.textContent='',2600)
-  }catch{window.prompt(t('Copy this link','Copia este enlace'),url)}
+  copyPassage(row,t)
  })
 }

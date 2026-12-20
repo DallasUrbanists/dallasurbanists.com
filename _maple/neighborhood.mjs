@@ -42,7 +42,7 @@ export function neighborhood(options){
  const maps=neighborhoodMaps(options)
  const html=`<article class="course neighborhood">
  ${nav}
- <p class="course-guide"><b>${t('Annotated transcript','Transcripción comentada')} · 06:58–10:14</b> ${t('Select a timestamp to link to a passage. Explore the maps as you read.','Selecciona un minuto para enlazar un pasaje. Explora los mapas mientras lees.')}</p>
+ <p class="course-guide">${t('Explore the maps as you read.','Explora los mapas mientras lees.')}</p>
  <section class="course-part" id="s3">
   <h2>${t('Where do people cross Maple?','¿Dónde cruza la gente Maple?')}</h2>
   ${through(431)}

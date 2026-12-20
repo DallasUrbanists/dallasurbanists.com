@@ -55,7 +55,7 @@ export function course(options){
  ]
  const html=`<article class="course">
  ${nav}
- <p class="course-guide"><b>${t('Annotated transcript','Transcripción comentada')} · 01:48–06:51</b> ${t('Select a timestamp to link to a passage. The silent clips include reconstructions of fatal crashes.','Selecciona un minuto para enlazar un pasaje. Los videos sin sonido incluyen reconstrucciones de choques mortales y rótulos en inglés.')}</p>
+ <p class="course-guide">${t('The silent clips include reconstructions of fatal crashes.','Los videos sin sonido incluyen reconstrucciones de choques mortales y rótulos en inglés.')}</p>
  <section id="s1" class="course-part opening">
   <h2>${t('Friday night near Lucas Drive','Un viernes por la noche cerca de Lucas Drive')}</h2>
   ${through(118)}

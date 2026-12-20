@@ -1,3 +1,4 @@
+import {chapterFilm,summaryChapter} from './chapter-reader.mjs'
 import {menus,directory,isHidden,listed} from './publication.mjs'
 import {worth} from './worth.mjs'
 import {roadDiet} from './road-diet.mjs'
@@ -44,9 +45,9 @@ for(const lang of ['en','es']){
  const link=(key,label=name(key),cls='trace',sfx='')=>`<a class="${cls}" href="${url(key)}${sfx}">${label} ${icon('arrow')}</a>`
  const ref=(i,title=sources[i][Number(es)])=>`<a class="ref" href="${escape(sources[i][2])}"><span>${escape(title)}</span>${icon('out')}</a>`
  const related=keys=>`<nav class="related" aria-label="${t('Keep exploring','Sigue explorando')}">${keys.filter(k=>listed.has(k)).map(k=>link(k)).join('')}</nav>`
- const chapterOptions={t,es,base,escape,icon,chapters,time,sources,transcript,videos}
+ const chapterOptions={t,es,base,escape,icon,chapters,time,sources,transcript,videos,id}
  const first=course(chapterOptions), second=neighborhood(chapterOptions), third=roadDiet(chapterOptions)
- const fifth=worth({...chapterOptions,id})
+ const fifth=worth(chapterOptions)
  const articles={'worth-the-drive':fifth.html,'crash-course':first.html,neighborhood:second.html,'road-diet':third.html}
  const questions=faq({t,base,time,icon,escape})
  // Historic event links and the old exhibit gallery now lead to the chapters.
@@ -77,7 +78,8 @@ for(const lang of ['en','es']){
  const actionBand=`<aside class="rally"><div class="wrap"><h2>${t('Which crossing would you change?','¿Qué cruce cambiarías?')}</h2>${link('action',t('Speak up for Maple','Alza la voz por Maple'),'pill ink')}</div></aside>`
  function page(k,body,opts={}){
   const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':name(k),desc=opts.desc||t('A Dallas Urbanists documentary about safety, access and the future of Maple Avenue. Explore the film, maps, traffic models and source documents.','Un documental de Dallas Urbanists sobre la seguridad, el acceso y el futuro de Maple Avenue. Explora la película, mapas, modelos de tráfico y documentos.')
-  const css=['crash-course','neighborhood','road-diet','worth-the-drive','playback'].includes(k)?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
+  const isChapter=chapters.some(([slug])=>slug===k)
+  const css=isChapter||k==='playback'?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','pickup','capacity'].includes(k)?'traffic':''
   const hidden=isHidden(k)
   const toHome=hidden&&k!=='sitemap'
   const languageHref=toHome?(es?'/maple/':'/maple/es/'):alt
@@ -88,7 +90,7 @@ for(const lang of ['en','es']){
   fs.writeFileSync(dest+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${metaTitle}</title>
 ${hidden?'<meta name="robots" content="noindex">':''}<meta name="description" content="${escape(desc)}"><meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${escape(desc)}"><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
-<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet','pushback'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${(k==='worth-the-drive'?['neighborhood','roll-plan','drive-locator','greenville-change','worth']:k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}<script type="module" src="/maple/app.js"></script></head>
+<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet','pushback'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${(k==='worth-the-drive'?['neighborhood','roll-plan','drive-locator','greenville-change','worth']:k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}${isChapter&&id?'<link rel="stylesheet" href="/maple/film.css"><link rel="stylesheet" href="/maple/chapter-film.css"><script type="module" src="/maple/chapter-film.js"></script>':''}<script type="module" src="/maple/app.js"></script></head>
 <body data-page="${k}" class="${root?'home':'inner'}"><a class="skip" href="#main">${t('Skip to content','Saltar al contenido')}</a>
 <header class="mast"><div class="wrap"><a href="${base}" class="brand" aria-label="${t('Maple Ave home','Inicio de Maple Ave')} · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="${t('Main','Principal')}">${mainMenu(k)}
@@ -113,10 +115,9 @@ ${['','faq'].includes(k)?actionBand:''}
  page('experiments',explore+related(['faq','sources','downloads','action']))
  film({page,t,es,lang,base,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related,
   writeText:(filename,text)=>fs.writeFileSync(dir+'data/'+filename,text)})
- chapters.forEach(([slug,sec,photo,en,sp,a,b,blocks,keys,refs],i)=>{
-  const stamp=Math.floor(transcript.find(c=>c.t>=sec).t)
-  const body=articles[slug]??`<img class="chapterphoto" src="${media(photo)}" alt=""><div class="story"><article class="prose">${blocks.map(([h,j,p,q],n)=>`<section id="s${n+1}"><h2>${t(h,j)}</h2><p>${t(p,q)}</p></section>`).join('')}</article><aside><h3>${name('sources')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(sec)+' · '+name('transcript'),'trace','#t'+stamp)}</aside></div>`
-  page(slug,body+pager(i),{eyebrow:t('Chapter','Capítulo')+' 0'+(i+1)+' / 05',desc:t(a,b)})})
+ chapters.forEach(([slug,,,,,a,b],i)=>{
+  const body=articles[slug]??summaryChapter(chapterOptions,i,media,ref,link)
+  page(slug,chapterFilm(chapterOptions,i,body)+pager(i),{eyebrow:t('Chapter','Capítulo')+' 0'+(i+1)+' / 05',desc:t(a,b)})})
  for(const k of ['map','capacity','pickup','drive','street'])page(k,`<div id="exhibit"></div><noscript>${t('Enable JavaScript to use the exhibit. The chapters and datasets are available below.','Activa JavaScript para usar la exhibición. Los capítulos y los datos están disponibles abajo.')}</noscript>${related([k==='map'?'neighborhood':k==='street'?'road-diet':'pushback','downloads'])}`,{eyebrow:t('Interactive exhibit','Exhibición interactiva')})
  const {math,timeline,steps}=tools({t,es,url,ref,link,icon,historyHTML,related,name,page})
  page('sources',`<div class="sourcegrid"><aside>${groups.map(([start,end,a,b],i)=>`<a href="#g${i}">${t(a,b)}</a>`).join('')}</aside><div><p class="fine">${t('Search by topic or publisher, or jump to a category. Each title opens the original source. Some publishers restrict access.','Busca un tema o una publicación, o elige una categoría. Cada título abre la fuente original. Algunas publicaciones restringen el acceso.')}</p><label class="topicpicker"><select id="doc-category" aria-label="${t('Jump to a category','Ir a una categoría')}"><option value="">${t('Jump to a category','Ir a una categoría')}</option>${groups.map(([start,end,a,b],i)=>`<option value="g${i}">${t(a,b)}</option>`).join('')}</select></label>${search(name('sources'),t('Find a source','Buscar una fuente'))}

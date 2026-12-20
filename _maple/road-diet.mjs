@@ -103,7 +103,7 @@ export function roadDiet(options){
  const {traffic,impact}=speedGraphic(options)
  const part=id=>`<section class="course-part" id="${id}"><h2>${stops.find(row=>row[0]===id)[3]}</h2>`
  const html=`<article class="course diet">${nav}
- <p class="course-guide"><b>${t('Annotated transcript','Transcripción comentada')} · 10:20–14:19</b> ${t('Choose a timestamp to share a passage. In each 3D scene, press Play, drag to rotate or select a moment below the model.','Elige un minuto para compartir ese pasaje. En cada escena 3D, pulsa Reproducir, arrastra para girar o selecciona un momento debajo del modelo.')}</p>
+ <p class="course-guide">${t('In each 3D scene, press Play, drag to rotate or select a moment below the model.','En cada escena 3D, pulsa Reproducir, arrastra para girar o selecciona un momento debajo del modelo.')}</p>
  ${part('proposal')}
  ${through(630)}
  ${rollPlan(options)}

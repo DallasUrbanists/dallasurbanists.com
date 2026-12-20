@@ -1,10 +1,11 @@
+import {readerActions,shareLink,timeLink,youtubeAt} from './film-controls.mjs'
 import {passageTopic} from './passage-topics.mjs'
 import {creditCues} from './closing-captions.mjs'
 
 /** Render both film pages. The transcript stays readable without JavaScript. */
 export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related,writeText}){
  const draft=t('From the December 20, 2026 edit. We lightly edited an automated transcript and translated it into Spanish. Times are approximate. Check the film for exact wording.','Basada en la edición del 20 de diciembre de 2026. Revisamos ligeramente la transcripción automática y la tradujimos al español. Los tiempos son aproximados. Consulta la película para verificar las palabras exactas.')
- const yt=sec=>'https://www.youtube.com/watch?v='+id+'&amp;t='+Math.floor(sec)+'s'
+ const yt=sec=>youtubeAt(id,sec)
  const watchAt=sec=>t('Play from','Reproducir desde')+' '+time(sec)
  const readAt=sec=>t('Read from','Leer desde')+' '+time(sec)
  const readURL=sec=>url('transcript')+'#t'+Math.floor(sec)
@@ -51,7 +52,6 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
  const lines=[...transcript,...captions]
  const groups=chapterList.filter(c=>c.slug!=='conclusion')
  groups.push({slug:'credits',title:credits,start:captions[0].t})
- const copy=t('Copy passage link','Copiar enlace al pasaje')
  const context=t('Read in context','Leer en contexto')
  const clear=t('Clear filters','Quitar filtros')
  const find=t('Find a passage','Buscar un pasaje')
@@ -81,16 +81,14 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    const chapterLink=`<a class="cue-topic${sameTopic?' repeated':''}" href="${target}">${escape(topic)} →</a>`
    const cite=src===null?'':`<a class="cue-source${sameSource?' repeated':''}" href="${escape(sources[src][2])}" title="${escape(sources[src][Number(es)])}" aria-label="${t('Related source','Fuente relacionada')} · ${escape(sources[src][Number(es)])}">${t('Source','Fuente')} · ${escape(sources[src][Number(es)].split(' · ')[0])} ↗</a>`
    return `<article class="${credit?'credit-cue':'cue'}" id="t${sec}" data-time="${stamp}" data-speaker="${escape(speaker)}" data-chapter="${slug}">
-    <a class="stamp" href="${id?yt(sec):'#t'+sec}" aria-label="${id?watchAt(sec):readAt(sec)}">${id?'<span aria-hidden="true">▶</span>':''}<time datetime="PT${stamp}S">${timeLabel}</time></a>
+    ${timeLink({id,t,time},stamp)}
     <div class="cue-body">
      ${speaker?`<strong class="speaker${repeat?' repeated':''}">${escape(speaker)}</strong>`:''}
      <p class="spoken">${spoken}</p>
      ${notes.has(sec)?`<aside class="notice"><strong>${t('Editor’s note','Nota de edición')}</strong>${notes.get(sec)}</aside>`:''}
      <div class="cuelinks">${chapterLink}${cite}<button class="in-context" type="button">${context}</button></div>
     </div>
-    <button class="share-cue film-js" type="button" title="${copy}" aria-label="${copy} · ${timeLabel}">
-     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .4l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.4l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
-    </button>
+    ${shareLink({t,time},stamp)}
    </article>`
   }).join('')
   return `<section class="film-group">
@@ -106,12 +104,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
  const readerDesc=id?t('Select a time to watch that part of the film. Use the link icon to share a passage.','Elige un minuto para ver esa parte de la película. Usa el ícono de enlace para compartir un pasaje.'):t('Search the transcript or select a chapter to start reading.','Busca en la transcripción o elige un capítulo para empezar a leer.')
  const playerTools=id?`<section class="reader-player" aria-label="${t('Film player','Reproductor')}">
     ${player}
-    <div class="reader-actions">
-     <label class="follow" hidden title="${t('Keep the current passage in view. Scrolling on your own turns this off.','Mantén a la vista el pasaje actual. Al desplazarte por tu cuenta, esta opción se desactiva.')}"><input type="checkbox" id="follow-film"> ${t('Follow film','Seguir la película')}</label>
-     <a class="on-youtube" href="${yt(0)}" target="_blank" rel="noopener">YouTube ↗</a>
-     <button class="close-film" hidden aria-label="${t('Close player','Cerrar reproductor')}">×</button>
-    </div>
-    <p class="player-message" role="status" hidden></p>
+    ${readerActions(t,id)}
    </section>`:''
  page('transcript',`<div class="film-reader">
   <aside class="film-tools">

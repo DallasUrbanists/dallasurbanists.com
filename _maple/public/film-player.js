@@ -13,13 +13,17 @@ function loadAPI(){
  return loading
 }
 
-export function attachFilm(host,{onTime,onClose,onError,onReady}){
+export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,end}){
  const id=host.dataset.film
  const poster=host.querySelector('.loadfilm')
  const es=document.documentElement.lang==='es'
  let frame,api,ready=false,interval,timeout,generation=0
 
- function close(){
+ function pause(){
+  if(ready)api.pauseVideo()
+ }
+
+ function close(unavailable=false){
   generation++
   clearInterval(interval)
   clearTimeout(timeout)
@@ -28,7 +32,7 @@ export function attachFilm(host,{onTime,onClose,onError,onReady}){
   api=null
   frame=null
   host.replaceChildren(poster)
-  onClose()
+  onClose(unavailable)
  }
 
  function play(seconds){
@@ -40,6 +44,7 @@ export function attachFilm(host,{onTime,onClose,onError,onReady}){
   if(frame)close()
   const request=++generation
   const params=new URLSearchParams({autoplay:1,playsinline:1,enablejsapi:1,origin:location.origin,start:Math.floor(seconds),hl:es?'es':'en'})
+  if(end)params.set('end',end)
   frame=document.createElement('iframe')
   frame.id='maple-youtube'
   frame.title='Maple Avenue · Dallas Urbanists'
@@ -50,7 +55,7 @@ export function attachFilm(host,{onTime,onClose,onError,onReady}){
   const valid=()=>request===generation
   const failed=()=>{
    if(!valid())return
-   close()
+   close(true)
    onError('film')
   }
   const offline=()=>{
@@ -60,10 +65,23 @@ export function attachFilm(host,{onTime,onClose,onError,onReady}){
   }
   frame.addEventListener('error',failed,{once:true})
   timeout=setTimeout(offline,12000)
+  // YouTube can discard the specified end after a seek. Guard it here too.
+  let finished=false
+  const finish=()=>{
+   if(finished)return
+   finished=true
+   clearInterval(interval)
+   onEnd?.()
+  }
   const tick=()=>{
    if(!valid()||!ready)return
    const now=api.getCurrentTime()
-   if(Number.isFinite(now))onTime(now)
+   if(!Number.isFinite(now))return
+   if(end&&now>=end){
+    if(!finished){finish();pause()}
+    return
+   }
+   onTime(now)
   }
   loadAPI().then(YT=>{
    if(!valid())return
@@ -79,13 +97,42 @@ export function attachFilm(host,{onTime,onClose,onError,onReady}){
      if(!valid())return
      clearInterval(interval)
      if(e.data===YT.PlayerState.PLAYING){
-      tick()
+      finished=false
+      onPlaying?.()
       interval=setInterval(tick,350)
-     }else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)tick()
+      tick()
+     }else if(e.data===YT.PlayerState.ENDED&&onEnd)finish()
+     else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)tick()
     },
     onError:failed
    }})
   }).catch(offline)
  }
- return {play,close}
+ return {play,close,pause}
+}
+
+// Manual navigation always wins over automatic scrolling.
+export function manualReading(off){
+ for(const event of ['wheel','touchmove'])window.addEventListener(event,off,{passive:true})
+ window.addEventListener('keydown',e=>{
+  if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key))off()
+ })
+}
+
+let copyTimeout
+export async function copyPassage(row,t){
+ const url=location.origin+location.pathname+'#'+row.id
+ const status=document.querySelector('.copy-status')
+ try{
+  await navigator.clipboard.writeText(url)
+  status.textContent=t('Passage link copied','Enlace al pasaje copiado')+' · '+row.querySelector('time').textContent
+  clearTimeout(copyTimeout)
+  copyTimeout=setTimeout(()=>status.textContent='',2600)
+ }catch{window.prompt(t('Copy this link','Copia este enlace'),url)}
+}
+
+export function playerError(reason,t){
+ return reason==='film'
+  ?t('The film isn’t available here yet. Try YouTube or keep reading below.','La película aún no está disponible aquí. Prueba YouTube o sigue leyendo.')
+  :t('Automatic scrolling is unavailable. Use the time links to play each passage.','El desplazamiento automático no está disponible. Usa los tiempos para ver cada pasaje.')
 }

@@ -1,5 +1,5 @@
 import {creditCues} from './closing-captions.mjs'
-import {chapterReader} from './chapter-reader.mjs'
+import {chapterReader,chapterPassage} from './chapter-reader.mjs'
 import {driveLocator} from './drive-locator.mjs'
 import {greenvilleChange} from './greenville-change.mjs'
 import {worthScenes} from './worth-scenes.mjs'
@@ -32,10 +32,11 @@ function funding(t,source){
  </figure>`
 }
 
-function credits(t,time){
+function credits(options){
+ const {t}=options
  return `<aside class="wd-credits" id="credits"><h3>${t('During the credits','Durante los créditos')}</h3>
  <p>${t('A sidewalk conversation during our interview with Jacob Marek.','Una conversación en la banqueta durante nuestra entrevista con Jacob Marek.')}</p>
- ${creditCues.map(([sec,en,es])=>`<p><time datetime="PT${sec}S">${time(Math.floor(sec))}</time> ${t(en,es)}</p>`).join('')}</aside>`
+ ${creditCues.map(([t,en,es])=>chapterPassage(options,{t,en,es,credit:true})).join('')}</aside>`
 }
 
 export function worth(options){
@@ -58,7 +59,7 @@ export function worth(options){
  const pair=(left,right)=>`<div class="wd-split"><div>${left}</div>${right}</div>`
  const filmUrl=id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'#film'
  const html=`<article class="course worth">${nav}
- <p class="course-guide"><b>30:47 – 38:53</b> ${t('Read along with the film or jump to a topic above. Select a time to link to a passage. Use the arrows on photos and documents to enlarge them.','Sigue el texto de la película o elige un tema arriba. Selecciona un minuto para enlazar al pasaje. Usa las flechas en las fotos y documentos para ampliarlos.')}</p>
+ <p class="course-guide">${t('Use the arrows on photos and documents to enlarge them.','Usa las flechas en las fotos y documentos para ampliarlos.')}</p>
  ${part(0,`
  ${through(1860)}
  ${driveLocator(options)}
@@ -129,11 +130,11 @@ export function worth(options){
  ${rollPlan(options)}`)}
  ${part(7,`
  ${through(2263)}
- <div class="wd-share"><a href="${filmUrl}">${id?t('Watch the film','Ver la película'):t('Open the film preview','Ver el avance')}</a>
+ <div class="wd-share"><a href="${filmUrl}">${id?t('Full film on YouTube ↗','Película completa en YouTube ↗'):t('Open the film preview','Ver el avance')}</a>
  <button hidden class="pill gold" data-wd-share>${id?t('Copy film link','Copiar enlace de la película'):t('Copy preview link','Copiar enlace del avance')}</button>
  <span role="status"></span></div>
  ${through()}
- ${credits(t,time)}
+ ${credits(options)}
  ${actionContent(options)}`)}
  ${dialog}</article>`
  return {html,index}

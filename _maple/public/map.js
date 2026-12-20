@@ -78,7 +78,7 @@ function layersFor(A, t, year) {
       table:[[places],...A.housing.map(([n])=>[n])]
     },
     parking:{
-      label:t('Parking','Aparcar'),color:'#895619',file:'parking',
+      label:t('Parking','Estacionar'),color:'#895619',file:'parking',
       description:t('We mapped 69 parking features, including surface lots, garages and covered spaces. Each dot marks a feature, regardless of the number of stalls. The inventory is incomplete and does not establish whether the public can park there.','Identificamos 69 elementos de estacionamiento, entre ellos lotes al aire libre, edificios y cocheras. Cada punto indica un elemento sin importar el número de cajones. El inventario es parcial y no indica si hay acceso público.'),
       source:`${methods} · ${osm} · 2026-11`,
       features:A.parking.map(([k,rings],i)=>{
@@ -94,6 +94,7 @@ function layersFor(A, t, year) {
 export async function mount(root,es=false) {
   const t=(en,espanol)=>es?espanol:en
   root.classList.add("maple-atlas")
+  root.setAttribute("role","status")
   root.textContent=t("Loading the map…","Cargando el mapa…")
   let A
   try{
@@ -102,8 +103,13 @@ export async function mount(root,es=false) {
     A=await response.json()
   }catch{
     root.innerHTML=t('The map could not load.','No se pudo cargar el mapa.')+' '+src(t('Download crossing counts (CSV)','Descargar los conteos de cruces (CSV)'),'/maple/data/map-crossings.csv')
+    const retry=document.createElement('button')
+    retry.textContent=t('Retry','Reintentar')
+    retry.onclick=()=>mount(root,es)
+    root.append(' ',retry)
     return
   }
+  root.removeAttribute('role')
   const params=new URL(location.href).searchParams
   let year=clamp(Math.floor(Number(params.get('year'))||0),0,2026)
   if(year<2016)year=0
@@ -111,6 +117,7 @@ export async function mount(root,es=false) {
   const keys=Object.keys(layers)
   const list=(params.get('layers')||'crossings').split(',').filter(key=>keys.includes(key))
   const active=new Set(list.length?list:params.get('layers')==='none'?[]:['crossings'])
+  if(active.has('crashes')&&active.has('crossings'))active.delete(list.lastIndexOf('crashes')>list.lastIndexOf('crossings')?'crossings':'crashes')
   function addBase(){
     layers.base={label:'Maple Avenue',features:[{n:'Maple Ave · Dallas',x:0,y:0,detail:t('Choose a layer above to explore the corridor.','Elige una capa arriba para explorar la avenida.')}]}
   }
@@ -121,10 +128,27 @@ export async function mount(root,es=false) {
   const $=query=>root.querySelector(query)
   const copyTitle=t('Copy map link','Copiar enlace al mapa')
   const selectTitle=t('Select a map feature','Elige un punto en el mapa')
-  const hints=t('Tap a point to label its layer. Use + or − to zoom and arrow keys to pan.','Toca un punto para ver las etiquetas de su capa. Usa + o − para el zoom y las flechas para desplazarte.')
+  const hints=t('Zoom in with +, then drag or use arrow keys. Home fits the corridor.','Acerca con + y arrastra o usa las flechas. Inicio muestra todo el corredor.')
+  const guide=[
+    [t('Choose layers','Elige capas'),t('Turn on schools or transit to see what lies near the crossings.','Activa Escuelas o Transporte para ver qué hay cerca de los cruces.')],
+    [t('Inspect a point','Explora un punto'),t('Tap a dot or choose a location below the map to see its details.','Toca un punto o elige un lugar bajo el mapa para ver los detalles.')],
+    [t('Check the counts','Revisa los datos'),t('Compare the count days and download the tables below.','Compara los días de conteo y descarga las tablas más abajo.')]
+  ]
+  const overview={
+    crossings:t('1,709 crossings at 12 sites · *Clara was counted on a weekend','1,709 cruces en 12 puntos · *Clara se contó en fin de semana'),
+    schools:t('4 schools on 3 campuses','4 escuelas en 3 planteles'),
+    transit:t('13 bus routes and 4 stations · December 2026','13 rutas y 4 estaciones · diciembre de 2026'),
+    walk:t('Over 17,000 residents within a modeled 15-minute walk','Más de 17,000 residentes a 15 minutos a pie según el modelo'),
+    shops:t('87 verified businesses · November 2026','87 negocios verificados · noviembre de 2026'),
+    parking:t('69 parking features · Dots mark facilities, not individual spaces','69 puntos de estacionamiento · Cada punto representa una instalación'),
+    housing:t('4 examples of housing near Hawthorne','4 ejemplos de vivienda cerca de Hawthorne'),
+    base:t('Maple Avenue · Oak Lawn to Mockingbird','Maple Avenue · De Oak Lawn a Mockingbird')
+  }
   root.innerHTML=`
+    <ol class="guide">${guide.map(([a,b])=>`<li><strong>${a}</strong>${b}</li>`).join('')}</ol>
     <div class="ma-menu" role="group" aria-label="${t('Map layers','Capas del mapa')}">${keys.map(key=>`<button type="button" data-layer="${key}">${maDot(layers[key].color)}${layers[key].label}</button>`).join('')}</div>
     <figure class="ma-card">
+      <div class="ma-overview"><b aria-live="polite"></b><label hidden>${t('Year','Año')} <select data-year><option value="0">2016–2026</option>${Array.from({length:11},(_,i)=>`<option value="${2016+i}">${2016+i}</option>`).join('')}</select></label><button type="button" data-act="reset">${t('Reset map','Restablecer')}</button></div>
       <div class="ma-viewport">
         <svg class="ma-drawing" role="img" tabindex="0" aria-label="${t('Maple Avenue from Oak Lawn to Mockingbird.','Maple Avenue desde Oak Lawn hasta Mockingbird.')} ${hints}"></svg>
         <div class="ma-zooms">${iconButton("minus",t('Zoom out','Alejar'))}${iconButton("plus",t('Zoom in','Acercar'))}${iconButton("fit",t('Fit entire corridor','Ver todo el corredor'))}</div>
@@ -135,7 +159,7 @@ export async function mount(root,es=false) {
         <div class="ma-select">${iconButton('prev',t('Previous point','Punto anterior'))}<select aria-label="${selectTitle}"></select>${iconButton('next',t('Next point','Punto siguiente'))}</div>
       </figcaption>
     </figure>
-    <div class="ma-tools"><p>${hints}</p><button type="button" data-act="share">${icon('share')}<span>${copyTitle}</span></button></div>
+    <div class="ma-tools"><p>${hints}</p><button type="button" data-act="share" aria-live="polite">${icon('share')}<span>${copyTitle}</span></button></div>
     <div class="ma-notes"></div>
     <p class="ma-attribution">${t('Street geometry','Trazado de calles')} · ${src('City of Dallas GIS','https://egis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer')} · ${src('© OpenStreetMap contributors','https://www.openstreetmap.org/copyright')} · ${src('ODbL','https://opendatacommons.org/licenses/odbl/1-0/')} · Dallas Urbanists 2026</p>`
   const svg=$('.ma-drawing')
@@ -151,6 +175,10 @@ export async function mount(root,es=false) {
   }
   function update(rebuild=true,persist=true){
     const current=layers[focus].features[selected]
+    const crashTotal=sum(A.crashes.map(([,,,counts])=>year?counts[year-2016]:sum(counts)))
+    $('.ma-overview b').textContent=focus==='crashes'?`${crashTotal} ${t('nonfatal crashes','choques sin víctimas mortales')}${!year||year===2026?t(' · Through Nov 3, 2026',' · Hasta el 3 de nov. de 2026'):''}`:overview[focus]
+    $('.ma-overview label').hidden=focus!=='crashes'
+    $('[data-year]').value=year
     $('.ma-active').innerHTML=`<h3>${escape(current.title||current.n)}</h3><p>${escape(current.detail)}</p>`
     const select=$('.ma-select select')
     $('.ma-select').style.display=active.size?'':'none'
@@ -159,15 +187,13 @@ export async function mount(root,es=false) {
       select.innerHTML=[...active].map(k=>`<optgroup label="${layers[k].label}">${layers[k].features.map(({n},i)=>`<option value="${k}:${i}">${escape(n)}</option>`).join('')}</optgroup>`).join('')
       $('.ma-notes').innerHTML=[...active].reverse().map(k=>{
         const {label,color,description,source,table,file}=layers[k]
-        const yearSelect=`<label>${t('Year','Año')} <select data-year>
-          <option value="0">2016–2026</option>${Array.from({length:11},(_,i)=>`<option ${year===2016+i?'selected':''} value="${2016+i}">${2016+i}</option>`).join('')}</select></label>`
         const tableHtml=table?`<details><summary>${t('View data','Ver datos')} · ${label}</summary>
           <div class="ma-scroll" tabindex="0" role="region" aria-label="${label}"><table aria-label="${label}">
           <thead><tr>${table[0].map(x=>`<th scope="col">${escape(x)}</th>`).join('')}</tr></thead>
           <tbody>${table.slice(1).map(row=>`<tr>${row.map(x=>`<td>${escape(x)}</td>`).join('')}</tr>`).join('')}</tbody>
           </table></div></details>`:''
         return `<section class="ma-layer">
-          <div><h3>${maDot(color)}${label}</h3>${k==='crashes'?yearSelect:''}${file?`<a class="ma-download" href="/maple/data/map-${file}.csv" download>${downloadNames[file]} ↓ CSV</a>`:''}</div>
+          <div><h3>${maDot(color)}${label}</h3>${file?`<a class="ma-download" href="/maple/data/map-${file}.csv" download>${downloadNames[file]} ↓ CSV</a>`:''}</div>
           <div><p>${description}</p><small>${source}</small>${tableHtml}</div>
           </section>`
       }).join('')
@@ -233,7 +259,7 @@ export async function mount(root,es=false) {
   }
   const select=$('.ma-select select')
   select.onchange=()=>pick(select.value)
-  $('.ma-notes').onchange=event=>{
+  $('.ma-overview').onchange=event=>{
     if(!event.target.hasAttribute('data-year'))return
     year=Number(event.target.value)
     layers=layersFor(A,t,year)
@@ -256,10 +282,21 @@ export async function mount(root,es=false) {
         active.delete(layer)
         if(focus===layer){focus=[...active].at(-1)||'base';selected=focus==='crossings'?3:0}
       }else{
+        if(layer==='crashes')active.delete('crossings')
+        if(layer==='crossings')active.delete('crashes')
         active.add(layer)
         focus=layer;selected=layer==='crossings'?3:0
       }
       zoom=1;panX=panY=0
+      update()
+      return
+    }
+    if(act==='reset'){
+      active.clear();active.add('crossings')
+      focus='crossings';selected=3
+      zoom=1;panX=panY=0;year=0
+      layers=layersFor(A,t,0)
+      addBase()
       update()
       return
     }

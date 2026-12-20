@@ -27,6 +27,13 @@
 .maple-atlas .ma-menu [aria-pressed=false] .ma-dot {outline-color:transparent}
 .maple-atlas .ma-menu button[aria-pressed=true] .ma-dot::before {display:block;content:'';margin:1px auto;width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .maple-atlas .ma-card {border:1px solid var(--ma-rule);border-radius:10px;overflow:hidden;background:var(--ma-paper)}
+.maple-atlas .ma-overview {display:flex;gap:8px 16px;align-items:center;justify-content:space-between;background:#fffdf7;border-bottom:1px solid var(--ma-rule);padding:8px 12px;line-height:1.25;font-size:15px}
+.maple-atlas .ma-overview b {font-weight:650;flex:1}
+.maple-atlas .ma-overview button {white-space:nowrap;min-height:38px}
+.maple-atlas .ma-overview select {padding:4px;font-size:15px;font-weight:600}
+.maple-atlas .ma-overview label[hidden] {display:none}
+.maple-atlas .ma-overview label {display:flex;align-items:center;gap:6px}
+.maple-atlas .ma-overview label,.maple-atlas .ma-overview button {flex:none}
 .maple-atlas .ma-viewport {position:relative;isolation:isolate;background:var(--ma-paper);height:clamp(365px,47cqw,620px);overflow:hidden}
 .maple-atlas .ma-drawing {width:100%;height:100%;cursor:grab;user-select:none;touch-action:pan-y pinch-zoom}
 .maple-atlas .ma-drawing:focus-visible {outline-offset:-3px}
@@ -68,6 +75,10 @@
   .maple-atlas .ma-menu {grid-template-columns:repeat(8,auto)}
 }
 @container (max-width:700px){
+  .maple-atlas .ma-overview {font-size:14px;padding:7px 10px;gap:8px;flex-wrap:wrap}
+  .maple-atlas .ma-overview b {min-width:130px}
+  .maple-atlas .ma-overview button {font-size:13px;padding:6px}
+  .maple-atlas .ma-overview:has(label:not([hidden])) b {flex-basis:100%}
   .maple-atlas .ma-caption {grid-template-columns:1fr;gap:10px;padding:15px}
   .maple-atlas .ma-layer {display:block;padding:16px 0}
   .maple-atlas .ma-layer h3 {margin-bottom:5px}

@@ -139,13 +139,13 @@ dialog .trace{color:var(--gold);margin:18px 24px}
 .choices button[aria-pressed=true],.control[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 .toolbox{background:#fffdf7;padding:clamp(17px,3vw,40px);border:1px solid var(--rule);border-radius:10px;margin-block:30px}
 .toolbox select,textarea{padding:10px;border:1px solid #807e74;background:white;border-radius:5px;max-width:100%}
-#types{margin-top:18px}
-#types label{display:grid;gap:12px;grid-template-columns:22px minmax(120px,38%) 1fr 38px;align-items:center;padding:7px 0;line-height:1.25;cursor:pointer}
-#types b{text-align:right}
-#types input{accent-color:var(--green);width:19px;height:19px;margin:0}
-#types i,.sale i{background:var(--green);height:15px;display:block;max-width:100%}
-#types label:has(input:not(:checked)) i{background:var(--rule)}
-#sum{font-weight:700;font-size:clamp(22px,3vw,36px);letter-spacing:-.03em;background:linear-gradient(transparent 62%,var(--gold) 62%)}
+
+
+
+
+.sale i{background:var(--green);height:15px;display:block;max-width:100%}
+
+
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pair img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .pair figcaption{margin-top:8px;font-weight:650}
@@ -189,7 +189,7 @@ textarea{display:block;margin-top:8px;width:100%;font-size:17px}
  .pair{gap:10px}.pair img{aspect-ratio:1.1}.pair figcaption,.sale{font-size:15px}
  #history article{grid-template-columns:1fr;gap:8px}
  .choices{gap:7px}.choices button,.control{padding:9px 13px;font-size:15px}
- #types label{gap:7px;font-size:15px;grid-template-columns:20px 39% 1fr 30px}
+
  .sourcegrid aside{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('./public/',import.meta.url))
 const load=p=>fs.readFileSync(path.join(root,p),'utf8')
 const files=fs.readdirSync(root,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>fs.statSync(path.join(root,s)).isFile())
 const pages=files.filter(s=>s.endsWith('.html'))
-let anchors=0
+let anchors=0,searchLinks=0
 for (const file of files){
  const stat=fs.statSync(path.join(root,file))
  assert(stat.size>0,file+' is empty')
@@ -29,21 +29,51 @@ for (const file of files){
  assert(!txt.includes('undefined'),file)
  const ids=[...txt.matchAll(/ id="([^"]*)"/g)].map(m=>m[1])
  assert.equal(ids.length,new Set(ids).size,file+' duplicate IDs')
+ for(const id of ['find','finder','lookup','language','mainnav'])assert(ids.includes(id),file+' missing '+id)
  for(const [,url] of txt.matchAll(/ (?:src|href|poster)="([^"]+)"/g)){
   const u=new URL(url.replaceAll('&amp;','&'),'https://example.org/maple/'+file)
   if(u.host!=='example.org'||!u.pathname.startsWith('/maple/'))continue
   const p=u.pathname.slice(7)+(u.pathname.endsWith('/')?'index.html':'')
   assert(files.includes(p),file+' -> '+p)
-  if(u.hash)assert(load(p).includes('id="'+u.hash.slice(1)+'"'),file+' -> '+url)
+  if(u.hash){
+   const target=p.endsWith('capacity/index.html')&&u.hash==='#rush'?'traffic.js':p
+   assert(load(target).includes('id="'+u.hash.slice(1)+'"'),file+' -> '+url)
+  }
   anchors++
  }
 }
 const rows=JSON.parse(load('data/transcript.json'))
 assert(rows.every((r,i)=>r.es&&r.en&&(!i||rows[i-1].t<r.t)))
 for(const folder of ['','es/']){
+ const base='/maple/'+folder
+ const home=load(folder+'index.html')
+ const paths=Array.from(home.matchAll(/class="path" href="([^"]+)"/g),m=>m[1])
+ assert.deepEqual(paths,['experiments','map','math','downloads'].map(k=>base+k+'/'))
+ const watch=load(folder+'watch/index.html')
+ assert(watch.includes('class="film-guide"')&&!watch.includes('class="cue"'))
+ const math=load(folder+'math/index.html')
+ assert(!/id="(?:types|segment|calculator|reset-calc|sum)"|type="checkbox"/.test(math))
+ assert(math.includes('id="crash-types"')&&math.includes('81.9')&&math.includes('id="injuries"'))
+ const faq=load(folder+'faq/index.html')
+ assert(faq.includes('id="question-search"'))
+ assert.equal(faq.match(/class="answer"/g)?.length,19)
+ for(const n of [2,4,7,8,9,11,12,13])assert(faq.includes('FAQ_Maple-Ave_11192024.pdf#page='+n))
+ assert(home.includes(base+'faq/#lanes'))
+ assert(math.includes(folder?'de forma independiente':'independently'))
  const transcript=load(folder+'transcript/index.html')
  assert.equal(transcript.match(/class="cue"/g).length,rows.length)
  assert(transcript.includes(folder?'de forma independiente':'independently'))
  assert.equal(load(folder+'timeline/index.html').match(/data-topic="/g).length,86)
+ const index=JSON.parse(load('data/find-'+(folder?'es':'en')+'.json'))
+ assert.equal(index.filter(row=>row[0]==='faq').length,19)
+ assert.equal(index.filter(row=>row[0]==='line').length,rows.length)
+ const targets=new Map()
+ for(const [kind,title,link] of index){
+  assert(kind&&title&&link.startsWith(base),link)
+  const [route,hash]=link.slice('/maple/'.length).replace(/\?[^#]*/,'').split('#')
+  if(!targets.has(route))targets.set(route,load(route+'index.html'))
+  if(hash)assert(targets.get(route).includes('id="'+hash+'"'),link)
+  searchLinks++
+ }
 }
-console.log({pages:pages.length,files:files.length,localReferences:anchors,cues:rows.length})
+console.log({pages:pages.length,files:files.length,localReferences:anchors,searchLinks,cues:rows.length})

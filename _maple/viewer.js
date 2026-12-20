@@ -25,16 +25,20 @@ export async function start(stage,slider,play,t,state) {
  controls.maxPolarAngle=Math.PI*.483;controls.enablePan=false
  controls.minZoom=.68;controls.maxZoom=3.7;controls.zoomSpeed=.8
  const loader=new GLTFLoader()
- let mixer,actor,clip,clock=2.15,running=false,token=0,span=48,limit=17.2,model,previous=0,raf
- canvas.setAttribute('aria-label',t('Rotatable street model. Use the view controls below.','Modelo giratorio. Usa los controles de vista.'))
+ let mixer,actor,clip,clock=0,running=false,token=0,span=48,limit=17.2,model,previous=0,raf
+ const family=id=>['2','3','4'].includes(id)?'lanes':['flat','lip'].includes(id)?'walk':id
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
+ canvas.setAttribute('aria-label',t('Street model. Arrow keys rotate, plus and minus zoom, Space plays or pauses, Home resets.','Modelo de calle. Gira con las flechas, usa más y menos para el zoom, la barra espaciadora para reproducir o pausar e Inicio para restablecer.'))
  canvas.setAttribute('role','img')
+ canvas.tabIndex=0
  stage.prepend(canvas)
  const render=()=>renderer.render(scene,camera)
  function update(){
   if(!mixer)return
   mixer.setTime(clock)
   slider.value=clock
-  state.timer.textContent=clock.toFixed(1)+' s'
+  state.timer.textContent=clock.toFixed(1)+' / '+Number(clip.duration.toFixed(1))+' s'
+  slider.setAttribute('aria-valuetext',clock.toFixed(1)+t(' seconds of ',' segundos de ')+Number(clip.duration.toFixed(1)))
   render()
  }
  function draw(ms){
@@ -45,11 +49,12 @@ export async function start(stage,slider,play,t,state) {
  }
  function toggle(on){
   running=on
-  play.textContent=running?t('Pause','Pausa'):t('Play','Reproducir')
+  play.textContent=running?t('Pause','Pausar'):t('Play','Reproducir')
   play.setAttribute('aria-pressed',on)
   cancelAnimationFrame(raf)
   previous=0
   if(running)raf=requestAnimationFrame(draw)
+  else if(clip)state.changed()
  }
  function size(){
   const w=stage.clientWidth,h=stage.clientHeight
@@ -61,12 +66,30 @@ export async function start(stage,slider,play,t,state) {
   render()
  }
  const ro=new ResizeObserver(size);ro.observe(stage)
- controls.addEventListener('change',render)
- slider.oninput=()=>{toggle(false);clock=+slider.value;update()}
+ controls.addEventListener('change',()=>{render();if(clip)state.changed()})
+ slider.oninput=()=>{clock=+slider.value;toggle(false);update()}
  play.onclick=()=>toggle(!running)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)toggle(false)})
+ state.pause=()=>toggle(false)
+ state.snapshot=()=>({
+  sec:Math.round(clock*100)/100,
+  az:Math.round(controls.getAzimuthalAngle()*1000)/1000,
+  polar:Math.round(controls.getPolarAngle()*1000)/1000,
+  z:Math.round(camera.zoom*100)/100
+ })
+ canvas.addEventListener('webglcontextlost',event=>{
+  event.preventDefault()
+  toggle(false)
+  state.lost()
+ })
  state.view=function(which){
-  if(which==='turn')camera.position.applyAxisAngle(new T.Vector3(0,1,0),Math.PI/6)
+  if(which==='restart'){clock=0;toggle(false);update();return}
+  if(which==='turn'||which==='left')camera.position.applyAxisAngle(new T.Vector3(0,1,0),which==='left'?-Math.PI/6:Math.PI/6)
+  else if(which==='up'||which==='down'){
+   const offset=new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+   offset.phi=clamp(offset.phi+(which==='up'?-.18:.18),.001,controls.maxPolarAngle)
+   camera.position.setFromSpherical(offset).add(controls.target)
+  }
   else if(which==='zoom')camera.zoom=Math.min(3.7,camera.zoom*1.25)
   else if(which==='back')camera.zoom=Math.max(.68,camera.zoom/1.25)
   else{
@@ -78,12 +101,26 @@ export async function start(stage,slider,play,t,state) {
   }
   controls.update();camera.updateProjectionMatrix();render()
  }
- return async function load(id){
+ canvas.addEventListener('keydown',e=>{
+  if(play.disabled||e.altKey||e.metaKey||e.ctrlKey)return
+  const action={ArrowLeft:'left',ArrowRight:'turn',ArrowUp:'up',ArrowDown:'down','+':'zoom','=':'zoom','-':'back',Home:'reset'}[e.key]
+  if(action)state.view(action)
+  else if(e.key===' '&&!e.repeat)toggle(!running)
+  else return
+  e.preventDefault()
+ })
+ return async function load(id,initial){
   const current=++token
   toggle(false)
+  const retain=model&&family(id)===family(model)
   slider.disabled=play.disabled=true
-  const gltf=await loader.loadAsync('/maple/media/street-'+id+'.glb')
-  if(current!==token)return
+  const gltf=await loader.loadAsync('/maple/media/street-'+id+'.glb',e=>{
+   if(current===token&&e.total>0)state.progress(Math.round(100*e.loaded/e.total))
+  })
+  if(current!==token){
+   gltf.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
+   return
+  }
   if(actor){
    scene.remove(actor)
    actor.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
@@ -98,8 +135,14 @@ export async function start(stage,slider,play,t,state) {
   scene.add(actor);mixer=new T.AnimationMixer(actor)
   clip=gltf.animations[0];mixer.clipAction(clip).play()
   slider.max=Math.max(.1,clip.duration-.025)
-  clock=Math.min(clock,clip.duration-.05)
+  clock=clamp(initial?.sec??(retain?clock:0),0,clip.duration-.025)
   slider.disabled=play.disabled=false
-  state.view('reset');size();update()
+  if(!retain)state.view('reset')
+  if(initial?.az!=null&&initial?.polar!=null){
+   camera.position.setFromSphericalCoords(80,clamp(initial.polar,.0001,controls.maxPolarAngle),clamp(initial.az,-Math.PI,Math.PI)).add(controls.target)
+   camera.zoom=clamp(initial.z??1,controls.minZoom,controls.maxZoom)
+   controls.update()
+  }
+  size();update()
  }
 }

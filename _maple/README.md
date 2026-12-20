@@ -17,7 +17,8 @@ npx @11ty/eleventy
 
 ## Maintaining the edition
 
-- Edit the bilingual chapter copy in `chapters.mjs`. Other page text is in `extras.mjs` and `build.mjs`. Record substantive changes on the dated updates page. Keep the film transcript faithful to the released edit. Distinguish reporting, our independent TxDOT search, crash counts and injured people.
+- Edit the bilingual chapter copy in `chapters.mjs`. The page templates live in `build.mjs`, `extras.mjs`, `tools.mjs`, `navigation.mjs` and `film.mjs`. Record substantive changes on the dated updates page. Keep the film transcript faithful to the released edit. Distinguish reporting, our independent TxDOT search, crash counts and injured people.
+- Keep each question in `faq.mjs` tied to the correct edition of the City FAQ and the correct film timestamp. Preserve question IDs for shared links. Regenerate both languages after edits. The search indexes in `public/data/find-*.json` are generated with the HTML. See the [usability audit](USABILITY.md) for browser checks.
 - In `public/data/transcript.json`, time `t` is elapsed seconds. Keep times strictly increasing and IDs unique at whole-second resolution. Supply speaker, English and Spanish. The transcript was generated from the production dialogue and reviewed in part. Have a fluent reviewer check the Spanish against the release.
 - `sources.txt` holds public titles and URLs. Keep its row order stable. `library.mjs`, `cues.mjs` and `history-links.json` use zero-based row numbers. The source list uses half-open group ranges. The dated event rows in `public/data/history.json` and context links in `history-links.json` have the same order.
 - The exhibits use public summaries and precomputed outputs. Do not upload individual reports, correspondence, unreviewed field notes, or production project files. The two street comparison years are indexes with 2019 equal to 100. No merchant receipts are distributed. The map groups crashes into four sections.

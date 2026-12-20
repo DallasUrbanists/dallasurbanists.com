@@ -59,10 +59,15 @@ export async function mount(root,es){
     </div>
   </section>`
   const roads=[...root.querySelectorAll('.lc-road')],buttons=[...root.querySelectorAll('.lc-choose button')],toggles=[...root.querySelectorAll('.lc-switch button')]
-  let active=0,after=1
+  const initial=new URLSearchParams(location.search)
+  let active=initial.get('street')==='greenville'?1:0,after=initial.get('layout')==='before'?0:1
   function layout(n){
     after=n
     const current=places[active]
+    const url=new URL(location.href)
+    url.searchParams.set('street',current.id)
+    url.searchParams.set('layout',after?'after':'before')
+    history.replaceState(null,'',url)
     toggles.forEach((btn,i)=>{btn.textContent=current.dates[i];btn.setAttribute('aria-pressed',i===after)})
     root.querySelector('.lc-diagram').dataset.mode=after?current.id:'before'
     const lanes=!after?t('Two lanes each way','Dos carriles por sentido'):
@@ -78,5 +83,5 @@ export async function mount(root,es){
   }
   buttons.forEach((btn,i)=>{btn.onclick=roads[i].onclick=()=>select(i)})
   toggles.forEach((btn,i)=>btn.onclick=()=>layout(i))
-  select(0)
+  select(active)
 }

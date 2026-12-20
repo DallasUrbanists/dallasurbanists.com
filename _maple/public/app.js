@@ -1,3 +1,5 @@
+import './find.js'
+if(document.body.dataset.page==='faq')import('./faq.js')
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const es=document.documentElement.lang==='es',t=(a,b)=>es?b:a,page=document.body.dataset.page
 const params=()=>new URLSearchParams(location.search)
@@ -10,88 +12,74 @@ const language=$('#language')
 language.addEventListener('click',()=>{language.search=location.search;language.hash=location.hash})
 const menu=$('.menu')
 function nav(on){menu.setAttribute('aria-expanded',String(on));$('.mast').classList.toggle('open',on)}
-menu.onclick=()=>nav(menu.getAttribute('aria-expanded')!=='true')
-document.addEventListener('keydown',event=>{if(event.key==='Escape')nav(false)})
-const player=$('#player'), modal=$('#cinema')
-let frame,playing,active,poll
-const cues=all('.cue')
-const selected=(node,scroll=false)=>{
- if(!node)return
- if(active!==node){active?.classList.remove('current');active=node;node.classList.add('current')}
- if(scroll)node.scrollIntoView({block:'center'})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){nav(false);menu.focus()}
+})
+document.addEventListener('click',e=>{if(!menu.contains(e.target))nav(false)})
+menu.onclick=()=>{const on=menu.getAttribute('aria-expanded')!=='true';nav(on);if(on)$('#mainnav a').focus()}
+document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))nav(false)})
+if(['watch','transcript'].includes(page)){
+ import('./film.js').then(m=>m.init())
 }
-if(player){
- const code=player.dataset.film
- const yt='https://www.youtube-nocookie.com'
- const command=(func,args=[])=>frame?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),yt)
- function load(seconds=0){
-  if(!code){if(modal)player.querySelector('video').play().catch(()=>{});return}
-  if(frame){command('seekTo',[seconds,true]);command('playVideo');return}
-  frame=document.createElement('iframe')
+const modal=$('#cinema')
+if(modal){
+ const player=$('#player')
+ $('#openfilm').onclick=()=>{
+  modal.showModal()
+  if(!player.dataset.film){player.querySelector('video').play().catch(()=>{});return}
+  const frame=document.createElement('iframe')
   frame.title='Maple Avenue'
   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
   frame.allowFullscreen=true
-  frame.src=`${yt}/embed/${code}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}&start=${Math.floor(seconds)}&autoplay=1&playsinline=1&hl=${es?'es':'en'}`
-  frame.addEventListener('load',()=>{clearInterval(poll);poll=setInterval(()=>frame?.contentWindow.postMessage(JSON.stringify({event:'listening',id:'maple'}),yt),800)})
+  frame.src=`https://www.youtube-nocookie.com/embed/${player.dataset.film}?autoplay=1&playsinline=1&hl=${es?'es':'en'}`
   player.replaceChildren(frame)
  }
- window.addEventListener('message',event=>{
-  if(event.origin!==yt||event.source!==frame?.contentWindow||!cues.length)return
-  let d
-  try{d=JSON.parse(event.data)}catch{return}
-  if(!d.info||typeof d.info.currentTime!=='number')return
-  const cue=cues.findLast(c=>Number(c.dataset.time)<=d.info.currentTime)
-  if(cue!==active&&cue&&!cue.hidden){selected(cue,$('#follow')?.checked);playing=cue}
- })
- if(modal){
-  $('#openfilm').onclick=()=>{modal.showModal();load()}
-  modal.querySelector('button').onclick=()=>modal.close()
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
-  modal.onclose=()=>{player.querySelector('video')?.pause();command('pauseVideo')}
- }else{
-  if(code){
-   $('.loadfilm').onclick=()=>load(Number(active?.dataset.time||0))
-   $('.jump').insertAdjacentHTML('beforebegin',`<label><input type="checkbox" id="follow"> ${t('Follow the transcript','Seguir la transcripción')}</label>`)
-  }
-  for(const a of all('.stamp,.jump a'))a.onclick=e=>{
-   const cue=document.getElementById(a.hash.slice(1));if(!cue)return
-   e.preventDefault()
-   if(cue.hidden){$('.search input').value='';$('.search input').dispatchEvent(new Event('input'))}
-   history.replaceState(null,'',a.hash)
-   selected(cue,true)
-   if(code)load(+cue.dataset.time)
-  }
-  if(location.hash)selected(document.getElementById(location.hash.slice(1)),true)
- }
+ modal.querySelector('button').onclick=()=>modal.close()
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
+ modal.onclose=()=>{player.querySelector('video')?.pause();player.querySelector('iframe')?.remove()}
 }
-const search=$('.search input')
+const normalize=str=>str.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'')
+const search=$('.sourcegrid .search input')
 if(search){
- const normalize=str=>str.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
- const rows=all('.filterlist .ref,.filterlist .cue')
- const text=rows.map(r=>normalize(r.textContent))
+ const rows=all('.filterlist .ref')
+ const text=rows.map(r=>normalize(r.textContent+' '+r.closest('section').querySelector('h2').textContent))
  function filter(){
   const query=normalize(search.value.trim()).split(/\s+/)
   let n=0
   rows.forEach((r,i)=>{r.hidden=!query.every(q=>text[i].includes(q));if(!r.hidden)n++})
   all('.filterlist section').forEach(s=>s.hidden=!s.querySelector('.ref:not([hidden])'))
-  $('.search span').textContent=n+' / '+rows.length
+  $('.sourcegrid .search span').textContent=n+' / '+rows.length
+  $('.empty').hidden=n>0
   param('q',search.value.trim())
  }
  search.value=params().get('q')||''
  search.oninput=filter;filter()
- all('.sourcegrid aside a').forEach(a=>a.onclick=()=>{search.value='';filter()})
+ function clear(){search.value='';filter()}
+ $('#clear-docs').onclick=()=>{clear();search.focus()}
+ $('#widen').onclick=()=>{$('#lookup').value=search.value;$('#find').click()}
+ all('.sourcegrid aside a,.jump-source').forEach(a=>a.onclick=clear)
+ $('#doc-category').onchange=e=>{
+  const category=document.getElementById(e.target.value)
+  if(!category)return
+  clear()
+  location.hash=category.id
+  category.scrollIntoView()
+  e.target.selectedIndex=0
+ }
 }
 if(page==='playback'){
  const scenes=all('.scene')
  for(const scene of scenes)scene.ontoggle=()=>{
   const v=scene.querySelector('video')
-  if(!scene.open){v.pause();return}
+  if(!scene.open){v.pause();if(location.hash==='#'+scene.id)history.replaceState(null,'',location.pathname+location.search);return}
   scenes.forEach(s=>{if(s!==scene)s.open=false})
+  if(scene.getBoundingClientRect().top<0)scene.scrollIntoView({block:'start'})
   v.preload='metadata'
   history.replaceState(null,'','#'+scene.id)
  }
  const initial=scenes.find(s=>s.id===location.hash.slice(1))
  if(initial){initial.open=true;initial.scrollIntoView()}
+ window.addEventListener('hashchange',()=>{const scene=scenes.find(s=>s.id===location.hash.slice(1));if(scene){scene.open=true;scene.scrollIntoView()}})
 }
 if(page==='action'){
  $('#copy').onclick=async()=>{
@@ -120,57 +108,60 @@ async function ready(){
  if(page==='timeline'){
  const labels={all:t('All','Todo'),community:t('Community','Comunidad'),commerce:t('Commerce','Comercio'),design:t('Street design','Diseño vial'),crashes:t('Crash records','Choques'),greenville:'Greenville',future:t('Projections','Proyecciones')}
  $('#topics').innerHTML=Object.entries(labels).map(([k,v])=>`<button data-id="${k}">${v}</button>`).join('')
- const select=k=>{
-  param('topic',k==='all'?null:k)
-  all('#topics button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===k))
-  all('#history article').forEach(a=>{
-   a.hidden=k!=='all'&&a.dataset.topic!==k
+ const input=$('#event-query'),era=$('#era'),links=all('#topics button')
+ const articles=all('#history article')
+ let topic=Object.hasOwn(labels,params().get('topic'))?params().get('topic'):'all'
+ input.value=params().get('q')||''
+ era.value=params().get('era')||''
+ if(era.selectedIndex<0)era.value=''
+ const filter=()=>{
+  const query=normalize(input.value.trim()).split(/\s+/)
+  const years=era.value.split('–').map(Number)
+  links.forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===topic))
+  let count=0
+  articles.forEach(a=>{
    a.querySelector('small').textContent=labels[a.dataset.topic]
+   const year=Number(a.dataset.year)
+   const text=normalize(a.textContent)
+   a.hidden=(topic!=='all'&&a.dataset.topic!==topic)||(era.value!==''&&(year<years[0]||year>years[1]))||!query.every(q=>text.includes(q))
+   if(!a.hidden)count++
   })
+  $('#found').textContent=count?count+' / '+articles.length+' '+t('events','eventos'):t('No matches. Clear filters to see all events.','Sin resultados. Quita los filtros para ver todos los eventos.')
+  param('topic',topic==='all'?null:topic);param('q',input.value);param('era',era.value)
  }
- all('#topics button').forEach(b=>b.onclick=()=>select(b.dataset.id))
- select(Object.hasOwn(labels,params().get('topic'))?params().get('topic'):'all')
- document.getElementById(location.hash.slice(1))?.scrollIntoView()
+ function reset(){topic='all';input.value='';era.value='';filter()}
+ function change(){if(location.hash.startsWith('#event-'))history.replaceState(null,'',location.pathname+location.search);filter()}
+ links.forEach(b=>b.onclick=()=>{topic=b.dataset.id;change()})
+ $('#reset-history').onclick=()=>{reset();change()}
+ input.oninput=change;era.onchange=change
+ filter()
+ const target=document.getElementById(location.hash.slice(1))
+ if(target){if(target.hidden)reset();target.scrollIntoView()}
  }
  if(page==='compare'){
- import('./locator.js').then(({mount})=>mount($('#locator'),es))
+ import('./locator.js').then(({mount})=>mount($('#locator'),es)).catch(()=>{$('#locator').textContent=t('Map unavailable. You can still compare sales below.','Mapa no disponible. Puedes comparar las ventas más abajo.')})
  const rows=(await (await fetch('/maple/data/comparison.csv')).text()).trim().split(/\r?\n/).slice(1).map(x=>x.split(','))
  function show(year){
   param('year',year)
-  all('.choices button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===year))
+  all('#receipt-years button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===year))
   $('#sales').innerHTML=rows.map(([street,base,end,p])=>{
    const val=year==='2019'?base:end
    return `<div class="sale"><strong>${street}</strong><span>${val} ${year==='2019'?'':`(${p>0?'+':''}${p}%)`}</span><div><i style="width:${val/1.6}%"></i></div></div>`
   }).join('')
  }
- all('.choices button').forEach(b=>b.onclick=()=>show(b.textContent))
+ all('#receipt-years button').forEach(b=>b.onclick=()=>show(b.textContent))
  show(params().get('year')==='2019'?'2019':'2025')
  }
  if(page==='math'){
- const dataset=(await (await fetch('/maple/data/types.csv')).text()).trim().split(/\r?\n/).slice(1).map(r=>r.split(','))
- const labels=['En ángulo recto','Giro a la izquierda','Alcance','Roce lateral','Un solo vehículo','Giro a la derecha','Persona fuera de un vehículo','Frontal','Otros','Giros a la derecha e izquierda']
- const inputs=params().has('types')?params().get('types').split('.'):['0','1','2','3']
- $('#types').innerHTML=dataset.map((row,i)=>`<label><input type="checkbox" ${inputs.includes(String(i))?'checked':''}><span>${t(row[0],labels[i])}</span><i></i><b></b></label>`).join('')
- const section=$('#segment')
- section.value=/^[0-4]$/.test(params().get('section'))?params().get('section'):'0'
- function calculate(){
-  let total=0,count=0
-  const keys=[]
-  all('#types label').forEach((l,i)=>{
-   const x=+dataset[i][+section.value||5]
-   total+=x
-   if(l.firstElementChild.checked){count+=x;keys.push(i)}
-   l.querySelector('b').textContent=x
-   l.querySelector('i').style.width=x/Math.max(...dataset.map(row=>+row[+section.value||5]))*100+'%'
-  })
-  $('#sum').textContent=`${count} ÷ ${total} = ${(100*count/total).toFixed(1)}%`
-  param('section',section.value);param('types',keys.join('.')||'none')
- }
- section.onchange=calculate;$('#types').onchange=calculate;calculate()
+  const u=new URL(location.href)
+  u.searchParams.delete('section')
+  u.searchParams.delete('types')
+  if(u.hash==='#calculator')u.hash='#crash-types'
+  if(u.href!==location.href)history.replaceState(history.state,'',u)
  }
 }
 ready().catch(err=>{
  console.error(err)
- const target=$('#exhibit')||$('#history')||$('#types')||$('#sales')
+ const target=$('#exhibit')||$('#history')||$('#sales')
  if(target)target.textContent=t('This exhibit could not load. Reload the page or use the data downloads.','No se pudo cargar esta exhibición. Recarga la página o descarga los datos.')
 })

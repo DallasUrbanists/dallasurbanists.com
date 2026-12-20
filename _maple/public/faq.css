@@ -1,0 +1,43 @@
+body[data-page="faq"] h1{max-width:100%}
+.faqpage{display:grid;grid-template-columns:minmax(300px,29%) minmax(0,1fr);gap:32px clamp(32px,5vw,85px);align-items:start}
+.faqintro{grid-column:1/-1;max-width:78ch}
+.faqintro p:first-child{font-size:clamp(18px,1.55vw,22px);line-height:1.46}
+.faqintro p+p,.answerlinks,.attribution{display:flex;gap:8px 23px;align-items:center;flex-wrap:wrap}
+.faqintro p+p{margin-top:12px}
+.faqpage a{font-weight:650;color:var(--green);font-size:16px}
+.faqtools{position:sticky;top:20px}
+.faqtools .search{margin-bottom:14px;position:static;padding:12px;gap:7px}
+.faqtools .search input{font-size:16px;max-width:100%}
+.faqtools nav a{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.4}
+.faqtools nav a:hover{text-decoration:underline}
+.faqresults section,#questions,.answer{scroll-margin-top:18px}
+.faqresults section+section{margin-top:38px}
+.faqresults h2{font-size:clamp(25px,2.45vw,34px);margin-bottom:14px}
+.answer{border-block-start:1px solid var(--rule)}
+.answer:last-child{border-bottom:1px solid var(--rule)}
+.answer summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:clamp(18px,1.6vw,22px);font-weight:650;line-height:1.32;letter-spacing:-.019em;padding:17px 0;gap:20px}
+.answer summary::-webkit-details-marker{display:none}
+.answer summary:after{content:'+';font-size:25px;line-height:1.1;font-weight:500;color:var(--green)}
+.answer[open] summary:after{content:'−'}
+.answer[open] summary,.answer summary:hover{color:var(--green)}
+.answer[open]{background:#fffdf7;box-shadow:0 0 0 12px #fffdf7;position:relative;border-top-color:transparent}
+.answerbody{padding:0 0 17px}
+.attribution{font-size:15px;color:#36372f;font-weight:700;gap:4px 14px;margin-bottom:4px}
+.attribution a,.faqpage .answer-share{font-size:15px}
+.cityanswer,.filmanswer{padding-left:15px;border-left:4px solid var(--gold);margin-bottom:20px}
+.filmanswer{border-color:var(--green)}
+.answerlinks{justify-content:space-between}
+.answer-share{padding-block:7px}
+.faqback{display:inline-block;margin-top:32px}
+@media(max-width:800px){
+ .faqpage{display:block}
+ .faqintro p+p{gap:6px 15px}
+ .faqtools{position:static;margin:20px 0 22px}
+ .faqtools nav{display:flex;flex-wrap:wrap;gap:9px 16px}
+ .faqtools nav a{padding:0;border:none;font-size:15px}
+ .faqtools .search{margin-bottom:12px}
+ .answer summary{padding:14px 0}
+ .answerbody{font-size:16px}
+ .cityanswer,.filmanswer{padding-left:11px}
+}
+@media print{.faqtools,.answer-share,.faqback{display:none}.faqpage,.answerbody{display:block}details::details-content{content-visibility:visible}.faqresults{margin-top:25px}.answer{break-inside:avoid}}

@@ -1,5 +1,6 @@
-import {chapterFilm,summaryChapter} from './chapter-reader.mjs'
+import {chapterFilm} from './chapter-reader.mjs'
 import {menus,directory,isHidden,listed} from './publication.mjs'
+import {pushback} from './pushback.mjs'
 import {worth} from './worth.mjs'
 import {roadDiet} from './road-diet.mjs'
 import {neighborhood} from './neighborhood.mjs'
@@ -46,18 +47,18 @@ for(const lang of ['en','es']){
  const ref=(i,title=sources[i][Number(es)])=>`<a class="ref" href="${escape(sources[i][2])}"><span>${escape(title)}</span>${icon('out')}</a>`
  const related=keys=>`<nav class="related" aria-label="${t('Keep exploring','Sigue explorando')}">${keys.filter(k=>listed.has(k)).map(k=>link(k)).join('')}</nav>`
  const chapterOptions={t,es,base,escape,icon,chapters,time,sources,transcript,videos,id}
- const first=course(chapterOptions), second=neighborhood(chapterOptions), third=roadDiet(chapterOptions)
+ const first=course(chapterOptions), second=neighborhood(chapterOptions), third=roadDiet(chapterOptions), fourth=pushback(chapterOptions)
  const fifth=worth(chapterOptions)
- const articles={'worth-the-drive':fifth.html,'crash-course':first.html,neighborhood:second.html,'road-diet':third.html}
+ const articles={'worth-the-drive':fifth.html,'crash-course':first.html,neighborhood:second.html,'road-diet':third.html,pushback:fourth.html}
  const questions=faq({t,base,time,icon,escape})
  // Historic event links and the old exhibit gallery now lead to the chapters.
- const inlineRoutes={methodology:'transcript/#t1013',map:'neighborhood/#s3',street:'road-diet/#proposal',pickup:'transcript/#t1215',
-  capacity:'pushback/#s1',drive:'pushback/#s3',timeline:'worth-the-drive/#s1',compare:'worth-the-drive/#s2',
+ const inlineRoutes={methodology:'pushback/#records',map:'neighborhood/#s3',street:'road-diet/#proposal',pickup:'pushback/#school',
+  capacity:'pushback/#s1',drive:'pushback/#lunch',timeline:'worth-the-drive/#s1',compare:'worth-the-drive/#s2',
   math:'road-diet/#crashes',playback:'crash-course/#lucas'}
  const inline=k=>base+inlineRoutes[k]
  const {mainMenu,footerLinks,pager}=menus({t,name,icon,url})
  const {chapterList,detail,aims,starts,explore,breadcrumb,mainSearch,searchDialog,index}=navigation({inline,t,name,url,icon,chapters,media,time,es,escape,sections,transcript,sources,files,base})
- const entries=[...first.index,...second.index,...third.index,...fifth.index,...index,...questions.index]
+ const entries=[...first.index,...second.index,...third.index,...fourth.index,...fifth.index,...index,...questions.index]
  fs.writeFileSync(dir+'data/find-'+lang+'.json',JSON.stringify(entries.filter(([,,path])=>listed.has(path.slice(base.length).split('/')[0]))))
  function exhibitLink(route){
   const [k]=route.split('/')
@@ -90,7 +91,7 @@ for(const lang of ['en','es']){
   fs.writeFileSync(dest+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${metaTitle}</title>
 ${hidden?'<meta name="robots" content="noindex">':''}<meta name="description" content="${escape(desc)}"><meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${escape(desc)}"><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
-<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet','pushback'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${(k==='worth-the-drive'?['neighborhood','roll-plan','drive-locator','greenville-change','worth']:k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}${isChapter&&id?'<link rel="stylesheet" href="/maple/film.css"><link rel="stylesheet" href="/maple/chapter-film.css"><script type="module" src="/maple/chapter-film.js"></script>':''}<script type="module" src="/maple/app.js"></script></head>
+<link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet','pushback'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${k==='pushback'?'<link rel="stylesheet" href="/maple/traffic.css">':''}${(k==='pushback'?['pushback']:k==='worth-the-drive'?['neighborhood','roll-plan','drive-locator','greenville-change','worth']:k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}${isChapter&&id?'<link rel="stylesheet" href="/maple/film.css"><link rel="stylesheet" href="/maple/chapter-film.css"><script type="module" src="/maple/chapter-film.js"></script>':''}<script type="module" src="/maple/app.js"></script></head>
 <body data-page="${k}" class="${root?'home':'inner'}"><a class="skip" href="#main">${t('Skip to content','Saltar al contenido')}</a>
 <header class="mast"><div class="wrap"><a href="${base}" class="brand" aria-label="${t('Maple Ave home','Inicio de Maple Ave')} · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="${t('Main','Principal')}">${mainMenu(k)}
@@ -134,7 +135,8 @@ ${['','faq'].includes(k)?actionBand:''}
  film({page,t,es,lang,base,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related,
   writeText:(filename,text)=>fs.writeFileSync(dir+'data/'+filename,text)})
  chapters.forEach(([slug,,,,,a,b],i)=>{
-  const body=articles[slug]??summaryChapter(chapterOptions,i,media,ref,link)
+  const body=articles[slug]
+  if(!body)throw Error('Missing illustrated chapter: '+slug)
   page(slug,chapterFilm(chapterOptions,i,body)+pager(i),{eyebrow:t('Chapter','Capítulo')+' 0'+(i+1)+' / 05',desc:t(a,b)})})
  for(const k of ['map','capacity','pickup','drive','street'])page(k,`<div id="exhibit"></div><noscript>${t('Enable JavaScript to use the exhibit. The chapters and datasets are available below.','Activa JavaScript para usar la exhibición. Los capítulos y los datos están disponibles abajo.')}</noscript>${related([k==='map'?'neighborhood':k==='street'?'road-diet':'pushback','downloads'])}`,{eyebrow:t('Interactive exhibit','Exhibición interactiva')})
  const {math,timeline,steps}=tools({t,es,url,ref,link,icon,historyHTML,related,name,page})
@@ -146,11 +148,11 @@ ${['','faq'].includes(k)?actionBand:''}
    ['road-diet/#crashes',t('Compare crash types','Comparar los tipos de choque')],
    ['neighborhood/#s3',t('See the crossing counts','Ver los conteos de cruces')]]],
   ['school',t('School pickup simulations','Simulaciones de salida escolar'),[7,5],[
-   ['transcript/#t1215',t('Read the school pickup discussion','Leer sobre la salida escolar')]]],
+   ['pushback/#school',t('Explore school pickup','Explorar la salida escolar')]]],
   ['capacity',t('Capacity and travel time models','Modelos de capacidad y tiempos de viaje'),[8,9,6,10],[
    ['pushback/#s1',t('Read about traffic queues','Leer sobre las filas de tráfico')]]],
   ['lunch',t('Lunch routes and speed scenarios','Rutas para comer y velocidades'),[11,12],[
-   ['pushback/#s3',t('Read about the lunch trips','Leer sobre los viajes para comer')]]],
+   ['pushback/#lunch',t('Compare lunch trips','Comparar los viajes para comer')]]],
   ['history',t('History and business trends','Historia y comercio'),[13,15],[
    ['worth-the-drive/#s1',t('Read Maple’s business history','Leer la historia comercial de Maple')]]],
   ['text',t('Bilingual film text','Texto bilingüe de la película'),[14],[['transcript/',name('transcript')]]]

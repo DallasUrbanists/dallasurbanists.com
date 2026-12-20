@@ -55,23 +55,3 @@ export function chapterFilm({chapters,id,t,time,icon,base,transcript},index,arti
   <span class="copy-status" role="status"></span>
  </div>`
 }
-
-// The shorter edition of The Pushback has three summaries. Keep its original
-// anchors and insert each stretch of spoken dialogue beneath its summary.
-export function summaryChapter(options,index,media,ref,link){
- const {chapters,t,time,transcript}=options
- const [,start,photo,,,,,blocks,,refs]=chapters[index]
- const stops=[start,1351,1646].map((at,i)=>{
-  const title=t(blocks[i][0],blocks[i][1])
-  return ['s'+(i+1),at,title,title]
- })
- const {through,nav}=chapterReader(options,index+1,stops)
- return `<article class="course summary-chapter">${nav}
-  ${blocks.map(([h,j,p,q],i)=>`<section class="course-part" id="${stops[i][0]}">
-   <h2>${t(h,j)}</h2><p class="course-guide">${t(p,q)}</p>
-   ${through(stops[i+1]?.[1])}</section>`).join('')}
-  <div class="story"><img class="chapterphoto" loading="lazy" src="${media(photo)}" alt="">
-   <aside><h3>${t('Sources','Fuentes')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(start)+' · '+t('Transcript','Transcripción'),'trace','#t'+Math.floor(transcript.find(row=>row.t>=start).t))}</aside>
-  </div>
- </article>`
-}

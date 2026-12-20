@@ -1,4 +1,16 @@
 // Interactive exhibits use the archived December 2026 tables, without a server or a live simulation.
+// Both travel-time distributions use the same seven bins and 100-dot scale.
+export function placeDots(dots,bins){
+ let idx=0
+ bins.forEach((n,i)=>{
+  for(let j=0;j<n;j++){
+   const dot=dots[idx++]
+   dot.style.left=(100/7*(i+.5)+(j%5-2)*2.4-.955)+'%'
+   dot.style.bottom=(5+Math.floor(j/5)*11.9)+'%'
+   dot.classList.toggle('tr-long',i===6)
+  }
+ })
+}
 const data = '/maple/data/traffic-'
 const csv = async name => {
   const res = await fetch(data + name + '.csv')
@@ -58,18 +70,29 @@ function choices(keys) {
   }
   return {index,save,params}
 }
-export async function mount(root,es,topic) {
+export async function mount(root,es,topic,slots=null) {
   const t = (en,sp)=>es?sp:en
   root.innerHTML = `<div class="tr-exhibit"><p role="status">${t('Loading the exhibit…','Cargando la visualización…')}</p></div>`
   const el=root.firstElementChild
   try {
+    if(slots)el.dataset.inline='true'
     await ({drive,pickup,capacity})[topic](el,t)
+    if(slots){
+      el.querySelector('.tr-intro')?.remove()
+      el.querySelector('.guide')?.remove()
+      for(const [selector,destination] of Object.entries(slots)){
+        const panel=el.querySelector(selector)
+        destination.classList.add('tr-exhibit')
+        destination.replaceChildren(panel)
+      }
+      return
+    }
     // Hash targets are added after the data has finished loading.
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
   } catch(err) {
     console.error(err)
     el.innerHTML = `<p role="alert">${t('We couldn’t load the data.','No pudimos cargar los datos.')} <button type="button">${t('Try again','Volver a intentar')}</button> <a href="/maple/${es?'es/':''}downloads/">${t('Browse data downloads','Ver datos para descargar')}</a></p>`
-    el.querySelector('button').onclick=()=>mount(root,es,topic)
+    el.querySelector('button').onclick=()=>mount(root,es,topic,slots)
   }
 }
 
@@ -85,7 +108,7 @@ async function pickup(el,t) {
   ]
   const state=choices(['school','traffic','metric'])
   const keys=['minute','five','line','wait']
-  let campus=state.index('school',['montessori','both']),demand=state.index('traffic',['divert','same']),metric=state.index('metric',keys)
+  let campus=state.index('school',['montessori','both'],el.dataset.inline?1:0),demand=state.index('traffic',['divert','same']),metric=state.index('metric',keys)
   const schools=[t('Montessori only','Solo Montessori'),t('Montessori + Knight','Montessori y Knight')]
   const traffic=[t('Some drivers reroute','Con desvíos'),t('Everyone stays','Sin desvíos')]
   el.innerHTML=`<p class="tr-intro">${t('Would a passing lane help at 5555 Maple? In our model, <strong>fewer drivers lost more than a minute</strong> even when the pickup line lasted longer.','¿Ayudaría un carril de paso en el 5555 de Maple? En la simulación, <strong>menos conductores perdieron más de un minuto</strong> aunque la fila duró más.')}</p>
@@ -145,13 +168,13 @@ async function pickup(el,t) {
       `
     el.querySelector('.tr-scroll').innerHTML=`<table><caption>${selection}<br>${title} · ${units}</caption><thead><tr><th>${t('Run','Prueba')}</th>${names.map(n=>`<th scope="col">${n}</th>`).join('')}</tr></thead>
     <tbody>${series[0].map((r,j)=>`<tr><th scope="row">${r[0]}</th>${numbers.map(s=>`<td>${val(s[j])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
-    state.save([campus?'both':null,demand?'same':null,metric?keys[metric]:null])
+    state.save([el.dataset.inline?(campus?null:'montessori'):(campus?'both':null),demand?'same':null,metric?keys[metric]:null])
   }
   const chooseCampus=control(el,'campus',i=>{campus=i; update()})
   const chooseDemand=control(el,'demand',i=>{demand=i; update()})
   const chooseMetric=control(el,'metric',i=>{metric=i; update()})
   el.querySelector('[data-reset=pickup]').onclick=()=>{
-    chooseCampus(campus=0)
+    chooseCampus(campus=el.dataset.inline?1:0)
     chooseDemand(demand=0)
     chooseMetric(metric=0)
     el.querySelector('details').open=false
@@ -254,22 +277,16 @@ async function capacity(el,t) {
       <p>${t('We estimated capacity using simulated discharge with clear exits. We assumed 57 or 67 seconds of green per 100-second cycle. The evening comparison weights each run equally for the average and pools trips for the bars. These results cannot predict a particular driver’s delay.','Estimamos la capacidad con salidas despejadas en la simulación. Supusimos 57 o 67 segundos de verde por ciclo de 100 segundos. Para el promedio vespertino dimos el mismo peso a cada simulación. Para las barras agrupamos los viajes. Los resultados no predicen el retraso de un conductor en particular.')}</p>
     </details>
     ${sources(t,[file('capacity-60',t('Hourly ratios','Proporciones por hora')),file('capacity-15',t('Quarter-hour ratios','Proporciones por cuarto de hora')),file('noon',t('Noon and evening trips','Viajes del mediodía y la tarde')),file('evening',t('949 matched trips','949 viajes emparejados')),...modelLinks(t)],`<p>${t('Dallas Urbanists · Four-lane capacity and evening travel times · December 17–18, 2026','Dallas Urbanists · Capacidad de cuatro carriles y duración de viajes por la tarde · 17–18 de diciembre de 2026')}</p>`)}`
-  const dots=el.querySelectorAll('.tr-dots span')
+  // Keep controls bound when the chapter places the two panels further down the transcript.
+  const periodPanel=el.querySelector('.tr-period'), pairPanel=el.querySelector('.tr-pm')
+  const dots=periodPanel.querySelectorAll('.tr-dots span')
   function showPeriod(period){
     const slice=noon.filter(r=>r[0]===(period?'peak':'noon'))
-    let n=0
-    slice.forEach((r,i)=>{
-      for(let j=0;j<Number(r[6]);j++){
-        const dot=dots[n++]
-        dot.style.left=(100/7*(i+.5)+(j%5-2)*2.4-.955)+'%'
-        dot.style.bottom=(5+Math.floor(j/5)*11.9)+'%'
-        dot.classList.toggle('tr-long',i===6)
-      }
-    })
-    el.querySelector('.tr-dot-values').innerHTML=slice.map((r,i)=>`<span role="img" aria-label="${bins[i]} · ${r[6]} ${t('per 100','de cada 100')}">${r[6]}</span>`).join('')
+    placeDots(dots,slice.map(r=>Number(r[6])))
+    periodPanel.querySelector('.tr-dot-values').innerHTML=slice.map((r,i)=>`<span role="img" aria-label="${bins[i]} · ${r[6]} ${t('per 100','de cada 100')}">${r[6]}</span>`).join('')
     const [,,,above,total]=slice[6]
     const mean=period?'6:47':'6:34'
-    el.querySelector('.tr-period .tr-result').textContent=t(`Average drive of ${mean} min. Of ${total} trips, ${above} took eight minutes or more.`,`Duración media de ${mean} min. De ${total} viajes, ${above} duraron ocho minutos o más.`)
+    periodPanel.querySelector('.tr-result').textContent=t(`Average drive of ${mean} min. Of ${total} trips, ${above} took eight minutes or more.`,`Duración media de ${mean} min. De ${total} viajes, ${above} duraron ocho minutos o más.`)
   }
   control(el,'period',i=>{period=i;showPeriod(i);save()})
   showPeriod(period)
@@ -333,12 +350,12 @@ async function capacity(el,t) {
     const sample=pairs.filter(p=>bucket(+p[2+i])===j)
     const above=sample.filter(p=>bucket(+p[3-i])===6).length
     if(!sample.length){
-      el.querySelector('.tr-pair').textContent=t('No trips took less than 5:30 on three lanes. Select the four-lane bar to see what happened to its 18 trips.','Ningún viaje duró menos de 5:30 con tres carriles. Selecciona la barra de cuatro carriles para ver qué pasó con sus 18 viajes.')
+      pairPanel.querySelector('.tr-pair').textContent=t('No trips took less than 5:30 on three lanes. Select the four-lane bar to see what happened to its 18 trips.','Ningún viaje duró menos de 5:30 con tres carriles. Selecciona la barra de cuatro carriles para ver qué pasó con sus 18 viajes.')
       return
     }
     const avg=sample.reduce((sum,p)=>sum+Number(p[3-i]),0)/sample.length
     const duration=Math.floor(Math.round(avg)/60)+' min '+Math.round(avg)%60+' s'
-    el.querySelector('.tr-pair').innerHTML=`<b>${lanes[i]} · ${bins[j]} · ${sample.length} ${t('trips','viajes')}</b>
+    pairPanel.querySelector('.tr-pair').innerHTML=`<b>${lanes[i]} · ${bins[j]} · ${sample.length} ${t('trips','viajes')}</b>
       <p>${t(`On ${lanes[1-i].toLowerCase()}, these same trips averaged ${duration}. Of those, ${above} took at least eight minutes.`,`Con ${lanes[1-i].toLowerCase()}, estos mismos viajes duraron en promedio ${duration}. De ellos, ${above} tardaron al menos ocho minutos.`)}</p>`
   }
   buttons.forEach(b=>b.onclick=()=>{inspect(b);save()})
@@ -435,6 +452,9 @@ async function drive(el,t) {
     paused=resume
     play.textContent=resume?t('▶ Resume','▶ Continuar'):t('▶ Play routes','▶ Ver rutas')
   }
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting&&playing)stop(true)
+  }).observe(viewport)
   function run(from,to,manual=false){
     stop()
     goal=to

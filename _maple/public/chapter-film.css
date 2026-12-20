@@ -22,8 +22,6 @@
 .current .stamp{font-weight:750}
 .wd-credits .passage{font-size:inherit}
 .wd-credits .passage time{min-width:auto}
-.summary-chapter .course-nav{margin-bottom:26px}
-.summary-chapter .course-guide{max-width:78ch;border-left:4px solid var(--gold);padding-left:16px}
 .chapter-view.watching .reader-player{
  display:block;position:sticky;top:0;background:var(--paper);align-self:start;z-index:4;margin:0;
  padding-block:10px 4px;max-height:100svh;overflow:auto

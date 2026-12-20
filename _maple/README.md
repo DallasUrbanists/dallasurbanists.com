@@ -31,6 +31,8 @@ When a chapter replaces a standalone tool, update targeted links in `navigation.
 
 ## Maintaining the edition
 
+Chapter 4 uses `pushback.mjs`, `pushback-data.json` and `public/pushback.{css,js}`. The chapter embeds the shared street and traffic components. Keep the school-only run 54 separate from the 50 corridor runs, and the two time-of-day samples separate from the 949 matched layout pairs. The annual graphic counts people, including two in one crash. Three nearby deaths are outside the rolling Maple count. Its source selection extends to November 2026. The coverage labels describe the selected excerpts, not a poll. Rebuild the two illustrative GLB files only if needed with `python pushback-models.py` from this directory. No video files are required.
+
 The Chapter 3 viewer in `roll-plan.mjs` places the two City drawings in one coordinate system with the center markings aligned at Matchline A. Its dimensions and controls use PDF points from the top left. The site serves 16 WebP tiles and the original legend symbols. It links to the four 2024 documents at Dallas City Hall. If the City changes the plan, recalibrate the street centers, junction and legend before replacing the artwork. The extraction script and calibration notes are in the shared companion research guide.
 
 `plan-crashes.json` follows the later Part Four selection. Keep one record per crash, including the 2004 crash with two deaths. Published pins represent approximate areas grouped by status and cross street. The report-based alley correction takes precedence over the 2017 coded point. Check the documented, nearby and possible totals when updating the selection. FARS links give annual archives and the matching federal case numbers.

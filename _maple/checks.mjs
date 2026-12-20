@@ -115,6 +115,22 @@ for(const folder of ['','es/']){
  assert.equal(faq.match(/class="answer"/g)?.length,19)
  for(const n of [2,4,7,8,9,11,12,13])assert(faq.includes('FAQ_Maple-Ave_11192024.pdf#page='+n))
  assert(!home.includes('class="homefaq"')&&!home.includes(base+'faq/#'))
+ const fourth=load(folder+'pushback/index.html')
+ const script4=rows.filter(row=>row.t>=chapters[3][1]&&row.t<chapters[4][1])
+ assert.deepEqual([...fourth.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
+  script4.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
+ assert(!/<video\b|\.mp4\b/i.test(fourth))
+ for(const marker of ['data-number="4"','data-traffic="capacity"','data-traffic="pickup"','data-traffic="drive"','data-scenes="4,3,2"','data-scenes="wave"','data-scenes="dismissal"','84.4','109','106','265'])assert(fourth.includes(marker),marker)
+ for(const model of ['4','3','2','wave','dismissal'])assert(files.includes('media/street-'+model+'.glb'))
+ assert.equal(fourth.match(/data-person="/g).length,19)
+ assert.equal(fourth.match(/data-photo="/g).length,40)
+ assert.equal(fourth.match(/class="course-part"/g)?.length,9)
+ for(const asset of ['pushback.css','pushback.js','traffic.css','street.css'])assert(fourth.includes('/maple/'+asset))
+ for(let n=0;n<40;n++)assert(files.includes('media/pushback/meeting-'+n+'.webp'))
+ for(const id of ['records','school','times','lunch','forecast']){
+  const href=base+'pushback/#'+id
+  assert(load(folder+'transcript/index.html').includes('href="'+href+'"'),href)
+ }
  const worth=load(folder+'worth-the-drive/index.html')
  const closing=rows.filter(row=>row.t>=chapters[4][1])
  assert.deepEqual([...worth.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),

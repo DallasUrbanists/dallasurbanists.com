@@ -76,8 +76,8 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
   ['road-diet/#proposal','Maple in 3D · Compare street layouts','Maple en 3D · Comparar diseños'],
   ['road-diet/#emergency','Emergency access · Ambulance playback','Acceso de emergencias · Ambulancia'],
   ['road-diet/#crashes','Four crash types · 379 of 463 crashes (81.9%)','Cuatro tipos de choque · 379 de 463 choques (81.9%)'],
-  ['transcript/#t1013','Why the crash counts differ · 7 or 8','Por qué difieren los conteos de choques · 7 u 8'],
-  ['transcript/#t1652','27:32 · 84.4% or 85% off Maple?','27:32 · ¿84.4% u 85% fuera de Maple?'],
+  ['pushback/#records','Why the crash counts differ · 7 or 8','Por qué difieren los conteos de choques · 7 u 8'],
+  ['pushback/#lunch','27:32 · 84.4% or 85% off Maple?','27:32 · ¿84.4% u 85% fuera de Maple?'],
   ['worth-the-drive/#s1','Maple business history and timeline','Historia y cronología del comercio en Maple']
  ])add('page',t(en,sp),base+route,name(route.split('/')[0]))
  sources.forEach(([en,sp],i)=>add('doc',t(en,sp),url('sources')+'#source-'+i,t(sp,en)))

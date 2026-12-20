@@ -10,7 +10,7 @@ export async function mount(root,es,options={}){
  ['flat','Repaired sidewalk','Banqueta reparada','Compare the same wheelchair trip with a level surface.','Compara el mismo recorrido en silla de ruedas con la superficie a nivel.'],
  ['clara','Bus stop','Parada de autobús','Maple at Clara and Denton. Look for the stop in relation to the marked crossing. Timing is compressed for the illustration.','Maple en Clara y Denton. Observa la ubicación de la parada respecto al cruce marcado. Comprimimos el tiempo para la ilustración.']]
 
- const items=inline?options.models.map(id=>catalog.find(row=>row[0]===id)):catalog
+ const items=inline?options.models.map(id=>catalog.find(row=>row[0]===id)||[id]):catalog
  const guide=[
  [t('Choose a scene','Elige una escena'),t('Start with three lanes and follow the red car.','Empieza con tres carriles y sigue el auto rojo.')],
  [t('Look closer','Mira de cerca'),t('Press Play, drag to rotate or choose an overhead view.','Pulsa Reproducir, arrastra para girar o mira desde arriba.')],
@@ -55,7 +55,7 @@ export async function mount(root,es,options={}){
  const copy=q('.copy-view'), details=q('#lanes-video'), video=q('video')
  const find=k=>items.find(a=>a[0]===k)
  const params=new URL(location.href).searchParams
- const initial=inline?{sec:options.start||0}:Object.fromEntries(['sec','az','polar','z'].filter(k=>params.has(k)&&Number.isFinite(+params.get(k))).map(k=>[k,+params.get(k)]))
+ const initial=inline?{sec:options.start||0,...options.camera}:Object.fromEntries(['sec','az','polar','z'].filter(k=>params.has(k)&&Number.isFinite(+params.get(k))).map(k=>[k,+params.get(k)]))
  let active,ready=false,token=0,saveTask,copyTask,init
  const state={
   timer,
@@ -100,7 +100,7 @@ export async function mount(root,es,options={}){
   active=id
   const data=find(id)
   root.querySelectorAll('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===id))
-  q('.question').textContent=labels[id]
+  q('.question').textContent=options.question||labels[id]
   if(!inline)q('.modelnote').textContent=t(data[3],data[4])
   video?.pause()
   controls(false)

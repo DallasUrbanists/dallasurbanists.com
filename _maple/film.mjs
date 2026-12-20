@@ -69,10 +69,8 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    const sec=Math.floor(stamp)
    const [,route,src]=credit?[stamp,'worth-the-drive/#credits',null]:cues.findLast(([from])=>stamp>=from)
    const [chapter,anchor]=route.split('/#')
-   const short=chapter==='pushback'&&chapters[3][7].length>0
-   const dest=short&&!/^s[123]$/.test(anchor)?'':anchor
-   const target=url(chapter)+(dest?'#'+dest:'')
-   const topic=short?name(chapter):passageTopic(route,t)
+   const target=url(chapter)+(anchor?'#'+anchor:'')
+   const topic=passageTopic(route,t)
    const spoken=escape(t(en,span))
    const timeLabel=time(sec)
    text.push(timeLabel+(speaker?'  '+speaker:'')+'\n'+t(en,span)+'\n')

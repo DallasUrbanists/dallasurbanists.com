@@ -8,7 +8,7 @@ const sum=A.cross.reduce((n,c)=>n+c[1],0)
 const busiest=A.cross.map(row=>row[1]).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)
 const r=Math.round,fmt=n=>n.toLocaleString('en-US')
 const path=lines=>lines.map(points=>'M'+points.map(q=>q.join(' ')).join('L')).join('')
-function camera(w,h,x,y,k,angle=0){
+export function camera(w,h,x,y,k,angle=0){
  const c=Math.cos(angle*Math.PI/180),s=Math.sin(angle*Math.PI/180)
  const point=([u,v])=>[r(x+k*(u*c+v*s)),r(y+k*(u*s-v*c))]
  const lines=all=>path(all.map(a=>a.map(point)))

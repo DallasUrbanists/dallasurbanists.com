@@ -1,0 +1,26 @@
+# Maple Avenue companion
+
+The public site lives at [Dallas Urbanists](https://dallasurbanists.org/maple/). Its Spanish edition starts at [/maple/es/](https://dallasurbanists.org/maple/es/). The main site's Eleventy configuration copies only `_maple/public` to the output. The HTML ships prebuilt so a regular deployment needs no extra tools or hosting. Keep the generated HTML in version control.
+
+## When the film is on YouTube
+
+1. Save only the 11-character public video ID in `_maple/youtube.txt`. A blank file displays the silent preview. Confirm the published edit has the same timing as the December 20 dialogue cut.
+2. From the site root run the following checks and the normal site build.
+
+```sh
+node _maple/build.mjs
+node _maple/checks.mjs
+npx @11ty/eleventy
+```
+
+3. Preview the generated site over HTTP. Test both languages, the transcript around 16:53 and 27:32, and three other timestamps near the beginning, middle and end. The player loads after a click. Enabling transcript following scrolls to the current cue. Publish the ID and the generated pages through the normal site workflow.
+
+## Maintaining the edition
+
+- Edit the bilingual chapter copy in `chapters.mjs`. Other page text is in `extras.mjs` and `build.mjs`. Record substantive changes on the dated updates page. Keep the film transcript faithful to the released edit. Distinguish reporting, our independent TxDOT search, crash counts and injured people.
+- In `public/data/transcript.json`, time `t` is elapsed seconds. Keep times strictly increasing and IDs unique at whole-second resolution. Supply speaker, English and Spanish. The transcript was generated from the production dialogue and reviewed in part. Have a fluent reviewer check the Spanish against the release.
+- `sources.txt` holds public titles and URLs. Keep its row order stable. `library.mjs`, `cues.mjs` and `history-links.json` use zero-based row numbers. The source list uses half-open group ranges. The dated event rows in `public/data/history.json` and context links in `history-links.json` have the same order.
+- The exhibits use public summaries and precomputed outputs. Do not upload individual reports, correspondence, unreviewed field notes, or production project files. The two street comparison years are indexes with 2019 equal to 100. No merchant receipts are distributed. The map groups crashes into four sections.
+- `public/app.js` loads an exhibit only on its page. `public/street.js` imports the bundled WebGL viewer. The seven glTF binaries are baked Blender geometry and sampled motion. The three road layouts share the same eight-second clock. No favorite selections or addresses are sent to a server.
+- For changes to Three.js only, use `npm ci --ignore-scripts` inside `_maple` and run `npx esbuild viewer.js --format=esm --bundle --minify --outfile=public/viewer.js`. Keep the Three.js license in `public`. These dependencies are unnecessary for routine editorial builds.
+- Run `node _maple/checks.mjs` after regenerating. It verifies the two-language page pairs, all generated page anchors and local assets, media headers, transcript order and event counts. Also exercise the JavaScript controls in a browser, especially at narrow screen widths.

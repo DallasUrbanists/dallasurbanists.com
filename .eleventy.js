@@ -17,6 +17,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('./styles');
   eleventyConfig.addPassthroughCopy('./plugins');
   eleventyConfig.addPassthroughCopy('./favicon*');
+  // Maple Avenue is prebuilt in two languages. Keep its sources out of page discovery.
+  eleventyConfig.ignores.add('_maple/**');
+  eleventyConfig.addPassthroughCopy({ './_maple/public': 'maple' });
   eleventyConfig.addPassthroughCopy('./_redirects'); // cloudflare redirects
 
   // Configure (archived) blog posts as a collection

@@ -1,0 +1,77 @@
+NBC 5 Dallas–Fort Worth · Maple Avenue open house, July 31, 2024|https://www.youtube.com/watch?v=j8GVQw2EMJs
+NBC 5 Dallas–Fort Worth · Businesses and advocates debate fewer lanes|https://www.youtube.com/watch?v=dYegX3JIo2A
+WFAA · Business owners say they were not notified|https://www.youtube.com/watch?v=HD6oh9qkHRk
+WFAA · November 1, 2024 meeting preview|https://www.youtube.com/watch?v=aUdLPnToJms
+Brett Shipp · Maddening Makeover on Maple|https://www.youtube.com/watch?v=S7inkHy_0ro
+Brett Shipp · The Real Story Behind the Maple Makeover|https://www.youtube.com/watch?v=C1cJOVtaQKg
+WFAA · Fatal pedestrian crash at Lucas, August 2026|https://www.youtube.com/watch?v=FtkphZFDbJc
+FOX 4 · Maple Avenue lane changes, November 1, 2024. Interviews with Martin Guajardo and Jorge Garza. Video 1541540.|https://www.fox4news.com/news/maple-avenue-lane-changes.amp
+CBS Texas · Lucas crash coverage and surveillance video, August 2026|https://www.cbsnews.com/texas/news/waymo-involved-deadly-crash-man-hit-dallas-8-8-2026/
+NBC 5 · Pedestrian killed in SUV crash involving a Waymo|https://www.nbcdfw.com/news/local/pedestrian-killed-suv-crash-waymo-dallas/4060058/?amp=1
+CBS Texas · Waymo involved in fatal Dallas crash|https://www.cbsnews.com/texas/news/waymo-involved-deadly-crash-man-hit-dallas-8-8-2026/
+FOX 4 · Pedestrian struck by two vehicles, including a Waymo|https://www.fox4news.com/news/pedestrian-struck-2-vehicles-including-waymo.amp
+KRLD · SUV impact throws pedestrian into Waymo vehicle|https://www.audacy.com/krld/news/local/pedestrian-dies-after-suv-impact-throws-him-into-waymo-car-in-dallas
+DFW Scanner · Man fatally struck by two vehicles in Dallas|https://dfwscanner.net/2026/08/08/man-fatally-struck-by-two-vehicles-in-dallas/
+FOX 4 · Suspected drunken driver outside a Dallas bar, March 2022|https://www.fox4news.com/news/man-hit-by-suspected-drunken-driver-outside-dallas-bar
+FOX 4 · Fatal pedestrian crash near Oak Lawn and Maple, December 2021|https://www.fox4news.com/news/pedestrian-fatally-struck-by-vehicle-in-dallas
+KRLD · Man critically injured by suspected drunken driver, March 2022|https://www.audacy.com/krld/news/local/man-critical-after-being-run-down-by-an-accused-drunk-driver
+Irving Weekly · Sentencing in the Wilson case. The follow-up uses a different intersection description.|https://www.irvingweekly.com/s/10699/dallas-man-sentenced-to-7-years-for-intoxication-manslaughter-for-fatal-crash-near-medical-district.php
+National Highway Traffic Safety Administration · Fatality Analysis Reporting System, 2001–2024|https://www.nhtsa.gov/file-downloads?p=nhtsa%2Fdownloads%2FFARS%2F
+NHTSA · The Economic and Societal Impact of Motor Vehicle Crashes, 2019. DOT HS 813 403, revised February 2023.|https://rosap.ntl.bts.gov/view/dot/78698
+Texas A&M Transportation Institute · Report 161413-1, p. 16. Linked Harris County crash and trauma records.|https://static.tti.tamu.edu/tti.tamu.edu/documents/161413-1.pdf#page=29
+European Transport Safety Council · Reducing Traffic Injuries Resulting from Excess and Inappropriate Speed, 1995|https://archive.etsc.eu/documents/Reducing%20traffic%20injuries%20from%20excess%20and%20inappropriate%20speed.pdf
+National Transportation Safety Board · Reducing Speeding-Related Crashes Involving Passenger Vehicles, 2017, p. 11|https://www.ntsb.gov/safety/safety-studies/Documents/SS1701.pdf
+Nueva Vida Funeral Home · Fermin Antonio Torres Durán, obituary|https://www.nuevavidafh.com/obituaries/fermin-antonio-torres-duran
+Karla Torres · Family photograph and fundraiser for Fermin Torres Durán|https://www.gofundme.com/f/fermin-torres-pollo
+City of Dallas · April 2024 proposed roadway plan|https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple-Roll-Plot_Prop_reduced_040124.pdf#page=1
+City of Dallas · July 31, 2024 open house boards and corridor data|https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=9
+City of Dallas · November 2024 Maple Avenue FAQ, including Dallas Fire-Rescue’s position|https://dallascityhall.com/departments/transportation/Documents/Vision%20Zero/Maple%20Avenue/FAQ_Maple-Ave_11192024.pdf#page=11
+Federal Highway Administration · Evaluation of Lane Reduction “Road Diet” Measures on Crashes, 2010|https://www.govinfo.gov/content/pkg/GOVPUB-TD2-PURL-gpo157912/pdf/GOVPUB-TD2-PURL-gpo157912.pdf#page=3
+Federal Highway Administration · Road Diet Informational Guide, 2014|https://highways.dot.gov/safety/other/road-diets/road-diet-informational-guide/2-why-consider-road-diet
+Corcoran et al. · Emergency response on four converted Cedar Rapids streets, 2024|https://doi.org/10.1016/j.trip.2024.101158
+Federal Highway Administration · Road Diets and Emergency Response, FHWA-SA-17-020|https://rosap.ntl.bts.gov/view/dot/50488/dot_50488_DS1.pdf#page=2
+Street and walking network data © OpenStreetMap contributors, ODbL|https://www.openstreetmap.org/copyright
+Esri World Imagery · Esri, Vantor, Earthstar Geographics and the GIS community|https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+USDA National Agriculture Imagery Program, 2022 · Aerial imagery|https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer
+Carmona et al. · Street Appeal, London, 2018|https://housingandcommunityregeneration.nd.edu/research/street-appeal-the-value-of-street-improvements/
+NYC Department of Transportation · Measuring the Street, 2012, p. 9|https://nacto.org/wp-content/uploads/measuring_the_street_nyc_dot.pdf#page=9
+Eclipse SUMO · P. A. Lopez et al., Microscopic Traffic Simulation using SUMO, IEEE ITSC, 2018.|https://sumo.dlr.de/hugo/about/
+Dallas traffic impact analysis, p. 37|https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37
+Dallas corridor study, board 8|https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=9
+TxDOT · Traffic counts|https://www.arcgis.com/home/item.html?id=9963b424fc554fea90787aadb44a3fba
+TxDOT · Roadway inventory|https://www.arcgis.com/home/item.html?id=843ebe994c114961a855ec76ddcde086
+TxDOT · 2024 speed data|https://www.arcgis.com/home/item.html?id=4a6ba8cd17494cee988953ffe433bd0f
+Dallas ISD · Obadiah Knight Elementary School, 2026–27 enrollment|https://mydata.dallasisd.org/SL/SD/ENROLLMENT/Enrollment.jsp?SLN=168
+Dallas ISD · Building the future of Obadiah Knight Elementary School|https://bond.dallasisd.org/news-events/bond-news/bond-news-post-page/~board/bond-highlights/post/building-the-future-of-obadiah-knight-elementary-school
+Dallas ISD · Montessori Academy at Onésimo Hernández, 2026–27 enrollment|https://mydata.dallasisd.org/SL/SD/ENROLLMENT/Enrollment.jsp?SLN=385
+Avila’s · Restaurant location for the sample lunch trips|https://www.avilasrestaurant.com/contact
+El Rey Del Grill · Restaurant history|https://elreydelgrill.com/story
+Lakewood–East Dallas Advocate · Brittany Nunn, Night and Day, 2014. Photographs by Danny Fulgencio.|https://lakewood.advocatemag.com/night-day/
+Congress for the New Urbanism · Public Square, Lower Greenville photographs and street sections, 2017|https://www.cnu.org/publicsquare/2017/12/28/reclaiming-multipurpose-main-street
+Dallas City Council · Capital bond briefing, January 4, 2012, p. 26|https://www3.dallascityhall.com/council_Briefings/Briefings0112/CapitalBond2012_010412.pdf#page=26
+Project for Public Spaces · Lower Greenville case study, 2020. Photographs from 2008 and 2018.|https://www.pps.org/article/road-diet-higher-livability-lower-greenville
+KERA · Makeover for Lower Greenville Blocks, November 10, 2010. Reporting on Avi Adelman’s concern.|https://www.kera.org/2010/11/10/makeover-for-lower-greenville-blocks/
+U.S. Census Bureau · 1953 Special Census of Business, Dallas metropolitan area, Table 4|https://upload.wikimedia.org/wikipedia/commons/e/e5/1953_Special_Census_of_Business._Dallas_Standard_Metropolitan_Area._%28IA_1953specialcensu1953unse%29.pdf#page=49
+Dallas Municipal Archives · Commercial revitalization planning and the Maple Avenue study, 1983|https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_2006-001.aspx
+Historic Dallas · January–February 1986, p. 6. The Portal to Texas History, University of North Texas.|https://texashistory.unt.edu/ark:/67531/metapth887725/m1/6/
+Dallas City Council · December 11, 1996, item 70|https://citysecretary2.dallascityhall.com/pdf/CC1996/cc121196.pdf#page=78
+City of Dallas · Dallas Delivers, Winter–Spring 2009, pp. 5 and 17. Portraits of Pauline Medrano and Angela Hunt.|https://dallascityhall.com/government/citycouncil/district10/DCH%20documents/DallasDelivers_WinterSpring2009.pdf#page=5
+City of Dallas · Maple Avenue Project, May 26, 2009, including paired photographs|https://www3.dallascityhall.com/committee_briefings/briefings0509/QOL_MapleAvenue_052609.pdf
+Dallas Office of Economic Development · Maple / Mockingbird TIF District, FY 2021–22 report, p. 7. Maple at Med Center.|https://dallasecodev.org/DocumentCenter/View/3538/Maple-Mockingbird-TIF-District-Annual-Report-FY-2021-2022#page=7
+Dallas Voice · John Wright on Maple–Wycliff patrols and crime, January 12, 2012|https://dallasvoice.com/violent-crime-falls-13-oak-lawn-hotspot/
+Oak Cliff Advocate · Victoria Hernandez, June 26, 2026, “Safe streets” section|https://oakcliff.advocatemag.com/2026/06/dallas-city-council-approves-key-traffic-studies-infrastructure-and-library-investments-ahead-of-july-recess/
+City of Dallas · September 13, 2024 council memo, p. 75|https://dallascityhall.com/government/citymanager/Documents/FY23-24%20Memos/Council%20Memos_09132024.pdf#page=75
+USDOT · Safe Streets and Roads for All, 2024 Dallas project summary. The $9.24 million award covers five corridors.|https://www.transportation.gov/sites/dot.gov/files/2024-09/SS4A_FY-24_Implementation_Grant_Project_Summaries.pdf#page=72
+Dallas City Council · Resolution 26-1064, June 24, 2026|https://citysecretary2.dallascityhall.com/resolutions/2026/06-24-26/26-1064.pdf
+Blue Dot Sessions · Glass Obelisk, 2020|https://app.sessions.blue/album/92090c37-e3c8-4b55-a486-39cdf77ad34f
+Stride icons created by meaicon - Flaticon|https://www.flaticon.com/free-icons/stride
+Accident icons created by NajmunNahar - Flaticon|https://www.flaticon.com/free-icons/accident
+First Results by Blue Dot Sessions|https://app.sessions.blue/browse?trackId=411337
+Low Call by Blue Dot Sessions|https://app.sessions.blue/browse?trackId=411389
+Dell Mare by Blue Dot Sessions|https://app.sessions.blue/browse?trackId=411390
+Pacific Time by Blue Dot Sessions|https://app.sessions.blue/browse?trackId=411806
+Crash icons created by Magnific - Flaticon|https://www.flaticon.com/free-icons/crash
+Wheelchair icons created by Magnific - Flaticon|https://www.flaticon.com/free-icons/wheelchair
+Crutches icons created by Leremy - Flaticon|https://www.flaticon.com/free-icons/crutches
+The Onyx by Blue Dot Sessions|https://app.sessions.blue/browse?trackId=412114
+Dallas ISD · Montessori Academy family guide, 2026–27|https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=52

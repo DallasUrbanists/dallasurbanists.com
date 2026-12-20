@@ -6,6 +6,43 @@ layout: stlc-default
         text-decoration: underline;
     }
 
+    #mixer-feed .card.large .subtitle {
+        display: block;
+        overflow: visible;
+    }
+
+    .mixer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .mixer-program {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .mixer-program li {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+        line-height: 1.45;
+        border-top: 1px solid #d6dfe8;
+    }
+
+    .mixer-program strong {
+        display: block;
+        color: var(--strongtowns-navy);
+    }
+
+    .mixer-program .start-time {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
     .accordion {
         margin-top: 1em;
         details {
@@ -42,7 +79,7 @@ layout: stlc-default
     <div class="body-wrapper padded">
         <header>
             <h1>Bimonthly Urbanists Mixer</h1>
-            <p class="subtitle">Come fellowship and exchange ideas with fellow neighbors, advocates, and leaders from across the city. We normally meet downtown every two months at <a href="https://maps.app.goo.gl/TXzmgZnnLc7QcUzs7" target="parent" class="inline-link external">The Underground at Frankie's Downtown</a> on 1303 Main Street in Downtown Dallas.</p>
+            <p class="subtitle">Meet neighbors from across Dallas every two months at <a href="https://maps.app.goo.gl/TXzmgZnnLc7QcUzs7" class="inline-link external">The Underground at Frankie’s Downtown</a>, 1303 Main Street, Dallas, TX 75202.</p>
         </header>
 
         <div id="mixer-feed" class="card-feed">
@@ -67,10 +104,10 @@ layout: stlc-default
                         <div class="thumbnail" style="background-image:url('{{ mixer.data.cover | default: '/assets/mixer may 2026.jpg' }}')"></div>
                         <div class="body">
                             <h3 class="title">
-                                {{ mixer_month }} Urbanists Mixer
+                                {% if mixer.data.event_title %}{{ mixer.data.event_title | escape }}{% else %}{{ mixer_month }} Urbanists Mixer{% endif %}
                                 {% if mixer.data.tentative %}[TENTATIVE DATE]{% endif %}
                             </h3>
-                            <p class="subtitle inline-link external">{{ mixer.date | date: "%A, %B %e at %l:%M %p" }}{% if mixer.data.end_time %}–{{ mixer.data.end_time }}{% endif %} @ {{ mixer.data.location.name }}</p>
+                            <p class="subtitle inline-link external">{{ mixer.date | date: "%A, %B %e, %Y" }} · {{ mixer.date | date: "%l:%M %p" }}{% if mixer.data.end_time %}–{{ mixer.data.end_time }}{% endif %} · {{ mixer.data.location.name }}</p>
                         </div>
                     </a>
                     {% unless shown_next %}
@@ -80,6 +117,29 @@ layout: stlc-default
                 {% endif %}
             {% endfor %}
         </div>
+        {% if next_mixer.data.program.size > 0 %}
+            <p>{{ next_mixer.data.intro | escape }}</p>
+            <p class="mixer-actions">
+                {% if next_mixer.data.rsvp_url %}<a href="{{ next_mixer.data.rsvp_url | escape }}" class="button-link navy external">RSVP on Meetup</a>{% endif %}
+                {% if next_mixer.data.preview_url %}
+                    {% unless next_mixer.data.slides_url %}<a href="{{ next_mixer.data.preview_url | escape }}" class="button-link sky external">Preliminary slides (PDF)</a>{% endunless %}
+                {% endif %}
+            </p>
+            {% if next_mixer.data.access_note %}<p><strong>Elevator access</strong> · {{ next_mixer.data.access_note | escape }}</p>{% endif %}
+            <h2 id="program">Program for {{ next_mixer.date | date: "%B %e" }}</h2>
+            <p>Times are approximate and local to Dallas.</p>
+            <ol class="mixer-program" aria-labelledby="program">
+                {% for item in next_mixer.data.program %}
+                    <li>
+                        <span class="start-time">{{ item.time | escape }}</span>
+                        <div>
+                            <strong>{% if item.url %}<a href="{{ item.url | escape }}" class="inline-link external">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</strong>
+                            {% if item.detail %}{{ item.detail | escape }}{% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% endif %}
         {% if next_mixer.data.live_url %}
             <p class="button-paragraph">
                 <a href="{{ next_mixer.data.live_url }}" target="_blank" class="button-link gold external">Watch livestream on YouTube!</a>
@@ -91,8 +151,12 @@ layout: stlc-default
 <section class="bg-sand padded-section">
     <div class="body-wrapper padded">
         <header>
-            <h1>What's next in the mix?</h1>
-            <p class="subtitle">Every mixer features guest speakers giving brief slide presentations on projects, campaigns, and opportunities relevant to Dallas-area urbanists. To present at an upcoming mixer, email <a href="mailto: contact@dallasurbanists.org">contact@dallasurbanists.org</a>. {% if next_mixer and next_mixer.data.features and next_mixer.data.features.size > 0 %}Here's the lineup for our mixer on {{ next_mixer.date | date: "%A, %B %e" }}:{% endif %}</p>
+            {% if next_mixer.data.program.size > 0 %}
+                <h2 id="speakers">Community speakers</h2>
+            {% else %}
+                <h1>What's next in the mix?</h1>
+                <p class="subtitle">Every mixer features guest speakers giving brief slide presentations on projects, campaigns, and opportunities relevant to Dallas-area urbanists. To present at an upcoming mixer, email <a href="mailto:contact@dallasurbanists.org">contact@dallasurbanists.org</a>. {% if next_mixer and next_mixer.data.features and next_mixer.data.features.size > 0 %}Here's the lineup for our mixer on {{ next_mixer.date | date: "%A, %B %e" }}:{% endif %}</p>
+            {% endif %}
         </header>
         <div class="card-feed expanded">
             {% if next_mixer and next_mixer.data.features and next_mixer.data.features.size > 0 %}
@@ -157,11 +221,15 @@ layout: stlc-default
             <details>
                 <summary>📅 When is the mixer?</summary>
 
-                <p>We normally schedule our mixer every two months, usually on a Saturday at 5:00 PM, though dates and times may vary. Always check the top of this webpage for the most up-to-date schedule, and make sure to RSVP so you can be alerted if and when things change.</p>
+                {% if next_mixer %}
+                    <p>{% if next_mixer.data.tentative %}Our tentative date is{% else %}Our next mixer is{% endif %} {{ next_mixer.date | date: "%A, %B %e, %Y" }} at {{ next_mixer.date | date: "%l:%M %p" }}{% if next_mixer.data.end_time %} and ends at {{ next_mixer.data.end_time }}{% endif %}. {% if next_mixer.data.program.size > 0 %}See the <a href="#program">full program</a>.{% endif %}</p>
+                {% else %}
+                    <p>We meet every two months. We’ll post the next date here once it’s confirmed.</p>
+                {% endif %}
             </details>
 
             <details>
-                <summary>🤔 Who are invited? What if I'm very new to the area, or to urbanism in general?</summary>
+                <summary>🤔 Who’s invited? What if I'm very new to the area, or to urbanism in general?</summary>
 
                 <p>Everyone is welcome! Whether you are new to urbanism and are just getting started learning how to make Dallas more walkable, or you've been an advocate for a long time and have plenty of knowledge and wisdom to share, we designed this mixer so that everyone can have a good time, meet great people, and feel motivated for things to come.</p>
             </details>
@@ -169,7 +237,11 @@ layout: stlc-default
             <details>
                 <summary>⌚ What time does it start and end? How long is the program?</summary>
 
+                {% if next_mixer.data.program.size > 0 %}
+                    <p>Check in at {{ next_mixer.data.program.first.time | escape }}. See the <a href="#program">program</a> for talk times and activities. The mixer ends at {{ next_mixer.data.end_time | escape }}.</p>
+                {% else %}
                 <p>Check the event at the top of this page for the official start and end times. You're welcome to arrive early to order, eat and drink while we set up. People typically start arriving, checking in, and mingling for the first 30 minutes. Our featured presentations typically last 45 to 60 minutes, followed by more time to socialize.</p>
+                {% endif %}
             </details>
 
             <details>
@@ -199,7 +271,7 @@ layout: stlc-default
             <details>
                 <summary>♿ I use a wheelchair, walker, or have difficulty ascending stairs. How do I get in and out?</summary>
 
-                <p>When you arrive at Frankie's Downtown, wait at the front counter and inform a staffmember that you need the elevator to The Underground. A volunteer will promptly arrive to escort you around the side, to the elevators, and down to the basement where our event is held.</p>
+                <p>{% if next_mixer.data.access_note %}{{ next_mixer.data.access_note | escape }}{% else %}Ask a staff member at the front counter at Frankie’s Downtown for help taking the elevator to The Underground.{% endif %}</p>
             </details>
 
             <details>
@@ -211,7 +283,7 @@ layout: stlc-default
             <details>
                 <summary>Do I need to RSVP? What if I'm not sure I can make it?</summary>
 
-                <p>Yes, please RSVP so that both our organizing team and the restaurant staff can estimate how many guests to prepare for. If youu're not sure you can attend, you can RSVP as "Maybe" so you'll at least receive updates and alerts in case anything changes with the event.</p>
+                <p>Yes, please RSVP so that both our organizing team and the restaurant staff can estimate how many guests to prepare for. If you're not sure you can attend, you can RSVP as "Maybe" so you'll at least receive updates and alerts in case anything changes with the event.</p>
             </details>
 
             <details>

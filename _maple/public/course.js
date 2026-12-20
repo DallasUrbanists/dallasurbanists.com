@@ -53,7 +53,7 @@ if(links.length){
  const parts=links.map(link=>document.getElementById(link.hash.slice(1)))
  const menu=document.createElement('select')
  menu.setAttribute('aria-label',es?'Ir a una parte del capítulo':'Jump within the chapter')
- links.forEach((link,i)=>menu.add(new Option((es?'Cap. 1 · ':'Ch. 1 · ')+link.textContent,link.hash,i===0)))
+ links.forEach((link,i)=>menu.add(new Option((es?'Cap. ':'Ch. ')+link.parentNode.dataset.number+' · '+link.textContent,link.hash,i===0)))
  menu.addEventListener('change',()=>{
   const section=parts[menu.selectedIndex]
   location.hash=menu.value

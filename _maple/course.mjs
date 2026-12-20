@@ -1,24 +1,10 @@
+import {chapterReader} from './chapter-reader.mjs'
 import {chapterMap} from './chapter-map.mjs'
 import {reconstructions} from './reconstructions.mjs'
 
 export function course(options){
  const {t,es,base,escape,icon,chapters,time,sources,transcript}=options
  const {scene,viewer,reportNote,playback,reports}=reconstructions(options)
- const [slug,start]=chapters[0], end=chapters[1][1]
- const rows=transcript.filter(row=>row.t>=start&&row.t<end)
- let at=0, lastSpeaker
- // Cut at a film cue, not a row number. Revised captions flow through automatically.
- function through(next=end){
-  let out=''
-  while(at<rows.length && rows[at].t<next){
-   const row=rows[at++], stamp=Math.floor(row.t)
-   const speaker=row.speaker!==lastSpeaker?`<strong class="voice">${escape(row.speaker)}</strong>`:''
-   lastSpeaker=row.speaker
-   out+=`<p id="t${stamp}" class="passage"><a href="#t${stamp}" aria-label="${t('Link to','Enlace a')} ${time(stamp)}"><time datetime="PT${stamp}S">${time(stamp)}</time></a><span>${speaker}<span class="spoken">${escape(t(row.en,row.es))}</span></span></p>`
-  }
-  return out
- }
- const source=(i,label)=>`<a href="${escape(sources[i][2])}">${escape(label||sources[i][Number(es)])} ↗</a>`
  const path='/maple/media/course/'
  const stops=[
   ['s1',108,t('Lucas Drive','Lucas Drive'),t('Fermín Torres Durán, the Waymo and the Buick SUV','Fermín Torres Durán, el Waymo y la camioneta Buick')],
@@ -29,7 +15,7 @@ export function course(options){
   ['shops',308,t('Storefronts','Comercios'),t('Walking to local businesses','Ir a pie a los negocios locales')],
   ['fermin',361,t('Fermín','Fermín'),t('Remembering Fermín Torres Durán','En memoria de Fermín Torres Durán')]
  ]
- const index=stops.map(([id,sec,name,desc])=>['page',desc,base+slug+'/#'+id,name+' '+time(sec)])
+ const {nav,index,through,source,slug}=chapterReader(options,1,stops)
  for(const [key,[num]] of Object.entries(reports)){
   const v=options.videos.find(row=>row[0]===key)
   index.push(['page',t('Crash report and diagram','Informe y diagrama')+' · '+t(v[1],v[2]),base+slug+'/#'+key,num+' TxDOT'])
@@ -68,7 +54,7 @@ export function course(options){
   [t('Other coverage on Maple','Otras noticias de Maple'),[14,16,17,15]]
  ]
  const html=`<article class="course">
- <nav class="course-nav" aria-label="${t('In Chapter 1','En el capítulo 1')}">${stops.map(([id,,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav>
+ ${nav}
  <p class="course-guide"><b>${t('Annotated transcript','Transcripción comentada')} · 01:48–06:51</b> ${t('Select a timestamp to link to a passage. The silent clips include reconstructions of fatal crashes.','Selecciona un minuto para enlazar un pasaje. Los videos sin sonido incluyen reconstrucciones de choques mortales y rótulos en inglés.')}</p>
  <section id="s1" class="course-part opening">
   <h2>${t('Friday night near Lucas Drive','Un viernes por la noche cerca de Lucas Drive')}</h2>

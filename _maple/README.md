@@ -17,6 +17,10 @@ npx @11ty/eleventy
 
 ## Maintaining the edition
 
+The first two chapters share `chapter-reader.mjs` for speaker names, time links, section search and navigation. Set the chapter boundaries in `chapters.mjs` and the placement of each exhibit in `course.mjs` or `neighborhood.mjs`. Both editions read the full transcript directly.
+
+Chapter 2 uses the projected coordinates from the film’s Neighborhood Context study. `neighborhood-maps.mjs` shares the corridor’s `public/data/map.json` and reads additional study layers from `neighborhood-data.json`. Keep the registered aerial images centered on Maple and Hawthorne. The saved walking paths in `public/media/neighborhood/walk.svg` group connected streets by minute for illustration. Population estimates apply only to the full 15-minute area. The transit and bicycle maps have separate source geometry and controls. Test without audio or video assets.
+
 - Edit the bilingual chapter copy in `chapters.mjs`. The page templates live in `build.mjs`, `extras.mjs`, `tools.mjs`, `navigation.mjs` and `film.mjs`. Record substantive changes on the dated updates page. Keep the film transcript faithful to the released edit. Distinguish reporting, our independent TxDOT search, crash counts and injured people.
 - Keep each question in `faq.mjs` tied to the correct edition of the City FAQ and the correct film timestamp. Preserve question IDs for shared links. Regenerate both languages after edits. The search indexes in `public/data/find-*.json` are generated with the HTML. See the [usability audit](USABILITY.md) for browser checks.
 - In `public/data/transcript.json`, time `t` is elapsed seconds. Keep times strictly increasing and IDs unique at whole-second resolution. Supply speaker, English and Spanish. The transcript was generated from the production dialogue and reviewed in part. Have a fluent reviewer check the Spanish against the release.

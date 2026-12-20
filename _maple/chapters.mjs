@@ -7,17 +7,7 @@ export const chapters=[
 ['neighborhood',418,'canopy','Neighborhood Context','La vida en el barrio',
 'A street looks different from a bus stop. On Maple, getting home, buying dinner and making a connection often start with the same task. You have to cross.',
 'La calle se ve distinta desde una parada de autobús. En Maple, volver a casa, comprar la cena y hacer un transbordo suelen empezar con la misma tarea. Hay que cruzar.',
-[
-['A walk from the park','Una caminata desde el parque',
-'Start at the corner of the park in Maple Lawn. At the walking speed we assumed, about 3 mph, you can cover roughly three-quarters of a mile in 15 minutes along connected streets. We estimate that more than 17,000 people live in that walking area. A missing ramp, a long wait to cross or a broken sidewalk can shorten the distance you can walk.',
-'Empieza en la esquina del parque de Maple Lawn. Para el cálculo supusimos un paso de unas 3 mph. A ese ritmo puedes recorrer cerca de tres cuartos de milla en 15 minutos por calles conectadas. Estimamos que más de 17,000 personas viven en esa zona. La falta de una rampa, una espera larga para cruzar o una banqueta rota pueden acortar el recorrido.'],
-['Where the bus leaves you','Dónde te deja el autobús',
-'Jacob Marek usually bikes to work in the Medical District. His trip is under three miles. The map connects schools, shops and transit to the same street. Follow a trip in both directions. A stop that puts you beside your destination on the way there can require a crossing on the way back. At Clara and Denton we illustrate how moving a stop can change the path to a crossing.',
-'Jacob Marek suele ir en bicicleta al trabajo en el Distrito Médico. Recorre menos de tres millas. El mapa conecta escuelas, tiendas y transporte público con una misma calle. Sigue un viaje de ida y vuelta. Una parada junto a tu destino puede exigirte cruzar la calle al regresar. En Clara y Denton ilustramos cómo mover la parada cambia el camino al cruce.'],
-['1,709 crossings','1,709 cruces',
-'The intersection counts add up to 1,709 crossings on foot or by bicycle. The observations came from different days, including a weekend count at Clara. They count movements. One neighbor making a round trip can appear more than once.',
-'Los conteos de las intersecciones suman 1,709 cruces a pie o en bicicleta. Se observaron distintos días, incluido un fin de semana en Clara. Se cuentan movimientos. Una persona que va y vuelve puede aparecer más de una vez.']
-],['map','street','timeline'],[26,32,35,36]],
+[],['map','street','timeline'],[]],
 ['road-diet',620,'crossing','The Road Diet','La redistribución de carriles',
 'What happens if two lanes in each direction become one through lane each way and a shared turning lane in the middle?',
 '¿Qué pasa si dos carriles por sentido se convierten en uno por sentido y un carril central compartido para dar vuelta?',

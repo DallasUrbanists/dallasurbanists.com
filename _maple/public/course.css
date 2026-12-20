@@ -1,6 +1,6 @@
-/* Chapter 1 and the shared reconstruction plates. */
-[data-page="crash-course"] .page,.paper.course-library{max-width:1140px}
-[data-page="crash-course"] .intro{max-width:68ch}
+/* Annotated chapters and the shared reconstruction plates. */
+:is([data-page="crash-course"],[data-page="neighborhood"]) .page,.paper.course-library{max-width:1140px}
+:is([data-page="crash-course"],[data-page="neighborhood"]) .intro{max-width:68ch}
 .course-nav{display:flex;gap:2px 24px;position:sticky;top:0;z-index:3;background:var(--paper);border-block:1px solid var(--ink);flex-wrap:wrap}
 .course-nav a{color:var(--ink);text-decoration:none;font-size:16px;font-weight:650;padding:12px 0;border-bottom:4px solid transparent}
 .course-nav a:is(:hover,[aria-current]){border-color:var(--green);color:var(--green)}

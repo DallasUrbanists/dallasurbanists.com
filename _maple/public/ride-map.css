@@ -1,0 +1,116 @@
+.ride-map {
+  container-type:inline-size;
+  font-family:'Segoe UI',Arial,sans-serif;
+  margin:1.5rem 0;
+  color:#171815;
+}
+.ride-map .rm-window {
+  position:relative;
+  aspect-ratio:1200/675;
+  overflow:hidden;
+  border:1px solid #cfcabf;
+  background:#f8f5eb;
+}
+.ride-map .rm-scene {display:block;width:100%;height:100%;overflow:visible;font-family:inherit;transform-origin:50% 20%}
+.ride-map .rm-geography {transform:translateY(24px)}
+.ride-map .rm-uptown {transform:translate(62px,-10px)}
+.ride-map .rm-uptown,.ride-map .rm-avenue {
+  font-weight:700;
+  paint-order:stroke;
+  stroke-linejoin:round;
+  stroke:#f8f5eb;
+  stroke-width:9;
+  font-size:34px;
+  fill:#171815;
+}
+.ride-map .rm-avenue {font-size:21px;fill:white;stroke:#171815;stroke-width:6}
+.ride-map .rm-compass {transform:translate(1122px,87px)}
+.ride-map .rm-stat {
+  position:absolute;
+  bottom:5%;
+  left:3.5%;
+  font-weight:600;
+  color:#006951;
+  background:#f8f5ebf0;
+  box-shadow:0 0 3cqw 2cqw #f8f5eb;
+  font-size:clamp(13px,2.1cqw,25px);
+  line-height:1.2;
+}
+.ride-map .rm-stat strong {display:block;font-size:1.55em;color:#171815;letter-spacing:-.035em}
+.ride-map .rm-estimate {display:flex;align-items:center;gap:1.3cqw}
+.ride-map .rm-estimate svg {width:7cqw}
+.ride-map .rm-controls {
+  display:grid;
+  grid-template-columns:auto minmax(7rem,1fr) auto auto;
+  align-items:center;
+  padding:.8rem 1rem;
+  gap:.75rem;
+  border:1px solid #cfcabf;
+  border-top:none;
+  background:#fffefa;
+}
+.ride-map .rm-play {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  color:white;
+  background:#006951;
+  font-size:1rem;
+  font-weight:700;
+  min-width:8.5rem;
+  min-height:44px;
+  border-radius:100px;
+  padding:0 1rem;
+}
+.ride-map .rm-play:hover {background:#034a3b}
+.ride-map .rm-play svg {width:18px;height:18px}
+.ride-map .rm-counter {
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+  font-size:.94rem;
+  white-space:nowrap;
+}
+.ride-map .rm-controls input {width:100%;min-width:0;min-height:44px;accent-color:#006951;margin:0;cursor:pointer}
+.ride-map .rm-jumps {display:flex;align-items:center;justify-content:center;gap:.4rem;padding-left:.8rem;border-left:1px solid #cfcabf}
+.ride-map .rm-jumps button {color:#006951;font-weight:650;font-size:1rem;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.ride-map .rm-jumps button:hover {color:#171815;text-decoration-thickness:2px}
+.ride-map .rm-jumps svg {width:16px;height:16px}
+.ride-map figcaption {padding-top:.85rem}
+.ride-map figcaption p {font-size:1rem;line-height:1.5;max-width:78ch;margin:0}
+.ride-map figcaption small {display:block;font-size:.875rem;line-height:1.5;margin-top:.5rem;color:#58574e}
+@container (max-width:800px){
+  .ride-map .rm-controls {grid-template-columns:auto 1fr auto;row-gap:.35rem;padding:.65rem .85rem .25rem}
+  .ride-map .rm-jumps {grid-column:1/-1;border-left:none;border-top:1px solid #cfcabf;padding:0;gap:.75rem}
+  .ride-map .rm-jumps button {min-width:0}
+  .ride-map .rm-avenue {font-size:28px}
+  .ride-map .rm-compass {transform:translate(1102px,103px) scale(1.3)}
+  .ride-map .rm-box {transform:translate(166px,103px) scale(1.18)}
+  .ride-map .rm-anchor {transform:scale(1.26)}
+  .ride-map .rm-uptown {transform:translate(47px,0)}
+  .ride-map .rm-marker {transform:scale(1.18)}
+}
+@container (max-width:560px){
+  .ride-map .rm-window {aspect-ratio:1200/1025}
+  .ride-map .rm-geography {transform:none}
+  .ride-map .rm-compass {transform:translate(1090px,25px) scale(2.1)}
+  .ride-map .rm-box {transform:translate(258px,-78px) scale(1.98)}
+  .ride-map .rm-anchor {transform:scale(1.6)}
+  .ride-map .rm-uptown {transform:translate(-20px,48px)}
+  .ride-map .rm-marker {transform:scale(1.78)}
+  .ride-map .rm-hospital {transform:scale(1.34)}
+  .ride-map .rm-avenue {font-size:42px;stroke-width:10;transform:translateY(16px)}
+  .ride-map .rm-track {stroke-width:9;stroke-dasharray:10 16}
+  .ride-map .rm-trace {stroke-width:11}
+  .ride-map .rm-lead {transform:translateY(216px) scale(1,3.28) translateY(-216px)}
+  .ride-map .rm-stat {font-size:clamp(12px,3.35cqw,17px);bottom:4%}
+  .ride-map .rm-stat strong {font-size:1.28em}
+  .ride-map .rm-estimate svg {width:10cqw}
+}
+@container (max-width:430px){
+  .ride-map .rm-controls {grid-template-columns:1fr auto;gap:0 .6rem;padding:.8rem .65rem .2rem}
+  .ride-map .rm-controls input {grid-column:1/-1;grid-row:2}
+  .ride-map .rm-jumps {gap:2px;justify-content:space-between}
+  .ride-map .rm-jumps button {font-size:.875rem;padding-inline:2px}
+  .ride-map .rm-play {min-width:0;font-size:.96rem;padding:0 .6rem}
+}

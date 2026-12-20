@@ -42,18 +42,22 @@ layout: stlc-default
     <div class="body-wrapper padded">
         <header>
             <h1>Bimonthly Urbanists Mixer</h1>
-            <p class="subtitle">Come fellowship and exchange ideas with fellow neighbors, advocates, and leaders from across the city We meet downtown every two months—January, March, May, July, September, and November—at <a href="https://maps.app.goo.gl/TXzmgZnnLc7QcUzs7" target="parent" class="inline-link external">The Underground at Frankie's Downtown</a> on 1303 Main Street in Downtown Dallas.</p>
+            <p class="subtitle">Come fellowship and exchange ideas with fellow neighbors, advocates, and leaders from across the city. We normally meet downtown every two months at <a href="https://maps.app.goo.gl/TXzmgZnnLc7QcUzs7" target="parent" class="inline-link external">The Underground at Frankie's Downtown</a> on 1303 Main Street in Downtown Dallas.</p>
         </header>
 
         <div id="mixer-feed" class="card-feed">
-            {% assign now_sec = 'now' | date: '%s' | plus: 86400 %}
+            {% assign now_sec = 'now' | date: '%s' | plus: 0 %}
             {% assign mixers_upcoming = collections.mixers | sort: "date"  %}
             {% assign shown_next = false %}
             {% assign next_mixer = null %}
             {% for mixer in mixers_upcoming %}
                 {% assign mixer_sec = mixer.date | date: '%s' | plus: 0 %}
                 {% assign mixer_month = mixer.date | date: '%B' %}
-                {% if mixer_sec > now_sec %}
+                {% assign mixer_end_sec = mixer_sec %}
+                {% if mixer.data.end_date %}
+                    {% assign mixer_end_sec = mixer.data.end_date | date: '%s' | plus: 0 %}
+                {% endif %}
+                {% if mixer_end_sec >= now_sec %}
                     <a
                         class="card {% unless shown_next %}large{% endunless %}"
                         href="{{ mixer.data.rsvp_url }}"
@@ -66,7 +70,7 @@ layout: stlc-default
                                 {{ mixer_month }} Urbanists Mixer
                                 {% if mixer.data.tentative %}[TENTATIVE DATE]{% endif %}
                             </h3>
-                            <p class="subtitle inline-link external">{{ mixer.date | date: "%A, %B %e at %l:%M %p" }} @ {{ mixer.data.location.name }}</p>
+                            <p class="subtitle inline-link external">{{ mixer.date | date: "%A, %B %e at %l:%M %p" }}{% if mixer.data.end_time %}–{{ mixer.data.end_time }}{% endif %} @ {{ mixer.data.location.name }}</p>
                         </div>
                     </a>
                     {% unless shown_next %}
@@ -88,25 +92,26 @@ layout: stlc-default
     <div class="body-wrapper padded">
         <header>
             <h1>What's next in the mix?</h1>
-            <p class="subtitle">Every mixer features guest speakers giving brief slide presentations on projects, campaigns, and opportunities relevant to Dallas-area urbanists. To present at an upcoming mixer, email <a href="mailto: contact@dallasurbanists.org">contact@dallasurbanists.org</a>. Here's the lineup for our mixer on Sunday, July 26:</p>
+            <p class="subtitle">Every mixer features guest speakers giving brief slide presentations on projects, campaigns, and opportunities relevant to Dallas-area urbanists. To present at an upcoming mixer, email <a href="mailto: contact@dallasurbanists.org">contact@dallasurbanists.org</a>. {% if next_mixer and next_mixer.data.features and next_mixer.data.features.size > 0 %}Here's the lineup for our mixer on {{ next_mixer.date | date: "%A, %B %e" }}:{% endif %}</p>
         </header>
         <div class="card-feed expanded">
-            {% if next_mixer %}
+            {% if next_mixer and next_mixer.data.features and next_mixer.data.features.size > 0 %}
                 {% for feature in next_mixer.data.features %}
                     <div class="card">
-                        <div class="thumbnail" style="background-image:url('{{ feature.cover }}')"></div>
+                        {% if feature.cover %}<div class="thumbnail" style="background-image:url('{{ feature.cover }}')"></div>{% endif %}
                         <div class="body">
                             <h3 class="title">{{ feature.title }}</h3>
+                            {% if feature.speaker_name %}<p><strong>{{ feature.speaker_name }}</strong>{% if feature.speaker_org %} · {{ feature.speaker_org }}{% endif %}</p>{% endif %}
                             <p class="subtitle">{{ feature.summary }}</p>
                         </div>
                     </div>
                 {% endfor %}
             {% else %}
-                NO NEXT MIXER
+                <p>Our next speaker lineup will be announced here.</p>
             {% endif %}
         </div>
         <p class="button-paragraph">
-            <a href="#" class="button-link navy external">Don't forget to RSVP!</a>
+            {% if next_mixer.data.rsvp_url %}<a href="{{ next_mixer.data.rsvp_url }}" target="_blank" class="button-link navy external">Don't forget to RSVP!</a>{% endif %}
             {% if next_mixer.data.slides_url %}
                 <a href="{{ next_mixer.data.slides_url }}" target="_blank" class="button-link sky external">View slides for next mixer</a>
             {% endif %}
@@ -122,7 +127,7 @@ layout: stlc-default
         </header>
 
         <ul>
-            <li><b><a href="https://www.meetup.com/dallasurbanists/events/315201367/">Please RSVP</a></b> to let us know you're coming!</li>
+            {% if next_mixer.data.rsvp_url %}<li><b><a href="{{ next_mixer.data.rsvp_url }}">Please RSVP</a></b> to let us know you're coming!</li>{% endif %}
             <li><b>Bring friends!</b> The more the merrier.</li>
             <li><b>Email your network.</b> Copy-paste this link into your message: <span class="inline-snippet" data-copy-value="https://dallasurbanists.org/mixer">https://dallasurbanists.org/mixer<button class="copy">copy</button></span></li>
             <li>
@@ -152,7 +157,7 @@ layout: stlc-default
             <details>
                 <summary>📅 When is the mixer?</summary>
 
-                <p>We schedule our mixer every two months, usually on a Saturday at 5:00 PM. However, there are some exceptions: in January we postponed to February due to extreme weather; in July we're hosting on Sunday the 26th instead of Saturday due to a scheduling conflict. Always check the top of this webpage for the most up-to-date schedule, and make sure to RSVP so you can be alerted if and when things change.</p>
+                <p>We normally schedule our mixer every two months, usually on a Saturday at 5:00 PM, though dates and times may vary. Always check the top of this webpage for the most up-to-date schedule, and make sure to RSVP so you can be alerted if and when things change.</p>
             </details>
 
             <details>
@@ -164,7 +169,7 @@ layout: stlc-default
             <details>
                 <summary>⌚ What time does it start and end? How long is the program?</summary>
 
-                <p>Our usual start time is 5:00 PM, though always check the official time at the top of the page. You're welcome to arrive early to order, eat and drink while we set up. People typically start arriving, checking in, and mingling for the first 30 minutes. We typically start our program at 5:30 PM and get through all featured presentations in 45 to 60 minutes. After end of program, people typically continue socializing at Frankie's until about 8:00 PM.</p>
+                <p>Check the event at the top of this page for the official start and end times. You're welcome to arrive early to order, eat and drink while we set up. People typically start arriving, checking in, and mingling for the first 30 minutes. Our featured presentations typically last 45 to 60 minutes, followed by more time to socialize.</p>
             </details>
 
             <details>
@@ -188,7 +193,7 @@ layout: stlc-default
 
                 <p><b>Rideshare:</b> Main Street tends to be very congested on weekends in the afternoon and evening when we have our event. During heavy congestion, avoid hailing a ride directly on Main, Elm, or Commerce; walk a block or two to either Jackson St or Field St to avoid heavy traffic.</p>
 
-                <p><b>Parking downtown:</b> We do not recommend parking downtown. If you must, there are paid garages on Elm St. (NOTE FOR JULY 2026: Remember there is mostly no curbside parking on Main Street for duration of FIFA World Cup.)</p>
+                <p><b>Parking downtown:</b> We do not recommend parking downtown. If you must, there are paid garages on Elm St.</p>
             </details>
 
             <details>
@@ -226,7 +231,7 @@ layout: stlc-default
             <details>
                 <summary>After I arrive, how do I sign in?</summary>
 
-                <p>Upon arriving at The Underground, please take time to check-in with the volunteer at front desk; this is so we can get a headcount for the evening and so we can email you follow-up information. After checking in, please write your name and neighborhood on a nametag.</p>
+                <p>Upon arriving at The Underground, please take time to check-in with the volunteer at front desk; this is so we can get a headcount for the event and so we can email you follow-up information. After checking in, please write your name and neighborhood on a nametag.</p>
             </details>
 
             <details>
@@ -298,7 +303,11 @@ layout: stlc-default
                 {% assign mixers_reverse = collections.mixers | sort: "date" |  reverse %}
                 {% for mixer in mixers_reverse %}
                     {% assign mixer_sec = mixer.date | date: '%s' | plus: 0 %}
-                    {% if mixer_sec < now_sec %}
+                    {% assign mixer_end_sec = mixer_sec %}
+                    {% if mixer.data.end_date %}
+                        {% assign mixer_end_sec = mixer.data.end_date | date: '%s' | plus: 0 %}
+                    {% endif %}
+                    {% if mixer_end_sec < now_sec %}
                         <tr>
                             <td>{{ mixer.date | date: '%Y %B %e' }}</td>
                             <td>

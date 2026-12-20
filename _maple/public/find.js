@@ -1,3 +1,4 @@
+import {passageAt} from './film-clock.mjs'
 const es=document.documentElement.lang==='es',t=(a,b)=>es?b:a
 const dialog=document.getElementById('finder'), field=dialog.querySelector('input')
 const pane=dialog.querySelector('.matches'),status=dialog.querySelector('[role=status]')
@@ -33,7 +34,7 @@ async function find(){
  let nearest
  if(matches){
   const target=Number(matches[1])*60+Number(matches[2])
-  if(target<=2334)nearest=list.findLast(r=>r[0]==='line'&&Number(r[2].split('#t')[1])<=target)
+  nearest=passageAt(list.filter(r=>r[0]==='line'),target,r=>Number(r[2].split('#t')[1]))
  }
  for(const row of list){
   const [kind,title,url,body]=row
@@ -46,7 +47,9 @@ async function find(){
  suggest.hidden=count>0
  status.textContent=count?t(count===1?'1 result':count+' results',count===1?'1 resultado':count+' resultados'):t('No results. Try a shorter phrase, a street name or a timestamp like 16:53.','Sin resultados. Prueba con menos palabras, una calle o un minuto como 16:53.')
  const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e}
- for(const [kind,items] of Object.entries(results)){
+ const order=nearest?['line','faq','page','doc']:Object.keys(results)
+ for(const kind of order){
+  const items=results[kind]
   if(!items.length)continue
   items.sort((a,b)=>b.score-a.score)
   const group=document.createElement('section')

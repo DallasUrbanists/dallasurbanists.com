@@ -66,7 +66,7 @@
 .stamp span{font-size:12px}
 .film-passages .stamp:hover{text-decoration:underline}
 .film-passages .current,.film-passages [data-time]:target{background:#fff2b0;box-shadow:-8px 0 #fff2b0,8px 0 #fff2b0}
-.film-passages:has(.current) [data-time]:target:not(.current){background:none;box-shadow:none}
+.film-reader.watching .film-passages [data-time]:target:not(.current),.film-passages:has(.current) [data-time]:target:not(.current){background:none;box-shadow:none}
 .film-passages .speaker{display:block;font-size:16px;line-height:1.45;margin:1px 0 4px}
 .film-passages .share-cue{color:var(--green);display:none;place-items:center;width:34px;height:34px;margin:-4px 0 0;line-height:1;border-radius:50%}
 .ready .share-cue{display:grid}

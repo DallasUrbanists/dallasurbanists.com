@@ -36,7 +36,7 @@ function credits(options){
  const {t}=options
  return `<aside class="wd-credits" id="credits"><h3>${t('During the credits','Durante los créditos')}</h3>
  <p>${t('A sidewalk conversation during our interview with Jacob Marek.','Una conversación en la banqueta durante nuestra entrevista con Jacob Marek.')}</p>
- ${creditCues.map(([t,en,es])=>chapterPassage(options,{t,en,es,credit:true})).join('')}</aside>`
+ ${creditCues.map(([t,en,es,end])=>chapterPassage(options,{t,en,es,end,credit:true})).join('')}</aside>`
 }
 
 export function worth(options){

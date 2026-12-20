@@ -100,12 +100,30 @@ ${mainSearch}<a id="language" href="${languageHref}"${toHome?' data-home-languag
 ${['','faq'].includes(k)?actionBand:''}
 <footer><div class="wrap"><div><a href="/">Dallas Urbanists ↗</a><p>${t('An independent neighborhood documentary.','Un documental comunitario independiente.')}</p></div><nav aria-label="${t('Footer','Pie de página')}">${footerLinks}</nav></div></footer></body></html>`.replace(/[ \t]+$/gm,''))
  }
- page('',`<section class="hero" id="film"><img class="cover" src="${media('sky')}" alt="${t('Maple Avenue leading toward the Dallas skyline at dusk','Maple Avenue al atardecer con el centro de Dallas al fondo')}" fetchpriority="high">
- <div class="wrap herotext"><p class="eyebrow">${label}</p><h1>Maple Avenue</h1>
- <p class="dek">${t('What would it take to make Maple Avenue safer to cross without losing the businesses we love?','¿Cómo podemos cruzar Maple con seguridad sin perder los negocios que tanto queremos?')}</p>
- <div class="ctas"><button class="pill gold" id="openfilm">${icon('play')} ${preview}</button><a href="${url('transcript')}" class="translink">${icon('text')}${name('transcript')}</a></div>
- <a class="location" href="#chapters">${icon('down')} ${t('Browse the five chapters','Ver los cinco capítulos')}</a></div></section>
- <dialog id="cinema"><div class="cin-top"><strong>Maple Avenue</strong><button aria-label="${t('Close','Cerrar')}">${icon('close')}</button></div>${player}${id?`<a class="trace" href="https://youtu.be/${id}" target="_blank" rel="noopener">${t('Open on YouTube','Ver en YouTube')} ↗</a>`:`<p>${awaiting}</p>`}${link('transcript',t('Read the transcript','Leer la transcripción'))}</dialog>
+ const feature=id?`<div id="player" data-film="${id}">
+   <iframe title="${t('Maple Avenue documentary','Documental sobre Maple Avenue')} · Dallas Urbanists"
+    src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&amp;rel=0&amp;hl=${lang}${es?'&amp;cc_lang_pref=es&amp;cc_load_policy=1':''}"
+    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>`:player
+ page('',`<section class="hero" id="film" aria-labelledby="film-title">
+  <img class="cover" src="${media('sky')}" alt="" fetchpriority="high">
+  <div class="wrap home-film">
+   <div class="herotext">
+    <p class="eyebrow">${label}</p>
+    <h1 id="film-title">Maple Avenue</h1>
+    <p class="dek">${t('What would it take to make Maple Avenue safer to cross without losing the businesses we love?','¿Cómo podemos cruzar Maple con seguridad sin perder los negocios que tanto queremos?')}</p>
+    <a class="chapter-jump" href="#chapters">${icon('down')} ${t('Browse the five chapters','Ver los cinco capítulos')}</a>
+   </div>
+   <div class="feature-film">
+    ${feature}
+    <div class="feature-links">
+     <a href="${url('transcript')}">${icon('text')}${t('Read the transcript','Leer la transcripción')}</a>
+     ${id?`<a href="https://youtu.be/${id}" target="_blank" rel="noopener">${t('Watch on YouTube','Ver en YouTube')}${icon('out')}</a>`:''}
+    </div>
+    ${id?'':`<p>${awaiting}</p>`}
+   </div>
+  </div>
+ </section>
  ${starts}
  <section class="wrap home-section split" id="chapters"><div><p class="eyebrow">${t('The documentary','El documental')}</p><h2>${t('Five chapters','Cinco capítulos')}</h2><p>${t('Follow the film in order or choose a question. Each chapter pairs the transcript with maps, illustrations and original documents. Times show where each chapter starts in the film.','Sigue la película en orden o elige una pregunta. Cada capítulo reúne la transcripción, mapas, ilustraciones y documentos originales. Los tiempos indican el inicio de cada capítulo.')}</p></div>${chapterList()}</section>
  `)

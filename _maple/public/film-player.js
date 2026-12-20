@@ -18,6 +18,20 @@ export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,
  const poster=host.querySelector('.loadfilm')
  const es=document.documentElement.lang==='es'
  let frame,api,ready=false,interval,timeout,generation=0
+ let requested,settleBy,waiting
+ function watchForStall(){
+  clearTimeout(waiting)
+  waiting=setTimeout(()=>{
+   if(ready&&[-1,3].includes(api.getPlayerState?.()))onError('buffering')
+  },10000)
+ }
+ function seek(seconds){
+  // The iframe can report the previous position while it seeks.
+  requested=seconds
+  settleBy=performance.now()+2000
+  watchForStall()
+  api.seekTo(seconds,true)
+ }
 
  function pause(){
   if(ready)api.pauseVideo()
@@ -25,6 +39,7 @@ export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,
 
  function close(unavailable=false){
   generation++
+  clearTimeout(waiting)
   clearInterval(interval)
   clearTimeout(timeout)
   ready=false
@@ -37,13 +52,15 @@ export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,
 
  function play(seconds){
   if(ready){
-   api.seekTo(seconds,true)
+   seek(seconds)
    api.playVideo()
    return
   }
   if(frame)close()
+  requested=null
   const request=++generation
   const params=new URLSearchParams({autoplay:1,playsinline:1,enablejsapi:1,origin:location.origin,start:Math.floor(seconds),hl:es?'es':'en'})
+  if(es){params.set('cc_lang_pref','es');params.set('cc_load_policy','1')}
   if(end)params.set('end',end)
   frame=document.createElement('iframe')
   frame.id='maple-youtube'
@@ -70,6 +87,7 @@ export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,
   const finish=()=>{
    if(finished)return
    finished=true
+   clearTimeout(waiting)
    clearInterval(interval)
    onEnd?.()
   }
@@ -77,11 +95,23 @@ export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,
    if(!valid()||!ready)return
    const now=api.getCurrentTime()
    if(!Number.isFinite(now))return
+   if(requested!=null){
+    if(performance.now()<settleBy&&(now<requested-.025||now>requested+2))return
+    requested=null
+   }
    if(end&&now>=end){
     if(!finished){finish();pause()}
     return
    }
    onTime(now)
+  }
+  function playing(){
+   clearInterval(interval)
+   finished=false
+   clearTimeout(waiting)
+   onPlaying?.()
+   interval=setInterval(tick,100)
+   tick()
   }
   loadAPI().then(YT=>{
    if(!valid())return
@@ -92,16 +122,18 @@ export function attachFilm(host,{onTime,onClose,onError,onReady,onPlaying,onEnd,
      api=e.target
      ready=true
      onReady()
+     watchForStall()
+     // The URL start parameter accepts whole seconds only. Refine a
+     // passage jump to the published cue without rewinding live playback.
+     if(!Number.isInteger(seconds)&&api.getCurrentTime()<seconds-.05)seek(seconds)
+     if(api.getPlayerState?.()===YT.PlayerState.PLAYING)playing()
     },
     onStateChange(e){
      if(!valid())return
      clearInterval(interval)
-     if(e.data===YT.PlayerState.PLAYING){
-      finished=false
-      onPlaying?.()
-      interval=setInterval(tick,350)
-      tick()
-     }else if(e.data===YT.PlayerState.ENDED&&onEnd)finish()
+     if(e.data===YT.PlayerState.PLAYING)playing()
+     else if(e.data===YT.PlayerState.BUFFERING)watchForStall()
+     else if(e.data===YT.PlayerState.ENDED&&onEnd)finish()
      else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)tick()
     },
     onError:failed
@@ -132,6 +164,7 @@ export async function copyPassage(row,t){
 }
 
 export function playerError(reason,t){
+ if(reason==='buffering')return t('Still loading? Open this moment on YouTube or keep reading here.','¿Sigue cargando? Abre este momento en YouTube o sigue leyendo aquí.')
  return reason==='film'
   ?t('The film isn’t available here yet. Try YouTube or keep reading below.','La película aún no está disponible aquí. Prueba YouTube o sigue leyendo.')
   :t('Automatic scrolling is unavailable. Use the time links to play each passage.','El desplazamiento automático no está disponible. Usa los tiempos para ver cada pasaje.')

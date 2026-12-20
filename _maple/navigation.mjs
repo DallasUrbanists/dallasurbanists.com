@@ -1,3 +1,4 @@
+import {creditCues} from './closing-captions.mjs'
 import {chapterKeys,listed,isHidden} from './publication.mjs'
 // Labels describe what the visitor can actually do on each destination page.
 export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape,sections,transcript,sources,files,base}) {
@@ -81,6 +82,7 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
  ])add('page',t(en,sp),base+route,name(route.split('/')[0]))
  sources.forEach(([en,sp],i)=>add('doc',t(en,sp),url('sources')+'#source-'+i,t(sp,en)))
  files.forEach(([f,a,b],i)=>add('doc',t(a,b)+' · '+f.split('.')[1].toUpperCase(),url('downloads')+'#file-'+i))
- transcript.forEach(({speaker,t:s,en,es:sp})=>add('line',time(s)+' · '+speaker,url('transcript')+'#t'+Math.floor(s),t(en,sp)))
+ transcript.forEach(({speaker,t:s,en,es:sp})=>add('line',time(s)+' · '+(speaker||t('Opening','Introducción')),url('transcript')+'#t'+Math.floor(s),t(en,sp)))
+ creditCues.forEach(([s,en,sp])=>add('line',time(s)+' · '+t('Credits','Créditos'),url('transcript')+'#t'+Math.floor(s),t(en,sp)))
  return {chapterList,aims,detail,starts,explore,breadcrumb,mainSearch,searchDialog,index}
 }

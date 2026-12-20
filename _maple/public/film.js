@@ -1,3 +1,4 @@
+import {activePassage,passageAt} from './film-clock.mjs'
 import {attachFilm,manualReading,copyPassage,playerError} from './film-player.js'
 export function init(){
  const $=sel=>document.querySelector(sel)
@@ -11,13 +12,15 @@ export function init(){
  const player=$('#player'),code=player?.dataset.film
  const pane=$('.reader-player'),follow=$('#follow-film'),stop=$('.close-film')
  const external=$('.on-youtube'),problem=$('.player-message')
- let current,playing,lastTick
+ let current,playing
 
  function select(row,scroll=false){
   if(current!==row){
    current?.classList.remove('current')
+   current?.querySelector('.stamp')?.removeAttribute('aria-current')
    current=row
    current?.classList.add('current')
+   current?.querySelector('.stamp')?.setAttribute('aria-current','time')
   }
   if(scroll&&row&&!row.hidden){
    const box=row.getBoundingClientRect()
@@ -51,30 +54,29 @@ export function init(){
  const linkToVideo=row=>'https://www.youtube.com/watch?v='+code+'&t='+Math.floor(stamp(row))+'s'
  if(code){
   const now=$('#read-now')
-  let seconds=rows.map(stamp)
-  let guideLoaded=false
+  const seconds=now?.dataset.times.split(',').map(Number)
   const poster=player.querySelector('.loadfilm')
   const film=attachFilm(player,{
    onTime(second){
-    const row=rows.findLast(r=>stamp(r)<=second)
-    if(row&&row!==lastTick){
-     lastTick=playing=row
-     if(external)external.href=linkToVideo(row)
-     if(!reader||follow.checked)select(row,!!reader)
-     else if(current!==row)select(null)
+    const row=activePassage(rows,second)
+    if(row!==playing){
+     playing=row
+     if(external&&row)external.href=linkToVideo(row)
+     select(row,!!reader&&follow.checked)
     }
     if(now){
-     now.hash='t'+Math.floor(seconds.findLast(sec=>sec<=second)??0)
+     now.hash='t'+Math.floor(passageAt(seconds,second,Number)??seconds.at(-1))
      now.hidden=false
     }
    },
+   onPlaying(){if(problem)problem.hidden=true},
    onReady(){
     if(!reader)return
     problem.hidden=true
     follow.parentElement.hidden=false
    },
    onClose(){
-    lastTick=playing=null
+    playing=null
     if(!reader)return
     reader.classList.remove('watching')
     showStartingPoint(current||rows.find(row=>!row.hidden))
@@ -89,11 +91,7 @@ export function init(){
    }
   })
   function seek(row){
-   if(!reader&&!guideLoaded){
-    guideLoaded=true
-    fetch('/maple/data/transcript.json').then(r=>r.json()).then(data=>{seconds=data.map(c=>c.t)}).catch(()=>{})
-   }
-   lastTick=playing=row
+   playing=row
    film.play(stamp(row))
    if(reader){
     playing=row
@@ -186,7 +184,7 @@ export function init(){
   const term=fold(q.value.trim())
   const match=term.match(/^(\d{1,2}):([0-5]\d)$/)
   const at=match?Number(match[1])*60+Number(match[2]):null
-  const nearest=match&&at<=2333?rows.findLast(r=>Math.floor(stamp(r))<=at):null
+  const nearest=match?passageAt(rows,at,stamp):null
   const terms=match?[]:term.split(/\s+/).filter(Boolean)
   let count=0
   rows.forEach((row,i)=>{

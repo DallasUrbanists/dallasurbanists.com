@@ -1,10 +1,11 @@
+import {duration} from './public/film-clock.mjs'
 import {readerActions,timeLink,shareLink,youtubeAt} from './film-controls.mjs'
 
 export function chapterPassage(options,row,speaker=''){
  const {t,escape}=options
  const stamp=timeLink(options,row.t)
  const tools=options.id?`<span class="passage-tools">${stamp}${shareLink(options,row.t)}</span>`:stamp
- return `<p id="t${Math.floor(row.t)}" class="passage" data-time="${row.t}">${tools}<span>${speaker}<span class="${row.credit?'credit-text':'spoken'}">${escape(t(row.en,row.es))}</span></span></p>`
+ return `<p id="t${Math.floor(row.t)}" class="passage" data-time="${row.t}" data-until="${row.end}">${tools}<span>${speaker}<span class="${row.credit?'credit-text':'spoken'}">${escape(t(row.en,row.es))}</span></span></p>`
 }
 
 // Keep section links, search entries and time-coded passages in the same order.
@@ -30,12 +31,13 @@ export function chapterReader(options,number,stops){
  return {nav,index,through,source,slug}
 }
 
-export function chapterFilm({chapters,id,t,time,icon,base},index,article){
+export function chapterFilm({chapters,id,t,time,icon,base,transcript},index,article){
  if(!id)return article
  const [,start,,en,es]=chapters[index],next=chapters[index+1]
- const end=next?.[1]
+ // Some title markers overlap the last words of the previous chapter.
+ const end=next&&Math.max(next[1],Math.ceil(transcript.findLast(row=>row.t<next[1]).end))
  const watch=t('Watch chapter ','Ver capítulo ')+(index+1)
- const range=time(start)+'–'+(end?time(end):'38:53')
+ const range=time(start)+'–'+time(end??duration)
  const more=next?`<a href="${base+next[0]}/">${t('Next chapter','Siguiente capítulo')} · ${t(next[3],next[4])} →</a>`:
   `<a href="${base}action/">${t('Take action','Actúa')} →</a>`
  return `<div class="chapter-view" data-start="${start}"${end?' data-end="'+end+'"':''}>
@@ -57,7 +59,7 @@ export function chapterFilm({chapters,id,t,time,icon,base},index,article){
 // The shorter edition of The Pushback has three summaries. Keep its original
 // anchors and insert each stretch of spoken dialogue beneath its summary.
 export function summaryChapter(options,index,media,ref,link){
- const {chapters,t,time}=options
+ const {chapters,t,time,transcript}=options
  const [,start,photo,,,,,blocks,,refs]=chapters[index]
  const stops=[start,1351,1646].map((at,i)=>{
   const title=t(blocks[i][0],blocks[i][1])
@@ -69,7 +71,7 @@ export function summaryChapter(options,index,media,ref,link){
    <h2>${t(h,j)}</h2><p class="course-guide">${t(p,q)}</p>
    ${through(stops[i+1]?.[1])}</section>`).join('')}
   <div class="story"><img class="chapterphoto" loading="lazy" src="${media(photo)}" alt="">
-   <aside><h3>${t('Sources','Fuentes')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(start)+' · '+t('Transcript','Transcripción'),'trace','#t'+start)}</aside>
+   <aside><h3>${t('Sources','Fuentes')}</h3>${refs.map(i=>ref(i)).join('')}${link('transcript',time(start)+' · '+t('Transcript','Transcripción'),'trace','#t'+Math.floor(transcript.find(row=>row.t>=start).t))}</aside>
   </div>
  </article>`
 }

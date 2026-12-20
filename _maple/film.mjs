@@ -1,20 +1,24 @@
+import {conclusion,credits as creditsStart} from './public/film-clock.mjs'
 import {readerActions,shareLink,timeLink,youtubeAt} from './film-controls.mjs'
 import {passageTopic} from './passage-topics.mjs'
 import {creditCues} from './closing-captions.mjs'
 
 /** Render both film pages. The transcript stays readable without JavaScript. */
 export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related,writeText}){
- const draft=t('From the December 20, 2026 edit. We lightly edited an automated transcript and translated it into Spanish. Times are approximate. Check the film for exact wording.','Basada en la edición del 20 de diciembre de 2026. Revisamos ligeramente la transcripción automática y la tradujimos al español. Los tiempos son aproximados. Consulta la película para verificar las palabras exactas.')
+ const draft=t('Times follow the published film. We grouped consecutive captions into passages and lightly edited the text for readability.','Los tiempos corresponden a la película publicada. Agrupamos los subtítulos en pasajes y editamos ligeramente el texto para facilitar la lectura.')
  const yt=sec=>youtubeAt(id,sec)
  const watchAt=sec=>t('Play from','Reproducir desde')+' '+time(sec)
  const readAt=sec=>t('Read from','Leer desde')+' '+time(sec)
- const readURL=sec=>url('transcript')+'#t'+Math.floor(sec)
+ const captions=creditCues.map(([t,en,es,end])=>({t,en,es,end,speaker:'',credit:true}))
+ const lines=[...transcript,...captions]
+ const readURL=sec=>url('transcript')+'#t'+Math.floor(lines.find(r=>r.t>=sec).t)
  const chapterList=[
   {slug:'opening',title:t('Opening','Introducción'),start:0},
   ...chapters.map(([slug,sec,photo,en,span,summary,resumen],i)=>({
-   slug,start:transcript.find(row=>row.t>=sec).t,title:name(slug),photo,summary:t(summary,resumen),number:'0'+(i+1)
+   slug,start:sec,title:name(slug),photo,summary:t(summary,resumen),number:'0'+(i+1)
   })),
-  {slug:'conclusion',title:t('What comes next?','¿Qué sigue?'),start:transcript.find(row=>row.t>=2165).t}
+  {slug:'conclusion',title:t('What comes next?','¿Qué sigue?'),start:conclusion},
+  {slug:'credits',title:t('Credits','Créditos'),start:creditsStart}
  ]
  const guide=chapterList.map(({slug,title,start,photo,summary})=>{
   const position=Math.floor(start)
@@ -32,7 +36,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    <div class="film-feature">
     ${player}
     <p class="fine">${id?label+' · <a href="'+yt(0)+'">'+t('Open on YouTube','Ver en YouTube')+' ↗</a>':awaiting}</p>
-    <div class="film-actions">${transcriptLink}${id?`<a id="read-now" href="${readURL(0)}" class="trace" hidden>${t('Read this moment','Leer este momento')}</a>`:''}</div>
+    <div class="film-actions">${transcriptLink}${id?`<a data-times="${lines.map(row=>row.t).join(',')}" id="read-now" href="${readURL(0)}" class="trace" hidden>${t('Read this moment','Leer este momento')}</a>`:''}</div>
    </div>
    <section class="film-guide" aria-labelledby="guide-title">
     <h2 id="guide-title">${t('Chapter guide','Guía de capítulos')}</h2>
@@ -48,9 +52,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
  // Keep every existing spoken passage URL, including the sign-off. The subtitle
  // postscript is shared with Chapter 5 and has no assigned speakers.
  const credits=t('During the credits','Durante los créditos')
- const captions=creditCues.map(([t,en,es])=>({t,en,es,speaker:'',credit:true}))
- const lines=[...transcript,...captions]
- const groups=chapterList.filter(c=>c.slug!=='conclusion')
+ const groups=chapterList.filter(c=>!['conclusion','credits'].includes(c.slug))
  groups.push({slug:'credits',title:credits,start:captions[0].t})
  const context=t('Read in context','Leer en contexto')
  const clear=t('Clear filters','Quitar filtros')
@@ -63,7 +65,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
   const pieces=lines.filter(r=>r.t>=start&&r.t<next)
   let previous={}
   text.push('',(number?number+' · ':'')+title,'')
-  const body=pieces.map(({en,es:span,t:stamp,speaker,credit})=>{
+  const body=pieces.map(({en,es:span,t:stamp,speaker,credit,end})=>{
    const sec=Math.floor(stamp)
    const [,route,src]=credit?[stamp,'worth-the-drive/#credits',null]:cues.findLast(([from])=>stamp>=from)
    const [chapter,anchor]=route.split('/#')
@@ -78,9 +80,9 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    const sameTopic=previous.target===target
    const sameSource=previous.src===src
    previous={speaker,target,src}
-   const chapterLink=`<a class="cue-topic${sameTopic?' repeated':''}" href="${target}">${escape(topic)} →</a>`
+   const chapterLink=stamp===0?'':`<a class="cue-topic${sameTopic?' repeated':''}" href="${target}">${escape(topic)} →</a>`
    const cite=src===null?'':`<a class="cue-source${sameSource?' repeated':''}" href="${escape(sources[src][2])}" title="${escape(sources[src][Number(es)])}" aria-label="${t('Related source','Fuente relacionada')} · ${escape(sources[src][Number(es)])}">${t('Source','Fuente')} · ${escape(sources[src][Number(es)].split(' · ')[0])} ↗</a>`
-   return `<article class="${credit?'credit-cue':'cue'}" id="t${sec}" data-time="${stamp}" data-speaker="${escape(speaker)}" data-chapter="${slug}">
+   return `<article class="${credit?'credit-cue':'cue'}" id="t${sec}" data-time="${stamp}" data-until="${end}" data-speaker="${escape(speaker)}" data-chapter="${slug}">
     ${timeLink({id,t,time},stamp)}
     <div class="cue-body">
      ${speaker?`<strong class="speaker${repeat?' repeated':''}">${escape(speaker)}</strong>`:''}
@@ -97,10 +99,10 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    </section>`
  }).join('')
  writeText(download,text.join('\n').trimEnd()+'\n')
- const speakers=[...new Set(transcript.map(row=>row.speaker))].sort((a,b)=>a.localeCompare(b))
+ const speakers=[...new Set(transcript.map(row=>row.speaker).filter(Boolean))].sort((a,b)=>a.localeCompare(b))
  const chapterLabel=t('Chapter','Capítulo')
  const speakerLabel=t('Speaker or outlet','Voz o medio')
- const quickNav=`<nav class="jump" aria-label="${t('Jump to a chapter','Ir a un capítulo')}">${groups.map(({start,title})=>`<a href="#t${Math.floor(start)}"><time>${time(start)}</time>${title}</a>`).join('')}</nav>`
+ const quickNav=`<nav class="jump" aria-label="${t('Jump to a chapter','Ir a un capítulo')}">${groups.map(({start,title})=>`<a href="${readURL(start)}"><time>${time(start)}</time>${title}</a>`).join('')}</nav>`
  const readerDesc=id?t('Select a time to watch that part of the film. Use the link icon to share a passage.','Elige un minuto para ver esa parte de la película. Usa el ícono de enlace para compartir un pasaje.'):t('Search the transcript or select a chapter to start reading.','Busca en la transcripción o elige un capítulo para empezar a leer.')
  const playerTools=id?`<section class="reader-player" aria-label="${t('Film player','Reproductor')}">
     ${player}

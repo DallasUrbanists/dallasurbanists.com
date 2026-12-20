@@ -32,7 +32,7 @@ for (const file of files){
  const spanish=file.startsWith('es/')
  assert(pages.includes(spanish?file.slice(3):'es/'+file))
  assert(txt.includes('<html lang="'+(spanish?'es':'en')+'">'))
- assert.equal(txt.match(/<h1>/g)?.length,1)
+ assert.equal(txt.match(/<h1\b[^>]*>/g)?.length,1)
  assert(!txt.includes('undefined'),file)
  const ids=[...txt.matchAll(/ id="([^"]*)"/g)].map(m=>m[1])
  assert.equal(ids.length,new Set(ids).size,file+' duplicate IDs')
@@ -69,7 +69,9 @@ for (const file of files){
  }
 }
 const rows=JSON.parse(load('data/transcript.json'))
-assert(rows.every((r,i)=>r.es&&r.en&&(!i||rows[i-1].t<r.t)))
+assert.deepEqual(rows.slice(0,2).map(r=>r.t),[0,2.68])
+assert.deepEqual(chapters.map(c=>c[1]),[103,411,614,859,1842])
+assert(rows.every((r,i)=>r.es&&r.en&&r.end>r.t&&(!i||rows[i-1].t<r.t)))
 for(const folder of ['','es/']){
  const base='/maple/'+folder
  const home=load(folder+'index.html')
@@ -173,11 +175,13 @@ for(const folder of ['','es/']){
  const captions=rows.concat(creditCues.map(([t,en,es])=>({t,en,es})))
  for(const [i,[slug,start]] of chapters.entries()){
   const chapter=load(folder+slug+'/index.html')
-  const end=chapters[i+1]?.[1]
+  const next=chapters[i+1]?.[1]
+  const end=next&&Math.max(next,Math.ceil(rows.findLast(r=>r.t<next).end))
   const expected=captions.filter(c=>c.t>=start&&(!end||c.t<end))
   const stamps=[...chapter.matchAll(/id="t(\d+)" class="passage" data-time="([\d.]+)"/g)]
   assert.deepEqual(stamps.map(m=>[+m[1],+m[2]]),expected.map(c=>[Math.floor(c.t),c.t]),slug)
   if(youtubeID){
+   assert.equal(end,[413,619,859,1843,undefined][i])
    assert(chapter.includes('class="chapter-view" data-start="'+start+'"'+(end?' data-end="'+end+'"':'')))
    assert(chapter.includes('data-film="'+youtubeID+'"')&&!chapter.includes('<iframe'))
    assert(chapter.includes('id="follow-film"')&&chapter.includes('/maple/chapter-film.js'))
@@ -197,6 +201,8 @@ for(const folder of ['','es/']){
  if(youtubeID){
   for(const page of [home,watch,transcript])assert(page.includes('data-film="'+youtubeID+'"'))
   assert(worth.includes('https://youtu.be/'+youtubeID))
+  assert(home.includes('<iframe title=')&&home.includes('https://www.youtube-nocookie.com/embed/'+youtubeID))
+  assert(!home.includes('id="cinema"')&&!home.includes('autoplay=1'))
   assert(transcript.includes('id="follow-film"')&&!transcript.includes('<iframe'))
  }
  for(const [i,c] of captions.entries()){
@@ -207,7 +213,7 @@ for(const folder of ['','es/']){
  }
  const index=JSON.parse(load('data/find-'+(folder?'es':'en')+'.json'))
  assert.equal(index.filter(row=>row[0]==='faq').length,19)
- assert.equal(index.filter(row=>row[0]==='line').length,rows.length)
+ assert.equal(index.filter(row=>row[0]==='line').length,captions.length)
  const targets=new Map()
  for(const [kind,title,link] of index){
   assert(kind&&title&&link.startsWith(base),link)

@@ -153,7 +153,6 @@ body:has(dialog[open]){overflow:hidden}
  .mast nav .chapter-menu a{padding:10px 0}
 }
 @media(max-width:800px){
- .location{display:flex;position:static;width:fit-content;margin-top:19px;font-size:15px}
  .chapter-pager{grid-template-columns:1fr;gap:20px}
  .chapter-pager a[href$="#chapters"]{grid-column:1;grid-row:3}
  .chapter-pager a:last-child{grid-row:1;text-align:left;justify-self:start}

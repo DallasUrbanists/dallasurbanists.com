@@ -1,3 +1,4 @@
+import {activePassage} from './film-clock.mjs'
 import {attachFilm,manualReading,copyPassage,playerError} from './film-player.js'
 
 const view=document.querySelector('.chapter-view')
@@ -69,15 +70,13 @@ const film=attachFilm(player,{
   follow.parentElement.hidden=false
  },
  onPlaying(){
+  problem.hidden=true
   pauseClips()
   done.hidden=true
  },
  onTime(second){
   if(second<start){highlight(null);return}
-  // The first iframe request is whole seconds. Keep the selected cue while
-  // the player crosses the fraction before its exact spoken start.
-  if(current&&second<sec(current)&&second>=Math.floor(sec(current)))return
-  highlight(rows.findLast(row=>sec(row)<=second))
+  highlight(activePassage(rows,second))
  },
  onEnd(){
   manual()

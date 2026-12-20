@@ -13,11 +13,15 @@ node _maple/checks.mjs
 npx @11ty/eleventy
 ```
 
-3. Preview the generated site over HTTP. Test both languages, the transcript around 16:53 and 27:32, and three other timestamps near the beginning, middle and end. The home player opens from `#film`. Transcript timestamps start the embedded film or open YouTube directly without JavaScript. No third-party player loads until a visitor chooses playback. Check the sync after the final upload is public. Make sure closing and retrying the player works on phones.
+3. Preview both languages over HTTP. The homepage embeds the public film inline at `#film`, without autoplay. The transcript and chapters load YouTube on demand. Check seeking from a timestamp, following a speaker, scrolling manually, replaying a chapter, and jumping to the credits. Verify the static timestamp links with JavaScript disabled.
 
-Chapter playback uses the chapter boundaries in `chapters.mjs` and the exact cue times from the transcript. The small gap before the first spoken line of Chapter 5 belongs to its title. The last chapter plays through the credits. The desktop player sits beside the exhibits. On phones it stays above the reader. Test a passage link, a seek, manual scrolling with Follow film enabled, switching to a reconstruction and the end of a chapter in both languages. The reader must still work without YouTube or JavaScript.
+## Film synchronization
 
-The transcript uses the same 249 spoken passages and existing `#t` links as the chapter reader. `closing-captions.mjs` shares nine credit captions with Chapter 5. The build also writes two plain-text downloads beside the original JSON data. Keep the context labels in `passage-topics.mjs` aligned with the destinations in `cues.mjs`. The [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) handles in-page seeking and optional scrolling.
+The [published film](https://youtu.be/7TEzV22Auws) runs 38:53.641. On December 20, 2026 the full text and grouped timestamps displayed on YouTube matched both upload subtitle files after normalization. The English track has 616 cues and the Spanish track has 640. The web reader groups those into opening music, 249 spoken passages and nine closing captions. The opening words begin at 00:02.680. The public text downloads and both search indexes use the same passages.
+
+Keep title starts in `public/film-clock.mjs` aligned with the YouTube description. The player starts each chapter on its title. When a title overlaps the preceding voice, the previous player runs until the next whole second after that voice ends. Chapter 5 includes the conclusion and credits. `public/data/transcript.json` and `closing-captions.mjs` store fractional cue times in seconds. Each passage ends with its final subtitle. Respect silent gaps when highlighting and keep the existing whole-second anchors when editing text.
+
+To verify an updated cut, compare both uploaded subtitle tracks, the public chapter markers, and the [YouTube player clock](https://developers.google.com/youtube/iframe_api_reference). Check 16:53.20 and 27:32.42, chapter transitions, and the last music cue at 38:49.60. Keep `passage-topics.mjs` aligned with the destinations in `cues.mjs`.
 
 ## Navigation and page visibility
 

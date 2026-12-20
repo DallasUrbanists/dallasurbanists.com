@@ -1,0 +1,3 @@
+lanes,scene_length_s,speed_cap_mph,queue_assumption,yield_assumption
+4,28.5667,25.7,Dense queues in both directions,Lead drivers make gaps and the ambulance merges
+3,20,25.7,Traffic moving with bikes present,Drivers clear the center and cyclists reach the sidewalk

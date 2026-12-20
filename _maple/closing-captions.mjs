@@ -10,3 +10,6 @@ export const creditCues=[
   [2319.66,'[Street sounds and piano music]','[Ruido de la calle y música de piano]',2323.65],
   [2329.60,'[Music fades out]','[La música se desvanece]',2333.58]
 ]
+
+// Keep the web transcript, text downloads and data release in the same order.
+export const creditPassages=creditCues.map(([t,en,es,end])=>({t,en,es,end,speaker:'',credit:true}))

@@ -1,0 +1,3 @@
+source,period,horizon,measure,added_seconds,paired_runs,from_s,to_s
+City of Dallas,AM and PM,2045,Peak maximum,120,,,
+Dallas Urbanists SUMO,PM,Existing demand,"Mean change, no diversion",58.258,5,406.16,464.418

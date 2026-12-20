@@ -22,7 +22,7 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
   corrections:t('Follow project changes and send us a correction.','Consulta novedades y envíanos una corrección.'),
   sources:t('Look up city plans, studies and reporting.','Encuentra planos, estudios y reportajes.'),
   methodology:t('See how we selected the data and what the models can tell us.','Cómo elegimos los datos y qué indican los modelos.'),
-  downloads:t('Download the tables behind the charts and maps.','Descarga las tablas de las gráficas y los mapas.')
+  downloads:t('Find, preview and download the data behind the film.','Busca, consulta y descarga los datos del documental.')
  }
  const aims=[
   t('What happened at Lucas, Kings and Hawthorne?','¿Qué pasó en Lucas, Kings y Hawthorne?'),
@@ -39,7 +39,7 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
   ['faq','','I watched the film','Ya vi la película','Read the FAQ','Leer las preguntas frecuentes'],
   ['road-diet','#roll-map','I live or work here','Vivo o trabajo aquí','Find my block on the plan','Ver mi cuadra en el plano'],
   ['sources','','I want to check a claim','Quiero verificar un dato','Find the original source','Buscar la fuente original'],
-  ['downloads','','I’m researching Maple','Investigo Maple','Download the data','Descargar los datos']
+  ['downloads','','I’m researching Maple','Investigo Maple','Explore the Data Library','Explorar la biblioteca de datos']
  ]
  const starts=`<section class="paths" id="start"><div class="wrap"><h2>${t('Where to start','Por dónde empezar')}</h2><div class="pathgrid">${paths.map(([k,hash,a,b,c,d])=>`<a class="path" href="${url(k)}${hash}"><span><small>${t(a,b)}</small>${t(c,d)}</span>${icon('arrow')}</a>`).join('')}</div></div></section>`
  const explore=[
@@ -81,7 +81,7 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
   ['worth-the-drive/#s1','Maple business history and timeline','Historia y cronología del comercio en Maple']
  ])add('page',t(en,sp),base+route,name(route.split('/')[0]))
  sources.forEach(([en,sp],i)=>add('doc',t(en,sp),url('sources')+'#source-'+i,t(sp,en)))
- files.forEach(([f,a,b],i)=>add('doc',t(a,b)+' · '+f.split('.')[1].toUpperCase(),url('downloads')+'#file-'+i))
+ files.forEach(row=>add('doc',t(...row.title)+' · CSV',url('downloads')+'#'+row.id,t(...row.description)+' '+row.files.join(' ')))
  transcript.forEach(({speaker,t:s,en,es:sp})=>add('line',time(s)+' · '+(speaker||t('Opening','Introducción')),url('transcript')+'#t'+Math.floor(s),t(en,sp)))
  creditCues.forEach(([s,en,sp])=>add('line',time(s)+' · '+t('Credits','Créditos'),url('transcript')+'#t'+Math.floor(s),t(en,sp)))
  return {chapterList,aims,detail,starts,explore,breadcrumb,mainSearch,searchDialog,index}

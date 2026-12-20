@@ -1,0 +1,20 @@
+Starting area,Example start in Dallas,Destination,Driveway turn,Street,On Maple,TxDOT OBJECTID,Distance (mi),AM mph,PM mph,AM seconds,PM seconds
+Medical District,Harry Hines Blvd & Medical District Dr,4114 Maple Ave,Left,Medical District Drive,No,249939,0.4942386,17.3,16.3,102.8473,109.1570
+Medical District,Harry Hines Blvd & Medical District Dr,4114 Maple Ave,Left,Maple Avenue,Yes,247248,0.6681226,22.4,20.7,107.3768,116.1952
+Medical District,Harry Hines Blvd & Medical District Dr,4114 Maple Ave,Left,Maple Avenue,Yes,249839,0.2013604,22,19.9,32.9499,36.4270
+Medical District,Harry Hines Blvd & Medical District Dr,4114 Maple Ave,Left,Maple Avenue,Yes,248976,0.0622010,20,18.1,11.1962,12.3715
+Oak Lawn,Lemmon Ave & Wycliff Ave,4114 Maple Ave,Left,Wycliff Avenue,No,248713,0.3896507,19.9,16.7,70.4896,83.9966
+Oak Lawn,Lemmon Ave & Wycliff Ave,4114 Maple Ave,Left,Wycliff Avenue,No,250088,0.1461866,20.1,18.7,26.1827,28.1429
+Oak Lawn,Lemmon Ave & Wycliff Ave,4114 Maple Ave,Left,Wycliff Avenue,No,249953,0.0130564,17.3,18.2,2.7169,2.5826
+Oak Lawn,Lemmon Ave & Wycliff Ave,4114 Maple Ave,Left,Wycliff Avenue,No,250231,0.1791669,20.6,19.8,31.3107,32.5758
+Oak Lawn,Lemmon Ave & Wycliff Ave,4114 Maple Ave,Left,Maple Avenue,Yes,249839,0.2033969,22,19.9,33.2831,36.7954
+Oak Lawn,Lemmon Ave & Wycliff Ave,4114 Maple Ave,Left,Maple Avenue,Yes,248976,0.0621771,20,18.1,11.1919,12.3667
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,248592,0.3431714,15.5,14.3,79.7043,86.3928
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,248172,0.0676257,15.5,14.3,15.7066,17.0247
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,249328,0.0109006,15.5,14.3,2.5317,2.7442
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,250903,0.1713378,22.7,17.7,27.1725,34.8484
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,250481,0.0972883,25.5,19.3,13.7348,18.1470
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,247117,0.0173065,21.6,18.8,2.8844,3.3140
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,251082,0.0009895,17.5,15.6,0.2036,0.2284
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Oak Lawn Avenue,No,250446,0.1765856,17.5,15.6,36.3262,40.7505
+Design District,Market Center Blvd & Oak Lawn Ave,4114 Maple Ave,Right,Maple Avenue,Yes,248976,0.2497912,20,18.1,44.9624,49.6822

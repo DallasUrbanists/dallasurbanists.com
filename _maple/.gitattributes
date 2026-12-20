@@ -1,0 +1,8 @@
+# The catalog records download sizes and the ZIP must match the hosted files.
+public/data/*.csv text eol=lf
+public/data/*.json text eol=lf
+public/data/*.geojson text eol=lf
+public/data/*.txt text eol=lf
+public/data/*.vtt text eol=lf
+# Keep the exact uploaded subtitles.
+public/data/*.srt -text whitespace=cr-at-eol,-blank-at-eof

@@ -112,7 +112,12 @@ for(const folder of ['','es/']){
  assert(math.includes('id="crash-types"')&&math.includes('81.9')&&math.includes('id="injuries"'))
  const faq=load(folder+'faq/index.html')
  assert(faq.includes('id="question-search"'))
- assert.equal(faq.match(/class="answer"/g)?.length,19)
+ assert.equal(faq.match(/class="answer"/g)?.length,35)
+ assert.equal(faq.match(/class="faq-short"/g)?.length,35)
+ assert.equal(faq.match(/class="faq-related"/g)?.length,35)
+ assert.equal(faq.match(/data-widget="/g)?.length,20)
+ assert.equal(faq.match(/https:\/\/youtu\.be\/[\w-]{11}\?t=\d+/g)?.length,32)
+ assert(faq.includes(folder?"Redistribución de carriles propuesta":"Proposed road diet"))
  for(const n of [2,4,7,8,9,11,12,13])assert(faq.includes('FAQ_Maple-Ave_11192024.pdf#page='+n))
  assert(!home.includes('class="homefaq"')&&!home.includes(base+'faq/#'))
  const fourth=load(folder+'pushback/index.html')
@@ -228,7 +233,7 @@ for(const folder of ['','es/']){
   assert.equal(links[i],youtubeID?'https://www.youtube.com/watch?v='+youtubeID+'&amp;t='+sec+'s':'#t'+sec)
  }
  const index=JSON.parse(load('data/find-'+(folder?'es':'en')+'.json'))
- assert.equal(index.filter(row=>row[0]==='faq').length,19)
+ assert.equal(index.filter(row=>row[0]==='faq').length,35)
  assert.equal(index.filter(row=>row[0]==='line').length,captions.length)
  const targets=new Map()
  for(const [kind,title,link] of index){

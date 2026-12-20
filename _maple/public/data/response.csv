@@ -1,0 +1,26 @@
+lanes,scene_seconds,event
+4,0.0,Dense queues in both directions
+4,0.267,Siren approaches
+4,1.833,Nearest drivers start yielding
+4,1.867,Queues have stopped
+4,2.667,First gap opens
+4,6.2,Ambulance advances again
+4,7.067,Passed drivers begin moving again
+4,9.767,Next gap tightens
+4,11.5,Ambulance still working through traffic
+4,11.567,Next drivers make room
+4,13.733,Ambulance resumes through the queue
+4,19.333,Ambulance clears the frame
+3,0.0,Cars and cyclists in their lanes
+3,0.267,Siren approaches
+3,2.033,Drivers use open sections of bike lane
+3,2.067,Cyclists start to dismount
+3,3.067,Cyclists walk their bikes to the sidewalk
+3,3.267,Center turn cars begin clearing the center
+3,5.033,First cyclist reaches sidewalk
+3,5.067,Ambulance enters frame
+3,7.667,Ambulance passes at speed
+3,9.4,Passed drivers merge back
+3,10.767,Ambulance clears the frame
+3,14.2,Cyclists begin returning
+3,17.8,Cyclists are riding again

@@ -1,18 +1,1247 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Descargas de datos · Maple Avenue · Dallas Urbanists</title>
-<meta name="description" content="Elige un tema para descargar un archivo o ver los datos en contexto. Las tablas CSV se abren en una hoja de cálculo. Los archivos JSON contienen texto estructurado."><meta property="og:title" content="Descargas de datos · Maple Avenue · Dallas Urbanists"><meta property="og:description" content="Elige un tema para descargar un archivo o ver los datos en contexto. Las tablas CSV se abren en una hoja de cálculo. Los archivos JSON contienen texto estructurado."><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
-<link rel="canonical" href="https://dallasurbanists.org/maple/es/downloads/"><link rel="alternate" hreflang="en" href="https://dallasurbanists.org/maple/downloads/"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css"><link rel="stylesheet" href="/maple/journey.css"><script type="module" src="/maple/app.js"></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biblioteca de datos de Maple Avenue · Dallas Urbanists</title>
+<meta name="description" content="Explora los 40 conjuntos de datos del documental. Consulta las tablas y sus fuentes o descarga todo en un ZIP que incluye el libro de Excel."><meta property="og:title" content="Biblioteca de datos de Maple Avenue · Dallas Urbanists"><meta property="og:description" content="Explora los 40 conjuntos de datos del documental. Consulta las tablas y sus fuentes o descarga todo en un ZIP que incluye el libro de Excel."><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
+<link rel="canonical" href="https://dallasurbanists.org/maple/es/downloads/"><link rel="alternate" hreflang="en" href="https://dallasurbanists.org/maple/downloads/"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css"><link rel="stylesheet" href="/maple/journey.css"><link rel="stylesheet" href="/maple/data-library.css"><script type="module" src="/maple/data-library.js"></script><script type="module" src="/maple/app.js"></script></head>
 <body data-page="downloads" class="inner"><a class="skip" href="#main">Saltar al contenido</a>
 <header class="mast"><div class="wrap"><a href="/maple/es/" class="brand" aria-label="Inicio de Maple Ave · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="Principal"><details class="chapter-menu">
    <summary>Capítulos<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
    <div><a href="/maple/es/crash-course/"><span>01</span>El costo de los choques</a><a href="/maple/es/neighborhood/"><span>02</span>La vida en el barrio</a><a href="/maple/es/road-diet/"><span>03</span>La redistribución de carriles</a><a href="/maple/es/pushback/"><span>04</span>Las objeciones</a><a href="/maple/es/worth-the-drive/"><span>05</span>Vale la pena el viaje</a></div></details>
-   <a href="/maple/es/faq/">Preguntas</a><a href="/maple/es/transcript/">Transcripción</a><a href="/maple/es/sources/">Fuentes</a><a href="/maple/es/downloads/" aria-current="page">Descargas de datos</a><a href="/maple/es/action/">Participa</a>
+   <a href="/maple/es/faq/">Preguntas</a><a href="/maple/es/transcript/">Transcripción</a><a href="/maple/es/sources/">Fuentes</a><a href="/maple/es/downloads/" aria-current="page">Biblioteca de datos</a><a href="/maple/es/action/">Participa</a>
 <a class="main-site" href="https://dallasurbanists.org/">Ir a DallasUrbanists.org <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
 <button id="find" aria-label="Buscar en el sitio" aria-haspopup="dialog" title="Buscar en el sitio"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><a id="language" href="/maple/downloads/" lang="en"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>English</a><button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Menú"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header><dialog id="finder" aria-labelledby="findtitle"><div class="cin-top"><h2 id="findtitle">Buscar en Maple Avenue</h2><button aria-label="Cerrar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
  <label class="search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="lookup" type="search" autocomplete="off" autofocus placeholder="Prueba «escuela», «109» o «16:53»" aria-label="Busca por tema, cifra o minuto"></label>
  <div class="findmain"><p class="fine" role="status"></p><div class="matches"></div>
- <div class="suggest"><h3>Accesos directos</h3><a href="/maple/es/faq/">Preguntas frecuentes <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/transcript/">Transcripción <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/road-diet/">La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/sources/">Fuentes <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/downloads/">Descargas de datos <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/action/">Participa <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></dialog>
-<main id="main"><div class="wrap page"><header class="heading"><nav class="crumb" aria-label="Ruta de navegación"><a href="/maple/es/">Maple Avenue</a></nav><h1>Descargas de datos</h1><p class="intro">Elige un tema para descargar un archivo o ver los datos en contexto. Las tablas CSV se abren en una hoja de cálculo. Los archivos JSON contienen texto estructurado.</p></header><div class="download-grid"><nav class="download-topics" aria-label="Ir a un conjunto de datos"><a href="#crashes">Choques, cruces y lugares</a><a href="#school">Simulaciones de salida escolar</a><a href="#capacity">Modelos de capacidad y tiempos de viaje</a><a href="#lunch">Rutas para comer y velocidades</a><a href="#history">Historia y comercio</a><a href="#text">Texto bilingüe de la película</a></nav><div><section class="download-set" id="crashes"><h2>Choques, cruces y lugares</h2><a id="file-0" class="ref" download href="/maple/data/types.csv"><span>Tipos de choque por tramo</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-1" class="ref" download href="/maple/data/map-crashes.csv"><span>Choques no mortales por año y tramo</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-2" class="ref" download href="/maple/data/map-crossings.csv"><span>Conteos peatonales y ciclistas</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-3" class="ref" download href="/maple/data/map-places.csv"><span>Destinos del mapa</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-4" class="ref" download href="/maple/data/map-parking.csv"><span>Áreas de estacionamiento</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="contextlinks"><a class="trace" href="/maple/es/road-diet/#crashes">Comparar los tipos de choque <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="trace" href="/maple/es/neighborhood/#s3">Ver los conteos de cruces <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section><section class="download-set" id="school"><h2>Simulaciones de salida escolar</h2><a id="file-7" class="ref" download href="/maple/data/traffic-pickup.csv"><span>Simulaciones de salida escolar</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-5" class="ref" download href="/maple/data/traffic-replay.csv"><span>Repetición escolar</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="contextlinks"><a class="trace" href="/maple/es/pushback/#school">Explorar la salida escolar <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section><section class="download-set" id="capacity"><h2>Modelos de capacidad y tiempos de viaje</h2><a id="file-8" class="ref" download href="/maple/data/traffic-capacity-15.csv"><span>Demanda en intervalos de 15 minutos</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-9" class="ref" download href="/maple/data/traffic-capacity-60.csv"><span>Demanda por hora</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-6" class="ref" download href="/maple/data/traffic-noon.csv"><span>Viajes al mediodía</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-10" class="ref" download href="/maple/data/traffic-evening.csv"><span>Viajes emparejados de la tarde</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="contextlinks"><a class="trace" href="/maple/es/pushback/#s1">Leer sobre las filas de tráfico <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section><section class="download-set" id="lunch"><h2>Rutas para comer y velocidades</h2><a id="file-11" class="ref" download href="/maple/data/traffic-lunch.csv"><span>Rutas para comer</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-12" class="ref" download href="/maple/data/traffic-speed.csv"><span>Escenarios de velocidad</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="contextlinks"><a class="trace" href="/maple/es/pushback/#lunch">Comparar los viajes para comer <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section><section class="download-set" id="history"><h2>Historia y comercio</h2><a id="file-13" class="ref" download href="/maple/data/history.json"><span>Cronología</span><small>JSON</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a id="file-15" class="ref" download href="/maple/data/comparison.csv"><span>Índices de ingresos por bebidas</span><small>CSV</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="contextlinks"><a class="trace" href="/maple/es/worth-the-drive/#s1">Leer la historia comercial de Maple <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section><section class="download-set" id="text"><h2>Texto bilingüe de la película</h2><a id="file-14" class="ref" download href="/maple/data/transcript.json"><span>Transcripción con tiempos</span><small>JSON</small><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="contextlinks"><a class="trace" href="/maple/es/transcript/">Transcripción <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></div></div></div></main>
+ <div class="suggest"><h3>Accesos directos</h3><a href="/maple/es/faq/">Preguntas frecuentes <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/transcript/">Transcripción <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/road-diet/">La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/sources/">Fuentes <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/downloads/">Biblioteca de datos <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/maple/es/action/">Participa <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></dialog>
+<main id="main"><div class="wrap page"><header class="heading"><nav class="crumb" aria-label="Ruta de navegación"><a href="/maple/es/">Maple Avenue</a></nav><h1>Biblioteca de datos de Maple Avenue</h1><p class="intro">Explora los 40 conjuntos de datos del documental. Consulta las tablas y sus fuentes o descarga todo en un ZIP que incluye el libro de Excel.</p></header><div class="dl-library">
+  <div class="dl-package">
+   <div class="dl-mainfiles"><a download href="/maple/data/maple-data.zip" class="dl-file dl-zip" title="maple-data.zip" aria-label="Descargar Todo en ZIP · 1.9 MB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>Todo en ZIP</span> <small>1.9 MB</small></a>
+   <a download href="/maple/data/maple-data.xlsx" class="dl-file dl-book" title="maple-data.xlsx" aria-label="Descargar Libro de Excel · 1.1 MB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>Libro de Excel</span> <small>1.1 MB</small></a></div>
+   <div class="dl-extras">
+    <span>Actualizado 20 dic 2026</span>
+    <a download href="/maple/data/dictionary.csv">Guía de columnas · CSV</a>
+    <a download href="/maple/data/catalog.csv">Catálogo · CSV</a>
+    <a href="/maple/data/README.txt">Léeme · TXT</a>
+   </div>
+  </div>
+  <form class="dl-filters" role="search" hidden aria-label="Buscar datos">
+   <label class="dl-query">Buscar en la biblioteca<span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input name="q" type="search" placeholder="Paradas, lesiones, GeoJSON"></span></label>
+   <label class="dl-mobile">Tema<select name="topic"><option value="">Todos los temas (40)</option><option value="crashes">Choques y lesiones (5)</option><option value="neighborhood">Caminatas, bicicleta y transporte (8)</option><option value="design">Diseño vial y velocidad (7)</option><option value="school">Salida escolar (3)</option><option value="capacity">Tráfico y tiempos de viaje (14)</option><option value="lunch">Comercios y viajes de clientes (12)</option><option value="history">Historia y comercio (6)</option><option value="maps">Mapas y geografía (10)</option><option value="text">Transcripción y subtítulos (1)</option></select></label>
+   <label>Capítulo<select name="chapter"><option value="">Todos</option><option value="1">1 · El costo de los choques</option><option value="2">2 · La vida en el barrio</option><option value="3">3 · La redistribución de carriles</option><option value="4">4 · Las objeciones</option><option value="5">5 · Vale la pena el viaje</option></select></label>
+   <label>Tipo de evidencia<select name="kind"><option value="">Todos</option><option value="record">Reportado</option><option value="observed">Observado</option><option value="calculated">Calculado</option><option value="model">Simulado</option><option value="illustration">Ilustración</option><option value="text">Transcripción</option></select></label>
+  </form>
+  <div class="dl-grid">
+   <nav class="dl-nav" aria-label="Temas">
+    <h2>Temas</h2>
+    <a data-topic="" href="#dl-results">Todos los temas<span>40</span></a><a data-topic="crashes" href="#crashes">Choques y lesiones<span>5</span></a><a data-topic="neighborhood" href="#neighborhood">Caminatas, bicicleta y transporte<span>8</span></a><a data-topic="design" href="#design">Diseño vial y velocidad<span>7</span></a><a data-topic="school" href="#school">Salida escolar<span>3</span></a><a data-topic="capacity" href="#capacity">Tráfico y tiempos de viaje<span>14</span></a><a data-topic="lunch" href="#lunch">Comercios y viajes de clientes<span>12</span></a><a data-topic="history" href="#history">Historia y comercio<span>6</span></a><a data-topic="maps" href="#maps">Mapas y geografía<span>10</span></a><a data-topic="text" href="#text">Transcripción y subtítulos<span>1</span></a>
+   </nav>
+   <div id="dl-results">
+    <div class="dl-status" hidden><span role="status"></span><button type="button">Borrar filtros</button></div>
+    <div class="dl-empty" hidden><h2>No se encontraron datos</h2><p>Prueba otra palabra o quita un filtro.</p></div>
+    <section class="dl-section"><h2 id="crashes">Choques y lesiones</h2><article class="dl-card" id="file-fatal" data-key="fatal" data-topics="crashes" data-chapters="1 3 4" data-kind="record" data-alternate="Fatal crashes on and near Maple" aria-labelledby="file-fatal-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>18 filas</span><span>2001 – 14 nov 2026</span></div>
+    <h3 id="file-fatal-title">Choques mortales en Maple y sus alrededores</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/fatal.csv" class="dl-file dl-primary" title="fatal.csv" aria-label="Descargar CSV · Choques mortales en Maple y sus alrededores · 509 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>509 B</small></a></div></div>
+   <p class="dl-summary">Hubo 19 muertes en 18 choques. Dos personas murieron en el mismo choque de 2004.</p>
+   <p class="dl-credit">Fuente · NHTSA FARS / TxDOT CRIS</p>
 
-<footer><div class="wrap"><div><a href="/">Dallas Urbanists ↗</a><p>Un documental comunitario independiente.</p></div><nav aria-label="Pie de página"><a href="/maple/es/#chapters">Capítulos</a><a href="/maple/es/faq/">Preguntas frecuentes</a><a href="/maple/es/transcript/">Transcripción</a><a href="/maple/es/sources/">Fuentes</a><a href="/maple/es/downloads/">Descargas de datos</a><a href="/maple/es/action/">Participa</a></nav></div></footer></body></html>
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/fatal.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Choques mortales en Maple y sus alrededores">
+       <table aria-label="Choques mortales en Maple y sus alrededores"><thead><tr><th scope="col" title="Fecha del choque">crash_date</th><th scope="col" title="maple = confirmado, possible = incierto, nearby = calle cercana">location_class</th><th scope="col" title="Muertes en el choque">people_killed</th><th scope="col" title="Sistema de registros">source</th></tr></thead>
+       <tbody><tr><td>2001-01-03</td><td>maple</td><td>1</td><td>FARS</td></tr><tr><td>2002-10-07</td><td>maple</td><td>1</td><td>FARS</td></tr><tr><td>2003-03-25</td><td>possible</td><td>1</td><td>FARS</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El plano posterior incluye 14 choques confirmados en Maple, uno en un extremo incierto y tres cercanos. El capítulo 1 usa la selección de agosto. Consulta la comparación antes de combinar cifras. Se omiten datos personales y coordenadas.</p>
+      <ul><li><a href="https://www.nhtsa.gov/file-downloads?p=nhtsa%2Fdownloads%2FFARS%2F">NHTSA · Sistema de análisis de muertes de tránsito, 2001–2024 ↗</a></li></ul>
+      <p>Archivos · <code>fatal.csv</code></p>
+      <dl><div><dt><code>crash_date</code></dt><dd>Fecha del choque</dd></div><div><dt><code>location_class</code></dt><dd>maple = confirmado, possible = incierto, nearby = calle cercana</dd></div><div><dt><code>people_killed</code></dt><dd>Muertes en el choque</dd></div><div><dt><code>source</code></dt><dd>Sistema de registros</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#years">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-selections" data-key="selections" data-topics="crashes" data-chapters="1 3 4" data-kind="calculated" data-alternate="Which fatalities did each chapter include?" aria-labelledby="file-selections-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>19 filas</span><span>2001–2026</span></div>
+    <h3 id="file-selections-title">¿Qué muertes contó cada capítulo?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/selections.csv" class="dl-file dl-primary" title="selections.csv" aria-label="Descargar CSV · ¿Qué muertes contó cada capítulo? · 364 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>364 B</small></a></div></div>
+   <p class="dl-summary">Compara las dos selecciones sin duplicar choques.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / FARS / CRIS</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/selections.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Qué muertes contó cada capítulo?">
+       <table aria-label="¿Qué muertes contó cada capítulo?"><thead><tr><th scope="col" title="Fecha del choque">date</th><th scope="col" title="Personas fallecidas">people_killed</th><th scope="col" title="1 si figura en el capítulo 1">chapter_1</th><th scope="col" title="1 si figura en los capítulos 3 y 4">chapter_3_4</th></tr></thead>
+       <tbody><tr><td>2001-01-03</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2002-10-07</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2003-03-25</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cada columna reproduce una selección. Un choque de abril en una entrada al oeste de Maple se sustituyó por el de noviembre en Kings Road. Cada selección tiene 18 choques. Al unirlas hay 19.</p>
+      <ul><li><a href="https://www.nhtsa.gov/file-downloads?p=nhtsa%2Fdownloads%2FFARS%2F">NHTSA · Sistema de análisis de muertes de tránsito, 2001–2024 ↗</a></li></ul>
+      <p>Archivos · <code>selections.csv</code></p>
+      <dl><div><dt><code>date</code></dt><dd>Fecha del choque</dd></div><div><dt><code>people_killed</code></dt><dd>Personas fallecidas</dd></div><div><dt><code>chapter_1</code></dt><dd>1 si figura en el capítulo 1</dd></div><div><dt><code>chapter_3_4</code></dt><dd>1 si figura en los capítulos 3 y 4</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/road-diet/#roll-map">Capítulo 3 · La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-injury" data-key="injury" data-topics="crashes" data-chapters="4" data-kind="record" data-alternate="109 nonfatal injury crashes by severity" aria-labelledby="file-injury-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>5 filas</span><span>ene 2019 – oct 2023</span></div>
+    <h3 id="file-injury-title">109 choques con lesiones no mortales por gravedad</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/injury.csv" class="dl-file dl-primary" title="injury.csv" aria-label="Descargar CSV · 109 choques con lesiones no mortales por gravedad · 131 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>131 B</small></a></div></div>
+   <p class="dl-summary">Siete reportes indicaron posibles lesiones graves. Un reportaje citó ocho.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / TxDOT CRIS</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/injury.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="109 choques con lesiones no mortales por gravedad">
+       <table aria-label="109 choques con lesiones no mortales por gravedad"><thead><tr><th scope="col" title="Año">year</th><th scope="col" title="Meses incluidos">months</th><th scope="col" title="A, posibles lesiones graves">suspected_serious</th><th scope="col" title="B, probables lesiones leves">suspected_minor</th><th scope="col" title="C, posibles lesiones">possible</th></tr></thead>
+       <tbody><tr><td>2019</td><td>12</td><td>0</td><td>14</td><td>12</td></tr><tr><td>2020</td><td>12</td><td>2</td><td>7</td><td>10</td></tr><tr><td>2021</td><td>12</td><td>2</td><td>13</td><td>9</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Consultamos TxDOT de forma independiente de la Ciudad. Contamos una vez cada choque con Maple como calle principal. Los criterios, como el tratamiento de los cruces, podrían variar. No podemos confirmar la causa. El último año cubre diez meses.</p>
+      <ul><li><a href="https://www.youtube.com/watch?v=S7inkHy_0ro">Brett Shipp · Maddening Makeover on Maple ↗</a></li></ul>
+      <p>Archivos · <code>injury.csv</code></p>
+      <dl><div><dt><code>year</code></dt><dd>Año</dd></div><div><dt><code>months</code></dt><dd>Meses incluidos</dd></div><div><dt><code>suspected_serious</code></dt><dd>A, posibles lesiones graves</dd></div><div><dt><code>suspected_minor</code></dt><dd>B, probables lesiones leves</dd></div><div><dt><code>possible</code></dt><dd>C, posibles lesiones</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#injuries">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-0" data-key="types" data-topics="crashes design" data-chapters="3" data-kind="record" data-alternate="463 reported crashes by type and street section" aria-labelledby="file-0-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>10 filas</span><span>ene 2018 – jun 2023</span></div>
+    <h3 id="file-0-title">463 choques reportados por tipo y tramo</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/types.csv" class="dl-file dl-primary" title="types.csv" aria-label="Descargar CSV · 463 choques reportados por tipo y tramo · 362 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>362 B</small></a></div></div>
+   <p class="dl-summary">Ubica los giros a la izquierda, los alcances y otros tipos de choque.</p>
+   <p class="dl-credit">Fuente · Ciudad de Dallas / Lámina 3</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/types.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="463 choques reportados por tipo y tramo">
+       <table aria-label="463 choques reportados por tipo y tramo"><thead><tr><th scope="col" title="Tipo según la Ciudad">Crash type</th><th scope="col" title="Choques en el tramo 1">Oak Lawn to Wycliff</th><th scope="col" title="Choques en el tramo 2">Wycliff to Medical District</th><th scope="col" title="Choques en el tramo 3">Medical District to Inwood</th><th scope="col" title="Choques en el tramo 4">Inwood to Mockingbird</th><th scope="col" title="Choques en los cuatro tramos">Total</th></tr></thead>
+       <tbody><tr><td>Right Angle</td><td>32</td><td>39</td><td>19</td><td>36</td><td>126</td></tr><tr><td>Left Turn</td><td>48</td><td>22</td><td>26</td><td>17</td><td>113</td></tr><tr><td>Rear End</td><td>24</td><td>28</td><td>24</td><td>6</td><td>82</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El estudio municipal tiene sus propias fechas y selección. Los tramos difieren en longitud y tráfico. Los totales por sí solos no miden el riesgo por viaje.</p>
+      <ul><li><a href="https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=9">Dallas · Paneles de la reunión del 31 de julio de 2024 y datos del corredor ↗</a></li></ul>
+      <p>Archivos · <code>types.csv</code></p>
+      <dl><div><dt><code>Crash type</code></dt><dd>Tipo según la Ciudad</dd></div><div><dt><code>Oak Lawn to Wycliff</code></dt><dd>Choques en el tramo 1</dd></div><div><dt><code>Wycliff to Medical District</code></dt><dd>Choques en el tramo 2</dd></div><div><dt><code>Medical District to Inwood</code></dt><dd>Choques en el tramo 3</dd></div><div><dt><code>Inwood to Mockingbird</code></dt><dd>Choques en el tramo 4</dd></div><div><dt><code>Total</code></dt><dd>Choques en los cuatro tramos</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/road-diet/#crashes">Capítulo 3 · La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-1" data-key="map-crashes" data-topics="crashes maps" data-chapters="1" data-kind="record" data-alternate="746 nonfatal crashes by year and street section" aria-labelledby="file-1-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>4 filas</span><span>2016 – 3 nov 2026</span></div>
+    <h3 id="file-1-title">746 choques no mortales por año y tramo</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/map-crashes.csv" class="dl-file dl-primary" title="map-crashes.csv" aria-label="Descargar CSV · 746 choques no mortales por año y tramo · 365 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>365 B</small></a></div></div>
+   <p class="dl-summary">Recorre cuatro tramos de Oak Lawn a Mockingbird. El conteo de 2026 termina el 3 de noviembre.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / TxDOT CRIS</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/map-crashes.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="746 choques no mortales por año y tramo">
+       <table aria-label="746 choques no mortales por año y tramo"><thead><tr><th scope="col" title="Tramo">section_tramo</th><th scope="col" title="Choques no mortales en 2016">2016</th><th scope="col" title="Choques no mortales en 2017">2017</th><th scope="col" title="Choques no mortales en 2018">2018</th><th scope="col" title="Choques no mortales en 2019">2019</th><th scope="col" title="Choques no mortales en 2020">2020</th><th scope="col" title="Choques no mortales en 2021">2021</th><th scope="col" title="Choques no mortales en 2022">2022</th><th scope="col" title="Choques no mortales en 2023">2023</th><th scope="col" title="Choques no mortales en 2024">2024</th><th scope="col" title="Choques no mortales en 2025">2025</th><th scope="col" title="Choques no mortales en 2026">2026_through_nov03</th><th scope="col" title="Total del tramo">total_nonfatal_siniestros_no_mortales</th></tr></thead>
+       <tbody><tr><td>Oak Lawn – Wycliff</td><td>24</td><td>22</td><td>22</td><td>16</td><td>14</td><td>35</td><td>30</td><td>21</td><td>12</td><td>16</td><td>15</td><td>227</td></tr><tr><td>Wycliff – Medical District</td><td>31</td><td>41</td><td>20</td><td>28</td><td>23</td><td>24</td><td>28</td><td>22</td><td>10</td><td>14</td><td>19</td><td>260</td></tr><tr><td>Medical District – Inwood</td><td>13</td><td>16</td><td>15</td><td>18</td><td>14</td><td>9</td><td>27</td><td>15</td><td>6</td><td>8</td><td>7</td><td>148</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Agrupamos los reportes en el tramo más cercano para proteger la privacidad. Esta selección cubre más años que los 463 choques municipales.</p>
+
+      <p>Archivos · <code>map-crashes.csv</code></p>
+      <dl><div><dt><code>section_tramo</code></dt><dd>Tramo</dd></div><div><dt><code>2016</code></dt><dd>Choques no mortales en 2016</dd></div><div><dt><code>2017</code></dt><dd>Choques no mortales en 2017</dd></div><div><dt><code>2018</code></dt><dd>Choques no mortales en 2018</dd></div><div><dt><code>2019</code></dt><dd>Choques no mortales en 2019</dd></div><div><dt><code>2020</code></dt><dd>Choques no mortales en 2020</dd></div><div><dt><code>2021</code></dt><dd>Choques no mortales en 2021</dd></div><div><dt><code>2022</code></dt><dd>Choques no mortales en 2022</dd></div><div><dt><code>2023</code></dt><dd>Choques no mortales en 2023</dd></div><div><dt><code>2024</code></dt><dd>Choques no mortales en 2024</dd></div><div><dt><code>2025</code></dt><dd>Choques no mortales en 2025</dd></div><div><dt><code>2026_through_nov03</code></dt><dd>Choques no mortales en 2026</dd></div><div><dt><code>total_nonfatal_siniestros_no_mortales</code></dt><dd>Total del tramo</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/crash-course/#crash-map">Capítulo 1 · El costo de los choques <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="neighborhood">Caminatas, bicicleta y transporte</h2><article class="dl-card" id="file-2" data-key="map-crossings" data-topics="neighborhood maps" data-chapters="2" data-kind="observed" data-alternate="1,709 crossings on foot or by bike at 12 locations" aria-labelledby="file-2-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Observado</strong><span>12 filas</span><span>jul 2024</span></div>
+    <h3 id="file-2-title">1,709 cruces a pie o en bicicleta en 12 puntos</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/map-crossings.csv" class="dl-file dl-primary" title="map-crossings.csv" aria-label="Descargar CSV · 1,709 cruces a pie o en bicicleta en 12 puntos · 766 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>766 B</small></a><a download href="/maple/data/map-crossings.geojson" class="dl-file " title="map-crossings.geojson" aria-label="Descargar GeoJSON · 1,709 cruces a pie o en bicicleta en 12 puntos · 3 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>3 KB</small></a></div></div>
+   <p class="dl-summary">Compara Hawthorne, Clara, Parkland Boulevard y otros nueve puntos.</p>
+   <p class="dl-credit">Fuente · Ciudad de Dallas / Lámina 1</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/map-crossings.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="1,709 cruces a pie o en bicicleta en 12 puntos">
+       <table aria-label="1,709 cruces a pie o en bicicleta en 12 puntos"><thead><tr><th scope="col" title="Cruce o zona">location_lugar</th><th scope="col" title="Cruces registrados">count_conteo</th><th scope="col" title="Entre semana o fin de semana">day_dia</th><th scope="col" title="Longitud aproximada">approx_lon</th><th scope="col" title="Latitud aproximada">approx_lat</th></tr></thead>
+       <tbody><tr><td>Reagan</td><td>82</td><td>weekday / entre semana</td><td>-96.815639</td><td>32.805604</td></tr><tr><td>Douglas</td><td>21</td><td>weekday / entre semana</td><td>-96.81883</td><td>32.808275</td></tr><tr><td>Arroyo</td><td>142</td><td>weekday / entre semana</td><td>-96.821984</td><td>32.810922</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El conteo de Clara fue en fin de semana. Los otros fueron entre semana. Se suman cruces de distintos días. Una persona puede cruzar varias veces.</p>
+      <ul><li><a href="https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=9">Dallas · Paneles de la reunión del 31 de julio de 2024 y datos del corredor ↗</a></li></ul>
+      <p>Archivos · <code>map-crossings.csv</code> · <code>map-crossings.geojson</code></p>
+      <dl><div><dt><code>location_lugar</code></dt><dd>Cruce o zona</dd></div><div><dt><code>count_conteo</code></dt><dd>Cruces registrados</dd></div><div><dt><code>day_dia</code></dt><dd>Entre semana o fin de semana</dd></div><div><dt><code>approx_lon</code></dt><dd>Longitud aproximada</dd></div><div><dt><code>approx_lat</code></dt><dd>Latitud aproximada</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/neighborhood/#s3">Capítulo 2 · La vida en el barrio <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-walk" data-key="walk" data-topics="neighborhood maps" data-chapters="2" data-kind="calculated" data-alternate="Who lives within a 15-minute walk?" aria-labelledby="file-walk-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>2 filas</span><span>dic 2026</span></div>
+    <h3 id="file-walk-title">¿Quién vive a 15 minutos a pie?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/walk.csv" class="dl-file dl-primary" title="walk.csv" aria-label="Descargar CSV · ¿Quién vive a 15 minutos a pie? · 243 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>243 B</small></a><a download href="/maple/data/walk.geojson" class="dl-file " title="walk.geojson" aria-label="Descargar GeoJSON · ¿Quién vive a 15 minutos a pie? · 831 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>831 B</small></a></div></div>
+   <p class="dl-summary">Compara dos estimaciones en Maple y Hawthorne. Ambas superan las 17,000 personas.</p>
+   <p class="dl-credit">Fuente · HorizonMapper / Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/walk.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Quién vive a 15 minutos a pie?">
+       <table aria-label="¿Quién vive a 15 minutos a pie?"><thead><tr><th scope="col" title="Origen">origin</th><th scope="col" title="Minutos a pie">minutes</th><th scope="col" title="Residentes estimados">residents</th><th scope="col" title="Estimación o repetición">method</th><th scope="col" title="Año de la población">population_year</th><th scope="col" title="Fecha del cálculo">run_date</th></tr></thead>
+       <tbody><tr><td>Maple &amp; Hawthorne</td><td>15</td><td>17452</td><td>Director’s original HorizonMapper estimate</td><td></td><td></td></tr><tr><td>East corner of Maple &amp; Hawthorne</td><td>15</td><td>17371</td><td>Saved HorizonMapper walk boundary and population grid</td><td>2020</td><td>2026-12-14</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El cálculo guardado usa 900 segundos en la red peatonal y población de 2020. Solo ese cálculo tiene un límite verificado en GeoJSON. Los blancos indican datos desconocidos. La animación usa unas 3 mph.</p>
+
+      <p>Archivos · <code>walk.csv</code> · <code>walk.geojson</code></p>
+      <dl><div><dt><code>origin</code></dt><dd>Origen</dd></div><div><dt><code>minutes</code></dt><dd>Minutos a pie</dd></div><div><dt><code>residents</code></dt><dd>Residentes estimados</dd></div><div><dt><code>method</code></dt><dd>Estimación o repetición</dd></div><div><dt><code>population_year</code></dt><dd>Año de la población</dd></div><div><dt><code>run_date</code></dt><dd>Fecha del cálculo</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/neighborhood/#s1">Capítulo 2 · La vida en el barrio <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-3" data-key="map-places" data-topics="neighborhood maps lunch" data-chapters="2" data-kind="record" data-alternate="98 destinations on the neighborhood map" aria-labelledby="file-3-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>98 filas</span><span>nov 2026</span></div>
+    <h3 id="file-3-title">98 destinos en el mapa del barrio</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/map-places.csv" class="dl-file dl-primary" title="map-places.csv" aria-label="Descargar CSV · 98 destinos en el mapa del barrio · 5 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>5 KB</small></a><a download href="/maple/data/map-places.geojson" class="dl-file " title="map-places.geojson" aria-label="Descargar GeoJSON · 98 destinos en el mapa del barrio · 16 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>16 KB</small></a></div></div>
+   <p class="dl-summary">Encuentra escuelas, viviendas, comercios y estaciones.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / OpenStreetMap</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/map-places.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="98 destinos en el mapa del barrio">
+       <table aria-label="98 destinos en el mapa del barrio"><thead><tr><th scope="col" title="Categoría">layer_capa</th><th scope="col" title="Nombre del destino">place_lugar</th><th scope="col" title="Longitud aproximada">approx_lon</th><th scope="col" title="Latitud aproximada">approx_lat</th></tr></thead>
+       <tbody><tr><td>schools</td><td>Esperanza “Hope” Medrano Elementary</td><td>-96.826758</td><td>32.807853</td></tr><tr><td>schools</td><td>Maple Lawn Elementary School</td><td>-96.830539</td><td>32.826188</td></tr><tr><td>schools</td><td>Onésimo Hernández + Obadiah Knight</td><td>-96.834749</td><td>32.819832</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Es una selección de destinos. Los puntos son aproximados y no confirman entradas accesibles ni el estado actual del negocio.</p>
+      <ul><li><a href="https://www.openstreetmap.org/copyright">Datos de calles y caminos peatonales © colaboradores de OpenStreetMap, ODbL ↗</a></li></ul>
+      <p>Archivos · <code>map-places.csv</code> · <code>map-places.geojson</code></p>
+      <dl><div><dt><code>layer_capa</code></dt><dd>Categoría</dd></div><div><dt><code>place_lugar</code></dt><dd>Nombre del destino</dd></div><div><dt><code>approx_lon</code></dt><dd>Longitud aproximada</dd></div><div><dt><code>approx_lat</code></dt><dd>Latitud aproximada</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/neighborhood/#places">Capítulo 2 · La vida en el barrio <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-4" data-key="map-parking" data-topics="neighborhood maps lunch" data-chapters="2" data-kind="calculated" data-alternate="Approximate locations of 69 parking areas" aria-labelledby="file-4-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>69 filas</span><span>nov 2026</span></div>
+    <h3 id="file-4-title">Ubicación aproximada de 69 áreas de estacionamiento</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/map-parking.csv" class="dl-file dl-primary" title="map-parking.csv" aria-label="Descargar CSV · Ubicación aproximada de 69 áreas de estacionamiento · 3 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>3 KB</small></a><a download href="/maple/data/map-parking.geojson" class="dl-file " title="map-parking.geojson" aria-label="Descargar GeoJSON · Ubicación aproximada de 69 áreas de estacionamiento · 9 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>9 KB</small></a></div></div>
+   <p class="dl-summary">Ubica el centro de cada área de estacionamiento.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / OpenStreetMap</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/map-parking.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Ubicación aproximada de 69 áreas de estacionamiento">
+       <table aria-label="Ubicación aproximada de 69 áreas de estacionamiento"><thead><tr><th scope="col" title="Tipo de estacionamiento">type_tipo</th><th scope="col" title="Longitud del centro">centroid_lon</th><th scope="col" title="Latitud del centro">centroid_lat</th></tr></thead>
+       <tbody><tr><td>surface</td><td>-96.813491</td><td>32.808194</td></tr><tr><td>surface</td><td>-96.812441</td><td>32.802051</td></tr><tr><td>surface</td><td>-96.835744</td><td>32.815811</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cada punto representa un área. Se desconocen la capacidad, el acceso público y los lugares libres.</p>
+      <ul><li><a href="https://www.openstreetmap.org/copyright">Datos de calles y caminos peatonales © colaboradores de OpenStreetMap, ODbL ↗</a></li></ul>
+      <p>Archivos · <code>map-parking.csv</code> · <code>map-parking.geojson</code></p>
+      <dl><div><dt><code>type_tipo</code></dt><dd>Tipo de estacionamiento</dd></div><div><dt><code>centroid_lon</code></dt><dd>Longitud del centro</dd></div><div><dt><code>centroid_lat</code></dt><dd>Latitud del centro</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/neighborhood/#places">Capítulo 2 · La vida en el barrio <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-transit" data-key="transit" data-topics="neighborhood maps" data-chapters="2" data-kind="record" data-alternate="How often do buses and trains stop?" aria-labelledby="file-transit-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>47 filas</span><span>3 dic 2026 – 20 dic 2026</span></div>
+    <h3 id="file-transit-title">¿Con qué frecuencia paran autobuses y trenes?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/transit.csv" class="dl-file dl-primary" title="transit.csv" aria-label="Descargar CSV · ¿Con qué frecuencia paran autobuses y trenes? · 4 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>4 KB</small></a><a download href="/maple/data/transit.geojson" class="dl-file " title="transit.geojson" aria-label="Descargar GeoJSON · ¿Con qué frecuencia paran autobuses y trenes? · 5 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>5 KB</small></a></div></div>
+   <p class="dl-summary">Servicio del martes para las rutas 001, 023 y 207 y las líneas Green, Orange y TRE en paradas seleccionadas.</p>
+   <p class="dl-credit">Fuente · DART / TRE GTFS</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/transit.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Con qué frecuencia paran autobuses y trenes?">
+       <table aria-label="¿Con qué frecuencia paran autobuses y trenes?"><thead><tr><th scope="col" title="Código de ruta">route</th><th scope="col" title="Sentido según el horario">direction_id</th><th scope="col" title="Código de parada">stop_id</th><th scope="col" title="Nombre de parada">stop</th><th scope="col" title="Longitud">lon</th><th scope="col" title="Latitud">lat</th><th scope="col" title="Llegadas del martes">tuesday</th><th scope="col" title="Llegadas 7:45–8:45 a. m.">0745-0845</th><th scope="col" title="Llegadas 3:20–4:20 p. m.">1520-1620</th><th scope="col" title="Llegadas 5:15–6:15 p. m.">1715-1815</th></tr></thead>
+       <tbody><tr><td>001</td><td>0</td><td>13318</td><td>MAPLE @ HOOD - S - NS</td><td>-96.812747</td><td>32.802716</td><td>73</td><td>4</td><td>4</td><td>4</td></tr><tr><td>001</td><td>0</td><td>13390</td><td>MAPLE @ LUCAS - S - NS</td><td>-96.822815</td><td>32.811599</td><td>73</td><td>4</td><td>4</td><td>4</td></tr><tr><td>001</td><td>0</td><td>13397</td><td>MAPLE @ KINGS - S - NS</td><td>-96.825493</td><td>32.813816</td><td>73</td><td>4</td><td>4</td><td>4</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Son llegadas programadas en hora de Dallas. Se incluye el inicio y se excluye el final. Un mismo vehículo puede pasar por varias paradas. GeoJSON agrupa los sentidos en cada parada.</p>
+
+      <p>Archivos · <code>transit.csv</code> · <code>transit.geojson</code></p>
+      <dl><div><dt><code>route</code></dt><dd>Código de ruta</dd></div><div><dt><code>direction_id</code></dt><dd>Sentido según el horario</dd></div><div><dt><code>stop_id</code></dt><dd>Código de parada</dd></div><div><dt><code>stop</code></dt><dd>Nombre de parada</dd></div><div><dt><code>lon</code></dt><dd>Longitud</dd></div><div><dt><code>lat</code></dt><dd>Latitud</dd></div><div><dt><code>tuesday</code></dt><dd>Llegadas del martes</dd></div><div><dt><code>0745-0845</code></dt><dd>Llegadas 7:45–8:45 a. m.</dd></div><div><dt><code>1520-1620</code></dt><dd>Llegadas 3:20–4:20 p. m.</dd></div><div><dt><code>1715-1815</code></dt><dd>Llegadas 5:15–6:15 p. m.</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/neighborhood/#transit">Capítulo 2 · La vida en el barrio <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="design">Diseño vial y velocidad</h2><article class="dl-card" id="file-hawthorne" data-key="hawthorne" data-topics="design capacity" data-chapters="3 4" data-kind="observed" data-alternate="85 speed observations near Hawthorne" aria-labelledby="file-hawthorne-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Observado</strong><span>85 filas</span><span>19 nov 2026</span></div>
+    <h3 id="file-hawthorne-title">85 observaciones de velocidad cerca de Hawthorne</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/hawthorne.csv" class="dl-file dl-primary" title="hawthorne.csv" aria-label="Descargar CSV · 85 observaciones de velocidad cerca de Hawthorne · 3 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>3 KB</small></a></div></div>
+   <p class="dl-summary">La velocidad mediana de los vehículos en movimiento fue de unas 26 mph alrededor de las 5 p. m.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/hawthorne.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="85 observaciones de velocidad cerca de Hawthorne">
+       <table aria-label="85 observaciones de velocidad cerca de Hawthorne"><thead><tr><th scope="col" title="0 junto a la banqueta, 1 interior">lane</th><th scope="col" title="Primera junta en segundos">start_s</th><th scope="col" title="Segunda junta en segundos">end_s</th><th scope="col" title="Segundos de viaje">elapsed_s</th><th scope="col" title="Velocidad estimada en mph">estimated_mph</th></tr></thead>
+       <tbody><tr><td>1</td><td>2.5</td><td>4.4</td><td>1.9</td><td>33.6</td></tr><tr><td>1</td><td>4.9</td><td>7.15</td><td>2.25</td><td>28.4</td></tr><tr><td>1</td><td>7.55</td><td>9.95</td><td>2.4</td><td>26.6</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Medimos el paso hacia el sur en unos 94 pies durante cinco minutos de una grabación. Excluimos vehículos detenidos. Las velocidades describen ese tramo durante la muestra.</p>
+
+      <p>Archivos · <code>hawthorne.csv</code></p>
+      <dl><div><dt><code>lane</code></dt><dd>0 junto a la banqueta, 1 interior</dd></div><div><dt><code>start_s</code></dt><dd>Primera junta en segundos</dd></div><div><dt><code>end_s</code></dt><dd>Segunda junta en segundos</dd></div><div><dt><code>elapsed_s</code></dt><dd>Segundos de viaje</dd></div><div><dt><code>estimated_mph</code></dt><dd>Velocidad estimada en mph</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#wave">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-response" data-key="response" data-topics="design" data-chapters="3" data-kind="illustration" data-alternate="How do drivers make room for an ambulance?" aria-labelledby="file-response-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Ilustración</strong><span>25 filas</span><span>dic 2026</span></div>
+    <h3 id="file-response-title">¿Cómo ceden el paso a una ambulancia?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/response.csv" class="dl-file dl-primary" title="response.csv" aria-label="Descargar CSV · ¿Cómo ceden el paso a una ambulancia? · 923 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>923 B</small></a></div></div>
+   <p class="dl-summary">Sigue ambos escenarios desde la sirena hasta que la ambulancia sale de la escena.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / Blender</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/response.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Cómo ceden el paso a una ambulancia?">
+       <table aria-label="¿Cómo ceden el paso a una ambulancia?"><thead><tr><th scope="col" title="Carriles para vehículos de motor">lanes</th><th scope="col" title="Segundos desde el inicio">scene_seconds</th><th scope="col" title="Suceso ilustrado">event</th></tr></thead>
+       <tbody><tr><td>4</td><td>0.0</td><td>Dense queues in both directions</td></tr><tr><td>4</td><td>0.267</td><td>Siren approaches</td></tr><tr><td>4</td><td>1.833</td><td>Nearest drivers start yielding</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cada escena empieza en cero. Los tiempos describen movimientos ilustrados. No predicen tiempos reales de respuesta.</p>
+
+      <p>Archivos · <code>response.csv</code></p>
+      <dl><div><dt><code>lanes</code></dt><dd>Carriles para vehículos de motor</dd></div><div><dt><code>scene_seconds</code></dt><dd>Segundos desde el inicio</dd></div><div><dt><code>event</code></dt><dd>Suceso ilustrado</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/road-diet/#emergency">Capítulo 3 · La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-response-assumptions" data-key="response-assumptions" data-topics="design" data-chapters="3" data-kind="illustration" data-alternate="Ambulance scenario assumptions" aria-labelledby="file-response-assumptions-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Ilustración</strong><span>2 filas</span><span>dic 2026</span></div>
+    <h3 id="file-response-assumptions-title">Supuestos de los escenarios de ambulancia</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/response-assumptions.csv" class="dl-file dl-primary" title="response-assumptions.csv" aria-label="Descargar CSV · Supuestos de los escenarios de ambulancia · 265 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>265 B</small></a></div></div>
+   <p class="dl-summary">Compara filas, maniobras y velocidad máxima de cada escena.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / Blender</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/response-assumptions.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Supuestos de los escenarios de ambulancia">
+       <table aria-label="Supuestos de los escenarios de ambulancia"><thead><tr><th scope="col" title="Carriles para vehículos de motor">lanes</th><th scope="col" title="Duración en segundos">scene_length_s</th><th scope="col" title="Límite de salida ilustrado en mph">speed_cap_mph</th><th scope="col" title="Tráfico inicial">queue_assumption</th><th scope="col" title="Cómo se cede el paso">yield_assumption</th></tr></thead>
+       <tbody><tr><td>4</td><td>28.5667</td><td>25.7</td><td>Dense queues in both directions</td><td>Lead drivers make gaps and the ambulance merges</td></tr><tr><td>3</td><td>20</td><td>25.7</td><td>Traffic moving with bikes present</td><td>Drivers clear the center and cyclists reach the sidewalk</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Las duraciones incluyen la preparación y la salida. Su diferencia no mide el cambio en el tiempo de respuesta.</p>
+
+      <p>Archivos · <code>response-assumptions.csv</code></p>
+      <dl><div><dt><code>lanes</code></dt><dd>Carriles para vehículos de motor</dd></div><div><dt><code>scene_length_s</code></dt><dd>Duración en segundos</dd></div><div><dt><code>speed_cap_mph</code></dt><dd>Límite de salida ilustrado en mph</dd></div><div><dt><code>queue_assumption</code></dt><dd>Tráfico inicial</dd></div><div><dt><code>yield_assumption</code></dt><dd>Cómo se cede el paso</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/road-diet/#emergency">Capítulo 3 · La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="school">Salida escolar</h2><article class="dl-card" id="file-school" data-key="school" data-topics="school neighborhood" data-chapters="4" data-kind="calculated" data-alternate="Enrollment and pickup demand at Maple and Inwood" aria-labelledby="file-school-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>2 filas</span><span>18 dic 2026</span></div>
+    <h3 id="file-school-title">Matrícula y demanda de recogida en Maple e Inwood</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/school.csv" class="dl-file dl-primary" title="school.csv" aria-label="Descargar CSV · Matrícula y demanda de recogida en Maple e Inwood · 156 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>156 B</small></a></div></div>
+   <p class="dl-summary">Compara la matrícula con los 104 autos de Montessori y 38 de Knight que se modelaron.</p>
+   <p class="dl-credit">Fuente · Dallas ISD / Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/school.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Matrícula y demanda de recogida en Maple e Inwood">
+       <table aria-label="Matrícula y demanda de recogida en Maple e Inwood"><thead><tr><th scope="col" title="Escuela">campus</th><th scope="col" title="Estudiantes inscritos">enrollment</th><th scope="col" title="Vehículos supuestos">modeled_pickups</th><th scope="col" title="Fecha de la matrícula">enrollment_as_of</th></tr></thead>
+       <tbody><tr><td>Obadiah Knight Elementary</td><td>230</td><td>38</td><td>2026-12-18</td></tr><tr><td>Montessori Academy at Onésimo Hernández</td><td>366</td><td>104</td><td>2026-12-18</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Las escuelas comparten un campus. Los autos simulados llegan desde Inwood. La matrícula por sí sola no indica cuántas familias llegan en auto.</p>
+      <ul><li><a href="https://mydata.dallasisd.org/SL/SD/ENROLLMENT/Enrollment.jsp?SLN=168">Dallas ISD · Primaria Obadiah Knight, matrícula de 2026–27 ↗</a></li><li><a href="https://mydata.dallasisd.org/SL/SD/ENROLLMENT/Enrollment.jsp?SLN=385">Dallas ISD · Montessori en Onésimo Hernández, matrícula ↗</a></li><li><a href="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=52">Dallas ISD · Guía para familias de Montessori, 2026–27 ↗</a></li></ul>
+      <p>Archivos · <code>school.csv</code></p>
+      <dl><div><dt><code>campus</code></dt><dd>Escuela</dd></div><div><dt><code>enrollment</code></dt><dd>Estudiantes inscritos</dd></div><div><dt><code>modeled_pickups</code></dt><dd>Vehículos supuestos</dd></div><div><dt><code>enrollment_as_of</code></dt><dd>Fecha de la matrícula</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#school">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-5" data-key="traffic-replay" data-topics="school" data-chapters="4" data-kind="model" data-alternate="School pickup simulation featured in the film" aria-labelledby="file-5-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>2 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-5-title">Simulación de salida escolar de la película</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-replay.csv" class="dl-file dl-primary" title="traffic-replay.csv" aria-label="Descargar CSV · Simulación de salida escolar de la película · 457 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>457 B</small></a></div></div>
+   <p class="dl-summary">Con cuatro carriles hubo tráfico escolar lento en Maple durante 20.1 minutos con ambas escuelas y 9.7 con Montessori sola.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-replay.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Simulación de salida escolar de la película">
+       <table aria-label="Simulación de salida escolar de la película"><thead><tr><th scope="col" title="Diseño">Layout</th><th scope="col" title="Escuelas">Campus</th><th scope="col" title="Semilla de la simulación">Seed</th><th scope="col" title="Minutos con fila en Maple">Maple spillback min</th><th scope="col" title="Minutos también en Inwood">Inwood overlap min</th><th scope="col" title="Vehículos-minuto en Maple">Maple vehicle-min</th><th scope="col" title="Vehículos-minuto en Inwood">Inwood vehicle-min</th><th scope="col" title="Total de vehículos-minuto">Combined vehicle-min</th><th scope="col" title="Viajes con demora mayor de un minuto">Other trips over 1 min</th><th scope="col" title="Viajes con demora mayor de cinco minutos">Other trips over 5 min</th><th scope="col" title="Viajes emparejados">Matched trips</th><th scope="col" title="Recogidas en carril 1">Lane 1 served</th><th scope="col" title="Recogidas en carril 2">Lane 2 served</th><th scope="col" title="Recogidas en carril 3">Lane 3 served</th><th scope="col" title="Minutos con tráfico escolar lento en Inwood">Inwood any slow pickup min</th><th scope="col" title="Cambios de carril en espera">Staging lane changes</th></tr></thead>
+       <tbody><tr><td>Four lanes</td><td>Both schools</td><td>54</td><td>20.13333</td><td>10.2</td><td>169.26667</td><td>313.6</td><td>482.86667</td><td>206</td><td>61</td><td>4245</td><td>52</td><td>52</td><td>38</td><td>35.0</td><td>5</td></tr><tr><td>Four lanes</td><td>Montessori only</td><td>54</td><td>9.73333</td><td>3.53333</td><td>55.53333</td><td>47.0</td><td>102.53333</td><td>68</td><td>0</td><td>4245</td><td>38</td><td>32</td><td>34</td><td>22.0</td><td>3</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>La prueba escolar 54 suma intervalos separados. El estudio posterior del corredor incluye otros movimientos y da 20.9 minutos en esa prueba.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li></ul>
+      <p>Archivos · <code>traffic-replay.csv</code></p>
+      <dl><div><dt><code>Layout</code></dt><dd>Diseño</dd></div><div><dt><code>Campus</code></dt><dd>Escuelas</dd></div><div><dt><code>Seed</code></dt><dd>Semilla de la simulación</dd></div><div><dt><code>Maple spillback min</code></dt><dd>Minutos con fila en Maple</dd></div><div><dt><code>Inwood overlap min</code></dt><dd>Minutos también en Inwood</dd></div><div><dt><code>Maple vehicle-min</code></dt><dd>Vehículos-minuto en Maple</dd></div><div><dt><code>Inwood vehicle-min</code></dt><dd>Vehículos-minuto en Inwood</dd></div><div><dt><code>Combined vehicle-min</code></dt><dd>Total de vehículos-minuto</dd></div><div><dt><code>Other trips over 1 min</code></dt><dd>Viajes con demora mayor de un minuto</dd></div><div><dt><code>Other trips over 5 min</code></dt><dd>Viajes con demora mayor de cinco minutos</dd></div><div><dt><code>Matched trips</code></dt><dd>Viajes emparejados</dd></div><div><dt><code>Lane 1 served</code></dt><dd>Recogidas en carril 1</dd></div><div><dt><code>Lane 2 served</code></dt><dd>Recogidas en carril 2</dd></div><div><dt><code>Lane 3 served</code></dt><dd>Recogidas en carril 3</dd></div><div><dt><code>Inwood any slow pickup min</code></dt><dd>Minutos con tráfico escolar lento en Inwood</dd></div><div><dt><code>Staging lane changes</code></dt><dd>Cambios de carril en espera</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#replay">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-7" data-key="traffic-pickup" data-topics="school capacity" data-chapters="4" data-kind="model" data-alternate="50 school pickup simulations" aria-labelledby="file-7-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>50 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-7-title">50 simulaciones de salida escolar</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-pickup.csv" class="dl-file dl-primary" title="traffic-pickup.csv" aria-label="Descargar CSV · 50 simulaciones de salida escolar · 4 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>4 KB</small></a></div></div>
+   <p class="dl-summary">Compara cuatro carriles, tres y un carril temporal con distintas escuelas y niveles de tráfico.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-pickup.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="50 simulaciones de salida escolar">
+       <table aria-label="50 simulaciones de salida escolar"><thead><tr><th scope="col" title="Semilla de la simulación">seed</th><th scope="col" title="Código del escenario">case</th><th scope="col" title="Escuelas incluidas">campus</th><th scope="col" title="Diseño vial">layout</th><th scope="col" title="1 desvía parte del tráfico. 0 mantiene la demanda.">diversion</th><th scope="col" title="Viajes con más de 60 segundos de demora">over_60s</th><th scope="col" title="Viajes con más de 300 segundos de demora">over_300s</th><th scope="col" title="Vehículos-minuto de recogida en ambas vías">queue_vehicle_min</th><th scope="col" title="Minutos con recogida lenta en Maple">slow_maple_min</th><th scope="col" title="Demora neta en vehículos-minuto">net_delay_vehicle_min</th><th scope="col" title="Viajes habituales emparejados">matched_trips</th></tr></thead>
+       <tbody><tr><td>18</td><td>A</td><td>both</td><td>four</td><td>0</td><td>290.0</td><td>75.0</td><td>543.733333</td><td>23.133333</td><td>859.466667</td><td>5099.0</td></tr><tr><td>18</td><td>B</td><td>both</td><td>three</td><td>1</td><td>318.0</td><td>142.0</td><td>518.266667</td><td>16.733333</td><td>1674.883333</td><td>4917.0</td></tr><tr><td>18</td><td>B0</td><td>both</td><td>three</td><td>0</td><td>387.0</td><td>161.0</td><td>520.466667</td><td>2.933333</td><td>2028.616667</td><td>5099.0</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cinco pruebas por caso. Se compara el tráfico habitual con controles equivalentes. Lento significa unas 3.1 mph o menos, con muestras cada cuatro segundos. Los desvíos quitan 10% al sureste y 5% al noroeste.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://bond.dallasisd.org/news-events/bond-news/bond-news-post-page/~board/bond-highlights/post/building-the-future-of-obadiah-knight-elementary-school">Dallas ISD · Obras en Obadiah Knight ↗</a></li></ul>
+      <p>Archivos · <code>traffic-pickup.csv</code></p>
+      <dl><div><dt><code>seed</code></dt><dd>Semilla de la simulación</dd></div><div><dt><code>case</code></dt><dd>Código del escenario</dd></div><div><dt><code>campus</code></dt><dd>Escuelas incluidas</dd></div><div><dt><code>layout</code></dt><dd>Diseño vial</dd></div><div><dt><code>diversion</code></dt><dd>1 desvía parte del tráfico. 0 mantiene la demanda.</dd></div><div><dt><code>over_60s</code></dt><dd>Viajes con más de 60 segundos de demora</dd></div><div><dt><code>over_300s</code></dt><dd>Viajes con más de 300 segundos de demora</dd></div><div><dt><code>queue_vehicle_min</code></dt><dd>Vehículos-minuto de recogida en ambas vías</dd></div><div><dt><code>slow_maple_min</code></dt><dd>Minutos con recogida lenta en Maple</dd></div><div><dt><code>net_delay_vehicle_min</code></dt><dd>Demora neta en vehículos-minuto</dd></div><div><dt><code>matched_trips</code></dt><dd>Viajes habituales emparejados</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#school">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="capacity">Tráfico y tiempos de viaje</h2><article class="dl-card" id="file-10" data-key="traffic-evening" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="How much time would three lanes add?" aria-labelledby="file-10-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>949 filas</span><span>18 dic 2026</span></div>
+    <h3 id="file-10-title">¿Cuánto tiempo añadirían tres carriles?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-evening.csv" class="dl-file dl-primary" title="traffic-evening.csv" aria-label="Descargar CSV · ¿Cuánto tiempo añadirían tres carriles? · 48 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>48 KB</small></a></div></div>
+   <p class="dl-summary">Compara 949 pares de viajes hacia Oak Lawn de 5:15 a 6:15 p. m. Cada fila sigue a un conductor simulado.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-evening.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Cuánto tiempo añadirían tres carriles?">
+       <table aria-label="¿Cuánto tiempo añadirían tres carriles?"><thead><tr><th scope="col" title="Semilla de la simulación">seed</th><th scope="col" title="Identificador simulado">vehicle</th><th scope="col" title="Segundos con cuatro carriles">four_lane_seconds</th><th scope="col" title="Segundos con tres carriles">three_lane_seconds</th></tr></thead>
+       <tbody><tr><td>18</td><td>m_10_0_10</td><td>447.80828823852426</td><td>543.3082882385243</td></tr><tr><td>18</td><td>m_10_0_11</td><td>397.42117002595114</td><td>511.42117002595114</td></tr><tr><td>18</td><td>m_10_0_114</td><td>460.6789308594325</td><td>559.1789308594325</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>La demanda es fija en 2.42 millas. Resta los segundos de cuatro carriles a los de tres. Un valor positivo indica un viaje más largo con tres.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37">Dallas · Análisis de impacto vial, pág. 37 ↗</a></li></ul>
+      <p>Archivos · <code>traffic-evening.csv</code></p>
+      <dl><div><dt><code>seed</code></dt><dd>Semilla de la simulación</dd></div><div><dt><code>vehicle</code></dt><dd>Identificador simulado</dd></div><div><dt><code>four_lane_seconds</code></dt><dd>Segundos con cuatro carriles</dd></div><div><dt><code>three_lane_seconds</code></dt><dd>Segundos con tres carriles</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#forecast">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-6" data-key="traffic-noon" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="Midday versus evening travel times" aria-labelledby="file-6-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>14 filas</span><span>18 dic 2026</span></div>
+    <h3 id="file-6-title">Tiempos de viaje al mediodía y por la tarde</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-noon.csv" class="dl-file dl-primary" title="traffic-noon.csv" aria-label="Descargar CSV · Tiempos de viaje al mediodía y por la tarde · 535 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>535 B</small></a></div></div>
+   <p class="dl-summary">Siete intervalos para 587 viajes al mediodía y 876 por la tarde con cuatro carriles.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-noon.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Tiempos de viaje al mediodía y por la tarde">
+       <table aria-label="Tiempos de viaje al mediodía y por la tarde"><thead><tr><th scope="col" title="Mediodía o pico">period</th><th scope="col" title="Segundos mínimos incluidos">seconds_from_inclusive</th><th scope="col" title="Tope excluido, 9999 significa sin límite">seconds_to_exclusive</th><th scope="col" title="Viajes del intervalo">drivers</th><th scope="col" title="Total del período">total</th><th scope="col" title="Porcentaje de viajes">percent</th><th scope="col" title="Cantidad redondeada por 100">drivers per 100 rounded</th></tr></thead>
+       <tbody><tr><td>noon</td><td>0</td><td>330</td><td>23</td><td>587</td><td>3.91823</td><td>4</td></tr><tr><td>noon</td><td>330</td><td>360</td><td>88</td><td>587</td><td>14.99148</td><td>15</td></tr><tr><td>noon</td><td>360</td><td>390</td><td>163</td><td>587</td><td>27.76831</td><td>28</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Dos períodos de una hora desde el mediodía y las 5:15 p. m. El último intervalo cubre ocho minutos o más. La muestra difiere de los 949 pares.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li></ul>
+      <p>Archivos · <code>traffic-noon.csv</code></p>
+      <dl><div><dt><code>period</code></dt><dd>Mediodía o pico</dd></div><div><dt><code>seconds_from_inclusive</code></dt><dd>Segundos mínimos incluidos</dd></div><div><dt><code>seconds_to_exclusive</code></dt><dd>Tope excluido, 9999 significa sin límite</dd></div><div><dt><code>drivers</code></dt><dd>Viajes del intervalo</dd></div><div><dt><code>total</code></dt><dd>Total del período</dd></div><div><dt><code>percent</code></dt><dd>Porcentaje de viajes</dd></div><div><dt><code>drivers per 100 rounded</code></dt><dd>Cantidad redondeada por 100</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#times">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-city" data-key="city" data-topics="capacity design" data-chapters="4" data-kind="calculated" data-alternate="Dallas’s 2045 forecast and our traffic model" aria-labelledby="file-city-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>2 filas</span><span>2024 / 2026</span></div>
+    <h3 id="file-city-title">Proyección de Dallas para 2045 y nuestro modelo</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/city.csv" class="dl-file dl-primary" title="city.csv" aria-label="Descargar CSV · Proyección de Dallas para 2045 y nuestro modelo · 211 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>211 B</small></a></div></div>
+   <p class="dl-summary">¿Por qué se habla de dos minutos y de 58 segundos? Compara qué mide cada cifra.</p>
+   <p class="dl-credit">Fuente · Ciudad de Dallas / Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/city.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Proyección de Dallas para 2045 y nuestro modelo">
+       <table aria-label="Proyección de Dallas para 2045 y nuestro modelo"><thead><tr><th scope="col" title="Estudio">source</th><th scope="col" title="Período">period</th><th scope="col" title="Año o demanda">horizon</th><th scope="col" title="Estadística">measure</th><th scope="col" title="Aumento en segundos">added_seconds</th><th scope="col" title="Pares de simulaciones">paired_runs</th><th scope="col" title="Promedio con cuatro carriles en segundos">from_s</th><th scope="col" title="Promedio con tres carriles en segundos">to_s</th></tr></thead>
+       <tbody><tr><td>City of Dallas</td><td>AM and PM</td><td>2045</td><td>Peak maximum</td><td>120</td><td></td><td></td><td></td></tr><tr><td>Dallas Urbanists SUMO</td><td>PM</td><td>Existing demand</td><td>Mean change, no diversion</td><td>58.258</td><td>5</td><td>406.16</td><td>464.418</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>La pregunta 4 municipal da un máximo futuro en hora pico. SUMO usa un promedio vespertino con demanda actual. Son medidas distintas. Los blancos no se publicaron para la proyección municipal.</p>
+      <ul><li><a href="https://dallascityhall.com/departments/transportation/Documents/Vision%20Zero/Maple%20Avenue/FAQ_Maple-Ave_11192024.pdf#page=11">Dallas · Preguntas frecuentes de noviembre de 2024 y postura del cuerpo de bomberos ↗</a></li><li><a href="https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=9">Dallas · Estudio del corredor, panel 8 ↗</a></li><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li></ul>
+      <p>Archivos · <code>city.csv</code></p>
+      <dl><div><dt><code>source</code></dt><dd>Estudio</dd></div><div><dt><code>period</code></dt><dd>Período</dd></div><div><dt><code>horizon</code></dt><dd>Año o demanda</dd></div><div><dt><code>measure</code></dt><dd>Estadística</dd></div><div><dt><code>added_seconds</code></dt><dd>Aumento en segundos</dd></div><div><dt><code>paired_runs</code></dt><dd>Pares de simulaciones</dd></div><div><dt><code>from_s</code></dt><dd>Promedio con cuatro carriles en segundos</dd></div><div><dt><code>to_s</code></dt><dd>Promedio con tres carriles en segundos</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#forecast">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-forecast" data-key="forecast" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="Four traffic scenarios at both rush hours" aria-labelledby="file-forecast-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>8 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-forecast-title">Cuatro escenarios en ambas horas pico</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/forecast.csv" class="dl-file dl-primary" title="forecast.csv" aria-label="Descargar CSV · Cuatro escenarios en ambas horas pico · 533 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>533 B</small></a></div></div>
+   <p class="dl-summary">Compara cuatro o tres carriles, con y sin desvíos.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/forecast.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Cuatro escenarios en ambas horas pico">
+       <table aria-label="Cuatro escenarios en ambas horas pico"><thead><tr><th scope="col" title="Hora pico">peak</th><th scope="col" title="Carriles para vehículos de motor">lanes</th><th scope="col" title="1 desvía parte del tráfico. 0 mantiene la demanda.">diversion</th><th scope="col" title="Pruebas">runs</th><th scope="col" title="Viajes">sample</th><th scope="col" title="Mediana en segundos">median seconds</th><th scope="col" title="Cambio en mediana en segundos">vs existing seconds</th><th scope="col" title="Cambio porcentual">percent change</th><th scope="col" title="Cambio mínimo en segundos">min paired change</th><th scope="col" title="Cambio máximo en segundos">max paired change</th><th scope="col" title="Promedio de las medias en segundos">average of seed means</th></tr></thead>
+       <tbody><tr><td>PM</td><td>4</td><td>0</td><td>5</td><td>949</td><td>403.11</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>406.16</td></tr><tr><td>PM</td><td>3</td><td>1</td><td>5</td><td>850</td><td>440.487</td><td>37.377</td><td>9.27</td><td>25.98</td><td>52.04</td><td>443.68</td></tr><tr><td>PM</td><td>3</td><td>0</td><td>5</td><td>949</td><td>465.498</td><td>62.388</td><td>15.48</td><td>48.52</td><td>76.95</td><td>464.42</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cinco pruebas por caso. Al noroeste de 7:45 a 8:45 a. m. y al sureste de 5:15 a 6:15 p. m. Distingue la mediana del promedio de las medias.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=9">Dallas · Estudio del corredor, panel 8 ↗</a></li></ul>
+      <p>Archivos · <code>forecast.csv</code></p>
+      <dl><div><dt><code>peak</code></dt><dd>Hora pico</dd></div><div><dt><code>lanes</code></dt><dd>Carriles para vehículos de motor</dd></div><div><dt><code>diversion</code></dt><dd>1 desvía parte del tráfico. 0 mantiene la demanda.</dd></div><div><dt><code>runs</code></dt><dd>Pruebas</dd></div><div><dt><code>sample</code></dt><dd>Viajes</dd></div><div><dt><code>median seconds</code></dt><dd>Mediana en segundos</dd></div><div><dt><code>vs existing seconds</code></dt><dd>Cambio en mediana en segundos</dd></div><div><dt><code>percent change</code></dt><dd>Cambio porcentual</dd></div><div><dt><code>min paired change</code></dt><dd>Cambio mínimo en segundos</dd></div><div><dt><code>max paired change</code></dt><dd>Cambio máximo en segundos</dd></div><div><dt><code>average of seed means</code></dt><dd>Promedio de las medias en segundos</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#forecast">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-8" data-key="traffic-capacity-15" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="Share of capacity used over 15 minutes" aria-labelledby="file-8-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>1,440 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-8-title">Proporción de capacidad utilizada en 15 minutos</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-capacity-15.csv" class="dl-file dl-primary" title="traffic-capacity-15.csv" aria-label="Descargar CSV · Proporción de capacidad utilizada en 15 minutos · 240 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>240 KB</small></a></div></div>
+   <p class="dl-summary">Consulta la carga simulada de 18 accesos en cada minuto del día. Un valor de 0.60 significa 60%.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-capacity-15.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Proporción de capacidad utilizada en 15 minutos">
+       <table aria-label="Proporción de capacidad utilizada en 15 minutos"><thead><tr><th scope="col" title="Minuto central en Dallas">center_local</th><th scope="col" title="Acceso sureste, fracción de capacidad">Inwood SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Butler SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Hudnall SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Medical District SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Kings SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Lucas SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Wycliff SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Knight SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Oak Lawn SE</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Mockingbird NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Inwood NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Butler NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Hudnall NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Medical District NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Kings NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Lucas NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Wycliff NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Knight NW</th></tr></thead>
+       <tbody><tr><td>00:00</td><td>0.028251</td><td>0.027818</td><td>0.027925</td><td>0.052151</td><td>0.046511</td><td>0.046452</td><td>0.050502</td><td>0.035966</td><td>0.03904</td><td>0.030907</td><td>0.031557</td><td>0.029354</td><td>0.053696</td><td>0.055623</td><td>0.046526</td><td>0.038821</td><td>0.035805</td><td>0.029917</td></tr><tr><td>00:01</td><td>0.028151</td><td>0.024727</td><td>0.024806</td><td>0.048446</td><td>0.046526</td><td>0.048015</td><td>0.052228</td><td>0.03438</td><td>0.03416</td><td>0.030907</td><td>0.029937</td><td>0.029335</td><td>0.053499</td><td>0.053587</td><td>0.043438</td><td>0.043438</td><td>0.034207</td><td>0.029898</td></tr><tr><td>00:02</td><td>0.028201</td><td>0.024687</td><td>0.02327</td><td>0.045316</td><td>0.044961</td><td>0.044918</td><td>0.048453</td><td>0.034467</td><td>0.037414</td><td>0.02928</td><td>0.029724</td><td>0.027773</td><td>0.053578</td><td>0.057224</td><td>0.044961</td><td>0.040323</td><td>0.030468</td><td>0.028289</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cada intervalo se centra en el minuto indicado y continúa al cruzar la medianoche. Cada celda es la mediana de llegadas divididas por capacidad en cinco pruebas con cuatro carriles, sin salida escolar ni incidentes.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37">Dallas · Análisis de impacto vial, pág. 37 ↗</a></li><li><a href="https://www.arcgis.com/home/item.html?id=9963b424fc554fea90787aadb44a3fba">TxDOT · Conteos de tráfico ↗</a></li></ul>
+      <p>Archivos · <code>traffic-capacity-15.csv</code></p>
+      <dl><div><dt><code>center_local</code></dt><dd>Minuto central en Dallas</dd></div><div><dt><code>Inwood SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Butler SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Hudnall SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Medical District SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Kings SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Lucas SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Wycliff SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Knight SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Oak Lawn SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Mockingbird NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Inwood NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Butler NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Hudnall NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Medical District NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Kings NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Lucas NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Wycliff NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Knight NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#s1">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-9" data-key="traffic-capacity-60" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="Share of capacity used over 60 minutes" aria-labelledby="file-9-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>1,440 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-9-title">Proporción de capacidad utilizada en 60 minutos</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-capacity-60.csv" class="dl-file dl-primary" title="traffic-capacity-60.csv" aria-label="Descargar CSV · Proporción de capacidad utilizada en 60 minutos · 240 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>240 KB</small></a></div></div>
+   <p class="dl-summary">Consulta la carga simulada de 18 accesos en cada minuto del día. Un valor de 0.60 significa 60%.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-capacity-60.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Proporción de capacidad utilizada en 60 minutos">
+       <table aria-label="Proporción de capacidad utilizada en 60 minutos"><thead><tr><th scope="col" title="Minuto central en Dallas">center_local</th><th scope="col" title="Acceso sureste, fracción de capacidad">Inwood SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Butler SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Hudnall SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Medical District SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Kings SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Lucas SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Wycliff SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Knight SE</th><th scope="col" title="Acceso sureste, fracción de capacidad">Oak Lawn SE</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Mockingbird NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Inwood NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Butler NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Hudnall NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Medical District NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Kings NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Lucas NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Wycliff NW</th><th scope="col" title="Acceso noroeste, fracción de capacidad">Knight NW</th></tr></thead>
+       <tbody><tr><td>00:00</td><td>0.028188</td><td>0.024346</td><td>0.02443</td><td>0.045111</td><td>0.041519</td><td>0.043071</td><td>0.053085</td><td>0.03184</td><td>0.033754</td><td>0.03172</td><td>0.03334</td><td>0.030092</td><td>0.057013</td><td>0.05893</td><td>0.050351</td><td>0.050367</td><td>0.042686</td><td>0.037232</td></tr><tr><td>00:01</td><td>0.02859</td><td>0.023954</td><td>0.024044</td><td>0.04466</td><td>0.042302</td><td>0.043068</td><td>0.051664</td><td>0.031835</td><td>0.033754</td><td>0.03172</td><td>0.032462</td><td>0.02933</td><td>0.056201</td><td>0.058004</td><td>0.050371</td><td>0.049979</td><td>0.042698</td><td>0.036522</td></tr><tr><td>00:02</td><td>0.027301</td><td>0.024713</td><td>0.023666</td><td>0.044534</td><td>0.041131</td><td>0.043071</td><td>0.052085</td><td>0.03182</td><td>0.033754</td><td>0.0305</td><td>0.032038</td><td>0.029709</td><td>0.057013</td><td>0.058913</td><td>0.049987</td><td>0.050367</td><td>0.041752</td><td>0.036045</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Cada intervalo se centra en el minuto indicado y continúa al cruzar la medianoche. Cada celda es la mediana de llegadas divididas por capacidad en cinco pruebas con cuatro carriles, sin salida escolar ni incidentes.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37">Dallas · Análisis de impacto vial, pág. 37 ↗</a></li><li><a href="https://www.arcgis.com/home/item.html?id=9963b424fc554fea90787aadb44a3fba">TxDOT · Conteos de tráfico ↗</a></li></ul>
+      <p>Archivos · <code>traffic-capacity-60.csv</code></p>
+      <dl><div><dt><code>center_local</code></dt><dd>Minuto central en Dallas</dd></div><div><dt><code>Inwood SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Butler SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Hudnall SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Medical District SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Kings SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Lucas SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Wycliff SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Knight SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Oak Lawn SE</code></dt><dd>Acceso sureste, fracción de capacidad</dd></div><div><dt><code>Mockingbird NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Inwood NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Butler NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Hudnall NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Medical District NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Kings NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Lucas NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Wycliff NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div><div><dt><code>Knight NW</code></dt><dd>Acceso noroeste, fracción de capacidad</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#s1">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-counts" data-key="counts" data-topics="capacity" data-chapters="4" data-kind="observed" data-alternate="The Tuesday counts behind the 24-hour model" aria-labelledby="file-counts-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Observado</strong><span>96 filas</span><span>23 feb 2021</span></div>
+    <h3 id="file-counts-title">Conteos del martes que alimentan el modelo diario</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/counts.csv" class="dl-file dl-primary" title="counts.csv" aria-label="Descargar CSV · Conteos del martes que alimentan el modelo diario · 2 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>2 KB</small></a></div></div>
+   <p class="dl-summary">Hay 96 intervalos de 15 minutos entre Throckmorton y Reagan. Suman 10,722 vehículos en ambos sentidos.</p>
+   <p class="dl-credit">Fuente · Análisis de impacto vial de Dallas</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/counts.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Conteos del martes que alimentan el modelo diario">
+       <table aria-label="Conteos del martes que alimentan el modelo diario"><thead><tr><th scope="col" title="Inicio del intervalo en Dallas">start_local</th><th scope="col" title="Vehículos al noroeste">nw</th><th scope="col" title="Vehículos al sureste">se</th></tr></thead>
+       <tbody><tr><td>00:00</td><td>16</td><td>10</td></tr><tr><td>00:15</td><td>20</td><td>16</td></tr><tr><td>00:30</td><td>12</td><td>18</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El patrón diario de un solo martes se ajustó al conteo histórico de cada tramo.</p>
+      <ul><li><a href="https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37">Dallas · Análisis de impacto vial, pág. 37 ↗</a></li></ul>
+      <p>Archivos · <code>counts.csv</code></p>
+      <dl><div><dt><code>start_local</code></dt><dd>Inicio del intervalo en Dallas</dd></div><div><dt><code>nw</code></dt><dd>Vehículos al noroeste</dd></div><div><dt><code>se</code></dt><dd>Vehículos al sureste</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#s1">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-signals" data-key="signals" data-topics="capacity design" data-chapters="4" data-kind="model" data-alternate="Traffic volumes and signal assumptions" aria-labelledby="file-signals-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>3 filas</span><span>2014 / 2021 / 2024</span></div>
+    <h3 id="file-signals-title">Volúmenes y supuestos de los semáforos</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/signals.csv" class="dl-file dl-primary" title="signals.csv" aria-label="Descargar CSV · Volúmenes y supuestos de los semáforos · 338 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>338 B</small></a></div></div>
+   <p class="dl-summary">Consulta los tres volúmenes diarios, los giros y el ciclo de semáforos del modelo.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO / TxDOT</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/signals.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Volúmenes y supuestos de los semáforos">
+       <table aria-label="Volúmenes y supuestos de los semáforos"><thead><tr><th scope="col" title="Tramo">section</th><th scope="col" title="Referencia de TxDOT">reference</th><th scope="col" title="Año del conteo">count_year</th><th scope="col" title="Vehículos por día">vehicles_day</th><th scope="col" title="Fecha del patrón">profile_date</th><th scope="col" title="Vehículos de referencia">profile_daily_total</th><th scope="col" title="Ciclo en segundos">cycle_s</th><th scope="col" title="Verde A en segundos">green_a_s</th><th scope="col" title="Verde B en segundos">green_b_s</th><th scope="col" title="Porcentaje inicial a la izquierda">left_pct</th><th scope="col" title="Porcentaje inicial a la derecha">right_pct</th></tr></thead>
+       <tbody><tr><td>Mockingbird – Hudnall</td><td>57U2011</td><td>2024</td><td>11043</td><td>2021-02-23</td><td>10722</td><td>100</td><td>57</td><td>67</td><td>6</td><td>7</td></tr><tr><td>Hudnall – Wycliff</td><td>57U2438</td><td>2024</td><td>18092</td><td>2021-02-23</td><td>10722</td><td>100</td><td>57</td><td>67</td><td>6</td><td>7</td></tr><tr><td>Wycliff – Oak Lawn</td><td>57HP7250</td><td>2014</td><td>13442</td><td>2021-02-23</td><td>10722</td><td>100</td><td>57</td><td>67</td><td>6</td><td>7</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Se suponen 57 segundos de verde en Mockingbird, Inwood, Medical District, Wycliff y Oak Lawn y 67 en los otros cinco. Se desconocen los planes reales. De Wycliff a Oak Lawn se usó un dato de 2014.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37">Dallas · Análisis de impacto vial, pág. 37 ↗</a></li><li><a href="https://www.arcgis.com/home/item.html?id=9963b424fc554fea90787aadb44a3fba">TxDOT · Conteos de tráfico ↗</a></li><li><a href="https://www.arcgis.com/home/item.html?id=843ebe994c114961a855ec76ddcde086">TxDOT · Inventario de carreteras ↗</a></li></ul>
+      <p>Archivos · <code>signals.csv</code></p>
+      <dl><div><dt><code>section</code></dt><dd>Tramo</dd></div><div><dt><code>reference</code></dt><dd>Referencia de TxDOT</dd></div><div><dt><code>count_year</code></dt><dd>Año del conteo</dd></div><div><dt><code>vehicles_day</code></dt><dd>Vehículos por día</dd></div><div><dt><code>profile_date</code></dt><dd>Fecha del patrón</dd></div><div><dt><code>profile_daily_total</code></dt><dd>Vehículos de referencia</dd></div><div><dt><code>cycle_s</code></dt><dd>Ciclo en segundos</dd></div><div><dt><code>green_a_s</code></dt><dd>Verde A en segundos</dd></div><div><dt><code>green_b_s</code></dt><dd>Verde B en segundos</dd></div><div><dt><code>left_pct</code></dt><dd>Porcentaje inicial a la izquierda</dd></div><div><dt><code>right_pct</code></dt><dd>Porcentaje inicial a la derecha</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#s1">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-demand" data-key="demand" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="Demand before upstream delays" aria-labelledby="file-demand-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>1,728 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-demand-title">Demanda antes de las demoras previas</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/demand.csv" class="dl-file dl-primary" title="demand.csv" aria-label="Descargar CSV · Demanda antes de las demoras previas · 71 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>71 KB</small></a></div></div>
+   <p class="dl-summary">Consulta la demanda y capacidad en 96 ventanas de una hora por cada uno de los 18 accesos.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/demand.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Demanda antes de las demoras previas">
+       <table aria-label="Demanda antes de las demoras previas"><thead><tr><th scope="col" title="Centro de la hora en Dallas">center</th><th scope="col" title="Cruce">signal</th><th scope="col" title="Sentido">direction</th><th scope="col" title="Llegadas por hora">input demand</th><th scope="col" title="Capacidad por hora">capacity</th><th scope="col" title="Demanda dividida por capacidad">ratio</th></tr></thead>
+       <tbody><tr><td>00:00</td><td>Inwood</td><td>SE</td><td>65.92</td><td>2272.34</td><td>0.029008</td></tr><tr><td>00:15</td><td>Inwood</td><td>SE</td><td>66.95</td><td>2277.56</td><td>0.029394</td></tr><tr><td>00:30</td><td>Inwood</td><td>SE</td><td>57.68</td><td>2281.21</td><td>0.025283</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Los intervalos avanzan 15 minutos y preceden a las filas de otros semáforos. Las gráficas por minuto usan llegadas simuladas.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li><li><a href="https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/03-10-22-plansandplats/Z201-302_Traffic_Impact_Analysis.pdf#page=37">Dallas · Análisis de impacto vial, pág. 37 ↗</a></li></ul>
+      <p>Archivos · <code>demand.csv</code></p>
+      <dl><div><dt><code>center</code></dt><dd>Centro de la hora en Dallas</dd></div><div><dt><code>signal</code></dt><dd>Cruce</dd></div><div><dt><code>direction</code></dt><dd>Sentido</dd></div><div><dt><code>input demand</code></dt><dd>Llegadas por hora</dd></div><div><dt><code>capacity</code></dt><dd>Capacidad por hora</dd></div><div><dt><code>ratio</code></dt><dd>Demanda dividida por capacidad</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#s1">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-capacity" data-key="capacity" data-topics="capacity" data-chapters="4" data-kind="model" data-alternate="How was intersection capacity estimated?" aria-labelledby="file-capacity-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Simulado</strong><span>160 filas</span><span>17 dic 2026</span></div>
+    <h3 id="file-capacity-title">¿Cómo se estimó la capacidad de los cruces?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/capacity.csv" class="dl-file dl-primary" title="capacity.csv" aria-label="Descargar CSV · ¿Cómo se estimó la capacidad de los cruces? · 6 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>6 KB</small></a></div></div>
+   <p class="dl-summary">Examina el flujo máximo simulado según el tráfico en sentido contrario.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / SUMO</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/capacity.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Cómo se estimó la capacidad de los cruces?">
+       <table aria-label="¿Cómo se estimó la capacidad de los cruces?"><thead><tr><th scope="col" title="Clase de acceso del modelo">class</th><th scope="col" title="m sureste, r noroeste">direction</th><th scope="col" title="Semilla de la simulación">seed</th><th scope="col" title="Vehículos opuestos por hora">opposing_vph</th><th scope="col" title="Verde base en segundos">green_parameter_s</th><th scope="col" title="Capacidad por hora">capacity_vph</th><th scope="col" title="Primer conteo de diez minutos">n1</th><th scope="col" title="Segundo conteo">n2</th><th scope="col" title="Tercer conteo">n3</th></tr></thead>
+       <tbody><tr><td>M57</td><td>m</td><td>18</td><td>600</td><td>57</td><td>1854</td><td>289</td><td>315</td><td>323</td></tr><tr><td>D57</td><td>m</td><td>18</td><td>600</td><td>57</td><td>1846</td><td>324</td><td>312</td><td>287</td></tr><tr><td>W57</td><td>m</td><td>18</td><td>600</td><td>57</td><td>1668</td><td>243</td><td>290</td><td>301</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Se suponen salidas libres y sin interrupciones laterales. Tras diez minutos se suman tres conteos de diez minutos y se duplican. El verde es un parámetro general. K57 usa 67 segundos pese al nombre.</p>
+      <ul><li><a href="https://sumo.dlr.de/hugo/about/">Eclipse SUMO · Lopez y otros, simulación microscópica del tráfico, 2018 ↗</a></li></ul>
+      <p>Archivos · <code>capacity.csv</code></p>
+      <dl><div><dt><code>class</code></dt><dd>Clase de acceso del modelo</dd></div><div><dt><code>direction</code></dt><dd>m sureste, r noroeste</dd></div><div><dt><code>seed</code></dt><dd>Semilla de la simulación</dd></div><div><dt><code>opposing_vph</code></dt><dd>Vehículos opuestos por hora</dd></div><div><dt><code>green_parameter_s</code></dt><dd>Verde base en segundos</dd></div><div><dt><code>capacity_vph</code></dt><dd>Capacidad por hora</dd></div><div><dt><code>n1</code></dt><dd>Primer conteo de diez minutos</dd></div><div><dt><code>n2</code></dt><dd>Segundo conteo</dd></div><div><dt><code>n3</code></dt><dd>Tercer conteo</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#s1">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="lunch">Comercios y viajes de clientes</h2><article class="dl-card" id="file-11" data-key="traffic-lunch" data-topics="lunch capacity" data-chapters="4" data-kind="calculated" data-alternate="24 lunch trip estimates to and from Avila’s" aria-labelledby="file-11-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>24 filas</span><span>17 dic 2026 / 12 ene 2027</span></div>
+    <h3 id="file-11-title">24 estimaciones de ida y vuelta a Avila’s</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-lunch.csv" class="dl-file dl-primary" title="traffic-lunch.csv" aria-label="Descargar CSV · 24 estimaciones de ida y vuelta a Avila’s · 9 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>9 KB</small></a></div></div>
+   <p class="dl-summary">Compara seis orígenes en dos días entre semana. Incluye el regreso al planear una hora para comer.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / Google Maps</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-lunch.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="24 estimaciones de ida y vuelta a Avila’s">
+       <table aria-label="24 estimaciones de ida y vuelta a Avila’s"><thead><tr><th scope="col" title="Fecha solicitada">Departure date</th><th scope="col" title="Salida en Dallas">Dallas departure time</th><th scope="col" title="Zona">Area</th><th scope="col" title="Origen de ejemplo">Example origin</th><th scope="col" title="Ida o vuelta">Leg</th><th scope="col" title="Inicio">From</th><th scope="col" title="Destino">To</th><th scope="col" title="Mínimo en minutos">Maps low min</th><th scope="col" title="Máximo en minutos">Maps high min</th><th scope="col" title="Millas del viaje">Total miles</th><th scope="col" title="Millas aproximadas en Maple">Maple miles approx</th><th scope="col" title="Tramo en Maple">Maple segment as displayed or matched by junction</th><th scope="col" title="Calles principales">Key streets</th><th scope="col" title="Enlace de ruta, ajusta la salida">Directions link (set date and time again)</th></tr></thead>
+       <tbody><tr><td>2026-12-17</td><td>12:00</td><td>Downtown</td><td>Bank of America Plaza</td><td>To restaurant</td><td>901 Main St, Dallas, TX</td><td>4714 Maple Ave, Dallas, TX 75219</td><td>9</td><td>18</td><td>3.2</td><td>0.5</td><td>0.5 mi</td><td>N Houston, Harry Hines, Wycliff</td><td>https://www.google.com/maps/dir/?api=1&amp;origin=901+Main+St%2C+Dallas%2C+TX&amp;destination=4714+Maple+Ave%2C+Dallas%2C+TX+75219&amp;travelmode=driving</td></tr><tr><td>2026-12-17</td><td>12:40</td><td>Downtown</td><td>Bank of America Plaza</td><td>Return</td><td>4714 Maple Ave, Dallas, TX 75219</td><td>901 Main St, Dallas, TX</td><td>8</td><td>18</td><td>3.3</td><td>0.4</td><td>0.4 mi</td><td>Wycliff, Harry Hines</td><td>https://www.google.com/maps/dir/?api=1&amp;origin=4714+Maple+Ave%2C+Dallas%2C+TX+75219&amp;destination=901+Main+St%2C+Dallas%2C+TX&amp;travelmode=driving</td></tr><tr><td>2026-12-17</td><td>12:00</td><td>Downtown</td><td>Dallas Museum of Art</td><td>To restaurant</td><td>1717 N Harwood St, Dallas, TX</td><td>4714 Maple Ave, Dallas, TX 75219</td><td>8</td><td>20</td><td>3.1</td><td>0.5</td><td>0.5 mi</td><td>Harry Hines, Wycliff</td><td>https://www.google.com/maps/dir/?api=1&amp;origin=1717+N+Harwood+St%2C+Dallas%2C+TX&amp;destination=4714+Maple+Ave%2C+Dallas%2C+TX+75219&amp;travelmode=driving</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Consultamos el 17 de diciembre. El 12 de enero era una fecha futura de salida. Cada fila es un trayecto. Son ejemplos y no miden la conducta de los clientes.</p>
+      <ul><li><a href="https://www.avilasrestaurant.com/contact">Avila’s · Destino del ejemplo de rutas para comer ↗</a></li></ul>
+      <p>Archivos · <code>traffic-lunch.csv</code></p>
+      <dl><div><dt><code>Departure date</code></dt><dd>Fecha solicitada</dd></div><div><dt><code>Dallas departure time</code></dt><dd>Salida en Dallas</dd></div><div><dt><code>Area</code></dt><dd>Zona</dd></div><div><dt><code>Example origin</code></dt><dd>Origen de ejemplo</dd></div><div><dt><code>Leg</code></dt><dd>Ida o vuelta</dd></div><div><dt><code>From</code></dt><dd>Inicio</dd></div><div><dt><code>To</code></dt><dd>Destino</dd></div><div><dt><code>Maps low min</code></dt><dd>Mínimo en minutos</dd></div><div><dt><code>Maps high min</code></dt><dd>Máximo en minutos</dd></div><div><dt><code>Total miles</code></dt><dd>Millas del viaje</dd></div><div><dt><code>Maple miles approx</code></dt><dd>Millas aproximadas en Maple</dd></div><div><dt><code>Maple segment as displayed or matched by junction</code></dt><dd>Tramo en Maple</dd></div><div><dt><code>Key streets</code></dt><dd>Calles principales</dd></div><div><dt><code>Directions link (set date and time again)</code></dt><dd>Enlace de ruta, ajusta la salida</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#lunch">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-12" data-key="traffic-speed" data-topics="lunch design" data-chapters="4" data-kind="calculated" data-alternate="What if driving on Maple were slower?" aria-labelledby="file-12-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>12 filas</span><span>17 dic 2026 / 12 ene 2027</span></div>
+    <h3 id="file-12-title">¿Qué pasaría si se manejara más despacio en Maple?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/traffic-speed.csv" class="dl-file dl-primary" title="traffic-speed.csv" aria-label="Descargar CSV · ¿Qué pasaría si se manejara más despacio en Maple? · 826 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>826 B</small></a></div></div>
+   <p class="dl-summary">Compara 18, 15 y 10 mph con la referencia de 22.4 mph en el último tramo a Avila’s.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/traffic-speed.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Qué pasaría si se manejara más despacio en Maple?">
+       <table aria-label="¿Qué pasaría si se manejara más despacio en Maple?"><thead><tr><th scope="col" title="Fecha solicitada">Date</th><th scope="col" title="Origen">Origin</th><th scope="col" title="Millas de ida por Maple">Inbound Maple miles</th><th scope="col" title="Segundos a 22.4 mph">Baseline sec at 22.4 mph</th><th scope="col" title="Segundos adicionales a 18 mph">Added seconds at 18 mph</th><th scope="col" title="Segundos adicionales a 15 mph">Added seconds at 15 mph</th><th scope="col" title="Segundos adicionales a 10 mph">Added seconds at 10 mph</th></tr></thead>
+       <tbody><tr><td>2026-12-17</td><td>Bank of America Plaza</td><td>0.5</td><td>80.4</td><td>19.6</td><td>39.6</td><td>99.6</td></tr><tr><td>2026-12-17</td><td>Dallas Museum of Art</td><td>0.5</td><td>80.4</td><td>19.6</td><td>39.6</td><td>99.6</td></tr><tr><td>2026-12-17</td><td>Parkland Hospital</td><td>0.2</td><td>32.1</td><td>7.9</td><td>15.9</td><td>39.9</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Solo cambia la velocidad en Maple. Las otras calles y demoras de giro se mantienen. El ejemplo no predice decisiones de los clientes.</p>
+      <ul><li><a href="https://www.arcgis.com/home/item.html?id=4a6ba8cd17494cee988953ffe433bd0f">TxDOT · Datos de velocidad de 2024 ↗</a></li><li><a href="https://www.avilasrestaurant.com/contact">Avila’s · Destino del ejemplo de rutas para comer ↗</a></li></ul>
+      <p>Archivos · <code>traffic-speed.csv</code></p>
+      <dl><div><dt><code>Date</code></dt><dd>Fecha solicitada</dd></div><div><dt><code>Origin</code></dt><dd>Origen</dd></div><div><dt><code>Inbound Maple miles</code></dt><dd>Millas de ida por Maple</dd></div><div><dt><code>Baseline sec at 22.4 mph</code></dt><dd>Segundos a 22.4 mph</dd></div><div><dt><code>Added seconds at 18 mph</code></dt><dd>Segundos adicionales a 18 mph</dd></div><div><dt><code>Added seconds at 15 mph</code></dt><dd>Segundos adicionales a 15 mph</dd></div><div><dt><code>Added seconds at 10 mph</code></dt><dd>Segundos adicionales a 10 mph</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#lunch">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-sunshine" data-key="sunshine" data-topics="lunch capacity" data-chapters="4" data-kind="calculated" data-alternate="How much of the drive to Sunshine Cleaners is on Maple?" aria-labelledby="file-sunshine-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>19 filas</span><span>2024 / 2026</span></div>
+    <h3 id="file-sunshine-title">¿Cuánto del viaje a Sunshine Cleaners ocurre en Maple?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/sunshine.csv" class="dl-file dl-primary" title="sunshine.csv" aria-label="Descargar CSV · ¿Cuánto del viaje a Sunshine Cleaners ocurre en Maple? · 3 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>3 KB</small></a></div></div>
+   <p class="dl-summary">Compara 19 tramos desde tres zonas. Separa Maple de Wycliff, Oak Lawn y otras calles.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists / OSRM / TxDOT</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/sunshine.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Cuánto del viaje a Sunshine Cleaners ocurre en Maple?">
+       <table aria-label="¿Cuánto del viaje a Sunshine Cleaners ocurre en Maple?"><thead><tr><th scope="col" title="Zona inicial">Starting area</th><th scope="col" title="Cruce inicial">Example start in Dallas</th><th scope="col" title="Destino">Destination</th><th scope="col" title="Giro al entrar">Driveway turn</th><th scope="col" title="Calle">Street</th><th scope="col" title="En Maple">On Maple</th><th scope="col" title="Código de TxDOT">TxDOT OBJECTID</th><th scope="col" title="Millas">Distance (mi)</th><th scope="col" title="mph por la mañana">AM mph</th><th scope="col" title="mph por la tarde">PM mph</th><th scope="col" title="Segundos por la mañana">AM seconds</th><th scope="col" title="Segundos por la tarde">PM seconds</th></tr></thead>
+       <tbody><tr><td>Medical District</td><td>Harry Hines Blvd &amp; Medical District Dr</td><td>4114 Maple Ave</td><td>Left</td><td>Medical District Drive</td><td>No</td><td>249939</td><td>0.4942386</td><td>17.3</td><td>16.3</td><td>102.8473</td><td>109.1570</td></tr><tr><td>Medical District</td><td>Harry Hines Blvd &amp; Medical District Dr</td><td>4114 Maple Ave</td><td>Left</td><td>Maple Avenue</td><td>Yes</td><td>247248</td><td>0.6681226</td><td>22.4</td><td>20.7</td><td>107.3768</td><td>116.1952</td></tr><tr><td>Medical District</td><td>Harry Hines Blvd &amp; Medical District Dr</td><td>4114 Maple Ave</td><td>Left</td><td>Maple Avenue</td><td>Yes</td><td>249839</td><td>0.2013604</td><td>22</td><td>19.9</td><td>32.9499</td><td>36.4270</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Agrupa por zona y suma los segundos de la mañana o la tarde. Son ejemplos con velocidades de 2024, sin el giro al entrar al lote. Los tiempos en pantalla se redondean.</p>
+      <ul><li><a href="https://www.arcgis.com/home/item.html?id=4a6ba8cd17494cee988953ffe433bd0f">TxDOT · Datos de velocidad de 2024 ↗</a></li><li><a href="https://www.openstreetmap.org/copyright">Datos de calles y caminos peatonales © colaboradores de OpenStreetMap, ODbL ↗</a></li></ul>
+      <p>Archivos · <code>sunshine.csv</code></p>
+      <dl><div><dt><code>Starting area</code></dt><dd>Zona inicial</dd></div><div><dt><code>Example start in Dallas</code></dt><dd>Cruce inicial</dd></div><div><dt><code>Destination</code></dt><dd>Destino</dd></div><div><dt><code>Driveway turn</code></dt><dd>Giro al entrar</dd></div><div><dt><code>Street</code></dt><dd>Calle</dd></div><div><dt><code>On Maple</code></dt><dd>En Maple</dd></div><div><dt><code>TxDOT OBJECTID</code></dt><dd>Código de TxDOT</dd></div><div><dt><code>Distance (mi)</code></dt><dd>Millas</dd></div><div><dt><code>AM mph</code></dt><dd>mph por la mañana</dd></div><div><dt><code>PM mph</code></dt><dd>mph por la tarde</dd></div><div><dt><code>AM seconds</code></dt><dd>Segundos por la mañana</dd></div><div><dt><code>PM seconds</code></dt><dd>Segundos por la tarde</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#cleaners">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-annual" data-key="annual" data-topics="lunch history" data-chapters="5" data-kind="record" data-alternate="Annual mixed-beverage receipts in dollars" aria-labelledby="file-annual-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>3 filas</span><span>2019 / 2025</span></div>
+    <h3 id="file-annual-title">Ingresos anuales por bebidas mixtas en dólares</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/annual.csv" class="dl-file dl-primary" title="annual.csv" aria-label="Descargar CSV · Ingresos anuales por bebidas mixtas en dólares · 282 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>282 B</small></a></div></div>
+   <p class="dl-summary">Compara Maple, Greenville y Cedar Springs durante los mismos dos años calendario.</p>
+   <p class="dl-credit">Fuente · Texas Comptroller / Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/annual.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Ingresos anuales por bebidas mixtas en dólares">
+       <table aria-label="Ingresos anuales por bebidas mixtas en dólares"><thead><tr><th scope="col" title="Corredor">Street</th><th scope="col" title="Dólares de 2019">2019</th><th scope="col" title="Dólares de 2025">2025</th><th scope="col" title="Cambio en dólares">Change USD</th><th scope="col" title="Cambio porcentual">Change percent</th><th scope="col" title="Filtro de calle">Match</th><th scope="col" title="Número mínimo incluido">Min</th><th scope="col" title="Número máximo incluido">Max</th></tr></thead>
+       <tbody><tr><td>Maple Avenue</td><td>7727299</td><td>5343426</td><td>-2383873</td><td>-30.85001629</td><td>MAPLE AV</td><td>3800</td><td>6699</td></tr><tr><td>Greenville Avenue</td><td>27079417</td><td>42076858</td><td>14997441</td><td>55.38317535</td><td>GREENVILLE</td><td>1700</td><td>3799</td></tr><tr><td>Cedar Springs Road</td><td>17537570</td><td>21182239</td><td>3644669</td><td>20.78206388</td><td>CEDAR SPR</td><td>3800</td><td>6999</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Solo ingresos brutos nominales por bebidas mixtas. Se excluyen otras ventas. Los cambios no demuestran el efecto del diseño vial.</p>
+
+      <p>Archivos · <code>annual.csv</code></p>
+      <dl><div><dt><code>Street</code></dt><dd>Corredor</dd></div><div><dt><code>2019</code></dt><dd>Dólares de 2019</dd></div><div><dt><code>2025</code></dt><dd>Dólares de 2025</dd></div><div><dt><code>Change USD</code></dt><dd>Cambio en dólares</dd></div><div><dt><code>Change percent</code></dt><dd>Cambio porcentual</dd></div><div><dt><code>Match</code></dt><dd>Filtro de calle</dd></div><div><dt><code>Min</code></dt><dd>Número mínimo incluido</dd></div><div><dt><code>Max</code></dt><dd>Número máximo incluido</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/worth-the-drive/#s1">Capítulo 5 · Vale la pena el viaje <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-monthly" data-key="monthly" data-topics="lunch history" data-chapters="5" data-kind="record" data-alternate="Monthly mixed-beverage receipts" aria-labelledby="file-monthly-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>72 filas</span><span>2019 / 2025</span></div>
+    <h3 id="file-monthly-title">Ingresos mensuales por bebidas mixtas</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/monthly.csv" class="dl-file dl-primary" title="monthly.csv" aria-label="Descargar CSV · Ingresos mensuales por bebidas mixtas · 3 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>3 KB</small></a></div></div>
+   <p class="dl-summary">Compara el mismo mes en tres corredores en 2019 y 2025. Se omiten los comercios individuales.</p>
+   <p class="dl-credit">Fuente · Texas Comptroller / Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/monthly.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Ingresos mensuales por bebidas mixtas">
+       <table aria-label="Ingresos mensuales por bebidas mixtas"><thead><tr><th scope="col" title="Corredor">Street</th><th scope="col" title="Año">Year</th><th scope="col" title="Mes del 1 al 12">Month</th><th scope="col" title="Ingresos nominales en dólares">USD</th></tr></thead>
+       <tbody><tr><td>Maple Avenue</td><td>2019</td><td>1</td><td>558336</td></tr><tr><td>Maple Avenue</td><td>2019</td><td>2</td><td>598996</td></tr><tr><td>Maple Avenue</td><td>2019</td><td>3</td><td>781916</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Solo ingresos brutos nominales por bebidas mixtas. Se excluyen otras ventas. Los cambios no demuestran el efecto del diseño vial.</p>
+
+      <p>Archivos · <code>monthly.csv</code></p>
+      <dl><div><dt><code>Street</code></dt><dd>Corredor</dd></div><div><dt><code>Year</code></dt><dd>Año</dd></div><div><dt><code>Month</code></dt><dd>Mes del 1 al 12</dd></div><div><dt><code>USD</code></dt><dd>Ingresos nominales en dólares</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/worth-the-drive/#s1">Capítulo 5 · Vale la pena el viaje <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-15" data-key="comparison" data-topics="lunch history" data-chapters="5" data-kind="calculated" data-alternate="Mixed-beverage receipt indexes by corridor" aria-labelledby="file-15-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>3 filas</span><span>2019 / 2025</span></div>
+    <h3 id="file-15-title">Índices de ingresos por bebidas mixtas por corredor</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/comparison.csv" class="dl-file dl-primary" title="comparison.csv" aria-label="Descargar CSV · Índices de ingresos por bebidas mixtas por corredor · 141 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>141 B</small></a></div></div>
+   <p class="dl-summary">Se usa una base de 100 en 2019 para comparar el cambio porcentual hasta 2025.</p>
+   <p class="dl-credit">Fuente · Texas Comptroller / Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/comparison.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Índices de ingresos por bebidas mixtas por corredor">
+       <table aria-label="Índices de ingresos por bebidas mixtas por corredor"><thead><tr><th scope="col" title="Corredor">Corridor</th><th scope="col" title="Índice base">2019 index</th><th scope="col" title="2025 respecto a 2019">2025 index</th><th scope="col" title="Cambio porcentual">Percent change</th></tr></thead>
+       <tbody><tr><td>Maple Avenue</td><td>100</td><td>69.1</td><td>-30.9</td></tr><tr><td>Greenville Avenue</td><td>100</td><td>155.4</td><td>55.4</td></tr><tr><td>Cedar Springs Road</td><td>100</td><td>120.8</td><td>20.8</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Divide los ingresos de 2025 por los de 2019 y multiplica por 100. Un índice de 69.1 representa una baja nominal del 30.9%. Consulta los ingresos anuales en dólares.</p>
+
+      <p>Archivos · <code>comparison.csv</code></p>
+      <dl><div><dt><code>Corridor</code></dt><dd>Corredor</dd></div><div><dt><code>2019 index</code></dt><dd>Índice base</dd></div><div><dt><code>2025 index</code></dt><dd>2025 respecto a 2019</dd></div><div><dt><code>Percent change</code></dt><dd>Cambio porcentual</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/worth-the-drive/#s1">Capítulo 5 · Vale la pena el viaje <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="history">Historia y comercio</h2><article class="dl-card" id="file-retail" data-key="retail" data-topics="history lunch" data-chapters="5" data-kind="record" data-alternate="Retail establishments in six Dallas shopping areas" aria-labelledby="file-retail-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>6 filas</span><span>1948 / 1953</span></div>
+    <h3 id="file-retail-title">Comercios en seis zonas comerciales de Dallas</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/retail.csv" class="dl-file dl-primary" title="retail.csv" aria-label="Descargar CSV · Comercios en seis zonas comerciales de Dallas · 220 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>220 B</small></a></div></div>
+   <p class="dl-summary">Compara los 71 comercios de Maple en 1948 y 73 en 1953 con otras cinco zonas.</p>
+   <p class="dl-credit">Fuente · Oficina del Censo / 1953, tabla 4</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/retail.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Comercios en seis zonas comerciales de Dallas">
+       <table aria-label="Comercios en seis zonas comerciales de Dallas"><thead><tr><th scope="col" title="Zona comercial">shopping_area</th><th scope="col" title="Establecimientos en 1948">retail_establishments_1948</th><th scope="col" title="Establecimientos en 1953">retail_establishments_1953</th></tr></thead>
+       <tbody><tr><td>Lovers Lane Miracle Mile</td><td>70</td><td>140</td></tr><tr><td>Oak Lawn / Cedar Springs</td><td>98</td><td>103</td></tr><tr><td>Maple Avenue</td><td>71</td><td>73</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El Censo contó establecimientos en zonas seleccionadas. Los límites son distintos a los del proyecto actual.</p>
+      <ul><li><a href="https://upload.wikimedia.org/wikipedia/commons/e/e5/1953_Special_Census_of_Business._Dallas_Standard_Metropolitan_Area._%28IA_1953specialcensu1953unse%29.pdf#page=49">Censo de EE. UU. · Censo especial de negocios de 1953, tabla 4 ↗</a></li></ul>
+      <p>Archivos · <code>retail.csv</code></p>
+      <dl><div><dt><code>shopping_area</code></dt><dd>Zona comercial</dd></div><div><dt><code>retail_establishments_1948</code></dt><dd>Establecimientos en 1948</dd></div><div><dt><code>retail_establishments_1953</code></dt><dd>Establecimientos en 1953</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/worth-the-drive/#s1">Capítulo 5 · Vale la pena el viaje <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-composition" data-key="composition" data-topics="history lunch" data-chapters="5" data-kind="record" data-alternate="What did Maple’s 73 retailers sell?" aria-labelledby="file-composition-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>9 filas</span><span>1953</span></div>
+    <h3 id="file-composition-title">¿Qué vendían los 73 comercios de Maple?</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/composition.csv" class="dl-file dl-primary" title="composition.csv" aria-label="Descargar CSV · ¿Qué vendían los 73 comercios de Maple? · 242 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>242 B</small></a></div></div>
+   <p class="dl-summary">Consulta nueve categorías, entre ellas abarrotes, restaurantes y gasolineras.</p>
+   <p class="dl-credit">Fuente · Oficina del Censo / 1953, tabla 4</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/composition.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="¿Qué vendían los 73 comercios de Maple?">
+       <table aria-label="¿Qué vendían los 73 comercios de Maple?"><thead><tr><th scope="col" title="Categoría comercial">category</th><th scope="col" title="Cantidad de establecimientos">retail_establishments_1953</th></tr></thead>
+       <tbody><tr><td>Restaurants and eating places</td><td>14</td></tr><tr><td>Grocery stores</td><td>13</td></tr><tr><td>Gasoline stations</td><td>10</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Las cifras cuentan establecimientos de la zona comercial histórica. No miden ingresos ni ocupación de locales.</p>
+      <ul><li><a href="https://upload.wikimedia.org/wikipedia/commons/e/e5/1953_Special_Census_of_Business._Dallas_Standard_Metropolitan_Area._%28IA_1953specialcensu1953unse%29.pdf#page=49">Censo de EE. UU. · Censo especial de negocios de 1953, tabla 4 ↗</a></li></ul>
+      <p>Archivos · <code>composition.csv</code></p>
+      <dl><div><dt><code>category</code></dt><dd>Categoría comercial</dd></div><div><dt><code>retail_establishments_1953</code></dt><dd>Cantidad de establecimientos</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/worth-the-drive/#s1">Capítulo 5 · Vale la pena el viaje <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-13" data-key="history" data-topics="history" data-chapters="1 2 3 4 5" data-kind="record" data-alternate="86 milestones in Maple Avenue history" aria-labelledby="file-13-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>86 filas</span><span>1922–2045</span></div>
+    <h3 id="file-13-title">86 hitos de la historia de Maple Avenue</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/history.csv" class="dl-file dl-primary" title="history.csv" aria-label="Descargar CSV · 86 hitos de la historia de Maple Avenue · 18 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>18 KB</small></a><a download href="/maple/data/history.json" class="dl-file " title="history.json" aria-label="Descargar JSON · 86 hitos de la historia de Maple Avenue · 19 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>JSON</span> <small>19 KB</small></a></div></div>
+   <p class="dl-summary">Lee la cronología en ambos idiomas, desde Maple Lawn School hasta la proyección de tráfico.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/history.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="86 hitos de la historia de Maple Avenue">
+       <table aria-label="86 hitos de la historia de Maple Avenue"><thead><tr><th scope="col" title="Fecha en inglés">date_en</th><th scope="col" title="Fecha en español">date_es</th><th scope="col" title="Evento en inglés">event_en</th><th scope="col" title="Evento en español">event_es</th><th scope="col" title="Descripción en inglés">detail_en</th><th scope="col" title="Descripción en español">detail_es</th><th scope="col" title="Año para ordenar">sort_year</th><th scope="col" title="Tema">topic</th></tr></thead>
+       <tbody><tr><td>1922</td><td>1922</td><td>Maple Lawn School</td><td>Escuela Maple Lawn</td><td>Dallas ISD annexes the Maple Lawn school district.</td><td>El distrito escolar de Dallas incorpora al de Maple Lawn.</td><td>1922</td><td>community</td></tr><tr><td>Oct 1930</td><td>octubre de 1930</td><td>Maple from above</td><td>Maple desde el aire</td><td>An aerial survey shows Kings and Hawthorne.</td><td>Una fotografía aérea muestra Kings y Hawthorne.</td><td>1930</td><td>community</td></tr><tr><td>1936</td><td>1936</td><td>Shops on Maple</td><td>Comercios en Maple</td><td>A directory lists markets, cafés and apartments.</td><td>Un directorio registra mercados, cafés y apartamentos.</td><td>1936</td><td>commerce</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Algunos eventos solo indican el año. Las fechas futuras son planes o proyecciones a diciembre de 2026. Las filas JSON siguen el orden del CSV.</p>
+      <ul><li><a href="https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_2006-001.aspx">Archivo Municipal de Dallas · Estudio de revitalización comercial de Maple, 1983 ↗</a></li><li><a href="https://dallascityhall.com/government/citymanager/Documents/FY23-24%20Memos/Council%20Memos_09132024.pdf#page=75">Dallas · Memorando al Concejo del 13 de septiembre de 2024, pág. 75 ↗</a></li><li><a href="https://citysecretary2.dallascityhall.com/resolutions/2026/06-24-26/26-1064.pdf">Concejo de Dallas · Resolución 26-1064, 24 de junio de 2026 ↗</a></li></ul>
+      <p>Archivos · <code>history.csv</code> · <code>history.json</code></p>
+      <dl><div><dt><code>date_en</code></dt><dd>Fecha en inglés</dd></div><div><dt><code>date_es</code></dt><dd>Fecha en español</dd></div><div><dt><code>event_en</code></dt><dd>Evento en inglés</dd></div><div><dt><code>event_es</code></dt><dd>Evento en español</dd></div><div><dt><code>detail_en</code></dt><dd>Descripción en inglés</dd></div><div><dt><code>detail_es</code></dt><dd>Descripción en español</dd></div><div><dt><code>sort_year</code></dt><dd>Año para ordenar</dd></div><div><dt><code>topic</code></dt><dd>Tema</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/worth-the-drive/#revival">Capítulo 5 · Vale la pena el viaje <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="maps">Mapas y geografía</h2><article class="dl-card" id="file-maple" data-key="maple" data-topics="maps neighborhood" data-chapters="2 3" data-kind="calculated" data-alternate="Maple Avenue centerline" aria-labelledby="file-maple-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Calculado</strong><span>25 filas</span><span>dic 2026</span></div>
+    <h3 id="file-maple-title">Eje de Maple Avenue</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/maple.csv" class="dl-file dl-primary" title="maple.csv" aria-label="Descargar CSV · Eje de Maple Avenue · 602 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>602 B</small></a><a download href="/maple/data/maple.geojson" class="dl-file " title="maple.geojson" aria-label="Descargar GeoJSON · Eje de Maple Avenue · 755 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>755 B</small></a></div></div>
+   <p class="dl-summary">Ubica la avenida de Mockingbird a Oak Lawn o úsala como referencia para otras capas.</p>
+   <p class="dl-credit">Fuente · © OpenStreetMap contributors / ODbL</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/maple.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Eje de Maple Avenue">
+       <table aria-label="Eje de Maple Avenue"><thead><tr><th scope="col" title="Punto en orden">vertex</th><th scope="col" title="Longitud">lon</th><th scope="col" title="Latitud">lat</th></tr></thead>
+       <tbody><tr><td>1</td><td>-96.844457</td><td>32.828033</td></tr><tr><td>2</td><td>-96.841337</td><td>32.825427</td></tr><tr><td>3</td><td>-96.836386</td><td>32.821275</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Convertimos las coordenadas locales del mapa del barrio a longitud y latitud. La línea simplificada no delimita predios ni carriles.</p>
+      <ul><li><a href="https://www.openstreetmap.org/copyright">Datos de calles y caminos peatonales © colaboradores de OpenStreetMap, ODbL ↗</a></li></ul>
+      <p>Archivos · <code>maple.csv</code> · <code>maple.geojson</code></p>
+      <dl><div><dt><code>vertex</code></dt><dd>Punto en orden</dd></div><div><dt><code>lon</code></dt><dd>Longitud</dd></div><div><dt><code>lat</code></dt><dd>Latitud</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/road-diet/#roll-map">Capítulo 3 · La redistribución de carriles <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-dart" data-key="dart" data-topics="maps neighborhood" data-chapters="2" data-kind="record" data-alternate="DART and TRE route shapes" aria-labelledby="file-dart-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Reportado</strong><span>25 filas</span><span>3 dic 2026 – 20 dic 2026</span></div>
+    <h3 id="file-dart-title">Trazados de DART y TRE</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/dart.csv" class="dl-file dl-primary" title="dart.csv" aria-label="Descargar CSV · Trazados de DART y TRE · 458 B"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>458 B</small></a><a download href="/maple/data/dart.geojson" class="dl-file " title="dart.geojson" aria-label="Descargar GeoJSON · Trazados de DART y TRE · 60 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>GeoJSON</span> <small>60 KB</small></a></div></div>
+   <p class="dl-summary">Sigue los autobuses 001, 023 y 207, las líneas Green y Orange y TRE.</p>
+   <p class="dl-credit">Fuente · DART / TRE GTFS</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/dart.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Trazados de DART y TRE">
+       <table aria-label="Trazados de DART y TRE"><thead><tr><th scope="col" title="Código de ruta">route</th><th scope="col" title="Sentido según el horario">direction_id</th><th scope="col" title="Identificador GTFS del trazado">shape</th><th scope="col" title="Viajes del martes con este trazado">trips</th></tr></thead>
+       <tbody><tr><td>001</td><td>0</td><td>148377</td><td>73</td></tr><tr><td>001</td><td>1</td><td>148378</td><td>75</td></tr><tr><td>023</td><td>0</td><td>148407</td><td>61</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>GeoJSON recorta los recorridos del martes a la zona. El conteo de viajes se refiere al trazado completo. Una línea cercana no garantiza una parada.</p>
+
+      <p>Archivos · <code>dart.csv</code> · <code>dart.geojson</code></p>
+      <dl><div><dt><code>route</code></dt><dd>Código de ruta</dd></div><div><dt><code>direction_id</code></dt><dd>Sentido según el horario</dd></div><div><dt><code>shape</code></dt><dd>Identificador GTFS del trazado</dd></div><div><dt><code>trips</code></dt><dd>Viajes del martes con este trazado</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/neighborhood/#transit">Capítulo 2 · La vida en el barrio <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-route-points" data-key="route-points" data-topics="maps lunch" data-chapters="4" data-kind="illustration" data-alternate="Three route drawings to Avila’s" aria-labelledby="file-route-points-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Ilustración</strong><span>397 filas</span><span>dic 2026</span></div>
+    <h3 id="file-route-points-title">Tres trazados hacia Avila’s</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/route-points.csv" class="dl-file dl-primary" title="route-points.csv" aria-label="Descargar CSV · Tres trazados hacia Avila’s · 13 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>13 KB</small></a><a download href="/maple/data/traffic-traces.json" class="dl-file " title="traffic-traces.json" aria-label="Descargar JSON · Tres trazados hacia Avila’s · 7 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>JSON</span> <small>7 KB</small></a></div></div>
+   <p class="dl-summary">Reproduce punto por punto las rutas ilustradas para almorzar.</p>
+   <p class="dl-credit">Fuente · © OpenStreetMap contributors / ODbL</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/route-points.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Tres trazados hacia Avila’s">
+       <table aria-label="Tres trazados hacia Avila’s"><thead><tr><th scope="col" title="Zona inicial">origin</th><th scope="col" title="Orden desde cero">vertex</th><th scope="col" title="X del dibujo">x</th><th scope="col" title="Y del dibujo">y</th><th scope="col" title="1 en Maple, 0 fuera">maple</th></tr></thead>
+       <tbody><tr><td>Downtown</td><td>0</td><td>3697.94</td><td>2264.43</td><td>0</td></tr><tr><td>Downtown</td><td>1</td><td>3667.61</td><td>2293.7</td><td>0</td></tr><tr><td>Downtown</td><td>2</td><td>3658.53</td><td>2302.48</td><td>0</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Las coordenadas del dibujo terminan en Avila’s (0,0). JSON incluye puntos y el índice inicial de Maple. No son latitud y longitud.</p>
+      <ul><li><a href="https://www.openstreetmap.org/copyright">Datos de calles y caminos peatonales © colaboradores de OpenStreetMap, ODbL ↗</a></li></ul>
+      <p>Archivos · <code>route-points.csv</code> · <code>traffic-traces.json</code></p>
+      <dl><div><dt><code>origin</code></dt><dd>Zona inicial</dd></div><div><dt><code>vertex</code></dt><dd>Orden desde cero</dd></div><div><dt><code>x</code></dt><dd>X del dibujo</dd></div><div><dt><code>y</code></dt><dd>Y del dibujo</dd></div><div><dt><code>maple</code></dt><dd>1 en Maple, 0 fuera</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#lunch">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article><article class="dl-card" id="file-street-lines" data-key="street-lines" data-topics="maps lunch" data-chapters="4" data-kind="illustration" data-alternate="Street geometry behind the lunch map" aria-labelledby="file-street-lines-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Ilustración</strong><span>9,776 filas</span><span>dic 2026</span></div>
+    <h3 id="file-street-lines-title">Calles del mapa de viajes para almorzar</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/street-lines.csv" class="dl-file dl-primary" title="street-lines.csv" aria-label="Descargar CSV · Calles del mapa de viajes para almorzar · 780 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>780 KB</small></a><a download href="/maple/data/traffic-streets.json" class="dl-file " title="traffic-streets.json" aria-label="Descargar JSON · Calles del mapa de viajes para almorzar · 636 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>JSON</span> <small>636 KB</small></a></div></div>
+   <p class="dl-summary">Usa las calles y parques con los tres trazados.</p>
+   <p class="dl-credit">Fuente · © OpenStreetMap contributors / ODbL</p>
+
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/street-lines.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Calles del mapa de viajes para almorzar">
+       <table aria-label="Calles del mapa de viajes para almorzar"><thead><tr><th scope="col" title="Capa del dibujo">layer</th><th scope="col" title="Número de línea en la capa">line</th><th scope="col" title="Cantidad de puntos">vertices</th><th scope="col" title="Pares de coordenadas locales en orden">geometry_xy</th></tr></thead>
+       <tbody><tr><td>park</td><td>1</td><td>10</td><td>[[1786.5,296.0],[1786.0,277.9],[1785.8,271.8],[1788.9,223.0],[1790.8,221.3],[1823.9,222.8],[1825.7,224.8],[1821.8,296.1],[1820.4,297.8],[1786.5,296.0]]</td></tr><tr><td>park</td><td>2</td><td>9</td><td>[[1964.8,360.2],[1966.7,339.7],[1977.7,334.3],[1980.5,334.3],[1986.6,330.4],[1988.2,327.4],[1998.0,319.1],[1969.0,362.9],[1964.8,360.2]]</td></tr><tr><td>park</td><td>3</td><td>5</td><td>[[1903.3,341.8],[1885.7,340.6],[1888.1,323.5],[1905.2,325.7],[1903.3,341.8]]</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>Las líneas usan las coordenadas locales del dibujo. Conserva el crédito a colaboradores de OpenStreetMap y la licencia ODbL al reutilizar los datos.</p>
+      <ul><li><a href="https://www.openstreetmap.org/copyright">Datos de calles y caminos peatonales © colaboradores de OpenStreetMap, ODbL ↗</a></li></ul>
+      <p>Archivos · <code>street-lines.csv</code> · <code>traffic-streets.json</code></p>
+      <dl><div><dt><code>layer</code></dt><dd>Capa del dibujo</dd></div><div><dt><code>line</code></dt><dd>Número de línea en la capa</dd></div><div><dt><code>vertices</code></dt><dd>Cantidad de puntos</dd></div><div><dt><code>geometry_xy</code></dt><dd>Pares de coordenadas locales en orden</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/pushback/#lunch">Capítulo 4 · Las objeciones <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section><section class="dl-section"><h2 id="text">Transcripción y subtítulos</h2><article class="dl-card" id="file-14" data-key="transcript" data-topics="text" data-chapters="1 2 3 4 5" data-kind="text" data-alternate="Transcript and captions in English and Spanish" aria-labelledby="file-14-title">
+   <div class="dl-head"><div>
+    <div class="dl-info"><strong>Transcripción</strong><span>259 filas</span><span>20 dic 2026</span></div>
+    <h3 id="file-14-title">Transcripción y subtítulos en inglés y español</h3>
+   </div><div class="dl-formats"><a download href="/maple/data/transcript.csv" class="dl-file dl-primary" title="transcript.csv" aria-label="Descargar CSV · Transcripción y subtítulos en inglés y español · 94 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>CSV</span> <small>94 KB</small></a></div></div>
+   <p class="dl-summary">Lee la transcripción completa, compara el inglés y el español en paralelo o descarga los subtítulos sincronizados. Elige EN para inglés o ES para español.</p>
+   <p class="dl-credit">Fuente · Dallas Urbanists</p>
+   <div class="dl-alternates"><a download href="/maple/data/transcript.json" class="dl-file " title="transcript.json" aria-label="Descargar JSON · Transcripción y subtítulos en inglés y español · 93 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>JSON</span> <small>93 KB</small></a><a download href="/maple/data/maple-avenue-en.txt" class="dl-file " title="maple-avenue-en.txt" aria-label="Descargar TXT · EN · Transcripción y subtítulos en inglés y español · 43 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>TXT · EN</span> <small>43 KB</small></a><a download href="/maple/data/maple-avenue-es.txt" class="dl-file " title="maple-avenue-es.txt" aria-label="Descargar TXT · ES · Transcripción y subtítulos en inglés y español · 46 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>TXT · ES</span> <small>46 KB</small></a><a download href="/maple/data/maple-en.srt" class="dl-file " title="maple-en.srt" aria-label="Descargar SRT · EN · Transcripción y subtítulos en inglés y español · 62 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>SRT · EN</span> <small>62 KB</small></a><a download href="/maple/data/maple-es.srt" class="dl-file " title="maple-es.srt" aria-label="Descargar SRT · ES · Transcripción y subtítulos en inglés y español · 65 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>SRT · ES</span> <small>65 KB</small></a><a download href="/maple/data/maple-en.vtt" class="dl-file " title="maple-en.vtt" aria-label="Descargar VTT · EN · Transcripción y subtítulos en inglés y español · 56 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>VTT · EN</span> <small>56 KB</small></a><a download href="/maple/data/maple-es.vtt" class="dl-file " title="maple-es.vtt" aria-label="Descargar VTT · ES · Transcripción y subtítulos en inglés y español · 59 KB"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg><span>VTT · ES</span> <small>59 KB</small></a></div>
+   <div class="dl-utilities">
+    <details class="dl-preview" data-url="/maple/data/transcript.csv">
+     <summary>Ver tabla</summary>
+     <div class="dl-view">
+      <p class="dl-guide">Primeras filas del CSV. Descárgalo para ver todas las filas.</p>
+      <div class="dl-scroll" role="region" tabindex="0" aria-label="Transcripción y subtítulos en inglés y español">
+       <table aria-label="Transcripción y subtítulos en inglés y español"><thead><tr><th scope="col" title="Inicio en segundos">start_s</th><th scope="col" title="Inicio (hh:mm:ss.sss)">start</th><th scope="col" title="Persona o medio, si se conoce">speaker</th><th scope="col" title="Pasaje en inglés">en</th><th scope="col" title="Traducción al español">es</th><th scope="col" title="Final en segundos">end_s</th><th scope="col" title="Final (hh:mm:ss.sss)">end</th></tr></thead>
+       <tbody><tr><td>0</td><td>00:00:00.000</td><td></td><td>[Music]</td><td>[Música]</td><td>2.62</td><td>00:00:02.620</td></tr><tr><td>2.68</td><td>00:00:02.680</td><td>Hexel Colorado</td><td>This is Maple Avenue, the most dangerous street for pedestrians in the entire city.</td><td>Esta es Maple Avenue, la calle más peligrosa para los peatones de toda la ciudad.</td><td>7.34</td><td>00:00:07.340</td></tr><tr><td>7.34</td><td>00:00:07.340</td><td>NBC 5</td><td>Dallas Department of Transportation says Maple Avenue has a high number of traffic-related crashes and fatalities compared to other corridors in the city.</td><td>Según el Departamento de Transporte de Dallas, Maple Avenue tiene una cifra alta de choques y muertes viales en comparación con otras vías de la ciudad.</td><td>15.3</td><td>00:00:15.300</td></tr></tbody></table>
+      </div>
+     </div>
+    </details>
+    <details class="dl-notes">
+     <summary>Método y columnas</summary>
+     <div class="dl-notebody"><p>El CSV y Excel indican cuándo comienza y termina cada pasaje, desde la música inicial hasta los créditos. El TXT incluye los créditos. El JSON termina antes de los créditos. SRT y WebVTT usan los subtítulos más breves de YouTube, con 616 en inglés y 640 en español.</p>
+
+      <p>Archivos · <code>transcript.csv</code> · <code>transcript.json</code> · <code>maple-avenue-en.txt</code> · <code>maple-avenue-es.txt</code> · <code>maple-en.srt</code> · <code>maple-es.srt</code> · <code>maple-en.vtt</code> · <code>maple-es.vtt</code></p>
+      <dl><div><dt><code>start_s</code></dt><dd>Inicio en segundos</dd></div><div><dt><code>start</code></dt><dd>Inicio (hh:mm:ss.sss)</dd></div><div><dt><code>speaker</code></dt><dd>Persona o medio, si se conoce</dd></div><div><dt><code>en</code></dt><dd>Pasaje en inglés</dd></div><div><dt><code>es</code></dt><dd>Traducción al español</dd></div><div><dt><code>end_s</code></dt><dd>Final en segundos</dd></div><div><dt><code>end</code></dt><dd>Final (hh:mm:ss.sss)</dd></div></dl>
+     </div>
+    </details>
+    <a class="dl-context" href="/maple/es/transcript/">Leer la transcripción <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button hidden class="dl-copy" type="button" aria-live="polite">Copiar enlace</button>
+   </div>
+  </article></section>
+    <a class="dl-top" href="#main">↑ Volver al buscador</a>
+   </div>
+  </div>
+ </div></div></main>
+
+<footer><div class="wrap"><div><a href="/">Dallas Urbanists ↗</a><p>Un documental comunitario independiente.</p></div><nav aria-label="Pie de página"><a href="/maple/es/#chapters">Capítulos</a><a href="/maple/es/faq/">Preguntas frecuentes</a><a href="/maple/es/transcript/">Transcripción</a><a href="/maple/es/sources/">Fuentes</a><a href="/maple/es/downloads/">Biblioteca de datos</a><a href="/maple/es/action/">Participa</a></nav></div></footer></body></html>

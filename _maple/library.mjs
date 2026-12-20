@@ -69,21 +69,7 @@ export const sources=fs.readFileSync(new URL('./sources.txt',import.meta.url),'u
  return [en,i===76?'Dallas ISD · Guía para familias de Montessori, 2026–27':translations[i]||en,url]
 })
 export const groups=[[0,9,'Interviews & news','Entrevistas y noticias'],[9,18,'Crash coverage','Cobertura de choques'],[18,25,'Crash records & public health','Registros y salud pública'],[25,32,'Design & emergency response','Diseño y emergencias'],[32,37,'Maps, walking & transit','Mapas, caminatas y transporte'],[37,48,'Traffic & schools','Tráfico y escuelas'],[48,61,'History & commerce','Historia y comercio'],[61,65,'Public funding','Fondos públicos'],[65,76,'Music & artwork','Música e ilustraciones'],[76,77,'Family guide','Guía para familias']]
-export const files=[
-['types.csv','Crash types by street section','Tipos de choque por tramo'],
-['map-crashes.csv','Nonfatal crashes by year and section','Choques no mortales por año y tramo'],
-['map-crossings.csv','Pedestrian and bicycle counts','Conteos peatonales y ciclistas'],
-['map-places.csv','Destinations on the map','Destinos del mapa'],
-['map-parking.csv','Parking areas','Áreas de estacionamiento'],
-['traffic-replay.csv','School replay','Repetición escolar'],['traffic-noon.csv','Midday trips','Viajes al mediodía'],['traffic-pickup.csv','School pickup runs','Simulaciones de salida escolar'],
-['traffic-capacity-15.csv','Demand in 15-minute intervals','Demanda en intervalos de 15 minutos'],
-['traffic-capacity-60.csv','Hourly demand','Demanda por hora'],
-['traffic-evening.csv','Paired evening trips','Viajes emparejados de la tarde'],
-['traffic-lunch.csv','Lunch routes','Rutas para comer'],
-['traffic-speed.csv','Speed scenarios','Escenarios de velocidad'],
-['history.json','Historical timeline','Cronología'],
-['transcript.json','Timecoded transcript','Transcripción con tiempos'],
-['comparison.csv','Beverage receipt indexes','Índices de ingresos por bebidas']]
+export {catalog as files} from './data-library/catalog.mjs'
 export const videos=[
 ['lucas','Lucas Drive · Aug 7, 2026','Lucas Drive · 7 ago 2026','A stopped car obscures a crossing. The exact path and point of entry are uncertain.','Un auto detenido oculta el cruce. La trayectoria y el punto de entrada son inciertos.'],
 ['kings','Kings Road · Nov 14, 2026','Kings Road · 14 nov 2026','The signal phase and vehicle speed are unknown. The person struck died the following day.','Se desconocen la fase del semáforo y la velocidad. La persona atropellada falleció al día siguiente.'],

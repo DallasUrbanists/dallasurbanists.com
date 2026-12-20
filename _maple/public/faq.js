@@ -1,50 +1,232 @@
 const $=s=>document.querySelector(s)
 const es=document.documentElement.lang==='es'
 const input=$('#question-search'),clear=$('#reset-faq')
-const topics=[...document.querySelectorAll('.faqresults section')]
+const menu=$('#faq-topics')
+menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
+$('#faq-nav').addEventListener('click',()=>menu.setAttribute('aria-expanded','false'))
+const groups=[...document.querySelectorAll('.faq-group')]
 const answers=[...document.querySelectorAll('details.answer')]
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase()
-const terms=answers.map(a=>normalize([a.closest('section').querySelector('h2').textContent,a.querySelector('summary').textContent,a.querySelector('.answerbody').textContent].join(' ')))
+ .replace(/(\d),(\d{3})/g,'$1$2').replace(/(\d)(mph)/g,'$1 $2')
+const words=s=>normalize(s).match(/[\p{L}\d]+/gu)||[]
+// Match complete words so that "bus" cannot match "business" or "busiest".
+const synonyms=[
+ 'bus buses autobus autobuses transit dart', 'bike bikes bicycle bicycles cyclist cyclists cycling bicicleta bicicletas bici ciclista ciclistas ciclovia ciclovias',
+ 'pedestrian pedestrians peaton peatones', 'sidewalk sidewalks banqueta banquetas acera aceras',
+ 'crossing crossings crosswalk crosswalks cruce cruces', 'traffic trafico transito',
+ 'speed speeds speeding velocidad velocidades', 'crash crashes accident accidents choque choques accidente accidentes',
+ 'injury injuries lesion lesiones', 'lane lanes carril carriles', 'driveway driveways entrada entradas',
+ 'shop shops business businesses merchant merchants negocio negocios comercio comercios tienda tiendas',
+ 'death deaths fatalities fatality fatal fallecidos muerte muertes', 'delay delays delayed retraso retrasos demora demoras',
+ 'parking estacionamiento estacionamientos aparcamiento', 'school schools escolar escuela escuelas',
+ 'simulation simulations model models simulacion simulaciones modelo modelos', 'funding grant budget funds fondos financiamiento dinero presupuesto',
+ 'ambulance ambulances ambulancia ambulancias', 'fire firefighter firefighters bombero bomberos',
+ 'participate participo participar participacion opinar opinion comento', 'construction construccion obras obra',
+ 'cost costs costar costo costos cuesta', 'wheelchair wheelchairs discapacidad', 'approved approve approval aprobada aprobado aprobacion',
+ 'two dos 2', 'three tres 3', 'four cuatro 4', 'five cinco 5','seven siete 7','eight ocho 8',
+ 'left izquierda', 'turn turns turning giro giros girar','time times tiempo tiempos','plan plans plano planos','redesign redesigning redistribucion rediseno'
+]
+const canonical=new Map()
+for(const group of synonyms){
+ const list=group.split(' ')
+ for(const word of list)canonical.set(word,list[0])
+}
+const key=word=>canonical.get(word)||word
+const omit=new Set(words('a about also an and any are as at be by can could did do does for from how i in is it my of on or our that there these this those to us we what when where which who why will with would going get you your al a como con cual cuando de del deben puedo puede pueden sobre voy va van son si sus donde el en es esta hay la las los me mi o para por que se su un una y'))
+const dictionary=answers.map(a=>new Set(words([
+ a.closest('.faq-group').querySelector('h2').textContent,a.querySelector('summary').textContent,
+ a.dataset.tags,...[...a.querySelectorAll('.faq-short,.cityanswer p:last-child,.filmanswer p:last-child')].map(el=>el.textContent)
+].join(' ')).map(key)))
 function filter(){
- const q=normalize(input.value.trim())
- const words=q.split(/\s+/)
+ const q=input.value.trim(), all=words(q)
+ const useful=all.filter(word=>!omit.has(word))
+ const terms=[...new Set((useful.length?useful:all).map(key))]
  let n=0
  answers.forEach((a,i)=>{
-  a.hidden=!words.every(w=>terms[i].includes(w))
+  a.hidden=!terms.every(w=>dictionary[i].has(w)||(
+   !canonical.has(w)&&w.length>=4&&!/\d/.test(w)&&[...dictionary[i]].some(v=>v.startsWith(w))))
   if(!a.hidden)n++
+  if(a.hidden){closeClip(a);pause(a)}
  })
- topics.forEach(topic=>topic.hidden=!topic.querySelector('.answer:not([hidden])'))
+ groups.forEach(group=>group.hidden=!group.querySelector('.answer:not([hidden])'))
  $('#no-answers').hidden=n>0
- $('.faqtools [role=status]').textContent=n+' / '+answers.length
+ $('.faq-search [role=status]').textContent=n+' / '+answers.length
  clear.hidden=!q
+ menu.hidden=!!q
  $('.faqtools nav').hidden=!!q
+ $('.faq-shortcuts').hidden=!!q
 }
-$('.faqtools .search').hidden=false
 function reset(){
  input.value=''
  filter()
- input.focus()
 }
-clear.onclick=reset
-input.oninput=()=>{
- if(location.hash)history.replaceState(null,'',location.pathname)
- filter()
- if(!matchMedia('(max-width:800px)').matches&&$('.faqresults').getBoundingClientRect().top<0)$('.faqresults').scrollIntoView()
+function clearHash(){
+ if(location.hash)history.replaceState(history.state,'',location.pathname)
 }
+function top(){
+ if($('.faqresults').getBoundingClientRect().top<0)$('.faqresults').scrollIntoView()
+}
+$('.faq-search').hidden=false
+clear.onclick=()=>{clearHash();reset();top();input.focus({preventScroll:true})}
+input.oninput=()=>{clearHash();filter();top()}
 $('#search-more').onclick=()=>{$('#lookup').value=input.value;$('#find').click()}
 function show(){
  const target=document.getElementById(location.hash.slice(1))
  if(!target)return
- if(target===document.getElementById('questions')){reset();target.scrollIntoView();return}
- if(!target.matches('details.answer,.faqresults section'))return
- if(target.hidden){input.value='';filter()}
- if(target.matches('details'))target.open=true
+ if(target.id==='questions'){
+  reset()
+  $('.faqpage').scrollIntoView()
+  input.focus({preventScroll:true})
+  return
+ }
+ if(!target.matches('details.answer,.faq-group'))return
+ if(target.hidden)reset()
+ if(target.matches('.answer')){
+  target.open=true
+  target.querySelector('summary').focus({preventScroll:true})
+ }
  target.scrollIntoView({block:'start'})
 }
+// Keep ordinary timestamp links available without JS. The local player helper
+// only contacts YouTube when the visitor explicitly requests playback.
+let activeClip
+function closeClip(answer,restore=false){
+ if(!activeClip||activeClip.answer!==answer)return
+ const {button,box,player}=activeClip
+ activeClip=null
+ player.close()
+ box.remove()
+ button.setAttribute('aria-expanded','false')
+ button.removeAttribute('aria-controls')
+ if(restore)button.focus({preventScroll:true})
+}
+
+function enableClips({attachFilm}){
+ const t=(en,sp)=>es?sp:en
+ for(const link of document.querySelectorAll('.faq-film a:first-child,.faq-evidence a[href*="youtube.com/watch"]')){
+  const url=new URL(link.href)
+  const film=url.hostname==='youtu.be'
+  const id=film?url.pathname.slice(1):url.searchParams.get('v')
+  const stamp=url.searchParams.get('t')
+  if(!/^[\w-]{11}$/.test(id||'')||!/^\d+s?$/.test(stamp||''))continue
+  const seconds=parseInt(stamp,10)
+  const time=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+  const answer=link.closest('.answer'),row=link.parentElement
+  const button=document.createElement('button')
+  button.type='button'
+  button.className='faq-play'
+  button.setAttribute('aria-expanded','false')
+  const label=document.createElement('span')
+  if(film)label.append(link.querySelector('svg').cloneNode(true))
+  label.append((film?t('Play from','Ver desde'):link.textContent.replace('↗','').trim()+' ·')+' '+time)
+  const stop=document.createElement('span')
+  stop.textContent=t('Close video','Cerrar video')+' · '+time
+  button.append(label,stop)
+  link.replaceWith(button)
+  button.onclick=()=>{
+   if(activeClip?.button===button){closeClip(answer,true);return}
+   if(activeClip)closeClip(activeClip.answer)
+   document.querySelectorAll('.faqpage video').forEach(video=>video.pause())
+   const box=document.createElement('div'),host=document.createElement('div')
+   box.className='faq-player'
+   box.id='faq-current-clip'
+   host.dataset.film=id
+   const message=document.createElement('p')
+   message.className='loadfilm'
+   message.setAttribute('role','status')
+   const fallback=document.createElement('a')
+   fallback.href=link.href
+   fallback.target='_blank'
+   fallback.rel='noopener'
+   fallback.textContent=t('Open on YouTube','Abrir en YouTube')+' · '+time+' ↗'
+   const retry=document.createElement('button')
+   retry.type='button'
+   retry.className='textbtn'
+   retry.textContent=t('Retry here','Reintentar aquí')
+   retry.onclick=()=>{
+    player.play(seconds)
+    host.querySelector('iframe')?.focus({preventScroll:true})
+   }
+   message.append(t('The video couldn’t load. ','No se pudo cargar el video. '),retry,' · ',fallback)
+   host.append(message)
+   box.append(host)
+   row.after(box)
+   button.setAttribute('aria-expanded','true')
+   button.setAttribute('aria-controls',box.id)
+   const player=attachFilm(host,{
+    onTime(){},onReady(){},onClose(){},
+    onError(reason){
+     // When just the API is blocked, the standard iframe can still play.
+     if(reason==='controls')box.append(fallback)
+    }
+   })
+   activeClip={answer,button,box,player}
+   player.play(seconds)
+   // Keep the close control and video together below the sticky mobile search.
+   const top=row.getBoundingClientRect().top
+   const margin=$('.faq-search').getBoundingClientRect().height+8
+   if(box.getBoundingClientRect().bottom>innerHeight||top<margin){
+    if(box.getBoundingClientRect().bottom-top+margin<=innerHeight)row.scrollIntoView({block:'start'})
+    else box.scrollIntoView({block:'nearest'})
+   }
+  }
+ }
+}
+import('./film-player.js').then(enableClips).catch(()=>{/* Direct links remain usable. */})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeClip&&!document.querySelector('dialog[open]'))closeClip(activeClip.answer,true)
+})
+document.querySelector('.faqpage').addEventListener('play',event=>{
+ if(event.target.matches('video')&&activeClip)closeClip(activeClip.answer)
+},true)
+
+const controllers=new WeakMap()
+const pending=new Set()
+function pause(a){
+ a.querySelectorAll('video').forEach(v=>v.pause())
+ const graphic=a.querySelector('[data-widget]')
+ if(graphic)controllers.get(graphic)?.pause?.()
+}
+async function load(graphic){
+ if(pending.has(graphic)||graphic.dataset.loaded)return
+ pending.add(graphic)
+ const loading=document.createElement('p')
+ loading.setAttribute('role','status')
+ loading.textContent=es?'Cargando gráfico…':'Loading graphic…'
+ graphic.replaceChildren(loading)
+ try{
+  const {mount}=await import('./faq-exhibits.js')
+  const controller=await mount(graphic,es)
+  if(controller)controllers.set(graphic,controller)
+  graphic.dataset.loaded='true'
+ }catch(error){
+  console.error(error)
+  const retry=document.createElement('button')
+  retry.className='textbtn'
+  retry.textContent=es?'No se pudo cargar el gráfico. Volver a intentar':'Graphic unavailable. Retry'
+  retry.onclick=()=>load(graphic)
+  graphic.replaceChildren(retry)
+ }finally{pending.delete(graphic)}
+}
+const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  const a=entry.target.closest('.answer')
+  if(entry.isIntersecting&&a.open&&!a.hidden)load(entry.target)
+  else pause(a)
+ }
+},{rootMargin:'180px 0px'}):null
 for(const a of answers){
+ const graphic=a.querySelector('[data-widget]')
  a.addEventListener('toggle',()=>{
-  if(a.open)history.replaceState(null,'','#'+a.id)
-  else if(location.hash==='#'+a.id)history.replaceState(null,'',location.pathname)
+  if(a.open){
+   if(location.hash!=='#'+a.id)history.replaceState(history.state,'','#'+a.id)
+   if(graphic)observer?observer.observe(graphic):load(graphic)
+  }else{
+   if(location.hash==='#'+a.id)clearHash()
+   if(graphic)observer?.unobserve(graphic)
+   closeClip(a)
+   pause(a)
+  }
  })
  const share=a.querySelector('.answer-share')
  const label=share.textContent
@@ -52,8 +234,8 @@ for(const a of answers){
  share.addEventListener('click',async e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
-  const href=share.href
-  history.replaceState(null,'',href)
+  const href=new URL('#'+a.id,location.origin+location.pathname).href
+  history.replaceState(history.state,'',href)
   try{
    await navigator.clipboard.writeText(href)
    share.textContent=es?'Enlace copiado':'Link copied'
@@ -62,6 +244,10 @@ for(const a of answers){
   }catch{window.prompt(label,href)}
  })
 }
+document.querySelector('.faqpage').addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]')
+ if(link&&!link.classList.contains('answer-share')&&location.hash===link.hash){e.preventDefault();show()}
+})
 filter()
 show()
 window.addEventListener('hashchange',show)

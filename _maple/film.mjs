@@ -1,7 +1,7 @@
 import {conclusion,credits as creditsStart} from './public/film-clock.mjs'
 import {readerActions,shareLink,timeLink,youtubeAt} from './film-controls.mjs'
 import {passageTopic} from './passage-topics.mjs'
-import {creditCues} from './closing-captions.mjs'
+import {creditPassages as captions} from './closing-captions.mjs'
 
 /** Render both film pages. The transcript stays readable without JavaScript. */
 export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,label,transcript,chapters,cues,sources,search,related,writeText}){
@@ -9,7 +9,6 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
  const yt=sec=>youtubeAt(id,sec)
  const watchAt=sec=>t('Play from','Reproducir desde')+' '+time(sec)
  const readAt=sec=>t('Read from','Leer desde')+' '+time(sec)
- const captions=creditCues.map(([t,en,es,end])=>({t,en,es,end,speaker:'',credit:true}))
  const lines=[...transcript,...captions]
  const readURL=sec=>url('transcript')+'#t'+Math.floor(lines.find(r=>r.t>=sec).t)
  const chapterList=[

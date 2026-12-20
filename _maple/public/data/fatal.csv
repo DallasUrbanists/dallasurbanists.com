@@ -1,0 +1,19 @@
+crash_date,location_class,people_killed,source
+2001-01-03,maple,1,FARS
+2002-10-07,maple,1,FARS
+2003-03-25,possible,1,FARS
+2003-07-14,maple,1,FARS
+2004-06-26,maple,2,FARS
+2008-11-06,maple,1,FARS
+2014-09-10,maple,1,FARS
+2014-10-05,maple,1,FARS
+2015-06-08,maple,1,FARS
+2017-02-21,nearby,1,FARS
+2017-11-29,maple,1,TxDOT CRIS
+2021-12-04,nearby,1,FARS
+2022-03-17,nearby,1,FARS
+2022-10-19,maple,1,FARS
+2023-12-07,maple,1,TxDOT CRIS
+2024-03-10,maple,1,FARS
+2026-08-07,maple,1,TxDOT CRIS
+2026-11-14,maple,1,TxDOT CRIS

@@ -1,0 +1,398 @@
+origin,vertex,x,y,maple
+Downtown,0,3697.94,2264.43,0
+Downtown,1,3667.61,2293.7,0
+Downtown,2,3658.53,2302.48,0
+Downtown,3,3652.14,2308.64,0
+Downtown,4,3644.74,2300.98,0
+Downtown,5,3607.12,2262.46,0
+Downtown,6,3598.75,2253.84,0
+Downtown,7,3592.05,2246.33,0
+Downtown,8,3585.55,2239.17,0
+Downtown,9,3552.56,2200.97,0
+Downtown,10,3545.94,2193.32,0
+Downtown,11,3543.22,2190.17,0
+Downtown,12,3541.08,2187.79,0
+Downtown,13,3537.88,2184.37,0
+Downtown,14,3535.06,2181.53,0
+Downtown,15,3532.39,2178.81,0
+Downtown,16,3527.67,2173.99,0
+Downtown,17,3525.91,2172.14,0
+Downtown,18,3514.5,2160.36,0
+Downtown,19,3510.7,2157.32,0
+Downtown,20,3506.92,2154.52,0
+Downtown,21,3498.11,2148.83,0
+Downtown,22,3490.88,2145.44,0
+Downtown,23,3470.75,2138.67,0
+Downtown,24,3457.12,2134.07,0
+Downtown,25,3452.68,2132.71,0
+Downtown,26,3444.39,2130.26,0
+Downtown,27,3433.06,2126.5,0
+Downtown,28,3428.42,2124.77,0
+Downtown,29,3388.28,2112.39,0
+Downtown,30,3374.85,2108.33,0
+Downtown,31,3370.13,2106.74,0
+Downtown,32,3317.73,2089.05,0
+Downtown,33,3314.2,2087.86,0
+Downtown,34,3309.22,2086.17,0
+Downtown,35,3301.92,2083.85,0
+Downtown,36,3299.92,2083.21,0
+Downtown,37,3279.57,2076.34,0
+Downtown,38,3248.58,2065.76,0
+Downtown,39,3245.51,2064.71,0
+Downtown,40,3240.52,2062.93,0
+Downtown,41,3234.48,2060.78,0
+Downtown,42,3231.53,2059.74,0
+Downtown,43,3156.89,2033.34,0
+Downtown,44,3153.82,2032.26,0
+Downtown,45,3145.74,2029.77,0
+Downtown,46,3135.9,2021.3,0
+Downtown,47,3086.98,2009.01,0
+Downtown,48,3076.78,2006.23,0
+Downtown,49,3066.9,2003.35,0
+Downtown,50,3061.31,2001.67,0
+Downtown,51,2998.86,1983.18,0
+Downtown,52,2986.0,1979.37,0
+Downtown,53,2981.44,1978.05,0
+Downtown,54,2971.08,1976.37,0
+Downtown,55,2970.0,1976.2,0
+Downtown,56,2960.38,1975.8,0
+Downtown,57,2956.71,1967.92,0
+Downtown,58,2950.5,1952.01,0
+Downtown,59,2947.15,1943.81,0
+Downtown,60,2944.11,1935.56,0
+Downtown,61,2941.09,1927.41,0
+Downtown,62,2935.13,1911.14,0
+Downtown,63,2932.03,1903.06,0
+Downtown,64,2924.2,1880.68,0
+Downtown,65,2920.93,1871.44,0
+Downtown,66,2910.12,1841.37,0
+Downtown,67,2904.92,1826.91,0
+Downtown,68,2903.59,1823.71,0
+Downtown,69,2899.29,1814.91,0
+Downtown,70,2893.69,1804.71,0
+Downtown,71,2882.75,1787.16,0
+Downtown,72,2874.31,1774.94,0
+Downtown,73,2868.66,1767.07,0
+Downtown,74,2854.76,1746.17,0
+Downtown,75,2788.31,1646.54,0
+Downtown,76,2765.43,1612.85,0
+Downtown,77,2763.36,1609.75,0
+Downtown,78,2759.38,1603.73,0
+Downtown,79,2752.14,1592.7,0
+Downtown,80,2745.59,1583.69,0
+Downtown,81,2723.32,1554.54,0
+Downtown,82,2717.68,1547.61,0
+Downtown,83,2711.23,1540.73,0
+Downtown,84,2703.52,1533.02,0
+Downtown,85,2697.42,1527.4,0
+Downtown,86,2690.14,1521.38,0
+Downtown,87,2687.62,1519.35,0
+Downtown,88,2680.99,1514.0,0
+Downtown,89,2671.07,1507.89,0
+Downtown,90,2664.24,1504.08,0
+Downtown,91,2657.54,1500.32,0
+Downtown,92,2635.93,1489.95,0
+Downtown,93,2601.77,1473.56,0
+Downtown,94,2592.66,1469.89,0
+Downtown,95,2580.64,1465.12,0
+Downtown,96,2519.25,1439.41,0
+Downtown,97,2510.29,1436.15,0
+Downtown,98,2497.92,1431.46,0
+Downtown,99,2475.79,1422.59,0
+Downtown,100,2355.39,1378.9,0
+Downtown,101,2334.21,1370.48,0
+Downtown,102,2259.05,1336.94,0
+Downtown,103,2192.93,1307.41,0
+Downtown,104,2186.07,1304.6,0
+Downtown,105,2178.85,1301.72,0
+Downtown,106,2169.65,1297.62,0
+Downtown,107,2105.56,1271.57,0
+Downtown,108,2062.96,1255.01,0
+Downtown,109,2025.01,1238.27,0
+Downtown,110,1991.16,1221.18,0
+Downtown,111,1947.93,1198.44,0
+Downtown,112,1907.43,1175.04,0
+Downtown,113,1845.75,1138.57,0
+Downtown,114,1831.45,1125.74,0
+Downtown,115,1810.75,1111.99,0
+Downtown,116,1795.9,1102.23,0
+Downtown,117,1792.39,1098.54,0
+Downtown,118,1781.76,1084.9,0
+Downtown,119,1775.37,1074.36,0
+Downtown,120,1769.31,1059.95,0
+Downtown,121,1767.45,1051.16,0
+Downtown,122,1766.31,1043.71,0
+Downtown,123,1766.72,1022.82,0
+Downtown,124,1768.19,1012.65,0
+Downtown,125,1768.74,1005.95,0
+Downtown,126,1769.12,998.14,0
+Downtown,127,1765.66,974.11,0
+Downtown,128,1737.3,978.73,0
+Downtown,129,1708.2,980.04,0
+Downtown,130,1660.38,977.38,0
+Downtown,131,1605.95,966.69,0
+Downtown,132,1576.17,958.59,0
+Downtown,133,1556.22,950.09,0
+Downtown,134,1551.16,947.92,0
+Downtown,135,1493.65,919.16,0
+Downtown,136,1484.83,914.34,0
+Downtown,137,1475.42,909.75,0
+Downtown,138,1467.76,906.02,0
+Downtown,139,1457.86,901.2,0
+Downtown,140,1410.68,879.14,0
+Downtown,141,1380.7,865.13,0
+Downtown,142,1353.45,852.41,0
+Downtown,143,1344.59,848.0,0
+Downtown,144,1312.76,833.95,0
+Downtown,145,1254.17,808.7,0
+Downtown,146,1251.27,807.45,0
+Downtown,147,1238.71,801.49,0
+Downtown,148,1178.9,773.08,0
+Downtown,149,1165.16,766.43,0
+Downtown,150,1163.13,765.56,0
+Downtown,151,1120.42,747.39,0
+Downtown,152,1085.22,735.48,0
+Downtown,153,1049.33,726.15,0
+Downtown,154,1015.25,720.41,0
+Downtown,155,996.54,719.66,0
+Downtown,156,977.79,718.45,0
+Downtown,157,957.4,717.15,0
+Downtown,158,903.21,716.65,0
+Downtown,159,865.58,719.03,0
+Downtown,160,841.45,723.44,0
+Downtown,161,820.95,727.18,0
+Downtown,162,810.97,729.62,0
+Downtown,163,778.69,737.55,0
+Downtown,164,765.75,741.7,0
+Downtown,165,716.76,757.45,0
+Downtown,166,654.55,777.43,0
+Downtown,167,643.79,780.95,0
+Downtown,168,604.38,793.88,0
+Downtown,169,557.09,810.05,0
+Downtown,170,523.7,821.11,0
+Downtown,171,523.9,813.33,0
+Downtown,172,529.02,795.01,0
+Downtown,173,532.64,783.88,0
+Downtown,174,535.27,774.68,0
+Downtown,175,551.27,716.47,0
+Downtown,176,580.54,607.49,0
+Downtown,177,582.24,601.19,0
+Downtown,178,583.89,594.95,0
+Downtown,179,634.97,400.69,0
+Downtown,180,636.71,394.9,0
+Downtown,181,638.31,388.86,0
+Downtown,182,650.5,344.46,0
+Downtown,183,657.17,322.14,0
+Downtown,184,670.36,303.52,0
+Downtown,185,678.26,288.45,0
+Downtown,186,684.59,272.06,0
+Downtown,187,693.05,241.48,0
+Downtown,188,701.7,208.47,0
+Downtown,189,704.73,196.9,0
+Downtown,190,707.31,187.04,1
+Downtown,191,694.76,183.72,1
+Downtown,192,684.73,181.06,1
+Downtown,193,646.56,170.91,1
+Downtown,194,601.1,158.83,1
+Downtown,195,585.23,154.62,1
+Downtown,196,568.44,150.16,1
+Downtown,197,549.32,145.08,1
+Downtown,198,509.92,134.61,1
+Downtown,199,478.12,126.17,1
+Downtown,200,461.65,121.8,1
+Downtown,201,425.82,112.28,1
+Downtown,202,413.4,108.98,1
+Downtown,203,397.18,104.68,1
+Downtown,204,389.5,102.63,1
+Downtown,205,382.02,100.64,1
+Downtown,206,299.87,79.02,1
+Downtown,207,277.03,72.64,1
+Downtown,208,259.33,67.91,1
+Downtown,209,234.07,61.17,1
+Downtown,210,227.19,59.73,1
+Downtown,211,196.03,51.14,1
+Downtown,212,166.23,43.32,1
+Downtown,213,149.85,39.01,1
+Downtown,214,125.57,32.64,1
+Downtown,215,107.74,27.97,1
+Downtown,216,100.15,25.97,1
+Downtown,217,94.83,24.57,1
+Downtown,218,79.45,20.52,1
+Downtown,219,61.0,15.76,1
+Downtown,220,53.42,13.8,1
+Downtown,221,44.05,11.37,1
+Downtown,222,33.75,8.72,1
+Downtown,223,21.0,5.43,1
+Downtown,224,16.58,4.29,1
+Downtown,225,0.0,0.0,1
+Medical District,0,-2061.05,607.95,0
+Medical District,1,-2060.87,600.5,0
+Medical District,2,-2067.45,598.66,0
+Medical District,3,-2074.22,596.01,0
+Medical District,4,-2080.42,592.38,0
+Medical District,5,-2087.3,586.27,0
+Medical District,6,-2092.16,580.64,0
+Medical District,7,-2094.1,578.17,0
+Medical District,8,-2095.48,576.43,0
+Medical District,9,-2154.17,507.81,0
+Medical District,10,-2164.58,494.33,0
+Medical District,11,-2166.9,490.7,0
+Medical District,12,-2168.71,487.13,0
+Medical District,13,-2170.53,481.98,0
+Medical District,14,-2172.0,476.1,0
+Medical District,15,-2172.6,470.1,0
+Medical District,16,-2172.17,465.31,0
+Medical District,17,-2169.07,454.85,0
+Medical District,18,-2162.91,447.69,0
+Medical District,19,-2155.76,442.22,0
+Medical District,20,-2155.26,441.83,0
+Medical District,21,-2145.76,437.93,0
+Medical District,22,-2131.07,433.86,0
+Medical District,23,-1980.59,468.77,0
+Medical District,24,-1864.47,499.76,0
+Medical District,25,-1837.86,505.92,0
+Medical District,26,-1798.65,516.65,0
+Medical District,27,-1789.9,518.91,0
+Medical District,28,-1780.66,521.41,0
+Medical District,29,-1774.78,522.95,0
+Medical District,30,-1744.94,530.66,0
+Medical District,31,-1715.04,538.38,0
+Medical District,32,-1701.62,542.06,0
+Medical District,33,-1686.1,546.15,0
+Medical District,34,-1615.84,567.97,0
+Medical District,35,-1611.5,569.3,0
+Medical District,36,-1585.98,575.34,0
+Medical District,37,-1535.94,590.32,0
+Medical District,38,-1523.38,593.71,0
+Medical District,39,-1435.64,616.99,0
+Medical District,40,-1273.65,656.9,0
+Medical District,41,-1224.08,670.11,0
+Medical District,42,-1157.07,689.43,0
+Medical District,43,-1102.31,701.13,0
+Medical District,44,-1091.77,703.59,0
+Medical District,45,-1082.53,705.95,0
+Medical District,46,-1002.57,724.47,0
+Medical District,47,-978.27,729.63,0
+Medical District,48,-972.11,730.89,0
+Medical District,49,-945.88,736.25,0
+Medical District,50,-898.49,745.91,0
+Medical District,51,-890.62,747.56,0
+Medical District,52,-884.4,748.88,0
+Medical District,53,-805.55,765.5,0
+Medical District,54,-783.19,770.22,0
+Medical District,55,-780.17,770.86,0
+Medical District,56,-775.46,771.85,0
+Medical District,57,-763.81,774.14,0
+Medical District,58,-757.06,775.47,0
+Medical District,59,-679.49,790.71,0
+Medical District,60,-637.61,798.86,0
+Medical District,61,-615.16,803.9,0
+Medical District,62,-573.61,813.43,0
+Medical District,63,-551.2,818.5,0
+Medical District,64,-536.27,821.97,0
+Medical District,65,-533.67,822.83,0
+Medical District,66,-525.96,824.61,0
+Medical District,67,-513.54,827.6,0
+Medical District,68,-507.13,810.96,0
+Medical District,69,-504.18,803.09,0
+Medical District,70,-494.35,766.33,0
+Medical District,71,-477.9,705.22,0
+Medical District,72,-472.55,686.04,0
+Medical District,73,-459.13,639.6,0
+Medical District,74,-456.0,628.62,0
+Medical District,75,-454.25,622.45,0
+Medical District,76,-455.23,607.76,0
+Medical District,77,-449.93,587.24,0
+Medical District,78,-444.48,567.0,0
+Medical District,79,-436.77,535.66,0
+Medical District,80,-435.66,531.42,0
+Medical District,81,-428.11,502.63,0
+Medical District,82,-421.58,493.35,0
+Medical District,83,-408.73,450.7,0
+Medical District,84,-405.09,439.22,0
+Medical District,85,-402.42,430.11,0
+Medical District,86,-388.96,381.22,0
+Medical District,87,-384.87,366.69,0
+Medical District,88,-376.09,333.26,0
+Medical District,89,-362.69,282.2,0
+Medical District,90,-356.48,256.72,0
+Medical District,91,-350.07,228.92,0
+Medical District,92,-350.8,221.53,0
+Medical District,93,-353.17,214.8,0
+Medical District,94,-349.69,196.48,0
+Medical District,95,-346.73,177.28,0
+Medical District,96,-346.01,171.47,0
+Medical District,97,-340.15,117.0,0
+Medical District,98,-339.11,105.4,0
+Medical District,99,-336.3,58.06,0
+Medical District,100,-337.06,46.72,1
+Medical District,101,-327.51,47.23,1
+Medical District,102,-319.47,47.04,1
+Medical District,103,-310.94,46.52,1
+Medical District,104,-302.46,45.47,1
+Medical District,105,-296.95,44.56,1
+Medical District,106,-277.04,39.96,1
+Medical District,107,-259.87,33.18,1
+Medical District,108,-242.5,24.7,1
+Medical District,109,-215.67,10.2,1
+Medical District,110,-194.75,-1.68,1
+Medical District,111,-179.91,-8.96,1
+Medical District,112,-174.86,-11.06,1
+Medical District,113,-167.98,-13.4,1
+Medical District,114,-155.57,-17.51,1
+Medical District,115,-132.81,-21.58,1
+Medical District,116,-112.57,-22.7,1
+Medical District,117,-99.46,-21.75,1
+Medical District,118,-88.53,-20.65,1
+Medical District,119,-84.46,-20.02,1
+Medical District,120,-73.25,-18.26,1
+Medical District,121,-53.12,-13.72,1
+Medical District,122,-35.73,-9.22,1
+Medical District,123,-19.71,-5.08,1
+Medical District,124,0.0,0.0,1
+Oak Lawn Heights,0,-643.99,-687.32,0
+Oak Lawn Heights,1,-654.58,-644.44,0
+Oak Lawn Heights,2,-667.63,-597.66,0
+Oak Lawn Heights,3,-669.03,-592.67,0
+Oak Lawn Heights,4,-670.73,-586.77,0
+Oak Lawn Heights,5,-682.81,-544.81,0
+Oak Lawn Heights,6,-696.21,-498.3,0
+Oak Lawn Heights,7,-709.28,-452.87,0
+Oak Lawn Heights,8,-721.95,-409.5,0
+Oak Lawn Heights,9,-723.87,-402.2,0
+Oak Lawn Heights,10,-717.26,-400.53,0
+Oak Lawn Heights,11,-662.46,-386.54,0
+Oak Lawn Heights,12,-548.88,-356.54,0
+Oak Lawn Heights,13,-485.16,-340.46,0
+Oak Lawn Heights,14,-480.61,-339.32,0
+Oak Lawn Heights,15,-475.6,-337.95,0
+Oak Lawn Heights,16,-419.1,-323.41,0
+Oak Lawn Heights,17,-263.75,-282.82,0
+Oak Lawn Heights,18,-257.43,-281.26,0
+Oak Lawn Heights,19,-251.25,-280.07,0
+Oak Lawn Heights,20,-231.53,-274.91,0
+Oak Lawn Heights,21,-206.76,-265.26,0
+Oak Lawn Heights,22,-193.63,-257.86,0
+Oak Lawn Heights,23,-183.06,-248.77,0
+Oak Lawn Heights,24,-174.03,-237.07,0
+Oak Lawn Heights,25,-164.25,-223.35,0
+Oak Lawn Heights,26,-157.26,-212.37,0
+Oak Lawn Heights,27,-149.29,-194.36,0
+Oak Lawn Heights,28,-130.7,-143.76,0
+Oak Lawn Heights,29,-125.24,-133.95,0
+Oak Lawn Heights,30,-121.02,-128.11,0
+Oak Lawn Heights,31,-118.79,-124.71,0
+Oak Lawn Heights,32,-115.54,-115.55,0
+Oak Lawn Heights,33,-115.42,-108.77,0
+Oak Lawn Heights,34,-126.67,-54.49,0
+Oak Lawn Heights,35,-131.02,-31.21,0
+Oak Lawn Heights,36,-132.81,-21.58,1
+Oak Lawn Heights,37,-112.57,-22.7,1
+Oak Lawn Heights,38,-99.46,-21.75,1
+Oak Lawn Heights,39,-88.53,-20.65,1
+Oak Lawn Heights,40,-84.46,-20.02,1
+Oak Lawn Heights,41,-73.25,-18.26,1
+Oak Lawn Heights,42,-53.12,-13.72,1
+Oak Lawn Heights,43,-35.73,-9.22,1
+Oak Lawn Heights,44,-19.71,-5.08,1
+Oak Lawn Heights,45,0.0,0.0,1

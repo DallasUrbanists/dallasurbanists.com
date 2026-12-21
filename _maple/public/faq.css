@@ -154,7 +154,7 @@ body[data-page="faq"] .heading{margin-bottom:14px}
  .answer>summary{padding:14px 0}
  .answerbody{font-size:16px}
  .cityanswer,.filmanswer{padding-left:11px}
- .faqintro a,.faq-related a,.faq-evidence a,.answerlinks a,.attribution a,.faqback{display:inline-flex;align-items:center;min-height:44px}
+ .faqintro a,.faq-related a,.faq-evidence a,.answerlinks a,.attribution a,.faq-paper-links a,.faqback{display:inline-flex;align-items:center;min-height:44px}
  .faq-related a{padding-block:7px}
  .faqpage .faq-film :is(a,button),.faq-evidence .faq-play,.faqpage .textbtn,.faqpage .faq-graphic .choices button{min-height:44px}
  .faqpage .textbtn{min-width:44px}

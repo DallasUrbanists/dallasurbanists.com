@@ -108,7 +108,7 @@ $('#search-more').onclick=()=>{$('#lookup').value=input.value;$('#find').click()
 // the previous panel before expanding another, including across topic groups.
 let desired=null,transition,revision=0
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-async function fold(a,opening){
+async function fold(a,opening,animate=true){
  const from=a.getBoundingClientRect().height
  transition?.cancel()
  const summary=a.querySelector('summary')
@@ -118,7 +118,7 @@ async function fold(a,opening){
   if(activeClip?.answer===a)activeClip.player.pause()
  }
  const target=opening?a.getBoundingClientRect().height:summary.offsetHeight+1
- if(!reduced.matches&&a.animate&&!a.hidden&&Math.abs(target-from)>2){
+ if(animate&&!reduced.matches&&a.animate&&!a.hidden&&Math.abs(target-from)>2){
   const animation=a.animate([{height:from+'px'},{height:target+'px'}],
    {duration:opening?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
   transition=animation
@@ -137,18 +137,70 @@ async function selectAnswer(next,jump=false){
  const token=++revision
  desired=next
  const current=$('details.answer[open]')
- if(current&&current!==next)await fold(current,false)
+ // A tall panel collapsing above the tapped question would pull its
+ // heading offscreen for the entire transition. Swap before the next
+ // paint in that case, still animating the incoming answer.
+ if(current&&current!==next){
+  const above=next&&(current.compareDocumentPosition(next)&Node.DOCUMENT_POSITION_FOLLOWING)
+  await fold(current,false,!above)
+ }
  if(token!==revision||!next||next.hidden)return
  const summary=next.querySelector('summary')
  if(jump)summary.focus({preventScroll:true})
  const moving=fold(next,true)
  // A preceding answer may be taller than a screen. Keep the new title in view.
  const top=summary.getBoundingClientRect().top
- const tools=$('#questions')
- const edge=matchMedia('(max-width:880px)').matches&&getComputedStyle(tools).position==='sticky'?tools.offsetHeight:0
- if(jump||top<edge||top>innerHeight*.48)next.scrollIntoView({block:'start',behavior:'instant'})
+ const limit=innerHeight<500 ? .2 : .48
+ if(jump||top<toolbarHeight()||top>innerHeight*limit)next.scrollIntoView({block:'start',behavior:'instant'})
  await moving
+ if(token===revision)rememberPlace()
 }
+
+function toolbarHeight(){
+ const tools=$('#questions')
+ return matchMedia('(max-width:880px)').matches&&getComputedStyle(tools).position==='sticky'?tools.offsetHeight:0
+}
+// Chrome can reflow several screens of questions on rotation. Remember
+// the visible question or the part being read, even if the open answer
+// has already scrolled away. A modal handles its own return to the link.
+const orientation=matchMedia('(orientation:portrait)'),touch=matchMedia('(pointer:coarse)')
+let portrait=orientation.matches,place,turn
+function rememberPlace(){
+ if(turn||portrait!==orientation.matches)return
+ place=null
+ if(!touch.matches||expanded()||$('dialog[open]')||document.fullscreenElement||document.activeElement===input)return
+ const edge=toolbarHeight()
+ const focused=document.activeElement
+ if(focused.matches('.faq-thumb')){
+  const box=focused.getBoundingClientRect()
+  if(box.bottom>edge&&box.top<innerHeight){place=focused;return}
+ }
+ const title=$('.answer[open]>summary')
+ const y=title?.getBoundingClientRect().top
+ if(y>=edge-2&&y<innerHeight*.45){
+  place=title
+  return
+ }
+ place=document.elementFromPoint(innerWidth/2,(innerHeight+edge)/2)?.closest(
+  '.faq-sheet,.faq-short,.cityanswer,.filmanswer,.faq-player,.faq-graphic,.faq-related,.faq-evidence,.answer>summary,.faq-group>h2')
+ if(place?.matches('.faq-sheet'))place=place.querySelector('.faq-thumb')
+}
+window.addEventListener('scroll',rememberPlace,{passive:true})
+document.addEventListener('focusin',rememberPlace)
+orientation.addEventListener('change',()=>{
+ portrait=orientation.matches
+ clearTimeout(turn)
+ turn=setTimeout(()=>{
+  turn=null
+  if(place?.getClientRects().length&&!$('dialog[open]')&&!document.fullscreenElement){
+   const target=place.matches('h2')?place.parentElement:place
+   const block=target.matches('summary,.faq-group')?'start':'center'
+   target.scrollIntoView({block,behavior:'instant'})
+  }
+  rememberPlace()
+ },250)
+})
+window.addEventListener('pointerdown',()=>{clearTimeout(turn);turn=null},{passive:true})
 
 function show(){
  const target=document.getElementById(location.hash.slice(1))
@@ -350,7 +402,15 @@ document.querySelector('.faqpage').addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]')
  if(link&&!link.classList.contains('answer-share')&&location.hash===link.hash){e.preventDefault();show()}
 })
-document.querySelector('.faqpage').addEventListener('chapter-document-open',()=>{
+document.querySelector('.faqpage').addEventListener('chapter-document-open',event=>{
+ place=null
+ // Use the same detail as the cropped roll map thumbnail. Fitting the
+ // entire sheet on a phone leaves the plan only about 40 pixels high.
+ const link=event.target
+ if(link.matches('.faq-thumb[data-chapter-pdf="25"]')){
+  link.dataset.x='.26'
+  link.dataset.y='.5'
+ }
  activeClip?.player.pause()
  const open=$('details.answer[open]')
  if(open)pause(open)

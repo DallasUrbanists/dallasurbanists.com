@@ -22,7 +22,7 @@ const mobile=matchMedia('(max-width:1239px)')
 const landscape=matchMedia('(orientation:landscape) and (max-height:500px)')
 const playbackViews=[
  ['.modelbox','.stage'],['.tr-scene','.tr-viewport'],['.ride-map','.rm-window'],
- ['.tm-view','svg'],['.cf','.cf-label'],['.cw-panel','.cw-strip'],['.rd-photos','img']
+ ['.tm-view','svg'],['.cf','.cf-label'],['.cw-panel','.cw-strip'],['.rd-photos','.street-frames']
 ]
 document.addEventListener('click',event=>{
  if(!landscape.matches||window.visualViewport?.scale>1)return

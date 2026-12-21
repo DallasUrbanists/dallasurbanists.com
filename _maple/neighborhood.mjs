@@ -1,3 +1,4 @@
+import {streetPhotos} from './street-photos.mjs'
 import {chapterReader} from './chapter-reader.mjs'
 import {neighborhoodMaps} from './neighborhood-maps.mjs'
 import {transitMap} from './transit-map.mjs'
@@ -92,11 +93,8 @@ export function neighborhood(options){
  </section>
  <section class="course-part" id="street">
   <h2>${t('Who needs Maple Avenue?','¿Quién necesita Maple Avenue?')}</h2>
-  <div class="course-split">
-   <div>${through(607)}</div>
-   <figure><img loading="lazy" src="/maple/media/neighborhood/shelter.webp" width="950" height="535" alt="${t('A bus pulls up beside a shelter on Maple Avenue.','Un autobús llega a una parada con techo en Maple Avenue.')}">
-    <figcaption>${t('Waiting for the bus on Maple Avenue · November 15, 2026','En la parada de Maple Avenue · 15 de noviembre de 2026')}</figcaption></figure>
-  </div>
+  ${through(607)}
+  ${streetPhotos(options,141,'bike')}
   <div class="last-line">${through()}</div>
  </section>
  </article>`

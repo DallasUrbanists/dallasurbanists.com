@@ -1,3 +1,4 @@
+import {photoViewer} from './street-photos.mjs'
 import {chapterDocuments} from './chapter-docs.mjs'
 import {duration} from './public/film-clock.mjs'
 import {readerActions,timeLink,shareLink,youtubeAt} from './film-controls.mjs'
@@ -53,6 +54,7 @@ export function chapterFilm({chapters,id,t,time,icon,base,transcript},index,arti
    </div>
   </section>
   ${article}
+  ${photoViewer({t})}
   <span class="copy-status" role="status"></span>
  </div>`
 }

@@ -1,3 +1,4 @@
+import {streetPhotos} from './street-photos.mjs'
 import {sources as resourceLinks} from './library.mjs'
 import {creditCues} from './closing-captions.mjs'
 import {chapterReader,chapterPassage} from './chapter-reader.mjs'
@@ -54,7 +55,7 @@ export function worth(options){
   ['share',2251,t('Take action','Participa'),t('Start with a trip you make','Piensa en un recorrido que haces')]
  ]
  const {nav,index,source,through,documents}=chapterReader(options,5,stops)
- const {gallery,dialog,portraits,person,clock,census,timeline,cleanup,comparison}=worthScenes(options,source,documents)
+ const {gallery,portraits,person,clock,census,timeline,cleanup,comparison}=worthScenes(options,source,documents)
  const changes=greenvilleChange(options)
  const part=(i,body)=>`<section class="course-part" id="${stops[i][0]}"><h2>${stops[i][3]}</h2>${body}</section>`
  const pair=(left,right)=>`<div class="wd-split"><div>${left}</div>${right}</div>`
@@ -98,10 +99,11 @@ export function worth(options){
  ${through(2045)}
  ${gallery(['m201','m208'],t('We filmed Maple on Sunday morning, November 22, 2026. We photographed these two storefronts the following Monday. A closed door on Sunday tells us little about vacancies along the whole street.','Filmamos Maple el domingo 22 de noviembre de 2026 por la mañana. Fotografiamos estos dos locales al día siguiente. Una puerta cerrada el domingo dice poco sobre la cantidad de locales vacíos en toda la calle.'))}`)}
  ${part(3,`
+ ${streetPhotos(options,'underpass')}
  ${pair(through(2055),gallery(['m025'],`4535 Maple Avenue · ${source(47,t('El Rey’s story','La historia de El Rey'))}`))}
  ${pair(through(2064),gallery(['m179'],t('The sign on November 16, 2026 read “10:30 am – 5 pm,” Monday through Saturday, closed Sunday. It records the hours we saw that day.','El 16 de noviembre de 2026 el letrero indicaba de 10:30 a. m. a 5 p. m., de lunes a sábado, cerrado el domingo. Era el horario que vimos ese día.')))}
  ${through(2084)}
- ${gallery(['m019','m023','m101'],t('Maple after dark, from the restaurant sign to the bus stop across the street.','Maple al anochecer, desde el letrero del restaurante hasta la parada de autobús del otro lado de la calle.'))}`)}
+ ${gallery(['m019','m101','m023'],t('Maple after dark, from the restaurant sign to the bus stop across the street.','Maple al anochecer, desde el letrero del restaurante hasta la parada de autobús del otro lado de la calle.'))}`)}
  ${part(4,`
  ${through(2099)}
  ${census}
@@ -132,7 +134,7 @@ export function worth(options){
  ${through(2185)}
  ${neighborhoodMaps(options).crossings()}
  ${documents('crossings','pedestrians')}
- ${pair(through(2199),gallery(['m089'],`${t('Crossing from the bus stop toward El Rey. Jorge Garza describes the crossing he faces in a separate interview.','Cruce desde la parada hacia El Rey. En otra entrevista Jorge Garza describe el cruce que enfrenta.')} ${source(7,'FOX 4 · 2024')}`))}
+ ${pair(through(2199),gallery(['m089'],`${t('The bus stop across Maple from El Rey. In a separate interview, Jorge Garza describes what it takes to cross here.','La parada de autobús frente a El Rey, al otro lado de Maple. En otra entrevista, Jorge Garza describe lo que implica cruzar aquí.')} ${source(7,'FOX 4 · 2024')}`))}
  ${through(2221)}
  ${funding(t,source)}
  ${documents('grant','memo','vote')}
@@ -147,6 +149,6 @@ export function worth(options){
  ${through()}
  ${credits(options)}
  ${actionContent(options)}`)}
- ${dialog}</article>`
+ </article>`
  return {html,index}
 }

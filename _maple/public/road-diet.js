@@ -36,35 +36,3 @@ for(const el of scenes){
  el.addEventListener('click',solo)
  el.addEventListener('keydown',solo)
 }
-
-const photos=document.querySelector('.rd-photos')
-const images=Array.from(photos.querySelectorAll('img'))
-const range=photos.querySelector('input'),play=photos.querySelector('button')
-let task
-function display(index){
- const description=images[index].alt
- images.forEach((img,i)=>img.hidden=i!==index)
- range.value=index+1
- range.setAttribute('aria-valuetext',description)
- photos.querySelector('output').textContent=`${index+1} / ${images.length}`
- photos.querySelector('figcaption span').textContent=description
-}
-function stop(){
- clearInterval(task)
- task=null
- play.textContent=Number(range.value)===images.length?t('Replay','Repetir'):t('Play','Reproducir')
-}
-play.onclick=()=>{
- if(task)return stop()
- if(Number(range.value)===images.length)display(0)
- play.textContent=t('Pause','Pausa')
- task=setInterval(()=>{
-  display(Number(range.value))
-  if(Number(range.value)===images.length)stop()
- },1250)
-}
-range.oninput=()=>{display(Number(range.value)-1);stop()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(photos)
-display(0)
-photos.querySelector('.rd-scrub').hidden=false

@@ -1,3 +1,4 @@
+import {streetPhotos,photoLink} from './street-photos.mjs'
 import {readFileSync} from 'node:fs'
 import {chapterReader} from './chapter-reader.mjs'
 import {camera} from './neighborhood-maps.mjs'
@@ -193,7 +194,7 @@ export function pushback(options){
  <p class="course-guide">${t('Choose a topic or read in order. Drag a 3D view to rotate it, or choose a moment below it.','Elige un tema o lee en orden. Arrastra una vista 3D para girarla o elige un momento debajo.')}</p>
  ${part('voices')}
  <div class="course-split"><div>${through(905)}${refs([[1,'NBC 5'],[2,'WFAA'],[4,'The Shipp Channel']])}</div>
- <figure class="pb-flyer"><img width="840" height="472" src="${media}window.webp" alt="${t('A flyer for a Maple Avenue walkability conversation taped inside a storefront window.','Una invitación a conversar sobre caminar por Maple Avenue pegada en el escaparate de una tienda.')}"><figcaption>${t('Our walkability flyer on Maple, photographed November 15, 2026. A notice in a window tells us where we posted it. It can’t tell us who saw it.','Nuestro volante sobre la caminabilidad de Maple, fotografiado el 15 de noviembre de 2026. Sabemos dónde lo colocamos. No podemos saber quién lo vio.')}</figcaption></figure></div>
+ <figure class="pb-flyer" data-album>${photoLink(options,'pushback/window',t('A flyer for a Maple Avenue walkability conversation taped inside a storefront window.','Una invitación a conversar sobre caminar por Maple Avenue pegada en el escaparate de una tienda.'),840,473)}<figcaption>${t('Our walkability flyer on Maple, photographed November 15, 2026. A notice in a window tells us where we posted it. It can’t tell us who saw it.','Nuestro volante sobre la caminabilidad de Maple, fotografiado el 15 de noviembre de 2026. Sabemos dónde lo colocamos. No podemos saber quién lo vio.')}</figcaption></figure></div>
  ${through(938)}${meeting(options)}
  ${documents('meeting','notice')}
  </section>
@@ -272,7 +273,9 @@ export function pushback(options){
  <p>${t('Monday ended at home. Tuesday ended at an appointment in the same area. Jacob timed each entire drive. We don’t know how long he spent on Maple or exiting the garage.','El lunes terminó en casa. El martes terminó en una cita en la misma zona. Jacob midió los viajes completos. No sabemos cuánto tiempo pasó en Maple ni saliendo del estacionamiento.')}</p>
  <figcaption>${t('His trips to Parkland both began at 5:40 a.m. Monday took 12:20 and Tuesday took 11:40. Times are minutes and seconds.','Salió hacia Parkland a las 5:40 a. m. ambos días. Tardó 12:20 el lunes y 11:40 el martes. Tiempos en minutos y segundos.')}</figcaption></figure>
  ${through(1646)}</section>
- ${part('lunch')}${through(1667)}
+ ${part('lunch')}${through(1652)}
+ ${streetPhotos(options,199,204)}
+ ${through(1667)}
  <p class="pb-help">${t('Press Play routes, then compare the red sections in Bars. With the rounded downtown distances, 2.7 of 3.2 miles are off Maple, or 84.4%. The film’s “more than 85%” is too precise for all three trips.','Pulsa Ver rutas y compara los tramos rojos en Barras. Con las distancias redondeadas del centro, 2.7 de 3.2 millas se recorren fuera de Maple, el 84.4 %. La frase «más del 85 %» es demasiado precisa para los tres viajes.')}</p>
  ${traffic('drive',t('Compare the three approaches to Avila’s.','Compara las tres rutas a Avila’s.'))}
  ${through(1690)}${sunRoutes(options,source)}${through(1701)}${neighborhoodMap(options,source,false)}</section>

@@ -106,3 +106,122 @@ if('IntersectionObserver' in window){
  })
  for(const video of videos)visibility.observe(video)
 }
+
+function mountPhotos(dialog){
+ if(!dialog?.showModal)return
+ const t=(en,sp)=>es?sp:en
+ const pane=dialog.querySelector('.wd-pane'),image=pane.querySelector('img')
+ const zoom=dialog.querySelector('[data-big]'),count=dialog.querySelector('[data-index-photo]')
+ const prev=dialog.querySelector('[data-back-photo]'),next=dialog.querySelector('[data-next-photo]')
+ let album=[],at=0
+ function enlarge(on,x=.5,y=.5){
+  pane.classList.toggle('wd-big',on)
+  zoom.setAttribute('aria-pressed',String(on))
+  zoom.textContent=on?t('Fit','Ajustar'):t('Zoom','Ampliar')
+  pane.scrollLeft=on?image.offsetWidth*x-pane.clientWidth/2:0
+  pane.scrollTop=on?image.offsetHeight*y-pane.clientHeight/2:0
+ }
+ function display(i){
+  at=(i+album.length)%album.length
+  const original=album[at].querySelector('img')
+  image.width=Number(original.getAttribute('width'))
+  image.height=Number(original.getAttribute('height'))
+  image.alt=original.alt
+  image.src=album[at].href
+  dialog.querySelector('p').textContent=original.alt
+  count.textContent=(at+1)+' / '+album.length
+  prev.hidden=next.hidden=count.hidden=album.length===1
+  enlarge(false)
+ }
+ for(const link of all('[data-wd-image]')){
+  link.setAttribute('aria-haspopup','dialog')
+  link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   event.preventDefault()
+   const group=link.closest('[data-album]')
+   album=Array.from(group.querySelectorAll('[data-wd-image]'))
+   if(!group.matches('.rd-photos'))album=album.filter(el=>!el.closest('[hidden]'))
+   display(album.indexOf(link))
+   dialog.showModal()
+  })
+ }
+ zoom.onclick=()=>enlarge(!pane.classList.contains('wd-big'))
+ image.onclick=event=>{
+  const box=image.getBoundingClientRect()
+  enlarge(!pane.classList.contains('wd-big'),(event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height)
+ }
+ prev.onclick=()=>display(at-1)
+ next.onclick=()=>display(at+1)
+ dialog.addEventListener('close',()=>{
+  const slider=album[at]?.closest('.rd-photos')?.querySelector('input')
+  if(!slider||slider.valueAsNumber===at+1)return
+  slider.value=at+1
+  slider.dispatchEvent(new Event('input'))
+  album[at].focus({preventScroll:true})
+ })
+ dialog.addEventListener('keydown',event=>{
+  if(pane.classList.contains('wd-big')||album.length<2)return
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return
+  event.preventDefault()
+  display(at+(event.key==='ArrowRight'?1:-1))
+ })
+ dialog.onclick=event=>{
+  const r=dialog.getBoundingClientRect()
+  if(event.target===dialog&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close()
+ }
+}
+
+mountPhotos(document.querySelector('.wd-view'))
+
+// Keep every photo available without JavaScript. With controls, use the
+// original sequence order and wait for each image on slower connections.
+function mountCrossing(figure){
+ const frames=Array.from(figure.querySelectorAll('.wd-img'))
+ const slider=figure.querySelector('input'),play=figure.querySelector('button')
+ const count=figure.querySelector('output'),caption=figure.querySelector('figcaption span')
+ let at=0,timer,playing=false
+ function label(){
+  play.textContent=playing?(es?'Pausa':'Pause'):at===frames.length-1?(es?'Repetir':'Replay'):(es?'Reproducir':'Play')
+ }
+ function show(i){
+  at=i
+  frames.forEach((link,index)=>link.hidden=i!==index)
+  const image=frames[i].querySelector('img')
+  image.loading='eager'
+  slider.value=i+1
+  count.textContent=(i+1)+' / '+frames.length
+  slider.setAttribute('aria-valuetext',count.textContent+' · '+image.alt)
+  caption.textContent=image.alt
+  label()
+ }
+ function pause(){
+  clearTimeout(timer)
+  playing=false
+  label()
+ }
+ function step(){
+  if(!playing)return
+  if(at===frames.length-1)return pause()
+  const next=frames[at+1].querySelector('img')
+  next.loading='eager'
+  timer=setTimeout(()=>{
+   if(!next.complete)return step()
+   show(at+1)
+   step()
+  },500)
+ }
+ play.onclick=()=>{
+  if(playing)return pause()
+  playing=true
+  show(at===frames.length-1?0:at)
+  step()
+ }
+ slider.oninput=()=>{pause();show(slider.valueAsNumber-1)}
+ figure.querySelector('.street-frames').addEventListener('click',pause)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)pause()}).observe(figure)
+ show(0)
+ figure.querySelector('.rd-scrub').hidden=false
+ figure.querySelector('figcaption em').hidden=false
+}
+for(const figure of all('.rd-photos'))mountCrossing(figure)

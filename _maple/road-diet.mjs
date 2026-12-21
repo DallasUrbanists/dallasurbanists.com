@@ -1,3 +1,4 @@
+import {crossingPhotos} from './street-photos.mjs'
 import {rollPlan} from './roll-plan.mjs'
 import {readFileSync} from 'node:fs'
 import {chapterReader} from './chapter-reader.mjs'
@@ -72,20 +73,6 @@ function evidence({t},source){
   <figcaption>${t('The researchers counted crashes of all types on streets that went from four lanes to three. The results varied by location. We can’t predict Maple’s exact reduction from these figures.','Se estudiaron todos los tipos de choques en calles que pasaron de cuatro carriles a tres. Los resultados variaron según el lugar. Estas cifras no permiten predecir la reducción exacta en Maple.')} ${source(28,t('Federal Highway Administration · 2010, Table 2','Administración Federal de Carreteras · 2010, tabla 2'))}</figcaption>
  </figure>`
 }
-function photos({t}){
- const shots=[
-  [150,t('On the far side, a group steps into Maple.','Un grupo empieza a cruzar Maple desde la acera opuesta.')],
-  [155,t('A white car approaches as the group moves farther into the street.','Un auto blanco se acerca mientras el grupo avanza.')],
-  [160,t('A passing car hides the group from our camera.','Un auto que pasa oculta al grupo de nuestra cámara.')],
-  [165,t('The group comes back into view on the near side.','El grupo vuelve a aparecer en la mitad más cercana.')],
-  [169,t('Ten seconds after the first photo, they’re still in the street.','Diez segundos después de la primera foto, todavía están en la calle.')]
- ]
- return `<figure class="rd-photos">
-  <div>${shots.map(([id,label],i)=>`<img src="${media}${id}.webp" loading="lazy" width="1380" height="777" alt="${label}" ${i?'hidden':''}>`).join('')}</div>
-  <div hidden class="rd-scrub"><button class="control">${t('Play','Reproducir')}</button><input type="range" aria-label="${t('Crossing photo','Foto del cruce')}" min="1" max="${shots.length}" value="1"><output>1 / ${shots.length}</output></div>
-  <figcaption><b>${t('Maple Avenue · November 15, 2026','Maple Avenue · 15 de noviembre de 2026')}</b><span>${shots[0][1]}</span>${t('Use the slider to step through five photographs by Dallas Urbanists.','Usa el control para recorrer cinco fotos de Dallas Urbanists.')}</figcaption>
- </figure>`
-}
 export function roadDiet(options){
  const {t}=options
  const stops=[
@@ -129,7 +116,7 @@ export function roadDiet(options){
  </section>
  ${part('s3')}${through(659)}${evidence(options,source)}${documents('study')}</section>
  ${part('s2')}
- <div class="course-split"><div>${through(675)}</div>${photos(options)}</div>
+ <div class="course-split"><div>${through(675)}</div>${crossingPhotos(options)}</div>
  ${through(696)}
  ${documents('hidden')}
  ${model(options,['island'],t('What can the second driver see?','¿Qué puede ver el segundo conductor?'),

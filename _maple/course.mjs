@@ -1,3 +1,4 @@
+import {streetPhotos,crossingPhotos} from './street-photos.mjs'
 import {chapterReader} from './chapter-reader.mjs'
 import {chapterMap} from './chapter-map.mjs'
 import {reconstructions} from './reconstructions.mjs'
@@ -106,7 +107,9 @@ export function course(options){
   </div>
   ${interview('jorge-garza',t('Jorge Garza speaking to FOX 4','Jorge Garza habla con FOX 4'),329,t('Neighborhood resident','Vecino de la zona')+' · '+source(7,'FOX 4'))}
   ${interview('jacob-marek',t('Jacob Marek in the documentary','Jacob Marek en el documental'),341,t('Bikes to work on Maple Avenue','Va al trabajo en bici por Maple Avenue'))}
+  ${streetPhotos(options,'shops')}
   ${through(361)}
+  ${streetPhotos(options,179,89)}
   <figure class="study-comparison" data-reveal>
    <div class="studies">
     ${vacancy(t('London','Londres'),58,t('drop in the retail vacancy rate in areas that received street improvements.','de reducción en la tasa de locales comerciales vacíos en las zonas donde se mejoraron las calles.'),documentLink(35,'london','Carmona et al. · Street Appeal, 2018'))}
@@ -132,10 +135,12 @@ export function course(options){
     <div class="press-columns">${news.map(([name,ids])=>`<div><h4>${name}</h4><ul>${ids.map(id=>`<li>${source(id)}</li>`).join('')}</ul></div>`).join('')}</div>
   </aside>
   ${through(396)}
+  ${streetPhotos(options,67,80)}
+  ${crossingPhotos(options)}
   <div class="course-split closing"><div>${through(408)}</div>
     <figure class="cut">
      <video controls muted playsinline preload="none" width="960" height="540" aria-label="${t('Back at Lucas Drive','De vuelta en Lucas Drive')}" poster="${path}crossing.webp" src="${path}crossing.mp4"></video>
-     <figcaption>${t('On November 15, two men helped a woman with a walker cross Maple. The red oval marks the approximate location of the August crash. Watch the reconstruction dissolve into a view of the street.','El 15 de noviembre, dos hombres ayudaron a una mujer con andadera a cruzar Maple. El óvalo rojo indica la zona aproximada del choque de agosto. Observa cómo la reconstrucción da paso a la calle real.')}</figcaption>
+     <figcaption>${t('The red oval marks the approximate location of the August crash. Watch the reconstruction dissolve into a view of the street.','El óvalo rojo indica la zona aproximada del choque de agosto. Observa cómo la reconstrucción da paso a la calle real.')}</figcaption>
     </figure>
   </div>
   <div class="last-line">${through()}</div>

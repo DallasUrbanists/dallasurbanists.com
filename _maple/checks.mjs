@@ -214,6 +214,18 @@ for(const folder of ['','es/']){
  const captions=rows.concat(creditCues.map(([t,en,es])=>({t,en,es})))
  for(const [i,[slug,start]] of chapters.entries()){
   const chapter=load(folder+slug+'/index.html')
+  // Catalog stills in the final edit, plus labeled frames from M192 and M193.
+  const streetAssets=[
+   ['street/m193-shops','worth/m179','worth/m089','street/m067','street/m080'],
+   ['neighborhood/shelter','street/m192-crossing'],
+   [],
+   ['pushback/window','street/m199','street/m204'],
+   ['street/m193-underpass',...[19,22,23,24,25,89,101,148,179,201,208].map(id=>'worth/m'+String(id).padStart(3,'0'))]
+  ]
+  for(const path of streetAssets[i])assert(chapter.includes('src="/maple/media/'+path+'.webp"'),slug+' '+path)
+  const crossing=[...chapter.matchAll(/src="\/maple\/media\/road-diet\/(1[56]\d)\.webp"/g)].map(m=>+m[1])
+  assert.deepEqual(crossing,i===0||i===2?[150,152,151,153,156,155,154,158,157,160,159,161,162,164,163,165,166,167,168,169]:[],slug)
+  assert.equal(chapter.split('<dialog class="wd-view"').length,2,slug)
   const next=chapters[i+1]?.[1]
   const end=next&&Math.max(next,Math.ceil(rows.findLast(r=>r.t<next).end))
   const expected=captions.filter(c=>c.t>=start&&(!end||c.t<end))

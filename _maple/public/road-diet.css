@@ -54,12 +54,6 @@
 .rd-study>div>div:last-child i{background:var(--green)}
 .rd-plate .rd-summary{font-size:clamp(18px,1.55vw,22px);line-height:1.35}
 .rd-plate figcaption{max-width:83ch;margin-top:1.2em}
-.rd-photos img{width:100%;height:auto}
-.rd-scrub{display:flex;align-items:center;gap:12px;background:var(--surface);padding:10px}
-.rd-scrub button{min-width:6em;background:var(--green);color:white}
-.rd-scrub input{flex:1;min-width:0;width:100%;accent-color:var(--green);height:36px}
-.rd-scrub output{font-variant-numeric:tabular-nums;white-space:nowrap}
-.rd-photos figcaption span{display:block;color:var(--ink);font-size:17px;min-height:2.94em}
 .rd-types ol{margin:24px 0;padding:0;list-style:none}
 .rd-types li{font-size:clamp(16px,1.7vw,21px);display:grid;align-items:center;grid-template-columns:90px 9em 1fr 2.65em 2.85em;gap:14px;border-top:1px solid var(--rule);padding:10px 0;font-variant-numeric:tabular-nums;line-height:1.12}
 .rd-types li:last-child{min-height:60px;border-bottom:1px solid var(--rule)}
@@ -84,11 +78,10 @@
 @keyframes rd-lift{from{transform:translateY(8px);opacity:.2}}
 @media(max-width:920px){
  .rd-four{grid-template-columns:1fr 1fr}
- .rd-photos{max-width:690px;margin:auto}
  .rd-embed .moments button{font-size:14px}
 }
 @media(max-width:700px){
- .rd-embed .moments button,.rd-scrub :is(button,input){min-height:44px}
+ .rd-embed .moments button{min-height:44px}
  .rd-ambulances,.rd-quotes{grid-template-columns:1fr}
  .rd-types li{grid-template-columns:56px 1fr 2em 2.5em;gap:6px 8px}
  .rd-types img,.rd-types li>span:first-child{grid-row:1/3}
@@ -103,23 +96,16 @@
  .rd-embed.street-lab .stage{height:clamp(204px,61vw,310px)}
  .rd-embed.street-lab .camera button{line-height:1.15;font-size:13px}
  .rd-types img{height:42px}
- .rd-photos figcaption span{min-height:4.45em}
 }
 @media(max-width:380px){
  .rd-types li{grid-template-columns:42px 1fr 2em 2.5em;gap:6px;font-size:15px}
- .rd-scrub button{min-width:0}
  .rd-embed.street-lab .transport{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px}
  .rd-embed.street-lab .transport .restart{justify-self:start}
  .rd-embed.street-lab .transport input{grid-row:2;grid-column:1/-1;margin:0}
  .rd-embed.street-lab .transport output{min-width:48px;font-size:13px}
 }
 @media print{
- .rd-embed,.rd-scrub{display:none}
+ .rd-embed{display:none}
  .rd-window.rd-detail img{width:100%}
  .rd-plate,.rd-demo{break-inside:avoid}
-}
-
-@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
- .rd-photos img{max-height:calc(100svh - 62px);object-fit:contain}
- .rd-photos .rd-scrub{padding:5px 10px}
 }

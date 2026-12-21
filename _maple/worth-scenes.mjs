@@ -20,7 +20,7 @@ const images={
  m023:['Looking along the sidewalk at El Rey after dark.','La banqueta junto a El Rey al anochecer.'],
  m024:['Decorative lighting along Maple near Hawthorne.','Alumbrado decorativo de Maple cerca de Hawthorne.'],
  m025:['El Rey Del Grill on the corner of Maple and Hawthorne.','El Rey Del Grill en la esquina de Maple y Hawthorne.'],
- m089:['A pedestrian crosses Maple at dusk between the bus stop and El Rey.','Una persona cruza Maple al atardecer entre la parada y El Rey.'],
+ m089:['A pedestrian approaches the bus shelter across Maple from El Rey at dusk.','Una persona se acerca al anochecer a la parada de autobús frente a El Rey, al otro lado de Maple.'],
  m101:['A bus passes the shelter across from El Rey.','Un autobús pasa por la parada frente a El Rey.'],
  m148:['The plaque at La Torre de la Amistad, dated June 7, 1987.','La placa de La Torre de la Amistad del 7 de junio de 1987.'],
  m179:['The yellow sign at El Rey says 10:30 a.m. to 5 p.m. Monday through Saturday, closed Sunday.','El letrero amarillo en El Rey anuncia un horario de lunes a sábado de 10:30 a. m. a 5 p. m., cerrado los domingos.'],
@@ -47,10 +47,6 @@ export function worthScenes({t,es,escape,sources},source,documents){
  const gallery=(keys,caption,variant='')=>`<figure class="wd-photo ${variant}" data-album>
   <div class="wd-grid wd-grid-${keys.length}">${keys.map(k=>img(k)).join('')}</div><figcaption>${caption}</figcaption>
  </figure>`
- const dialog=`<dialog class="wd-view" aria-label="${t('Photos and documents','Fotos y documentos')}">
- <div class="wd-bar"><button data-back-photo aria-label="${t('Previous image','Imagen anterior')}">←</button><span data-index-photo></span><button data-next-photo aria-label="${t('Next image','Imagen siguiente')}">→</button>
- <button data-big aria-pressed="false">${t('Zoom','Ampliar')}</button><form method="dialog"><button autofocus>${t('Close','Cerrar')} ×</button></form></div>
- <div class="wd-pane" tabindex="0"><img alt=""></div><p aria-live="polite"></p></dialog>`
  const person=(key)=>`<div class="wd-face">${img(key,false)}<div><b>${key==='hunt'?'Angela Hunt':'Pauline Medrano'}</b><span>${t('District','Distrito')} ${key==='hunt'?'14':'2'}</span></div></div>`
  const portraits=`<figure class="wd-people" data-reveal>
   <div>${person('hunt')}${person('medrano')}</div>
@@ -98,5 +94,5 @@ export function worthScenes({t,es,escape,sources},source,documents){
   <tbody>${[t('Merchant outreach','Contacto con comerciantes'),t('Streetscape improvements','Mejoras en la calle'),t('Neighborhood cleanup','Limpieza del barrio'),t('Public safety efforts','Seguridad pública'),t('Road diet','Reducción de carriles')].map((title,i)=>`<tr style="--i:${i}"><th scope="row">${title}</th>${[true,i<4].map(yes=>`<td><span class="${yes?'':'wd-no'}">${yes?t('✓ Yes','✓ Sí'):t('× No','× No')}</span></td>`).join('')}</tr>`).join('')}</tbody></table>
   <figcaption>${t('Our comparison at the time of filming. The scale and timing differed. Greenville narrowed to two through lanes on the rebuilt blocks. Dallas had proposed three lanes on Maple.','Nuestra comparación al filmar. La escala y las fechas fueron distintas. Greenville pasó a dos carriles de circulación en las cuadras reconstruidas. Dallas había propuesto tres carriles en Maple.')} ${source(49,'Greenville')} · ${source(25,'Maple')}</figcaption>
  </figure>`
- return {img,gallery,dialog,portraits,person,clock,census,timeline,cleanup,comparison}
+ return {img,gallery,portraits,person,clock,census,timeline,cleanup,comparison}
 }

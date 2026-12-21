@@ -7,6 +7,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 button,summary,select{cursor:pointer}
 button{background:none;border:none;padding:0}
 button:hover,a:hover{text-decoration-thickness:2px}
+details>.accordion-end{display:flex;justify-content:center;padding:14px 0}
+.accordion-end button.accordion-close{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 19px;border:1px solid var(--green);border-radius:6px;background:var(--paper);color:var(--green);font:650 16px/1.25 'Segoe UI',Arial,sans-serif}
+.accordion-close:before{content:'';width:8px;height:8px;border-top:2px solid;border-left:2px solid;transform:translateY(2px) rotate(45deg)}
+.accordion-end button.accordion-close:is(:hover,:focus-visible){color:white;background:var(--green)}
+@media print{details>.accordion-end{display:none}}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #247cd4;outline-offset:4px}
 img,video{display:block;max-width:100%}svg{flex:none}
 h1,h2,h3,p,figure{margin:0}

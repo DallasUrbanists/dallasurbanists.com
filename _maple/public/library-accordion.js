@@ -1,13 +1,63 @@
+// Count only the panel itself. Tables, images and translated text can change
+// its height after opening, and a short item on desktop can fill a phone.
+function sizeClose(panel){
+ if(!panel.open||!panel.offsetHeight)return
+ const end=panel.querySelector(':scope > .accordion-end')
+ if(!end)return
+ const height=panel.scrollHeight-end.offsetHeight
+ end.hidden=height<Math.min(480,innerHeight*.6)
+}
+const sizes=typeof ResizeObserver==='undefined'?null:new ResizeObserver(entries=>{
+ requestAnimationFrame(()=>entries.forEach(({target})=>sizeClose(target)))
+})
+window.addEventListener('resize',()=>{
+ for(const end of document.querySelectorAll('details[open] > .accordion-end'))sizeClose(end.parentElement)
+})
+
+export function addClose(panel,close){
+ if(panel.querySelector(':scope > .accordion-end,:scope > .rl-dismiss'))return
+ const es=document.documentElement.lang==='es'
+ const button=document.createElement('button')
+ button.type='button'
+ button.onclick=close
+ // PDF previews already offer a dedicated close action at every size.
+ if(!panel.matches('details')){
+  button.className='rl-dismiss'
+  button.textContent=es?'Cerrar vista previa ×':'Close preview ×'
+  panel.append(button)
+  return
+ }
+ const end=document.createElement('div')
+ end.className='accordion-end'
+ end.hidden=true
+ button.className='accordion-close'
+ button.textContent=es?'Cerrar':'Close'
+ end.append(button)
+ panel.append(end)
+ function update(){
+  if(panel.open){
+   sizeClose(panel)
+   sizes?.observe(panel)
+  }else sizes?.unobserve(panel)
+ }
+ panel.addEventListener('toggle',update)
+ if(panel.open)update()
+}
+
+// Match the folding panel to the return scroll, even near the page bottom.
+export const returnMotion={duration:400,easing:'cubic-bezier(.33333,0,.66667,1)'}
+
 // Follow the heading during BOTH folds. Its document position can change by
 // several screens while the previous panel closes, so a fixed scroll target
 // (or waiting for the next panel to open) loses the reader's place.
 let stopFollowing
-export function followHeading(heading,bar){
+export function followHeading(heading,bar,returning=false){
  stopFollowing?.()
  const root=document.documentElement
  const anchor=root.style.overflowAnchor
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const start=heading.getBoundingClientRect().top
+ if(returning)heading.focus({preventScroll:true})
  const started=performance.now()
  const bars=[bar,heading.closest('.watching')?.querySelector('.reader-player')].filter(Boolean)
  const events=new AbortController()
@@ -41,8 +91,10 @@ export function followHeading(heading,bar){
   const top=edge+gap
   const room=innerHeight-top-rect.height
   const target=start>=top&&start<=top+room*.2?start:top
-  const t=reduced?1:Math.min(1,(performance.now()-started)/280)
-  const y=target+(start-target)*(1-t)**3
+  const duration=returning?returnMotion.duration:280
+  const t=reduced?1:Math.min(1,(performance.now()-started)/duration)
+  const progress=returning?t*t*(3-2*t):1-(1-t)**3
+  const y=start+(target-start)*progress
   // Only the layout compensation is immediate. The heading itself eases up.
   if(Math.abs(rect.top-y)>.5)window.scrollBy({top:rect.top-y,behavior:'instant'})
   if(finished&&t===1)stop()
@@ -72,20 +124,21 @@ function accordion(root,bar,selector){
  const items=new WeakMap()
  let current=null,wanted=null,revision=0,motion,scroll
 
- async function slide(item,opening){
+ async function slide(item,opening,returning=false){
   const {panel,trigger,setOpen}=item
   const start=panel.getBoundingClientRect().height
   motion?.cancel()
   if(opening&&current!==item){
    current=item
    setOpen(true)
+   installClose(item)
   }
   const end=opening?panel.getBoundingClientRect().height:
    panel.contains(trigger)?trigger.offsetHeight:0
   if(!panel.animate||reduced.matches||panel.closest('[hidden]')||Math.abs(end-start)<2)return
   // Clip only during motion. Open tables and readers must resize on rotation.
   const frames=height=>[{height:start+'px'},{height:height+'px'}]
-  const animation=panel.animate(frames(end),{
+  const animation=panel.animate(frames(end),returning?returnMotion:{
    duration:opening?245:190,easing:'cubic-bezier(.22,.7,.25,1)'
   })
   motion=animation
@@ -105,17 +158,24 @@ function accordion(root,bar,selector){
    if(motion===animation){motion=null;panel.style.overflow=''}
   }
  }
- async function select(next,follow=true){
+ function installClose(item){
+  addClose(item.panel,()=>{
+   if(wanted===item)select(null,true,item.trigger)
+  })
+ }
+ async function select(next,follow=true,returnTo=null){
   const token=++revision
   scroll?.stop()
-  scroll=next&&follow?followHeading(next.trigger,bar):null
+  const heading=returnTo||next?.trigger
+  scroll=heading&&follow?followHeading(heading,bar,!!returnTo):null
   wanted=next
   if(current&&current!==next){
    const old=current
-   await slide(old,false)
+   await slide(old,false,!!returnTo)
    if(token!==revision)return false
    current=null
-   old.setOpen(false,!next)
+   old.setOpen(false,!next&&!returnTo)
+   if(returnTo)scroll.finish()
   }
   if(!next||token!==revision)return false
   await slide(next,true)
@@ -137,7 +197,10 @@ function accordion(root,bar,selector){
  }
  for(const panel of root.querySelectorAll(selector)){
   const item=attach(panel)
-  if(panel.open)current=wanted=item
+  if(panel.open){
+   current=wanted=item
+   installClose(item)
+  }
  }
  // Tables, maps and 3D controls can be inserted or rebuilt after page load.
  root.addEventListener('click',e=>{

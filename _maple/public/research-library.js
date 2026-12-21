@@ -337,7 +337,7 @@ sideways.addEventListener('change',()=>{
   rememberPreview()
  },350)
 })
-function preparePreview(box,button){
+function preparePreview(box){
  const view=box.querySelector('.rl-sheet')
  box.querySelectorAll('.rl-pager,.rl-sheet-tools').forEach(toolbarTaps)
  function mark(){
@@ -348,12 +348,6 @@ function preparePreview(box,button){
   view.readingPoint=point
  }
  view.addEventListener('scroll',mark,{passive:true})
- const close=document.createElement('button')
- close.type='button'
- close.className='rl-dismiss'
- close.textContent=t('Close preview ×','Cerrar vista previa ×')
- close.onclick=()=>button.click()
- box.append(close)
  requestAnimationFrame(()=>{
   if(!view.isConnected)return
   mark()
@@ -448,7 +442,7 @@ for(const {el,record:r,save} of cards){
   }
   if(opening&&el.querySelector('template')){
    box.append(el.querySelector('template').content.cloneNode(true))
-   preparePreview(box,button)
+   preparePreview(box)
    const reader=box.querySelector('.rl-reader')
    if(reader){readPages(el,reader);return}
    const view=box.querySelector('.rl-sheet'),sheet=view.querySelector('img')

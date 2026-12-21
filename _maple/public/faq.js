@@ -1,4 +1,4 @@
-import {followHeading} from './library-accordion.js'
+import {addClose,followHeading,returnMotion} from './library-accordion.js'
 const $=s=>document.querySelector(s)
 const es=document.documentElement.lang==='es'
 const input=$('#question-search'),clear=$('#reset-faq')
@@ -110,19 +110,23 @@ $('#search-more').onclick=()=>{$('#lookup').value=input.value;$('#find').click()
 // the previous panel before expanding another, including across topic groups.
 let desired=null,transition,headingScroll,revision=0
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-async function fold(a,opening){
+async function fold(a,opening,returning=false){
  const from=a.getBoundingClientRect().height
  transition?.cancel()
  const summary=a.querySelector('summary')
- if(opening)a.open=true
- else{
+ if(opening){
+  a.open=true
+  addClose(a,()=>{
+   if(desired===a)selectAnswer(null,false,summary)
+  })
+ }else{
   pause(a)
   if(activeClip?.answer===a)activeClip.player.pause()
  }
  const target=opening?a.getBoundingClientRect().height:summary.offsetHeight+1
  if(!reduced.matches&&a.animate&&!a.hidden&&Math.abs(target-from)>2){
   const animation=a.animate([{height:from+'px'},{height:target+'px'}],
-   {duration:opening?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
+   returning?returnMotion:{duration:opening?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
   transition=animation
   a.setAttribute('data-folding','')
   try{await animation.finished}catch{return}
@@ -135,14 +139,15 @@ async function fold(a,opening){
  }
  if(!opening)a.open=false
 }
-async function selectAnswer(next,jump=false){
+async function selectAnswer(next,jump=false,returnTo=null){
  const token=++revision
  desired=next
  const current=$('details.answer[open]')
  headingScroll?.stop()
- const summary=next?.querySelector('summary')
- headingScroll=summary&&followHeading(summary,$('#questions'))
- if(current&&current!==next)await fold(current,false)
+ const summary=returnTo||next?.querySelector('summary')
+ headingScroll=summary&&followHeading(summary,$('#questions'),!!returnTo)
+ if(current&&current!==next)await fold(current,false,!!returnTo)
+ if(returnTo&&token===revision)headingScroll.finish()
  if(token!==revision||!next||next.hidden)return
  if(jump)summary.focus({preventScroll:true})
  await fold(next,true)

@@ -75,7 +75,27 @@ async function find(){
   pane.append(group)
  }
 }
-button.onclick=()=>{dialog.showModal();field.focus();field.select();find()}
+// Android Chrome can keep the full layout height while the keyboard covers
+// the bottom of the results. Size just the dialog to the visible area.
+const viewport=window.visualViewport
+function fitSearch(){
+ if(!viewport||viewport.scale!==1)return
+ dialog.style.setProperty('--search-top',viewport.offsetTop+8+'px')
+ dialog.style.setProperty('--search-height',viewport.height+'px')
+}
+button.onclick=()=>{
+ fitSearch()
+ viewport?.addEventListener('resize',fitSearch)
+ viewport?.addEventListener('scroll',fitSearch)
+ dialog.showModal()
+ field.focus()
+ field.select()
+ find()
+}
+dialog.addEventListener('close',()=>{
+ viewport?.removeEventListener('resize',fitSearch)
+ viewport?.removeEventListener('scroll',fitSearch)
+})
 dialog.querySelector('button').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog||e.target.closest('a'))dialog.close()}
 field.oninput=find

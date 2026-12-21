@@ -145,6 +145,7 @@ body[data-page=downloads] .heading{margin-bottom:20px}
  .dl-utilities{order:5;gap:2px 14px;font-size:15px}
  .dl-copy{margin-left:0}
  .dl-tabletools input{width:100%}
+ .dl-tabletools{scroll-margin-top:60px}
  .dl-tabletools{gap:3px 8px;justify-content:space-between}
  .dl-tabletools span{flex-grow:1}
  .dl-notebody dl>div{display:block}

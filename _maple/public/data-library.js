@@ -76,7 +76,11 @@ form.tabIndex=-1
 status.hidden=false
 status.tabIndex=-1
 document.querySelector('.dl-library').classList.add('dl-ready')
-form.addEventListener('input',()=>filter())
+form.addEventListener('input',e=>{
+ filter()
+ if(e.target===q&&q.value&&matchMedia('(max-width:980px)').matches&&form.getBoundingClientRect().top>40)
+  form.scrollIntoView({block:'start'})
+})
 form.addEventListener('submit',e=>{
  e.preventDefault()
  filter()
@@ -164,6 +168,7 @@ function preview(details,headers,rows,pairs){
  const tools=node('div','','dl-tabletools')
  const search=node('input')
  search.type='search'
+ search.enterKeyHint='search'
  search.placeholder=t('Find in this table','Buscar en esta tabla')
  search.setAttribute('aria-label',search.placeholder+' · '+table.getAttribute('aria-label'))
  const result=node('span')
@@ -265,8 +270,28 @@ function preview(details,headers,rows,pairs){
   }))
   scroll.scrollTop=0
  }
- search.addEventListener('input',update)
+ function showMatches(){
+  if(matchMedia('(max-width:980px)').matches)tools.scrollIntoView({block:'start'})
+ }
+ search.addEventListener('input',()=>{
+  update()
+  if(search.value&&tools.getBoundingClientRect().top>100)showMatches()
+ })
+ search.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return
+  e.preventDefault()
+  search.blur()
+  showMatches()
+ })
  prev.addEventListener('click',()=>{page--;draw()})
  next.addEventListener('click',()=>{page++;draw()})
  update()
+ // Keep the timestamp pinned and show the reader's language on small screens.
+ if(details.closest('[data-key="transcript"]')&&matchMedia('(max-width:660px)').matches){
+  const i=headers.indexOf(t('en','es'))
+  if(i>0){
+   column.selectedIndex=i
+   reveal(i)
+  }
+ }
 }

@@ -82,7 +82,7 @@ function clearHash(){
 function top(){
  const results=$('.faqresults')
  const head=matchMedia('(max-width: 880px)').matches?$('#questions').getBoundingClientRect().height:0
- if(results.getBoundingClientRect().top<head)results.scrollIntoView({block:'start'})
+ if((head&&input.value.trim())||results.getBoundingClientRect().top<head)results.scrollIntoView({block:'start'})
 }
 $('.faq-search').hidden=false
 clear.onclick=()=>{clearHash();reset();top();input.focus({preventScroll:true})}

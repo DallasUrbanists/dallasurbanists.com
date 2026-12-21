@@ -2,15 +2,18 @@ import {sources,files} from '../library.mjs'
 import {meta,topics,kinds,formats,places} from './guide.mjs'
 import {alias,canonical,extras} from './references.mjs'
 import {chapters} from '../chapters.mjs'
-import {archive} from './archive.mjs'
-export const featured=[77,...archive.keys()]
+import {archive,citySet} from './archive.mjs'
+export const featured=[77,...citySet.map(d=>d.id)]
 export const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
 const pages={
+ 19:[[16,'Who pays?','¿Quién paga?'],[229,'Economic costs','Costos económicos']],
  20:[[29,'Printed p. 16','Página impresa 16']],
  22:[[23,'Printed p. 11','Página impresa 11']],
  26:[[2,'1 · Crossing counts','1 · Conteos en cruces'],[4,'3 · Crash types','3 · Tipos de choque'],[9,'8 · Forecast','8 · Pronóstico']],
  27:[[2,'Q1 · Design','P1 · Diseño'],[4,'Q2 · Options','P2 · Opciones'],[7,'Q3','P3'],[8,'Q4 · Traffic','P4 · Tráfico'],[9,'Q4–5 · 2045 delay & rerouting','P4–5 · Demora y desvíos en 2045'],[11,'Q7 · Fire-Rescue','P7 · Bomberos'],[12,'Q8–9','P8–9'],[13,'Q10','P10']],
- 38:[[37,'Traffic counts','Conteos de tráfico']],53:[[49,'Table 4','Tabla 4']],57:[[5],[17]],62:[[75]],63:[[72]],76:[[45],[52],[53]]
+ 38:[[37,'Traffic counts','Conteos de tráfico']],53:[[49,'Table 4','Tabla 4']],57:[[5],[17]],
+ 58:[[13,'Before','Antes'],[14,'After','Después'],[26,'Business letter (EN)','Carta a comercios (EN)'],[27,'Business letter (ES)','Carta a comercios (ES)']],
+ 62:[[75]],63:[[72]],76:[[45],[52],[53]]
 }
 export function location(key){
  const [no,fragment]=places[key].split('/')
@@ -55,8 +58,8 @@ const trails=[
  'La subvención federal cubre cinco corredores. Consulta el resumen federal, el memorando de Dallas y el voto del Concejo para ver qué autoriza cada documento.','grant budget money funding SS4A presupuesto dinero fondos']
 ]
 export const claims=trails.map(([id,time,where,faq,ids,keys,a,b,c,d,tags])=>({id,time,...location(where),faq,ids,keys,title:[a,b],note:[c,d],tags}))
-const access=new Set([34,47,52,53,89,94])
-const previews=new Set([20,21,...archive.keys(),36,50,56,58,63,64,76])
+const access=new Set([34,47,52,89,94])
+const previews=new Set([21,76,...archive.keys()])
 export const records=sources.flatMap(([en,es,url],i)=>{
  if(i in alias)return []
  const info=meta.get(i)

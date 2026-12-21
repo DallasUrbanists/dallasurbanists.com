@@ -60,7 +60,8 @@ function filter(sync=true){
   const isSaved=saved.has(r.id)
   save.setAttribute('aria-pressed',String(isSaved))
   save.querySelector('span').textContent=isSaved?t('Saved','Guardada'):t('Save','Guardar')
-  const fits=(!onlySaved||isSaved)&&match(index)&&(!chapter.value||chapters.includes(chapter.value))&&(!kind.value||kind.value===el.dataset.kind)&&(!format.value||format.value===el.dataset.format)&&(!publisher.value||publisher.value===el.dataset.publisher)
+  const matchesFormat=format.value==='archived'?!!r.archive_url:!format.value||format.value===el.dataset.format
+  const fits=(!onlySaved||isSaved)&&match(index)&&(!chapter.value||chapters.includes(chapter.value))&&(!kind.value||kind.value===el.dataset.kind)&&matchesFormat&&(!publisher.value||publisher.value===el.dataset.publisher)
   const categories=[...topics,'all']
   if(credits||el.dataset.kind!=='credit')categories.push('')
   if(fits)for(const cat of categories)counts.set(cat,counts.get(cat)+1)
@@ -156,7 +157,7 @@ function restore(){
 readSaved()
 form.hidden=false
 $('.rl').classList.add('rl-ready')
-for(const el of all('.rl-save,.rl-copy,.rl-cite,.rl-preview,.rl-print,.rl-exportnote'))el.hidden=false
+for(const el of all('.rl-save,.rl-copy,.rl-cite,.rl-preview,.rl-print,.rl-exportnote,.rl-archives'))el.hidden=false
 form.addEventListener('input',event=>{
  filter()
  if(event.target!==q||!q.value||!matchMedia('(max-width:960px)').matches)return
@@ -220,7 +221,14 @@ for(const a of all('.rl-export [data-ext]'))a.addEventListener('click',e=>{
 $('.rl-print').onclick=()=>window.print()
 // Only request the current sheet. Keep page-specific links independent of search filters.
 function readPages(el,reader){
- const choose=reader.querySelector('select'),total=choose.options.length
+ const choose=reader.querySelector('select'),total=Number(reader.dataset.pages)
+ const cited=Number(reader.dataset.start)
+ if(!choose.options.length){
+  for(let n=1;n<=total;n++){
+   const label=t('Page ','Página ')+n+(n===cited&&cited>1?t(' · cited page',' · página citada'):'')
+   choose.add(new Option(label,String(n)))
+  }
+ }
  const view=reader.querySelector('.rl-sheet'),img=view.querySelector('img')
  const failure=view.nextElementSibling
  const status=reader.querySelector('[role=status]')
@@ -259,7 +267,7 @@ function readPages(el,reader){
  reader.querySelector('[data-page-link]').onclick=()=>copy(location.origin+location.pathname+'#'+anchor(),t('Page link copied','Enlace a la página copiado'))
  const target=document.getElementById(location.hash.slice(1))
  const start=el.contains(target)?Number(target.dataset.page):0
- show(start||1,false)
+ show(start||cited,false)
  resize(0)
 }
 for(const {el,record:r,save} of cards){
@@ -275,15 +283,16 @@ for(const {el,record:r,save} of cards){
  el.querySelector('.rl-copy').onclick=()=>copy(location.origin+location.pathname+'#'+el.id,t('Source link copied','Enlace copiado'))
  el.querySelector('.rl-cite').onclick=()=>copy(el.querySelector('.rl-citation').textContent,t('Citation copied','Cita copiada'))
  const button=el.querySelector('.rl-preview')
+ const buttonLabel=button?.textContent
  if(r.archive_url)for(const a of el.querySelectorAll('.rl-parts a')){
   const page=/^#page=(\d+)$/.exec(a.hash)?.[1]
-  if(page&&el.querySelector('[data-page="'+page+'"]'))a.href='#'+el.id+'-p'+page
+  if(page&&a.href.split('#')[0]===r.url.split('#')[0]&&el.querySelector('[data-page="'+page+'"]'))a.href='#'+el.id+'-p'+page
  }
  if(button)button.onclick=()=>{
   const box=el.querySelector('.rl-frame')
   const opening=box.hidden
   button.setAttribute('aria-expanded',String(opening))
-  button.textContent=opening?t('Close PDF','Cerrar PDF'):t('Preview PDF','Vista previa')
+  button.textContent=opening?t('Close PDF','Cerrar PDF'):buttonLabel
   box.hidden=!opening
   box.replaceChildren()
   if(!opening&&location.hash.startsWith('#'+el.id+'-p'))writeURL(el.id)

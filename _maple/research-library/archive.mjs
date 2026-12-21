@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 // Preserve the city's unmodified drawing separately from the interactive tiles.
 // The publisher's canonical link remains source 25. Keep this path immutable.
 export const rollMap = {
@@ -60,11 +61,13 @@ export const cityFAQ={
   ['Q10 · Timeline and public input','P10 · Plazos y participación']
  ]
 }
-export const archive=new Map([rollMap,boards,presentation,cityFAQ].map(doc=>[doc.id,doc]))
+export const citySet=[rollMap,boards,presentation,cityFAQ]
+const publications=JSON.parse(readFileSync(new URL('./publications.json',import.meta.url),'utf8'))
+export const archive=new Map([...citySet,...publications].map(doc=>[doc.id,doc]))
 export const previewId=(id,page=1)=>'source-'+id+'-p'+page
 export const fileSize=d=>d.bytes<1e6?Math.round(d.bytes/1000)+' KB':(d.bytes/1e6).toFixed(1)+' MB'
 export function cityFiles({t,escape,library='',original}){
- return `<div class="city-files">${[...archive.values()].map(d=>{
+ return `<div class="city-files">${citySet.map(d=>{
   const title=t(...d.label),read=t('Preview','Vista previa'),save=t('Download','Descargar'),city=t('City original','Original municipal')
   return `<div><strong>${title}</strong>
    <a href="${library}#${previewId(d.id)}" aria-label="${read} · ${title}">${read}</a>

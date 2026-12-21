@@ -20,6 +20,14 @@ Sources 26, 78 and 27 preserve the July 2024 meeting boards and presentation and
 
 Each numbered preview in public/media/city is one complete PDF page exported with PDFium, annotations enabled, as WebP at quality 91. Target widths are 3,840 pixels for boards, 2,000 for slides and 1,700 for the FAQ. The viewer requests one page at a time. The fragment #source-26-p4 opens PDF page four, which is Board 3 because the city numbered its welcome board zero. Retain all page identifiers.
 
+## Other publications
+
+The local list in publications.json ties each archived PDF to its permanent source ID, original filename, digest, size, page count and starting page. Keep the City of Dallas project documents separate in citySet. A publisher landing page or an alternate edition link can differ from the actual download. Preserve both. The entry for source 19 stores the exact PDF part of the federal repository response, which wraps that PDF in multipart form data. Source 63 uses the Department of Transportation's FY24 file with the Dallas award on page 72.
+
+Keep editions immutable. When adding an edition, check reuse terms, inspect for private content and confirm the correct pages in the PDF. Use the same PDF for page previews and downloads. Export each numbered page with annotations, preserving the full aspect ratio and including blank pages. The December 21 release uses PDFium with WebP output at 1,400 pixels wide, 1,728 for the first and cited pages, 2,000 for the Dallas census and 1,728 for the census catalog and visual exhibits, capped at 2,420 pixels tall. Use lossless compression for text when smaller. Verify page files, site links and citation exports after building.
+
+External-only articles retain their publisher links. Sources 21 and 76 use the publisher preview. Source 38 links to the consultant's complete filing and shows the traffic counts from the Data Library. Review republication permissions before adding those files.
+
 ## Building and verifying
 
 Run from _maple with Node 22.12 or later. The middle command updates catalog.csv, the dictionary and the data ZIP with Python 3. Rebuilding the Excel workbook is only necessary if its contents change. See the Data Library maintenance guide for that process.

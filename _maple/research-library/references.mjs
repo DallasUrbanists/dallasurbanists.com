@@ -38,7 +38,9 @@ export const additional=[
  ['Comparing beverage receipts on three streets','Comparación de ingresos por bebidas en tres calles','downloads/#file-annual'],
  ['Dallas police crash diagrams in the film','Diagramas policiales de los choques en la película','crash-course/#crossings'],
  ['Two selections of fatal crashes','Dos selecciones de choques mortales','road-diet/#roll-map']
- ].map(([en,es,route])=>[en,es,root+route])
+ ].map(([en,es,route])=>[en,es,root+route]),
+ ['U.S. Census Bureau · Catalog of United States Census Publications, 1954','Oficina del Censo · Catálogo de publicaciones del censo de Estados Unidos, 1954','https://www2.census.gov/prod2/decennial/documents/catalogues/CensusCatalog1954.pdf#page=14'],
+ ['TxDOT · Frequently Asked Questions for CRIS Query, version 18.1','TxDOT · Preguntas frecuentes sobre consultas de CRIS, versión 18.1','https://ftp.txdot.gov/pub/txdot-info/trf/crash_statistics/query-faq.pdf']
 ]
 export const alias={10:8,39:26}
 export const canonical=id=>alias[id]??id
@@ -53,6 +55,7 @@ export const extras={
  35:[['University College London','University College London','https://discovery.ucl.ac.uk/id/eprint/1575499/']],
  43:[['School website','Sitio de la escuela','https://knight.dallasisd.org/']],
  45:[['School website','Sitio de la escuela','https://hernandez.dallasisd.org/']],
- 53:[['Internet Archive copy','Copia de Internet Archive','https://archive.org/details/1953specialcensu1953unse/page/n48/mode/1up'],['1954 Census catalog · p. 14','Catálogo de 1954 · pág. 14','https://www2.census.gov/prod2/decennial/documents/catalogues/CensusCatalog1954.pdf#page=14']],
- 94:[['TxDOT data portal','Portal de datos de TxDOT','https://www.txdot.gov/data-maps/crash-reports-records/crash-data-analysis-statistics.html'],['CRIS query guide','Guía de consultas CRIS','https://ftp.txdot.gov/pub/txdot-info/trf/crash_statistics/query-faq.pdf']]
+ 53:[['Internet Archive copy','Copia de Internet Archive','https://archive.org/details/1953specialcensu1953unse/page/n48/mode/1up'],['1954 Census catalog · p. 14','Catálogo de 1954 · pág. 14',root+'sources/#source-113-p14']],
+ 63:[['USDOT edition · p. 72','Edición federal · pág. 72','https://www.transportation.gov/sites/dot.gov/files/2024-09/SS4A_FY24_Implementation_Grant_Project_Summaries.pdf#page=72']],
+ 94:[['TxDOT data portal','Portal de datos de TxDOT','https://www.txdot.gov/data-maps/crash-reports-records/crash-data-analysis-statistics.html'],['CRIS query guide','Guía de consultas CRIS',root+'sources/#source-114-p1']]
 }

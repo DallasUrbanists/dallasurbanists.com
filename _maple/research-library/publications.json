@@ -1,0 +1,180 @@
+[
+ {
+  "id": 19,
+  "path": "/maple/data/maple-nhtsa-crash-costs-2019-revised-2023.pdf",
+  "preview": "/maple/media/publications/19/page",
+  "file": "dot_78698_DS1.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 4945053,
+  "pages": 297,
+  "start": 16,
+  "sha256": "b35a3d80872ea58ab7b446c3277b62b7cc12a7a37eedd3caed734036b66b4b5e",
+  "edition": "https://rosap.ntl.bts.gov/view/dot/78698/dot_78698_DS1.pdf"
+ },
+ {
+  "id": 20,
+  "path": "/maple/data/maple-tti-harris-county-linked-records-161413-1.pdf",
+  "preview": "/maple/media/publications/20/page",
+  "file": "161413-1.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 741842,
+  "pages": 35,
+  "start": 29,
+  "sha256": "efbfdcd800d4e7225106ec68988975e8f1c24fc129cb9ba13d876609dbc7ec24"
+ },
+ {
+  "id": 22,
+  "path": "/maple/data/maple-ntsb-speeding-ss1701.pdf",
+  "preview": "/maple/media/publications/22/page",
+  "file": "SS1701.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 2713158,
+  "pages": 97,
+  "start": 23,
+  "sha256": "1ba998080c95001f2bf8821e8fc6034a9b5fa1fd4f50cd5f4299822115650819"
+ },
+ {
+  "id": 28,
+  "path": "/maple/data/maple-fhwa-road-diet-crashes-2010.pdf",
+  "preview": "/maple/media/publications/28/page",
+  "file": "GOVPUB-TD2-PURL-gpo157912.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 1454598,
+  "pages": 4,
+  "start": 3,
+  "sha256": "d24a1e7ab752d40948359bef99f55b73e37d3b4608848dfe6460ba04da27d5d4"
+ },
+ {
+  "id": 31,
+  "path": "/maple/data/maple-fhwa-road-diets-emergency-response.pdf",
+  "preview": "/maple/media/publications/31/page",
+  "file": "dot_50488_DS1.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 560791,
+  "pages": 2,
+  "start": 2,
+  "sha256": "c54dea60f429938d2da07a47baa7c96db1193bfc1ccaf6724b7b6fa8f6ff0b5f"
+ },
+ {
+  "id": 36,
+  "path": "/maple/data/maple-nyc-dot-measuring-the-street-2012.pdf",
+  "preview": "/maple/media/publications/36/page",
+  "file": "measuring_the_street_nyc_dot.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 1470995,
+  "pages": 16,
+  "start": 9,
+  "sha256": "ae08f81e54e83ff9b7b3795b39a53a36106643b88e2daf138413e9fa516ea486"
+ },
+ {
+  "id": 50,
+  "path": "/maple/data/maple-dallas-capital-bond-2012-01-04.pdf",
+  "preview": "/maple/media/publications/50/page",
+  "file": "CapitalBond2012_010412.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 2418752,
+  "pages": 47,
+  "start": 26,
+  "sha256": "2df582158729d54d9c6888a1f9eee6e53fb8ea010d2b99dc195a906e26c70004"
+ },
+ {
+  "id": 53,
+  "path": "/maple/data/maple-census-dallas-business-1953.pdf",
+  "preview": "/maple/media/publications/53/page",
+  "file": "1953_Special_Census_of_Business._Dallas_Standard_Metropolitan_Area._%28IA_1953specialcensu1953unse%29.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 6324511,
+  "pages": 98,
+  "start": 49,
+  "sha256": "f09718955fdae6553486bcc844bb5c009a2df7c76ce978d81fc9185abb9a7bdf"
+ },
+ {
+  "id": 113,
+  "path": "/maple/data/maple-census-publications-catalog-1954.pdf",
+  "preview": "/maple/media/publications/113/page",
+  "file": "CensusCatalog1954.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 13258788,
+  "pages": 135,
+  "start": 14,
+  "sha256": "4935d9de726db8140f1265a58d31210215f54eae5d5f6086200528469521b9ca"
+ },
+ {
+  "id": 56,
+  "path": "/maple/data/maple-dallas-council-minutes-1996-12-11.pdf",
+  "preview": "/maple/media/publications/56/page",
+  "file": "cc121196.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 222896,
+  "pages": 157,
+  "start": 78,
+  "sha256": "0c0b3230084c04451516c207af8cc5fbb00b76a219dc736871a637d018db1fa7"
+ },
+ {
+  "id": 57,
+  "path": "/maple/data/maple-dallas-delivers-2009-winter-spring.pdf",
+  "preview": "/maple/media/publications/57/page",
+  "file": "DallasDelivers_WinterSpring2009.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 5979407,
+  "pages": 20,
+  "start": 5,
+  "sha256": "9b5a1ef5b12467614617ae688b3363959d2accd85f8a527ac180455e6f03da98"
+ },
+ {
+  "id": 58,
+  "path": "/maple/data/maple-dallas-maple-project-2009-05-26.pdf",
+  "preview": "/maple/media/publications/58/page",
+  "file": "QOL_MapleAvenue_052609.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 789268,
+  "pages": 27,
+  "start": 13,
+  "sha256": "bfc331e9aaa98017860d242010537196665c3339d031e20486316af504fc0491"
+ },
+ {
+  "id": 62,
+  "path": "/maple/data/maple-dallas-council-memos-2024-09-13.pdf",
+  "preview": "/maple/media/publications/62/page",
+  "file": "Council%20Memos_09132024.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 5721265,
+  "pages": 80,
+  "start": 75,
+  "sha256": "662d4b4b3cc325cd8ce5ec591a32455d3ac003c8799db17a0b47ffd80e2a3ab2"
+ },
+ {
+  "id": 63,
+  "path": "/maple/data/maple-usdot-ss4a-2024-implementation-grants.pdf",
+  "preview": "/maple/media/publications/63/page",
+  "file": "SS4A_FY24_Implementation_Grant_Project_Summaries.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 10074812,
+  "pages": 78,
+  "start": 72,
+  "sha256": "5b558103361af86b77a963de61711329e2167630a71f7d10845229bbc67e8892",
+  "edition": "https://www.transportation.gov/sites/dot.gov/files/2024-09/SS4A_FY24_Implementation_Grant_Project_Summaries.pdf"
+ },
+ {
+  "id": 64,
+  "path": "/maple/data/maple-dallas-resolution-26-1064.pdf",
+  "preview": "/maple/media/publications/64/page",
+  "file": "26-1064.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 162554,
+  "pages": 3,
+  "start": 1,
+  "sha256": "74a0096b863f8ae87dcaf2ac4f242a6518f342b08e9fbd720e64121489cfb4dc"
+ },
+ {
+  "id": 114,
+  "path": "/maple/data/maple-txdot-cris-query-faq-18-1.pdf",
+  "preview": "/maple/media/publications/114/page",
+  "file": "query-faq.pdf",
+  "retrieved": "2026-12-21",
+  "bytes": 320434,
+  "pages": 9,
+  "start": 5,
+  "sha256": "8e75451a3bded53aa7cf86a1ac63c2b4bf435fe58a20c7597c9f24452d01767d"
+ }
+]

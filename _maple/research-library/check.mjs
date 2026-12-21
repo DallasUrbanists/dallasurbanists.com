@@ -1,7 +1,7 @@
 // Run after the static build. No HTTP requests or browser storage.
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
-import {archive,rollMap,previewId,cityFAQ} from './archive.mjs'
+import {archive,rollMap,previewId,cityFAQ,citySet} from './archive.mjs'
 import assert from 'node:assert/strict'
 import {sources,files} from '../library.mjs'
 import {canonical,alias} from './references.mjs'
@@ -12,14 +12,24 @@ import {bibliography} from '../public/research-export.js'
 import {parseCSV} from '../public/library-csv.js'
 const get=path=>fs.readFileSync(new URL('../public/'+path,import.meta.url),'utf8')
 const original=new Set()
+// These three editions stay with the publishers. Revisit if permission changes.
+const publisherOnly=new Set([21,38,76])
+for(const r of records){
+ if(r.format==='pdf')assert.notEqual(archive.has(r.i),publisherOnly.has(r.i),'PDF status '+r.i)
+}
+for(const id of publisherOnly){
+ assert(!archive.has(id))
+ assert(!fs.existsSync(new URL('../public/media/publications/'+id+'/',import.meta.url)))
+}
 const binary=path=>fs.readFileSync(new URL('../public/'+path.slice('/maple/'.length),import.meta.url))
 for(const d of archive.values()){
  const pdf=binary(d.path)
  assert.equal(pdf.length,d.bytes)
  assert.equal(createHash('sha256').update(pdf).digest('hex'),d.sha256)
- assert.equal(new URL(byId.get(d.id).original).pathname.split('/').at(-1),d.file)
+ assert.equal(new URL(d.edition||byId.get(d.id).original).pathname.split('/').at(-1),d.file)
  if(d.id===rollMap.id)continue
- assert.equal(d.topics.length,d.pages)
+ if(d.topics)assert.equal(d.topics.length,d.pages)
+ else assert(d.start>0&&d.start<=d.pages)
  for(let page=1;page<=d.pages;page++){
   assert.equal(binary(d.preview+'-'+page+'.webp').toString('ascii',8,12),'WEBP')
  }
@@ -46,6 +56,11 @@ for(const [key,pattern] of [['injury','C1cJOVtaQKg&t=107s'],['city','#page=9'],[
 for(const lang of ['en','es']){
  const base=lang==='es'?'es/':''
  const page=get(base+'sources/index.html')
+ for(const id of publisherOnly){
+  const card=page.split('id="source-'+id+'"')[1].split('</article>')[0]
+  assert(card.includes('class="rl-open" href="'+byId.get(id).original+'"'))
+  assert(!card.includes('data-images=')&&!card.includes('href="/maple/data/maple-'))
+ }
  for(const d of archive.values()){
   const card=page.split('id="source-'+d.id+'"')[1].split('</article>')[0]
   assert(card.includes('class="rl-open" href="'+d.path+'"'))
@@ -53,6 +68,11 @@ for(const lang of ['en','es']){
   assert(card.includes((d===rollMap?'src':'data-images')+'="'+d.preview+'"'))
   assert(card.includes('href="'+byId.get(d.id).original+'"'))
   for(let n=1;n<=d.pages;n++)assert(card.includes('id="'+previewId(d.id,n)+'"'))
+  assert(card.includes('href="'+d.path+'" download'))
+  if(!citySet.includes(d)){
+   assert(card.includes('data-start="'+d.start+'"'))
+   continue
+  }
   for(const section of ['sources','road-diet','worth-the-drive',...(d===cityFAQ?['faq']:[])]){
    const text=get(base+section+'/index.html')
    assert(text.includes('href="'+d.path+'" download'))
@@ -83,6 +103,7 @@ for(const lang of ['en','es']){
  const [head,...rows]=parseCSV(archived('csv'))
  assert.equal(rows.length,records.length)
  const biblio=rows.map(row=>Object.fromEntries(row.map((v,i)=>[head[i],v])))
+ assert.equal(biblio.filter(r=>r.archive_url).length,archive.size)
  for(const d of archive.values()){
   const copy='https://dallasurbanists.org'+d.path
   assert.equal(biblio.find(r=>+r.id===d.id).archive_url,copy)

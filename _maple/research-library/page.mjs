@@ -4,17 +4,31 @@ import {records,byId,claims,stamp} from './catalog.mjs'
 import {alias,address} from './references.mjs'
 import {bibliography} from '../public/research-export.js'
 import {files} from '../library.mjs'
+import {parseCSV} from '../public/library-csv.js'
 import {archive,cityFiles,fileSize,previewId,rollMap} from './archive.mjs'
 
 const legacy={news:0,safety:1,design:3,walk:4,traffic:5,history:6,funds:7,credits:8}
 const unique=arr=>[...new Set(arr)]
+function trafficCounts(t,dir){
+ const rows=parseCSV(fs.readFileSync(dir+'data/counts.csv','utf8')).slice(1)
+ const total=rows.reduce((sum,[,nw,se])=>sum+Number(nw)+Number(se),0)
+ return `<details class="rl-related rl-counts">
+  <summary>${t('Preview the counts from page 37','Ver los conteos de la página 37')}</summary>
+  <p>${t('Our table shows vehicles counted on Maple between Throckmorton and Reagan on February 23, 2021. Each row covers 15 minutes.','Nuestra tabla muestra los vehículos contados en Maple entre Throckmorton y Reagan el 23 de febrero de 2021. Cada fila cubre 15 minutos.')}</p>
+  <div tabindex="0" role="region" aria-label="${t('Traffic counts','Conteos de tráfico')}"><table>
+   <thead><tr>${[t('Time','Hora'),t('NW','NO'),'SE','Total'].map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead>
+   <tbody>${rows.map(([time,nw,se])=>`<tr><th scope="row">${time}</th><td>${nw}</td><td>${se}</td><td>${Number(nw)+Number(se)}</td></tr>`).join('')}</tbody>
+  </table></div>
+  <p>${total.toLocaleString('en-US')} ${t('vehicles','vehículos')} · <a href="/maple/data/counts.csv" download>${t('Download counts','Descargar conteos')} ↓ CSV</a></p>
+ </details>`
+}
 function readerTemplate({t,h,archived,pageLabels,title}){
  return `<template>
-  <p><strong>${h(t(...archived.label))}</strong> · ${t('Choose a page or use the arrows. Zoom in, then scroll to read details.','Elige una página o usa las flechas. Acerca la imagen y desplázate para leer los detalles.')}</p>
-  <div class="rl-reader" data-images="${archived.preview}">
+  <p><strong>${h(archived.label?t(...archived.label):title)}</strong> · ${t('Choose a page or use the arrows. Zoom in, then scroll to read details.','Elige una página o usa las flechas. Acerca la imagen y desplázate para leer los detalles.')}</p>
+  <div class="rl-reader" data-images="${archived.preview}" data-pages="${archived.pages}" data-start="${archived.start||1}">
    <div class="rl-pager">
     <button type="button" data-step="-1" aria-label="${t('Previous page','Página anterior')}">←</button>
-    <select aria-label="${t('Choose a page','Elige una página')}">${pageLabels.map((v,n)=>`<option value="${n+1}">${h(v)}</option>`).join('')}</select>
+    <select aria-label="${t('Choose a page','Elige una página')}">${(pageLabels||[]).map((v,n)=>`<option value="${n+1}">${h(v)}</option>`).join('')}</select>
     <button type="button" data-step="1" aria-label="${t('Next page','Página siguiente')}">→</button>
    </div>
    <div class="rl-sheet-tools">
@@ -90,18 +104,20 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
    </div>
    <h3 id="rl-title-${i}">${h(label)}</h3>
    <p>${h(note)}</p>
-   ${archived?`<p class="rl-fine">${t('Dallas Urbanists archived the original city PDF on ','Dallas Urbanists archivó el PDF original de la Ciudad el ')}${dateLabel(archived.retrieved)} · ${fileSize(archived)}${pageLabels?' · '+archived.pages+t(' pages',' páginas'):''}</p>`:''}
+   ${i===38&&!archived?trafficCounts(t,dir):''}
+   ${!archived&&r.format==='pdf'?`<p class="rl-fine">${r.preview?t('The publisher hosts this PDF and its preview.','La fuente original aloja este PDF y su vista previa.'):t('The full report is available from the City of Dallas.','La Ciudad de Dallas ofrece el informe completo.')}</p>`:''}
+   ${archived?`<p class="rl-fine">${t('Archived by Dallas Urbanists','Copia conservada por Dallas Urbanists')} · ${dateLabel(archived.retrieved)} · ${fileSize(archived)}${archived.pages>1?' · '+archived.pages+t(' pages',' páginas'):''}</p>`:''}
    ${r.limited?`<p class="rl-fine">${t('The publisher may limit access.','El sitio de origen puede limitar el acceso.')}</p>`:''}
    ${parts.length?`<div class="rl-parts">${i===18?`<strong>${t('Annual FARS files','Archivos anuales FARS')}</strong>`:''}${parts.map(([a,b,u])=>link(u,t(a,b))).join('')}</div>`:''}
    <div class="rl-actions">
     ${archived?link(archived.path,t('Open archived PDF','Abrir PDF archivado'),'rl-open'):link(original,tag+(r.format==='notes'?' →':' ↗'),'rl-open')}
-    ${r.preview?`<button class="rl-preview" type="button" aria-expanded="false" aria-controls="pdf-${i}" hidden>${t('Preview PDF','Vista previa')}</button>`:''}
-    ${archived?`<a href="${archived.path}" download>${t('Download PDF','Descargar PDF')} ↓</a> ${link(original,t('City original ↗','Original de la Ciudad ↗'))}`:''}
+    ${r.preview?`<button class="rl-preview" type="button" aria-expanded="false" aria-controls="pdf-${i}" hidden>${archived?.start>1?t('Preview p. ','Ver pág. ')+archived.start:t('Preview PDF','Vista previa')}</button>`:''}
+    ${archived?`<a href="${archived.path}" download>${t('Download PDF','Descargar PDF')} ↓</a> ${link(original,archived.label?t('City original ↗','Original de la Ciudad ↗'):t('Original source ↗','Fuente original ↗'))}`:''}
     ${placeLinks.join('')}
     <button class="rl-copy" type="button" hidden>${t('Copy link','Copiar enlace')}</button>
     <button class="rl-cite" type="button" hidden>${t('Copy citation','Copiar cita')}</button>
    </div>
-   ${pageLabels?readerTemplate({t,h,archived,pageLabels,title:row.title}):''}
+   ${archived&&archived!==rollMap?readerTemplate({t,h,archived,pageLabels,title:row.title}):''}
    ${archived===rollMap?`<template>
     <p>${t('Scroll sideways or use the arrows. Read the top row first, then the bottom row.','Desliza el plano o usa las flechas. Lee primero la fila superior y luego la inferior.')} ${link(base+'road-diet/#roll-map',t('Explore one continuous map →','Explora el plano continuo →'))}</p>
     <div class="rl-sheet-tools">
@@ -122,7 +138,7 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
     ${r.claims.length?`<h4>${t('Find the evidence','Ver las pruebas')}</h4><ul>${r.claims.map(c=>`<li>${link('#claim-'+c.id,stamp(c.time)+' · '+pick(c.title))}</li>`).join('')}</ul>`:''}
     ${es&&row.language==='en'&&row.title!==r.title[0]?`<h4>Referencia en inglés</h4><p lang="en">${h(r.title[0])}</p>`:''}
     <h4>${t('Suggested citation','Cita sugerida')}</h4><p class="rl-citation">${h(copy)}</p>
-    ${archived?`<h4>${t('Archive details','Datos del archivo')}</h4><p class="rl-fine">${archived.file} · ${archived.bytes.toLocaleString(es?'es-US':'en-US')} bytes<br>SHA-256 <code>${archived.sha256}</code></p>`:''}
+    ${archived?`<h4>${t('Archive details','Datos del archivo')}</h4><p class="rl-fine">${archived.edition?link(archived.edition,decodeURIComponent(archived.file)+' ↗'):h(decodeURIComponent(archived.file))} · ${archived.bytes.toLocaleString(es?'es-US':'en-US')} bytes<br>SHA-256 <code>${archived.sha256}</code></p>`:''}
     ${row.accessed?`<p class="rl-fine">${t('Link checked','Enlace verificado')} · ${row.accessed}</p>`:''}
     <a href="${h(report)}">${t('Report a broken link or correction','Informar de un enlace roto o una corrección')}</a>
    </details>
@@ -134,6 +150,7 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
   ${link(byId.get(77).original,t('Project updates ↗','Proyecto municipal ↗'))}
   ${cityFiles({t,escape:h,original:n=>byId.get(n).original})}
  </nav>
+ <a class="rl-archives" href="?format=archived#rl-results" hidden>${t('Browse all '+archive.size+' archived PDFs','Ver los '+archive.size+' PDF archivados')} →</a>
  <form class="rl-form" id="research" role="search" hidden aria-label="${t('Search the Research Library','Buscar en la biblioteca de investigación')}">
   <div class="rl-tools"><label class="rl-search">${t('Find a source or check a claim','Busca una fuente o verifica una afirmación')}<span>${icon('search')}<input type="search" name="q" placeholder="${t('Try ambulance, 2045 or 16:53','Prueba ambulancia, 2045 o 16:53')}"></span></label>
    ${select('chapter',t('Film chapter','Capítulo'),[1,2,3,4,5].map(n=>[n,t('Ch. ','Cap. ')+n]))}
@@ -143,7 +160,7 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
   <div id="rl-options" hidden>
    ${select('topic',t('Topic','Tema'),[...labels.map(([k,a])=>[k,pick(a)]),['all',t('All sources','Todas las fuentes')]],t('All research','Toda la investigación'))}
    ${select('kind',t('Source type','Tipo de fuente'),Object.entries(kinds).map(([k,a])=>[k,pick(a)]))}
-   ${select('format',t('Format','Formato'),Object.entries(formats).map(([k,a])=>[k,pick(a)]))}
+   ${select('format',t('Format','Formato'),[['archived',t('Archived PDFs','PDF archivados')],...Object.entries(formats).map(([k,a])=>[k,pick(a)])])}
    ${select('publisher',t('Publisher','Editor'),unique(records.map(r=>r.publisher)).sort((a,b)=>a.localeCompare(b)).map(p=>[p,p]))}
   </div>
  </form>

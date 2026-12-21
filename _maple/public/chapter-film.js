@@ -1,5 +1,5 @@
 import {activePassage} from './film-clock.mjs'
-import {attachFilm,manualReading,copyPassage,playerError} from './film-player.js'
+import {attachFilm,manualReading,copyPassage,playerError,onFilmRotation} from './film-player.js'
 
 const view=document.querySelector('.chapter-view')
 const get=selector=>view.querySelector(selector)
@@ -14,6 +14,37 @@ const videos=[...view.querySelectorAll('video')]
 const manual=()=>{follow.checked=false}
 let current,trigger
 
+// Keep the full-width chapter exhibits below the player. In landscape, show
+// the active words next to the video, with a way back to the original passage.
+const landscape=matchMedia('(orientation:landscape) and (max-height:540px) and (max-width:1199px)')
+const excerpt=document.createElement('div')
+excerpt.className='chapter-excerpt'
+const jump=document.createElement('button'),words=document.createElement('span')
+jump.type='button'
+excerpt.append(jump,words)
+get('.reader-actions').after(excerpt)
+function showExcerpt(){
+ const text=current?.querySelector('.spoken')?.textContent
+ excerpt.hidden=!text||!landscape.matches
+ if(excerpt.hidden){words.textContent='';return}
+ jump.textContent=current.querySelector('time').textContent+' · '+t('Go to passage','Ir al pasaje')
+ words.textContent=text
+ excerpt.scrollTop=0
+}
+jump.onclick=()=>{
+ if(!current)return
+ manual()
+ current.scrollIntoView({block:'start',behavior:'instant'})
+ current.querySelector('.stamp').focus({preventScroll:true})
+}
+showExcerpt()
+onFilmRotation(pane,()=>{
+ showExcerpt()
+ if(landscape.matches||!current)pane.scrollIntoView({block:'start',behavior:'instant'})
+ else reveal(current,true)
+})
+landscape.addEventListener('change',showExcerpt)
+
 // On narrow screens the player takes the place of the sticky topic bar.
 function topEdge(){
  if(getComputedStyle(pane).position==='sticky'&&pane.offsetWidth===view.offsetWidth)
@@ -22,6 +53,10 @@ function topEdge(){
 }
 function reveal(row,force=false){
  if(!row)return
+ if(landscape.matches){
+  if(force)pane.scrollIntoView({block:'start',behavior:'instant'})
+  return
+ }
  const box=row.getBoundingClientRect(),top=topEdge()+18
  if(force||box.top<top||box.bottom>innerHeight-28){
   const space=Math.max(0,innerHeight-top-box.height-28)
@@ -33,6 +68,7 @@ function highlight(row){
  current?.classList.remove('current')
  current?.querySelector('.stamp').removeAttribute('aria-current')
  current=row
+ showExcerpt()
  if(row){
   row.classList.add('current')
   row.querySelector('.stamp').setAttribute('aria-current','time')
@@ -77,6 +113,14 @@ const film=attachFilm(player,{
  onTime(second){
   if(second<start){highlight(null);return}
   highlight(activePassage(rows,second))
+  // On long passages let readers see the final lines without scrolling
+  // the chapter away from the player. A manual swipe disables following.
+  if(follow.checked&&!excerpt.hidden&&current){
+   const halfway=(sec(current)+Number(current.dataset.until))/2
+   const bottom=excerpt.scrollHeight-excerpt.clientHeight
+   const target=second>=halfway?bottom:0
+   if(Math.abs(excerpt.scrollTop-target)>1)excerpt.scrollTop=target
+  }
  },
  onEnd(){
   manual()

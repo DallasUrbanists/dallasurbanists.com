@@ -151,6 +151,19 @@ export function manualReading(off){
  })
 }
 
+// Realign once the new viewport has settled. Ordinary toolbar resizes, scrolling
+// through exhibits and entering YouTube fullscreen should not move the page.
+export function onFilmRotation(pane,align){
+ const portrait=matchMedia('(orientation:portrait)')
+ let timer
+ portrait.addEventListener('change',()=>{
+  clearTimeout(timer)
+  timer=setTimeout(()=>{
+   if(pane.querySelector('iframe')&&!document.fullscreenElement)align()
+  },260)
+ })
+}
+
 let copyTimeout
 export async function copyPassage(row,t){
  const url=location.origin+location.pathname+'#'+row.id

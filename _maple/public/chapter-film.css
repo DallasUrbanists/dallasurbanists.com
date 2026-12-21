@@ -79,12 +79,19 @@
  .chapter-view.watching .reader-player{position:static}
  .chapter-view.watching .course [id]{scroll-margin-top:20px}
 }
-@media screen and (orientation:landscape) and (max-height:500px) and (max-width:1199px){
- .chapter-view.watching .reader-player{display:flex;flex-wrap:nowrap;gap:15px;max-height:none}
+.chapter-excerpt{display:none}
+@media screen and (orientation:landscape) and (max-height:540px) and (max-width:1199px){
+ .chapter-view.watching .reader-player{display:flex;flex-wrap:nowrap;gap:15px;max-height:none;width:94vw;margin-inline:calc(50% - 47vw)}
  .chapter-view.watching :is(#player,.chapter-controls){max-width:none}
- .chapter-view.watching #player{flex:none;width:min(60%,160svh)}
+ .chapter-view.watching #player{flex:none;width:min(50%,160svh)}
  .chapter-view.watching .chapter-controls{flex:1}
  .chapter-view.watching .screen-label{flex-wrap:wrap;gap:3px}
+ .chapter-view .chapter-controls:has(.chapter-excerpt:not([hidden])) .screen-label{display:none}
+ .chapter-view .chapter-excerpt:not([hidden]){display:block;max-height:calc(100svh - 56px);overflow:auto;padding:0 10px 8px;background:#fff2b0;font-size:17px;line-height:1.35}
+ .chapter-excerpt button{display:block;color:var(--green);font-weight:650;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+ .chapter-view .reader-actions{justify-content:space-between;gap:2px 5px;font-size:14px}
+ .chapter-view .reader-actions :is(label,button,a){min-height:44px}
+ .chapter-view .close-film{width:44px}
 }
 @media print{
  .chapter-view .reader-player,.chapter-view .share-cue,.chapter-view .stamp span{display:none!important}

@@ -1,5 +1,5 @@
 import {activePassage,passageAt} from './film-clock.mjs'
-import {attachFilm,manualReading,copyPassage,playerError} from './film-player.js'
+import {attachFilm,manualReading,copyPassage,playerError,onFilmRotation} from './film-player.js'
 export function init(){
  const $=sel=>document.querySelector(sel)
  const all=sel=>Array.from(document.querySelectorAll(sel))
@@ -26,12 +26,17 @@ export function init(){
    const box=row.getBoundingClientRect()
    const heading=row.closest('.film-group')?.querySelector('.group-title')
    const sticky=heading&&getComputedStyle(heading).position==='sticky'?heading.offsetHeight:0
-   const offset=mobilePlayerHeight()+Math.max(68,sticky+12)
-   if(box.top<offset||box.bottom>innerHeight-52){
-    const start=offset+Math.max(0,(innerHeight-offset-box.height-52)/3)
+   const split=sideBySide()
+   const offset=split?10:mobilePlayerHeight()+Math.max(68,sticky+12)
+   const margin=split?12:52
+   if(box.top<offset||box.bottom>innerHeight-margin){
+    const start=offset+Math.max(0,(innerHeight-offset-box.height-margin)/3)
     window.scrollBy({top:box.top-start,behavior:'instant'})
    }
   }
+ }
+ function sideBySide(){
+  return reader&&reader.classList.contains('watching')&&getComputedStyle(reader).getPropertyValue('--split-reader').trim()==='1'
  }
  function mobilePlayerHeight(){
   return pane&&getComputedStyle(pane).position==='sticky'?pane.offsetHeight:0
@@ -104,7 +109,7 @@ export function init(){
    }
    select(row,!!reader)
    const box=player.getBoundingClientRect()
-   if(box.top<0||box.bottom>innerHeight)player.scrollIntoView({block:'start'})
+   if(box.top<0||box.bottom>innerHeight)player.scrollIntoView({block:'start',behavior:'instant'})
   }
   poster.onclick=()=>seek(current&&!current.hidden?current:rows.find(row=>!row.hidden)||rows[0])
   for(const link of all(reader?'.film-passages .stamp':'.film-guide [data-play]')){
@@ -117,6 +122,10 @@ export function init(){
    }
   }
   if(reader){
+   onFilmRotation(pane,()=>{
+    if(playing&&!playing.hidden)select(playing,true)
+    else if(follow.checked||pane.getBoundingClientRect().top>innerHeight)pane.scrollIntoView({block:'start',behavior:'instant'})
+   })
    stop.onclick=()=>{
     film.close()
     poster.focus({preventScroll:true})

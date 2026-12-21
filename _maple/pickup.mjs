@@ -52,10 +52,14 @@ export function pickupPage({t,base,escape:h,icon,sources}){
  ]
  const names=[t('Today','Hoy'),t('One school','Una escuela'),t('City plan','Plan municipal'),t('Our fix','Propuesta')]
  const metrics=[
-  ['over_60s',t('Over 1 min','Más de 1 min'),t('Other trips delayed over a minute','Otros viajes con más de un minuto de retraso')],
-  ['over_300s',t('Over 5 min','Más de 5 min'),t('Other trips delayed over five minutes','Otros viajes con más de cinco minutos de retraso')],
-  ['slow_maple_s','Maple',t('Slow pickups on Maple · min:sec','Autos lentos en Maple · min:seg')],
-  ['slow_inwood_s','Inwood',t('Slow pickups on Inwood · min:sec','Autos lentos en Inwood · min:seg')]
+  ['over_60s',t('Over 1 min','Más de 1 min'),t('Other trips delayed over a minute','Otros viajes con más de un minuto de retraso'),
+   t('We count trips that took over a minute longer because of school pickup, excluding buses and pickup cars.','Contamos los viajes que tardaron más de un minuto extra por la recogida escolar, sin incluir autobuses ni autos de recogida.')],
+  ['over_300s',t('Over 5 min','Más de 5 min'),t('Other trips delayed over five minutes','Otros viajes con más de cinco minutos de retraso'),
+   t('Trips that lost more than five minutes to school pickup also count in the “Over 1 min” tab.','Los viajes con más de cinco minutos de retraso por la recogida escolar también cuentan en «Más de 1 min».')],
+  ['slow_maple_s','Maple',t('Slow pickups on Maple · min:sec','Autos lentos en Maple · min:seg'),
+   t('We add up the time when at least one pickup car on Maple was stopped or moving at about 3 mph or less.','Sumamos el tiempo en que al menos un auto de recogida en Maple estuvo detenido o circuló a unas 3 mph o menos.')],
+  ['slow_inwood_s','Inwood',t('Slow pickups on Inwood · min:sec','Autos lentos en Inwood · min:seg'),
+   t('We count time with at least one slow or stopped pickup car in either direction on Inwood, including waits at the light.','Sumamos el tiempo con al menos un auto de recogida lento o detenido en cualquiera de los dos sentidos de Inwood, incluidas las esperas en el semáforo.')]
  ]
  const scenario=t('Scenario','Escenario')
  function chart(){
@@ -67,10 +71,11 @@ export function pickupPage({t,base,escape:h,icon,sources}){
   }).join('')
   return `<section class="pu-chart" id="compare" aria-labelledby="pu-question">
    <p class="pu-kicker">${t('Compare the four scenarios','Compara los cuatro escenarios')}</p>
-   <h2 id="pu-question" aria-live="polite">${metrics[0][2]}</h2>
+   <h2 id="pu-question">${metrics[0][2]}</h2>
    <div class="pu-tabs" role="group" aria-label="${t('Compare by','Comparar por')}" hidden>
-    ${metrics.map(([,label,heading],i)=>`<button data-heading="${heading}" aria-pressed="${!i}">${label}</button>`).join('')}
+    ${metrics.map(([,label,heading,explanation],i)=>`<button data-heading="${h(heading)}" data-explanation="${h(explanation)}" aria-pressed="${!i}">${label}</button>`).join('')}
    </div>
+   <p class="pu-caption" id="pu-explanation" role="status">${h(metrics[0][3])}</p>
    <nav aria-label="${t('Go to a scenario','Ir a un escenario')}">${bars}</nav>
    <p class="pu-caption">${t('Median of five simulations. Choose a row to see what changed.','Mediana de cinco simulaciones. Elige una fila para ver qué cambió.')}</p>
   </section>`

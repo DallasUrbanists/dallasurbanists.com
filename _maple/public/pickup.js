@@ -5,6 +5,8 @@ const choices=[...tabs.querySelectorAll('button')]
 const bars=[...document.querySelectorAll('.pu-bar')].map(link=>({link,values:JSON.parse(link.dataset.values)}))
 function compare(index){
  document.querySelector('#pu-question').textContent=choices[index].dataset.heading
+ const explanation=document.querySelector('#pu-explanation')
+ if(explanation)explanation.textContent=choices[index].dataset.explanation
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
  for(const {link,values} of bars){
   const [num,width]=values[index]

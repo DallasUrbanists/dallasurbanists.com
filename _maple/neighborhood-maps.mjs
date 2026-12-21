@@ -1,3 +1,4 @@
+import {sources as resourceLinks} from './library.mjs'
 import fs from 'node:fs'
 // Coordinates are local to Maple and Hawthorne, NAD83 / UTM 14N.
 // See the 041–051 map guide. One projection registers the photos, paths and pins.
@@ -130,8 +131,8 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
    ${cam.roadLabel('Inwood Rd',[92,174])}${cam.roadLabel('Cedar Springs Rd',[490,110])}
    ${cam.roadLabel('Medical District Dr',[170,447])}${cam.roadLabel('Oak Lawn Ave',[666,461])}
    <g transform="translate(${x} ${y})"><circle r="11" fill="#e33521" stroke="white" stroke-width="4"/><path d="M0 12L0 45" stroke="white" stroke-width="2"/><rect x="-99" y="45" width="198" height="39" rx="5" fill="#171815"/><text y="71" class="nc-tag">Maria Luna Park</text></g>`)
-  const horizon=`<a href="https://horizonmapper.com/app">HorizonMapper ↗</a>`
-  const downtown=`<a href="https://downtowndallas.com/about/">Downtown Dallas, Inc. ↗</a>`
+  const horizon=`<a href="${resourceLinks[82][2]}">HorizonMapper ↗</a>`
+  const downtown=`<a href="${resourceLinks[83][2]}">Downtown Dallas, Inc. ↗</a>`
   return `<div class="nc-paired">
    <figure data-motion-map="range">
     <p class="nc-instruction">${t('Start at the park corner. Move the slider to see how far the paths reach at about 3 mph.','Empieza en la esquina del parque. Mueve el control para ver hasta dónde llegan los caminos a unas 3 mph.')}</p>
@@ -151,8 +152,8 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
   </div>`
  }
  const districtInfo=[
-  [t('Oak Lawn','Oak Lawn'),'#9dcbff',t('The blue line follows Dallas zoning district PD 193. The pink line approximates the Oak Lawn outline shown on Google Maps. The intersection of Maple and Hawthorne falls inside the zoning district and outside the pink outline.','La línea azul sigue el distrito de zonificación PD 193 de Dallas. La rosa aproxima el contorno de Oak Lawn en Google Maps. El cruce de Maple y Hawthorne queda dentro del distrito y fuera del contorno rosa.'),'https://gis.dallascityhall.com/arcgis/rest/services/sdc_public/Zoning/MapServer/10','Dallas GIS · PD 193'],
-  [t('Medical District','Distrito Médico'),'#fcca43',t('The city uses this boundary to finance improvements in the Southwestern Medical District. It covers part of the neighborhood along Maple.','La ciudad usa este límite para financiar mejoras en el Distrito Médico del Suroeste. Abarca una parte del barrio a lo largo de Maple.'),'https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/EconomicDevelopment/FeatureServer/1','Dallas GIS · TIF 10'],
+  [t('Oak Lawn','Oak Lawn'),'#9dcbff',t('The blue line follows Dallas zoning district PD 193. The pink line approximates the Oak Lawn outline shown on Google Maps. The intersection of Maple and Hawthorne falls inside the zoning district and outside the pink outline.','La línea azul sigue el distrito de zonificación PD 193 de Dallas. La rosa aproxima el contorno de Oak Lawn en Google Maps. El cruce de Maple y Hawthorne queda dentro del distrito y fuera del contorno rosa.'),resourceLinks[84][2],'Dallas GIS · PD 193'],
+  [t('Medical District','Distrito Médico'),'#fcca43',t('The city uses this boundary to finance improvements in the Southwestern Medical District. It covers part of the neighborhood along Maple.','La ciudad usa este límite para financiar mejoras en el Distrito Médico del Suroeste. Abarca una parte del barrio a lo largo de Maple.'),resourceLinks[85][2],'Dallas GIS · TIF 10'],
   ['Maple Lawn','#ff9d39',t('Maple Lawn was the name we heard most often. We drew this approximate area from short walks along the corridor, between Harry Hines, W Mockingbird, Lemmon and Oak Lawn. Residents may draw it differently.','Maple Lawn fue el nombre que más escuchamos. Trazamos esta zona aproximada a partir de caminatas cortas por el corredor, entre Harry Hines, W Mockingbird, Lemmon y Oak Lawn. Los vecinos pueden definirla de otra manera.')]
  ]
  function boundaries(){

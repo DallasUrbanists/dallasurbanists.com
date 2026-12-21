@@ -6,3 +6,6 @@ public/data/*.txt text eol=lf
 public/data/*.vtt text eol=lf
 # Keep the exact uploaded subtitles.
 public/data/*.srt -text whitespace=cr-at-eol,-blank-at-eof
+# Keep the archival drawing byte-exact and retain RIS record separators.
+public/data/maple-roll-map-*.pdf binary
+public/data/maple-sources-*.ris -text whitespace=cr-at-eol,-blank-at-eof

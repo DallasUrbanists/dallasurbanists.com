@@ -1,0 +1,152 @@
+import fs from 'node:fs'
+import {topics,kinds,formats} from './guide.mjs'
+import {records,byId,claims,featured,cityLabels,stamp} from './catalog.mjs'
+import {alias,address} from './references.mjs'
+import {bibliography} from '../public/research-export.js'
+import {files} from '../library.mjs'
+import {rollMap} from './archive.mjs'
+
+const legacy={news:0,safety:1,design:3,walk:4,traffic:5,history:6,funds:7,credits:8}
+const unique=arr=>[...new Set(arr)]
+export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
+ const pick=a=>t(...a)
+ const dateLabel=s=>s.replace(/\b(\d{4})-(\d{2})(?:-(\d{2}))?\b/g,(_,year,month,day)=>new Date(Date.UTC(+year,+month-1,day?+day:1)).toLocaleDateString(es?'es-US':'en-US',{day:day?'numeric':undefined,month:'short',year:'numeric',timeZone:'UTC'}))
+ const link=(url,label,classes='')=>`<a class="${classes}" href="${h(address(url,base))}">${h(label)}</a>`
+ const go=(key,label)=>link('#source-'+key,label||pick(byId.get(key).title))
+ const labels=Object.entries(topics)
+ const chapters=r=>unique(r.refs.map(o=>o.chapter))
+ const code=es?'es':'en'
+ const printable=records.map(r=>({
+  id:r.i,title:pick(r.title),publisher:r.publisher,date_or_period:r.date,type:pick(kinds[r.kind]),format:pick(formats[r.format]),
+  language:r.format==='notes'?'en/es':['art','audio'].includes(r.format)?'': 'en',chapters:chapters(r).join(', '),relevance:pick(r.note),
+  url:r.original,permalink:'https://dallasurbanists.org'+base+'sources/#source-'+r.i,
+  archive_url:r.i===rollMap.id?'https://dallasurbanists.org'+rollMap.path:'',
+  accessed:r.limited||r.format==='notes'?'':'2026-12-20'
+ }))
+ const file=ext=>'maple-sources-'+code+'.'+ext
+ const downloads=Object.entries({csv:'CSV',bib:'BibTeX',ris:'RIS'}).map(([ext,label])=>{
+  fs.writeFileSync(dir+'data/'+file(ext),bibliography(printable,ext))
+  return `<a href="/maple/data/${file(ext)}" download data-ext="${ext}">${icon('down')}${label}</a>`
+ }).join('')
+ const dataLink=d=>link(base+'downloads/#'+d.id,pick(d.title))
+ const select=(key,label,items,first=t('All','Todos'))=>`<label class="rl-field rl-${key}">${label}<select name="${key}"><option value="">${first}</option>${items.map(([v,title])=>`<option value="${h(v)}">${h(title)}</option>`).join('')}</select></label>`
+ const nav=`<nav class="rl-nav" aria-label="${t('Filter by topic','Filtrar por tema')}"><h2>${t('Topics','Temas')}</h2>
+  ${[['',['All research','Toda la investigación']],...labels,['all',['All sources','Todas las fuentes']]].map(([v,a])=>`<a href="#${v&&v!=='all'?'topic-'+v:'rl-results'}" data-topic="${v}">${pick(a)} <span></span></a>`).join('')}
+ </nav>`
+ const evidence=c=>`<details class="rl-case" id="claim-${c.id}" data-ids="${c.ids.join(' ')}" data-keywords="${h([...c.title,...c.note,c.tags,stamp(c.time)].join(' '))}">
+   <summary><span>${stamp(c.time)}</span>${h(pick(c.title))}</summary>
+   <p>${h(pick(c.note))}</p>
+   <div class="rl-trail">
+    <div><h3>${t('1. Locate the claim','1. Ubica la afirmación')}</h3>
+    ${link(base+c.route,t('Chapter ','Capítulo ')+c.chapter)}
+    ${link(base+'transcript/#t'+c.time,t('Transcript','Transcripción')+' · '+stamp(c.time))}
+    ${id?link('https://youtu.be/'+id+'?t='+c.time,t('Watch on YouTube ↗','Ver en YouTube ↗')):''}
+    ${c.faq?link(base+'faq/#'+c.faq,t('Read the FAQ','Consulta las preguntas')):''}</div>
+    <div><h3>${t('2. Check the sources','2. Consulta las fuentes')}</h3>${c.ids.map(n=>go(n)).join('')}</div>
+    <div><h3>${t('3. Explore the data','3. Explora los datos')}</h3>${c.keys.map(key=>dataLink(files.find(d=>d.key===key))).join('')}</div>
+   </div>
+  </details>`
+ const card=(r,index)=>{
+  const {i,original,refs,parts,work}=r
+  const note=t(...r.note),row=printable[index]
+  const archived=i===rollMap.id
+  const tag=r.format==='notes'?t('Open exhibit','Ver material'):r.format==='pdf'?t('Open PDF','Abrir PDF'):r.format==='video'?t('Watch video','Ver video'):t('Open source','Abrir fuente')
+  const label=row.title.startsWith(row.publisher+' · ')?row.title.slice(row.publisher.length+3):row.title
+  const copy=[row.publisher+' ('+(dateLabel(row.date_or_period)||t('n.d.','s. f.'))+').',label.replace(/[.]$/,'')+'.',row.url,archived?t('Archived copy','Copia archivada')+' · '+row.archive_url:''].filter(Boolean).join(' ')
+  const tags=[row.publisher,dateLabel(row.date_or_period),row.format,row.language==='en'?t('English','Inglés'):row.language?'EN / ES':''].filter(Boolean)
+  const report='mailto:contact@dallasurbanists.org?subject='+encodeURIComponent(t('Maple Avenue source','Fuente de Maple Avenue')+' #'+i)+'&body='+encodeURIComponent(row.title+'\n'+original+'\n'+row.permalink+'\n\n'+t('Problem or correction','Problema o corrección')+'\n')
+  const apart=unique(refs.map(o=>o.chapter))
+  const placeLinks=apart.map(no=>link(base+refs.find(o=>o.chapter===no).route,t('Chapter ','Capítulo ')+no))
+  const cross=work.filter(d=>!original.endsWith('/downloads/#'+d.id))
+  return `<article class="rl-card" id="source-${i}" tabindex="-1" aria-labelledby="rl-title-${i}" data-id="${i}" data-topic-list="${r.group.join(' ')}" data-chapters="${apart.join(' ')}" data-kind="${r.kind}" data-publisher="${h(r.publisher)}" data-format="${r.format}" data-text="${h(r.keywords)}" data-url="${h(original)}" data-record="${h(JSON.stringify(row))}">
+   ${Object.entries(alias).filter(([,target])=>i===target).map(([old])=>`<span class="rl-anchor" id="source-${old}"></span>`).join('')}
+   ${i===18?'<span class="rl-anchor" id="g2"></span>':i===76?'<span class="rl-anchor" id="g9"></span>':''}
+   <div class="rl-cardtop"><div class="rl-byline"><strong>${h(row.type)}</strong>${tags.map(s=>`<span>${h(s)}</span>`).join('')}</div>
+    <button type="button" class="rl-save" hidden aria-pressed="false" aria-label="${h(t('Save ','Guardar ')+row.title)}"><svg width="15" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4z"/></svg><span>${t('Save','Guardar')}</span></button>
+   </div>
+   <h3 id="rl-title-${i}">${h(label)}</h3>
+   <p>${h(note)}</p>
+   ${archived?`<p class="rl-fine">${t('Dallas Urbanists archived the original city PDF on ','Dallas Urbanists archivó el PDF original de la Ciudad el ')}${dateLabel(rollMap.retrieved)} · ${(rollMap.bytes/1e6).toFixed(1)} MB</p>`:''}
+   ${r.limited?`<p class="rl-fine">${t('The publisher may limit access.','El sitio de origen puede limitar el acceso.')}</p>`:''}
+   ${parts.length?`<div class="rl-parts">${i===18?`<strong>${t('Annual FARS files','Archivos anuales FARS')}</strong>`:''}${parts.map(([a,b,u])=>link(u,t(a,b))).join('')}</div>`:''}
+   <div class="rl-actions">
+    ${archived?link(rollMap.path,t('Open archived PDF','Abrir PDF archivado'),'rl-open'):link(original,tag+(r.format==='notes'?' →':' ↗'),'rl-open')}
+    ${r.preview?`<button class="rl-preview" type="button" aria-expanded="false" aria-controls="pdf-${i}" hidden>${t('Preview PDF','Vista previa')}</button>`:''}
+    ${archived?`<a href="${rollMap.path}" download>${t('Download PDF','Descargar PDF')} ↓</a> ${link(original,t('City original ↗','Original de la Ciudad ↗'))}`:''}
+    ${placeLinks.join('')}
+    <button class="rl-copy" type="button" hidden>${t('Copy link','Copiar enlace')}</button>
+    <button class="rl-cite" type="button" hidden>${t('Copy citation','Copiar cita')}</button>
+   </div>
+   ${archived?`<template>
+    <p>${t('Scroll sideways or use the arrows. Read the top row first, then the bottom row.','Desliza el plano o usa las flechas. Lee primero la fila superior y luego la inferior.')} ${link(base+'road-diet/#roll-map',t('Explore one continuous map →','Explora el plano continuo →'))}</p>
+    <div class="rl-sheet-tools">
+     <button type="button" data-pan="-1" aria-label="${t('Scroll left','Desplazar a la izquierda')}">←</button>
+     <button type="button" data-pan="1" aria-label="${t('Scroll right','Desplazar a la derecha')}">→</button>
+     <button type="button" data-scale="-1" aria-label="${t('Zoom out','Alejar')}">−</button>
+     <button type="button" data-scale="1" aria-label="${t('Zoom in','Acercar')}">+</button>
+     <button type="button" data-scale="0">${t('Full sheet','Plano completo')}</button>
+    </div>
+    <div class="rl-sheet" tabindex="0" role="region" aria-label="${h(row.title)}">
+     <img src="${rollMap.preview}" width="6400" height="768" alt="${t('Two strips of the proposed Maple Avenue layout from Oak Lawn to Mockingbird, with the city legend on the left.','Dos franjas del plano propuesto de Maple Avenue de Oak Lawn a Mockingbird, con la leyenda municipal a la izquierda.')}">
+    </div>
+   </template>`:''}
+   ${r.preview?`<div class="rl-frame" id="pdf-${i}" hidden></div>`:''}
+   <details class="rl-related">
+    <summary>${[cross.length&&t('Data','Datos')+' ('+cross.length+')',r.claims.length&&t('Film passages','Pasajes')+' ('+r.claims.length+')',t('Citation & corrections','Cita y correcciones')].filter(Boolean).join(' · ')}</summary>
+    ${cross.length?`<h4>${t('In the Data Library','En la biblioteca de datos')}</h4><ul>${cross.map(d=>`<li>${dataLink(d)}</li>`).join('')}</ul>`:''}
+    ${r.claims.length?`<h4>${t('Find the evidence','Ver las pruebas')}</h4><ul>${r.claims.map(c=>`<li>${link('#claim-'+c.id,stamp(c.time)+' · '+pick(c.title))}</li>`).join('')}</ul>`:''}
+    ${es&&row.language==='en'&&row.title!==r.title[0]?`<h4>Referencia en inglés</h4><p lang="en">${h(r.title[0])}</p>`:''}
+    <h4>${t('Suggested citation','Cita sugerida')}</h4><p class="rl-citation">${h(copy)}</p>
+    ${archived?`<h4>${t('Archive details','Datos del archivo')}</h4><p class="rl-fine">${rollMap.file} · ${rollMap.bytes.toLocaleString(es?'es-US':'en-US')} bytes<br>SHA-256 <code>${rollMap.sha256}</code></p>`:''}
+    ${row.accessed?`<p class="rl-fine">${t('Link checked','Enlace verificado')} · ${row.accessed}</p>`:''}
+    <a href="${h(report)}">${t('Report a broken link or correction','Informar de un enlace roto o una corrección')}</a>
+   </details>
+  </article>`
+ }
+ return `<div class="rl">
+ <nav class="rl-city" aria-label="${t('City of Dallas originals','Originales de la Ciudad de Dallas')}">
+  <strong>${t('City of Dallas','Ciudad de Dallas')}</strong>
+  ${featured.map((n,i)=>link(byId.get(n).original,pick(cityLabels[i])+' ↗')).join('')}
+  ${go(rollMap.id,t('Roll map preview & download','Vista previa y descarga del plano'))}
+ </nav>
+ <form class="rl-form" id="research" role="search" hidden aria-label="${t('Search the Research Library','Buscar en la biblioteca de investigación')}">
+  <div class="rl-tools"><label class="rl-search">${t('Find a source or check a claim','Busca una fuente o verifica una afirmación')}<span>${icon('search')}<input type="search" name="q" placeholder="${t('Try ambulance, 2045 or 16:53','Prueba ambulancia, 2045 o 16:53')}"></span></label>
+   ${select('chapter',t('Film chapter','Capítulo'),[1,2,3,4,5].map(n=>[n,t('Ch. ','Cap. ')+n]))}
+   <button class="rl-more" type="button" aria-expanded="false" aria-controls="rl-options">${t('More filters','Más filtros')}</button>
+   <button class="rl-saved" type="button" aria-pressed="false"></button>
+  </div>
+  <div id="rl-options" hidden>
+   ${select('topic',t('Topic','Tema'),[...labels.map(([k,a])=>[k,pick(a)]),['all',t('All sources','Todas las fuentes')]],t('All research','Toda la investigación'))}
+   ${select('kind',t('Source type','Tipo de fuente'),Object.entries(kinds).map(([k,a])=>[k,pick(a)]))}
+   ${select('format',t('Format','Formato'),Object.entries(formats).map(([k,a])=>[k,pick(a)]))}
+   ${select('publisher',t('Publisher','Editor'),unique(records.map(r=>r.publisher)).sort((a,b)=>a.localeCompare(b)).map(p=>[p,p]))}
+  </div>
+ </form>
+ <section class="rl-evidence" id="evidence">
+  <div><h2>${t('Find the evidence','Verifica las afirmaciones')}</h2>
+  <p>${t('Choose a question to follow it from the film to the original sources and data.','Elige una pregunta para pasar de la película a las fuentes originales y los datos.')}</p></div>
+  <div class="rl-list">${claims.map(evidence).join('')}
+  <button class="rl-allclaims" type="button" hidden></button></div>
+ </section>
+ <div class="rl-grid">${nav}
+  <div id="rl-results">
+   <div class="rl-resultbar"><div><strong role="status"></strong> <button class="rl-clear" type="button" hidden>${t('Clear filters','Borrar filtros')}</button></div>
+   <a class="rl-return" href="#research">↑ ${t('Filters','Filtros')}</a>
+   <details class="rl-export"><summary>${t('Export bibliography','Exportar bibliografía')}</summary>
+    <p>${t('Download the listed sources. Choose CSV for a spreadsheet, BibTeX or RIS for a citation manager.','Descarga las fuentes de la lista. Elige CSV para una hoja de cálculo, BibTeX o RIS para un gestor de referencias.')}</p>
+    <div>${downloads}<button class="rl-print" type="button" hidden>${t('Print list','Imprimir lista')}</button></div>
+    <p class="rl-exportnote" hidden>${t('Use Saved to export your selection. Clear filters and select All sources to include creative credits.','Usa Guardadas para exportar tu selección. Borra los filtros y selecciona Todas las fuentes para incluir créditos creativos.')}</p>
+   </details></div>
+   <div class="rl-scope" hidden>${t('Saved sources stay in this browser. Export this list to keep a copy.','Las fuentes guardadas quedan en este navegador. Exporta la lista para conservar una copia.')}</div>
+   <div class="rl-empty" hidden><h2>${t('No matching sources','No hay fuentes que coincidan')}</h2>
+   <p></p><button type="button">${t('Search the whole site','Buscar en todo el sitio')}</button></div>
+   ${labels.map(([k,label])=>`<section class="rl-group" id="topic-${k}">
+    <h2 id="${legacy[k]!==undefined?'g'+legacy[k]:'heading-'+k}">${pick(label)}</h2>
+    ${records.map((r,i)=>r.group[0]===k?card(r,i):'').join('')}
+   </section>`).join('')}
+   <a href="#main" class="rl-back">↑ ${t('Back to library search','Volver al buscador')}</a>
+  </div>
+ </div>
+ <div class="rl-toast" role="status" aria-live="polite"></div>
+ </div>`
+}

@@ -71,43 +71,6 @@ if(['watch','transcript'].includes(page)){
  import('./film.js').then(m=>m.init())
 }
 const normalize=str=>str.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'')
-const search=$('.sourcegrid .search input')
-if(search){
- const rows=all('.filterlist .ref')
- const text=rows.map(r=>normalize(r.textContent+' '+r.closest('section').querySelector('h2').textContent))
- function filter(){
-  const query=normalize(search.value.trim()).split(/\s+/)
-  let n=0
-  rows.forEach((r,i)=>{r.hidden=!query.every(q=>text[i].includes(q));if(!r.hidden)n++})
-  all('.filterlist section').forEach(s=>s.hidden=!s.querySelector('.ref:not([hidden])'))
-  $('.sourcegrid .search span').textContent=n+' / '+rows.length
-  $('.empty').hidden=n>0
-  param('q',search.value.trim())
- }
- search.value=params().get('q')||''
- search.oninput=filter;filter()
- search.addEventListener('keydown',event=>{
-  if(event.key!=='Enter'||event.isComposing)return
-  event.preventDefault()
-  search.blur()
-  const first=rows.find(row=>!row.hidden)
-  const target=first||$('.empty')
-  target.scrollIntoView({block:'start'})
-  first?.focus({preventScroll:true})
- })
- function clear(){search.value='';filter()}
- $('#clear-docs').onclick=()=>{clear();search.focus()}
- $('#widen').onclick=()=>{$('#lookup').value=search.value;$('#find').click()}
- all('.sourcegrid aside a,.jump-source').forEach(a=>a.onclick=clear)
- $('#doc-category').onchange=e=>{
-  const category=document.getElementById(e.target.value)
-  if(!category)return
-  clear()
-  location.hash=category.id
-  category.scrollIntoView()
-  e.target.selectedIndex=0
- }
-}
 if(page==='playback'){
  const scenes=all('.scene')
  for(const scene of scenes)scene.ontoggle=()=>{

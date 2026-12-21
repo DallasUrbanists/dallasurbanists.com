@@ -1,3 +1,4 @@
+import {sources as resourceLinks} from './library.mjs'
 import {creditCues} from './closing-captions.mjs'
 import {chapterReader,chapterPassage} from './chapter-reader.mjs'
 import {driveLocator} from './drive-locator.mjs'
@@ -111,9 +112,9 @@ export function worth(options){
  <p>${t('In 2012, Dallas Voice reported on increased patrols near Maple and Wycliff.','En 2012, Dallas Voice informó de un aumento de patrullas cerca de Maple y Wycliff.')} ${source(60,'Dallas Voice')}</p>`,gallery(['m024'],t('Decorative streetlights near Hawthorne.','Faroles decorativos cerca de Hawthorne.')))}
  ${through(2137)}
  <div class="wd-merchants">
- <ul><li><a href="https://projects.propublica.org/nonprofits/organizations/751893532" hreflang="en">Maple Avenue Economic Development <b>Corporation</b> ↗</a></li>
+ <ul><li><a href="${resourceLinks[89][2]}" hreflang="en">Maple Avenue Economic Development <b>Corporation</b> ↗</a></li>
  <li>${source(57,'Maple Avenue Economic Development Committee')} · Greater Dallas Hispanic Chamber of Commerce</li>
- <li><a href="https://mapleavemerchants.com/about/" hreflang="en">Maple Avenue <b>Merchants Association</b> ↗</a></li></ul>
+ <li><a href="${resourceLinks[90][2]}" hreflang="en">Maple Avenue <b>Merchants Association</b> ↗</a></li></ul>
  <p>${t('The tower’s plaque names the corporation. The Chamber’s committee and the merchants association were separate groups.','La placa de la torre nombra a la corporación. El comité de la Cámara y la asociación de comerciantes eran grupos distintos.')}</p></div>
  ${gallery(['m022','m148'],t('La Torre de la Amistad and its dedication plaque, dated June 7, 1987.','La Torre de la Amistad y su placa de inauguración del 7 de junio de 1987.'))}
  ${pair(through(2151),`<aside class="wd-medrano">${person('medrano')}<p>${source(58,'Maple · 2008')}<br>${source(50,'Greenville · 2012')}</p></aside>`)}

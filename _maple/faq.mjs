@@ -1,6 +1,7 @@
+import {extras} from './research-library/references.mjs'
 // The City's project page links this November 2024 edition. Page numbers refer to the printed PDF.
-const project='https://dallascityhall.com/departments/transportation/Pages/Maple-Avenue-Safety-Project.aspx'
-const pdf='https://dallascityhall.com/departments/transportation/Documents/Vision%20Zero/Maple%20Avenue/FAQ_Maple-Ave_11192024.pdf'
+const project=sources[77][2]
+const pdf=sources[27][2].split('#')[0]
 import {sources} from './library.mjs'
 const pages=[0,2,4,7,8,9,9,11,12,12,13]
 
@@ -204,8 +205,8 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   ntsb:[sources[22][2]+'#page=23','NTSB speed study · p. 11','Estudio de velocidad de la NTSB · pág. 11'],
   records:[18,'Federal fatal crash records','Registros federales de choques mortales'],
   trauma:[20,'Texas injury study','Estudio de lesiones de Texas'],
-  fhwa:['https://www.fhwa.dot.gov/publications/research/safety/10053/','Federal evaluation · 45 sites','Evaluación federal de 45 sitios'],
-  news:['https://www.youtube.com/watch?v=C1cJOVtaQKg&t=107s','Original news segment','Reportaje original'],
+  fhwa:[extras[28][0][2],'Federal evaluation · 45 sites','Evaluación federal de 45 sitios'],
+  news:[sources[5][2]+'&t=107s','Original news segment','Reportaje original'],
   receipts:['comparison.csv','Beverage receipt indexes','Índices de ventas de bebidas'],
   lunch:['traffic-lunch.csv','24 route estimates','24 estimaciones de ruta'],
   greenville:[51,'Lower Greenville case study','Estudio de Lower Greenville'],

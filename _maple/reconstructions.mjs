@@ -1,3 +1,4 @@
+import {sources as resourceLinks} from './library.mjs'
 // One record per exhibit. Both the chapter and the playback library use the same
 // file, clock, caption, diagram and report links. The key is the scene ID in library.mjs.
 const reports={
@@ -10,7 +11,7 @@ export function reconstructions({t,escape,videos,icon}){
  const records=new Map(videos.map(([slug,en,es,a,b])=>[slug,{title:t(en,es),copy:t(a,b)}]))
  const label=t('Police diagram','Diagrama policial')
  const diagramDir='/maple/media/diagrams/'
- const reportNote=`<p class="report-note">${t('Dallas Urbanists removed additional personal details from these redacted copies. Use the report number to','En Dallas Urbanists ocultamos más datos personales en estas copias ya censuradas. Usa el número de informe para')} <a href="https://www.txdot.gov/data-maps/crash-reports-records.html">${t('request a copy from TxDOT','solicitar una copia a TxDOT')} ↗</a>.</p>`
+ const reportNote=`<p class="report-note">${t('Dallas Urbanists removed additional personal details from these redacted copies. Use the report number to','En Dallas Urbanists ocultamos más datos personales en estas copias ya censuradas. Usa el número de informe para')} <a href="${resourceLinks[79][2]}">${t('request a copy from TxDOT','solicitar una copia a TxDOT')} ↗</a>.</p>`
  const warning=t('These reconstructions depict fatal crashes. We used police reports and news footage to illustrate possible movements.','Estas reconstrucciones representan choques mortales. Usamos informes policiales y videos de noticias para ilustrar posibles movimientos.')
  function scene(key,library=false,view){
   const report=reports[key],{title,copy}=records.get(key)

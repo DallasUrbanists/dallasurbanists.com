@@ -1,3 +1,4 @@
+import {citationTarget} from '../research-library/connections.mjs'
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
@@ -18,7 +19,7 @@ const manifest=[['file','dataset_en','dataset_es','topic_en','topic_es','chapter
 for(const row of tables){
  const {files,columns,fields,title,groups,chapters,kind,period,source,rows,method,ref,links,id}=row
  const other=files.slice(1).join(' ')
- manifest.push([files[0],...title,...[0,1].map(i=>groups.map(key=>topics[key][i]).join(' / ')),chapters.join(', '),...kinds[kind],...period,...source,rows.length,fs.statSync(dir+files[0]).size,other,...method,web+ref,web+'es/'+ref,links.map(v=>sources[v][2]).join(' '),web+'downloads/#'+id])
+ manifest.push([files[0],...title,...[0,1].map(i=>groups.map(key=>topics[key][i]).join(' / ')),chapters.join(', '),...kinds[kind],...period,...source,rows.length,fs.statSync(dir+files[0]).size,other,...method,web+ref,web+'es/'+ref,links.map(v=>citationTarget(row.key,v,sources)).join(' '),web+'downloads/#'+id])
  columns.forEach((col,i)=>dictionary.push([files[0],col,...fields[i]]))
 }
 csv('catalog.csv',manifest)

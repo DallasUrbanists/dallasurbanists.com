@@ -1,3 +1,4 @@
+import {sources as resourceLinks} from './library.mjs'
 import {readFileSync} from 'node:fs'
 
 // Same north-up map5.py projection as the Chapter 5 artwork and /compare/.
@@ -99,7 +100,7 @@ export function driveLocator({t,es,escape,sources}){
     <figcaption>
       <div class="dl-copy" aria-live="polite" aria-atomic="true"><b>${views[0][2]}</b> ${views[0][1]}</div>
       <div class="dl-credit">
-        ${t('Street centerlines','Ejes viales')} · <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer">${t('City of Dallas','Ciudad de Dallas')}</a>
+        ${t('Street centerlines','Ejes viales')} · <a href="${resourceLinks[88][2]}">${t('City of Dallas','Ciudad de Dallas')}</a>
         · ${source(32,t('© OpenStreetMap contributors','© Colaboradores de OpenStreetMap'))}
       </div>
       <div class="dl-error" role="status" hidden>${t('Only the main streets loaded.','Solo se cargaron las calles principales.')} <button type="button">${t('Retry','Reintentar')}</button></div>

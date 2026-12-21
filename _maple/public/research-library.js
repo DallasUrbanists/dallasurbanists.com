@@ -1,0 +1,260 @@
+import {bibliography} from './research-export.js'
+const es=document.documentElement.lang==='es'
+const t=(en,sp)=>es?sp:en
+const $=sel=>document.querySelector(sel)
+const all=sel=>Array.from(document.querySelectorAll(sel))
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/(\d),(\d{3})/g,'$1$2').replace(/[’']/g,'').replace(/[\/._–—-]/g,' ')
+const form=$('.rl-form')
+const {q,topic,kind,format,chapter,publisher}=form.elements
+const fields=[q,topic,kind,format,chapter,publisher]
+const more=$('.rl-more'),controls=$('#rl-options'),savedButton=$('.rl-saved'),clear=$('.rl-clear')
+const evidence=$('.rl-evidence'),expand=$('.rl-allclaims')
+const nav=all('.rl-nav a'),cases=all('.rl-case'),status=$('.rl-resultbar strong'),notice=$('.rl-toast')
+const groups=all('.rl-group')
+const cards=all('.rl-card').map(el=>({
+ el,record:JSON.parse(el.dataset.record),index:norm(el.dataset.text),topics:el.dataset.topicList.split(' '),
+ chapters:el.dataset.chapters.split(' '),save:el.querySelector('.rl-save')
+}))
+const storageKey='maple-research-saved-v1'
+const saved=new Set()
+let local=true,onlySaved=false,expanded=false,timer
+function readSaved(){
+ try{
+  const values=JSON.parse(localStorage.getItem(storageKey)||'[]')
+  if(!Array.isArray(values))return
+  saved.clear()
+  for(const v of values)if(cards.some(d=>d.record.id===v))saved.add(v)
+ }catch{local=false}
+}
+function say(msg){
+ clearTimeout(timer)
+ notice.textContent=msg
+ timer=setTimeout(()=>notice.textContent='',3000)
+}
+async function copy(text,msg){
+ try{await navigator.clipboard.writeText(text);say(msg)}
+ catch{window.prompt(t('Copy this text','Copia este texto'),text)}
+}
+function showFilters(open){
+ controls.hidden=!open
+ more.setAttribute('aria-expanded',String(open))
+}
+function writeURL(hash=''){
+ const u=new URL(location.href)
+ for(const f of fields){
+  if(f.value.trim())u.searchParams.set(f.name,f.value.trim())
+  else u.searchParams.delete(f.name)
+ }
+ if(onlySaved)u.searchParams.set('saved','1')
+ else u.searchParams.delete('saved')
+ u.hash=hash
+ history.replaceState(null,'',u)
+}
+function filter(sync=true){
+ const terms=norm(q.value).trim().split(/\s+/).filter(Boolean)
+ const match=text=>terms.every(word=>text.includes(word))
+ const counts=new Map(nav.map(a=>[a.dataset.topic,0]))
+ const visible=new Set()
+ const credits=!!(onlySaved||terms.length||kind.value==='credit'||['audio','art'].includes(format.value)||publisher.value)
+ for(const {el,record:r,index,topics,chapters,save} of cards){
+  const isSaved=saved.has(r.id)
+  save.setAttribute('aria-pressed',String(isSaved))
+  save.querySelector('span').textContent=isSaved?t('Saved','Guardada'):t('Save','Guardar')
+  const fits=(!onlySaved||isSaved)&&match(index)&&(!chapter.value||chapters.includes(chapter.value))&&(!kind.value||kind.value===el.dataset.kind)&&(!format.value||format.value===el.dataset.format)&&(!publisher.value||publisher.value===el.dataset.publisher)
+  const categories=[...topics,'all']
+  if(credits||el.dataset.kind!=='credit')categories.push('')
+  if(fits)for(const cat of categories)counts.set(cat,counts.get(cat)+1)
+  el.hidden=!fits||!categories.includes(topic.value)
+  if(!el.hidden)visible.add(String(r.id))
+ }
+ for(const group of groups){
+  group.hidden=!group.querySelector('.rl-card:not([hidden])')
+  group.querySelector('h2').hidden=!!topic.value&&topic.value!=='all'
+ }
+ for(const [index,a] of nav.entries()){
+  const k=a.dataset.topic
+  a.querySelector('span').textContent=counts.get(k)
+  a.setAttribute('aria-current',String(topic.value===k))
+  const opt=topic.options[index]
+  opt.textContent=opt.textContent.replace(/ \(\d+\)$/,'')+' ('+counts.get(k)+')'
+ }
+ const n=visible.size
+ $('.rl-scope').hidden=!onlySaved
+ const filterCount=[topic,kind,format,publisher].filter(f=>f.value).length
+ more.textContent=t('More filters','Más filtros')+(filterCount?' ('+filterCount+')':'')
+ savedButton.setAttribute('aria-pressed',String(onlySaved))
+ savedButton.textContent=t('Saved','Guardadas')+' ('+saved.size+')'
+ clear.hidden=!onlySaved&&!fields.some(f=>f.value)
+ status.textContent=n+' '+(n===1?t('source','fuente'):t('sources','fuentes'))+(topic.value?' · '+topic.selectedOptions[0].text.replace(/ \(\d+\)$/,''):'')
+ $('.rl-export').hidden=n===0
+ $('.rl-export summary').textContent=(matchMedia('(max-width:620px)').matches?t('Export','Exportar'):t('Export bibliography','Exportar bibliografía'))+' ('+n+')'
+ $('.rl-empty').hidden=!!n
+ $('.rl-empty h2').textContent=onlySaved&&!saved.size?t('No saved sources yet','Aún no hay fuentes guardadas'):t('No matching sources','Sin coincidencias')
+ $('.rl-empty p').textContent=onlySaved&&!saved.size?t('Clear filters, then use Save on any source. Your list stays in this browser.','Borra los filtros y pulsa Guardar en una fuente. La lista se conserva en este navegador.'):t('Try fewer words or clear a filter.','Prueba con menos palabras o borra un filtro.')
+ $('.rl-empty button').hidden=!q.value
+ const eligible=cases.filter(c=>{
+  const ids=c.dataset.ids.split(' ')
+  return ids.some(v=>visible.has(v))&&(!terms.length||match(norm(c.dataset.keywords)))
+ })
+ const showAll=expanded||!clear.hidden
+ for(const c of cases)c.hidden=!eligible.includes(c)||(!showAll&&eligible.indexOf(c)>=3)
+ evidence.hidden=!eligible.length||onlySaved
+ expand.hidden=eligible.length<=3||!clear.hidden
+ expand.textContent=expanded?t('Show fewer questions','Ver menos preguntas'):t('See all '+cases.length+' questions','Ver las '+cases.length+' preguntas')
+ expand.setAttribute('aria-expanded',String(showAll))
+ if(sync)writeURL()
+}
+function reset(){
+ form.reset()
+ onlySaved=false
+ expanded=false
+ showFilters(false)
+}
+function restore(){
+ const u=new URL(location.href)
+ for(const f of fields){
+  const v=u.searchParams.get(f.name)||''
+  f.value=f===q||[...f.options].some(opt=>opt.value===v)?v:''
+ }
+ onlySaved=u.searchParams.get('saved')==='1'
+ showFilters([kind,format,publisher].some(f=>f.value)||(topic.value&&matchMedia('(max-width:960px)').matches))
+ filter(false)
+ const anchor=document.getElementById(u.hash.slice(1))
+ if(!anchor||!anchor.closest('.rl'))return
+ const card=anchor.closest('.rl-card')
+ const claim=anchor.closest('.rl-case')
+ if(anchor.closest('[hidden]')&&!claim){
+  reset()
+  const group=anchor.closest('.rl-group')
+  if(group?.id==='topic-credits')topic.value='credits'
+  filter(false)
+  writeURL(u.hash)
+ }
+ if(claim){
+  if(claim.hidden||evidence.hidden){reset();writeURL(u.hash)}
+  expanded=true
+  filter(false)
+  claim.open=true
+ }
+ const dest=card||anchor
+ requestAnimationFrame(()=>{
+  dest.scrollIntoView({block:'start'})
+  if(card)card.focus({preventScroll:true})
+ })
+}
+readSaved()
+form.hidden=false
+$('.rl').classList.add('rl-ready')
+for(const el of all('.rl-save,.rl-copy,.rl-cite,.rl-preview,.rl-print,.rl-exportnote'))el.hidden=false
+form.addEventListener('input',event=>{
+ filter()
+ if(event.target!==q||!q.value||!matchMedia('(max-width:960px)').matches)return
+ const viewport=window.visualViewport
+ if(viewport&&viewport.height<140){
+  const b=q.getBoundingClientRect()
+  if(b.top<viewport.offsetTop||b.bottom>viewport.offsetTop+viewport.height)q.scrollIntoView({block:'center',behavior:'instant'})
+ }else if(form.getBoundingClientRect().top>40)form.scrollIntoView({block:'start'})
+})
+form.tabIndex=-1
+for(const link of [$('.rl-return'),$('.rl-back')]){
+ link.href='#research'
+ link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  writeURL()
+  form.focus({preventScroll:true})
+  form.scrollIntoView({block:'start'})
+ })
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault()
+ q.blur()
+ filter()
+ const target=evidence.hidden?$('#rl-results'):evidence
+ target.scrollIntoView({block:'start'})
+ target.setAttribute('tabindex','-1')
+ target.focus({preventScroll:true})
+})
+more.onclick=()=>showFilters(controls.hidden)
+clear.onclick=()=>{reset();filter();q.focus()}
+savedButton.onclick=()=>{
+ const on=!onlySaved
+ reset()
+ onlySaved=on
+ filter()
+}
+for(const a of nav)a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ topic.value=a.dataset.topic
+ filter()
+ if($('#rl-results').getBoundingClientRect().top<0)$('#rl-results').scrollIntoView()
+}
+expand.onclick=()=>{expanded=!expanded;filter()}
+$('.rl-empty button').onclick=()=>{$('#lookup').value=q.value;$('#find').click()}
+function getRows(){return cards.filter(r=>!r.el.hidden).map(d=>d.record)}
+for(const a of all('.rl-export [data-ext]'))a.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ const ext=a.dataset.ext
+ const blob=new Blob([bibliography(getRows(),ext)],{type:({csv:'text/csv',ris:'application/x-research-info-systems',bib:'application/x-bibtex'})[ext]+';charset=utf-8'})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='maple-sources-'+document.documentElement.lang+'.'+ext
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),20000)
+})
+$('.rl-print').onclick=()=>window.print()
+for(const {el,record:r,save} of cards){
+ save.onclick=()=>{
+  const had=saved.has(r.id)
+  if(had)saved.delete(r.id)
+  else saved.add(r.id)
+  try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{local=false}
+  filter(false)
+  if(el.hidden)savedButton.focus({preventScroll:true})
+  say(!local?t('Browser storage unavailable. Changes last until reload.','Sin almacenamiento. Los cambios duran hasta recargar.'):had?t('Removed from saved sources','Se quitó de guardadas'):t('Saved in this browser','Guardada en este navegador'))
+ }
+ el.querySelector('.rl-copy').onclick=()=>copy(location.origin+location.pathname+'#'+el.id,t('Source link copied','Enlace copiado'))
+ el.querySelector('.rl-cite').onclick=()=>copy(el.querySelector('.rl-citation').textContent,t('Citation copied','Cita copiada'))
+ const button=el.querySelector('.rl-preview')
+ if(button)button.onclick=()=>{
+  const box=el.querySelector('.rl-frame')
+  const opening=box.hidden
+  button.setAttribute('aria-expanded',String(opening))
+  button.textContent=opening?t('Close PDF','Cerrar PDF'):t('Preview PDF','Vista previa')
+  box.hidden=!opening
+  box.replaceChildren()
+  if(opening&&el.querySelector('template')){
+   box.append(el.querySelector('template').content.cloneNode(true))
+   const view=box.querySelector('.rl-sheet'),sheet=view.querySelector('img')
+   const scales=['100%','2400px','4000px','6400px']
+   let level=1
+   const resize=next=>{
+    const center=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth
+    level=next
+    sheet.style.width=scales[level]
+    view.scrollLeft=center*view.scrollWidth-view.clientWidth/2
+    for(const b of box.querySelectorAll('[data-scale]'))b.disabled=level===0?+b.dataset.scale<=0:level===scales.length-1&&+b.dataset.scale>0
+   }
+   for(const b of box.querySelectorAll('[data-scale]'))b.onclick=()=>resize(+b.dataset.scale?level+(+b.dataset.scale):0)
+   for(const b of box.querySelectorAll('[data-pan]'))b.onclick=()=>view.scrollBy(+b.dataset.pan*view.clientWidth*.8,0)
+   resize(level)
+   view.scrollLeft=0
+  }else if(opening){
+   const iframe=document.createElement('iframe')
+   iframe.title=r.title
+   iframe.referrerPolicy='no-referrer'
+   iframe.src=el.querySelector('.rl-open').href
+   const note=document.createElement('p')
+   note.textContent=t('If the preview is unavailable, choose Open PDF above.','Si no aparece la vista previa, usa Abrir PDF arriba.')
+   box.append(note,iframe)
+  }
+ }
+}
+window.addEventListener('storage',e=>{if(e.key===storageKey||e.key===null){readSaved();filter(false)}})
+window.addEventListener('hashchange',restore)
+window.addEventListener('pageshow',e=>{if(e.persisted){readSaved();restore()}})
+restore()

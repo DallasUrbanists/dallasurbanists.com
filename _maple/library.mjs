@@ -1,3 +1,4 @@
+import {additional} from './research-library/references.mjs'
 import fs from 'node:fs'
 const translations=`NBC 5 · Reunión del 31 de julio de 2024
 NBC 5 · Comerciantes y defensores debaten la reducción de carriles
@@ -67,8 +68,7 @@ Concejo de Dallas · Resolución 26-1064, 24 de junio de 2026`.split('\n')
 export const sources=fs.readFileSync(new URL('./sources.txt',import.meta.url),'utf8').trim().split(/\r?\n/).map((line,i)=>{
  const [en,url]=line.split('|')
  return [en,i===76?'Dallas ISD · Guía para familias de Montessori, 2026–27':translations[i]||en,url]
-})
-export const groups=[[0,9,'Interviews & news','Entrevistas y noticias'],[9,18,'Crash coverage','Cobertura de choques'],[18,25,'Crash records & public health','Registros y salud pública'],[25,32,'Design & emergency response','Diseño y emergencias'],[32,37,'Maps, walking & transit','Mapas, caminatas y transporte'],[37,48,'Traffic & schools','Tráfico y escuelas'],[48,61,'History & commerce','Historia y comercio'],[61,65,'Public funding','Fondos públicos'],[65,76,'Music & artwork','Música e ilustraciones'],[76,77,'Family guide','Guía para familias']]
+}).concat(additional)
 export {catalog as files} from './data-library/catalog.mjs'
 export const videos=[
 ['lucas','Lucas Drive · Aug 7, 2026','Lucas Drive · 7 ago 2026','A stopped car obscures a crossing. The exact path and point of entry are uncertain.','Un auto detenido oculta el cruce. La trayectoria y el punto de entrada son inciertos.'],

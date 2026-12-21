@@ -1,3 +1,5 @@
+import {citationTarget} from '../research-library/connections.mjs'
+import {address} from '../research-library/references.mjs'
 import fs from 'node:fs'
 import {topics,kinds} from './catalog.mjs'
 import {dir,bundle,edition,loadTables} from './data.mjs'
@@ -47,7 +49,8 @@ export function dataLibrary({es,t,base,escape:h,icon,sources,chapters}){
     <details class="dl-notes">
      <summary>${t('Methods & columns','Método y columnas')}</summary>
      <div class="dl-notebody"><p>${h(t(...d.method))}</p>
-      ${d.links.length?`<ul>${d.links.map(i=>{const [en,sp,url]=sources[i];return `<li><a href="${h(url)}">${h(t(en,sp))} ↗</a></li>`}).join('')}</ul>`:''}
+      ${d.links.length?`<ul>${d.links.map(i=>{const [en,sp]=sources[i],u=citationTarget(d.key,i,sources),url=address(u,base),same=url===base+'downloads/#'+d.id
+       return `<li>${same?'':`<a href="${h(url)}">${h(t(en,sp))} ↗</a> · `}<a href="${base}sources/#source-${i}">${same?h(t(en,sp)):t('Source notes','Ficha de la fuente')}</a></li>`}).join('')}</ul>`:''}
       <p>${t('Files','Archivos')} · ${d.files.map(f=>`<code>${f}</code>`).join(' · ')}</p>
       <dl>${d.columns.map((col,i)=>`<div><dt><code>${h(col)}</code></dt><dd>${h(t(...d.fields[i]))}</dd></div>`).join('')}</dl>
      </div>

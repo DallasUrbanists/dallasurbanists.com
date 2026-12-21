@@ -1,3 +1,4 @@
+import {sources as resourceLinks} from './library.mjs'
 import {readFileSync} from 'node:fs'
 
 // Neighborhood Context, district-08. The bike, streets and district are projected
@@ -93,7 +94,7 @@ export function rideMap({t,es,escape,icon}) {
     <figcaption>
       <p>${t('Jacob Marek puts his bike commute at just under three miles and about 15 minutes. We illustrated a 3.15-mile route along Maple from State and Allen in Uptown to the Parkland campus. We chose those endpoints for the film. We don’t know Jacob’s exact route.',
       'Jacob Marek calcula que recorre poco menos de tres millas y tarda unos 15 minutos en bicicleta. Para ilustrar su viaje, trazamos una ruta de 3.15 millas por Maple desde State y Allen, en Uptown, hasta el campus de Parkland. Elegimos esos puntos para el documental. Desconocemos el recorrido exacto de Jacob.')}</p>
-      <small>${t('Yellow shading shows the','El área amarilla muestra el')} <a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/EconomicDevelopment/FeatureServer/1">${t('Southwestern Medical TIF district','distrito de financiamiento por incremento fiscal de Southwestern Medical')}</a>. © <a href="https://www.openstreetmap.org/copyright">${t('OpenStreetMap contributors','colaboradores de OpenStreetMap')}</a> · <a href="https://www.dart.org/about/about-dart/fixed-route-schedule">DART</a> · <a href="https://trinityrailwayexpress.org/">TRE</a> · ${t('December 2026','Diciembre de 2026')}</small>
+      <small>${t('Yellow shading shows the','El área amarilla muestra el')} <a href="${resourceLinks[85][2]}">${t('Southwestern Medical TIF district','distrito de financiamiento por incremento fiscal de Southwestern Medical')}</a>. © <a href="https://www.openstreetmap.org/copyright">${t('OpenStreetMap contributors','colaboradores de OpenStreetMap')}</a> · <a href="${resourceLinks[80][2]}">DART</a> · <a href="${resourceLinks[81][2]}">TRE</a> · ${t('December 2026','Diciembre de 2026')}</small>
     </figcaption>
   </figure>`
 }

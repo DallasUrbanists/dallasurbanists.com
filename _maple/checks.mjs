@@ -1,6 +1,6 @@
 import {archive} from './research-library/archive.mjs'
 import {creditCues} from './closing-captions.mjs'
-import {listed,isHidden,resources,chapterKeys} from './publication.mjs'
+import {listed,isHidden,resources,exhibits,chapterKeys} from './publication.mjs'
 // Run with node _maple/checks.mjs after generating the pages.
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -53,16 +53,19 @@ for (const file of files){
  assert(!txt.match(/<footer>[\s\S]*?sitemap\//),file+' links to the site map in the footer')
  if(own!=='sitemap')assert(!txt.includes('/sitemap/'),file+' exposes the review directory')
  const prefix=spanish?'/maple/es/':'/maple/'
- for(const target of [...chapterKeys,...resources])assert(menu.includes('href="'+prefix+target+'/"'),file+' missing '+target)
+ for(const [id,keys] of Object.entries({chapters:chapterKeys,exhibits,resources})){
+  const group=menu.split('data-group="'+id+'"')[1]?.split('</details>')[0]
+  assert(group,file+' missing '+id+' menu')
+  assert.deepEqual([...group.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),keys.map(k=>prefix+k+'/'),file+' '+id+' menu')
+ }
+ for(const key of listed)if(key)assert.equal(menu.split('href="'+prefix+key+'/"').length,2,file+' expected one '+key+' link')
  for(const [,href] of txt.matchAll(/<a [^>]*?href="([^"]+)"/g)){
   if(href.startsWith('#'))continue
   const dest=new URL(href,'https://dallasurbanists.org/maple/'+file)
   if(dest.hostname!=='dallasurbanists.org'||!dest.pathname.startsWith('/maple/'))continue
   const slug=dest.pathname.replace(/^\/maple\/(?:es\/)?/,'').split('/')[0]
   if(['media','data','three-license.txt'].includes(slug))continue
-  const pickupTranslation=own==='pickup'&&href===(spanish?'/maple/pickup/':'/maple/es/pickup/')
-  const pickupLink=own==='pushback'&&slug==='pickup'&&href.startsWith(prefix+'pickup/')
-  if(own!=='sitemap'&&!pickupTranslation&&!pickupLink)assert(!isHidden(slug),file+' links to hidden page '+href)
+  if(own!=='sitemap')assert(!isHidden(slug),file+' links to hidden page '+href)
  }
  assert(menu?.includes('href="https://dallasurbanists.org/">'+(spanish?'Ir a':'Go to')+' DallasUrbanists.org'),file+' main site link')
  for(const [,url] of txt.matchAll(/ (?:src|href|poster|data-view)="([^"]+)"/g)){

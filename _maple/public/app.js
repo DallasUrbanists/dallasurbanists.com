@@ -16,7 +16,7 @@ if(!language.hasAttribute('data-home-language'))language.addEventListener('click
  language.search=location.search
  language.hash=location.hash
 })
-const menu=$('.menu'),chapters=$('.chapter-menu'),summary=chapters.querySelector('summary')
+const menu=$('.menu'),mainNav=$('#mainnav'),groups=all('#mainnav .nav-group')
 const menuLabel=menu.getAttribute('aria-label')
 const mobile=matchMedia('(max-width:1239px)')
 // On short screens a Play button can be visible while its animation is off screen.
@@ -42,65 +42,54 @@ document.addEventListener('click',event=>{
   break
  }
 })
-// The chapter menu floats on desktop and expands in the mobile navigation.
-// Animate its links separately so menu use never collapses the article.
-const chapterLinks=chapters.querySelector('div')
-let menuMotion,menuClosing=false
-function chapterList(open,instant=false){
- if(!instant&&open===(chapters.open&&!menuClosing))return
- const from=chapters.open?chapterLinks.getBoundingClientRect().height:0
- menuMotion?.cancel()
- menuMotion=null
- menuClosing=false
- chapterLinks.style.overflow=''
- if(instant||!chapterLinks.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){
-  chapters.open=open
-  return
- }
- chapters.open=true
- menuClosing=!open
- const to=open?chapterLinks.getBoundingClientRect().height:0
- chapterLinks.style.overflow='clip'
- const motion=chapterLinks.animate([{height:from+'px',opacity:open?0:1},{height:to+'px',opacity:open?1:0}],
-  {duration:open?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
- menuMotion=motion
- motion.onfinish=()=>{
-  if(menuMotion!==motion)return
-  chapters.open=open
-  menuMotion=null
-  menuClosing=false
-  chapterLinks.style.overflow=''
- }
+// Native disclosures work with keyboard, touch and pointer. Keep the
+// top-level choices visible when opening the menu on a narrow screen.
+function closeGroups(except){
+ for(const group of groups)if(group!==except)group.open=false
 }
-summary.addEventListener('click',event=>{
- event.preventDefault()
- chapterList(!chapters.open||menuClosing)
-})
 function nav(on){
- if(!on&&menu.getAttribute('aria-expanded')==='false'&&!chapters.open)return
+ closeGroups()
  menu.setAttribute('aria-label',on?t('Close menu','Cerrar menú'):menuLabel)
  menu.setAttribute('aria-expanded',String(on))
  $('.mast').classList.toggle('open',on)
- chapterList(on&&mobile.matches,!on&&mobile.matches)
- if(on)$('#mainnav').scrollTop=0
+ if(on){
+  mainNav.scrollTop=0
+  mainNav.querySelector('summary').focus({preventScroll:true})
+ }
 }
+function revealGroup(){
+ const group=groups.find(item=>item.open)
+ if(!group||!mobile.matches)return
+ const top=group.offsetTop
+ if(top+group.offsetHeight>mainNav.scrollTop+mainNav.clientHeight||top<mainNav.scrollTop)
+  mainNav.scrollTop=top
+}
+for(const group of groups)group.addEventListener('toggle',()=>{
+ if(!group.open)return
+ closeGroups(group)
+ revealGroup()
+})
+// Rotating the phone can leave the open links below the shorter viewport.
+window.addEventListener('resize',revealGroup)
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape')return
- if(menu.getAttribute('aria-expanded')==='true'){nav(false);menu.focus()}
- else if(chapters.open){chapterList(false);summary.focus()}
+ const active=groups.find(group=>group.open)
+ if(active){
+  active.open=false
+  active.querySelector('summary').focus()
+ }else if(menu.getAttribute('aria-expanded')==='true'){
+  nav(false)
+  menu.focus()
+ }
 })
-document.addEventListener('click',e=>{
- if(menu.contains(e.target)||summary.contains(e.target))return
- if(!e.target.closest('#mainnav')||e.target.closest('a'))nav(false)
+document.addEventListener('click',event=>{
+ if(menu.contains(event.target))return
+ if(!mainNav.contains(event.target)||event.target.closest('a'))nav(false)
 })
-menu.onclick=()=>{
- const on=menu.getAttribute('aria-expanded')!=='true'
- nav(on)
- if(on)summary.focus({preventScroll:true})
-}
-document.addEventListener('focusin',e=>{
- if(!e.target.closest('.mast'))nav(false)
- else if(!mobile.matches&&!chapters.contains(e.target))chapterList(false)
+menu.onclick=()=>nav(menu.getAttribute('aria-expanded')!=='true')
+document.addEventListener('focusin',event=>{
+ if(!event.target.closest('.mast'))nav(false)
+ else if(!mobile.matches)closeGroups(event.target.closest('.nav-group'))
 })
 mobile.addEventListener('change',()=>nav(false))
 if(['watch','transcript'].includes(page)){

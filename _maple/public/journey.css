@@ -112,15 +112,23 @@ body:has(dialog[open]){overflow:hidden}
 @media print{.history-status{position:static}.hub,.history-tools{display:none}}
 
 /* The header goes directly to each chapter, including on small screens. */
-.chapter-menu{position:relative}
-.chapter-menu summary{list-style:none;display:flex;gap:6px;align-items:center;padding-block:12px}
-.chapter-menu summary::-webkit-details-marker{display:none}
-.chapter-menu[open] summary svg{transform:rotate(180deg)}
-.chapter-menu:is([open],[data-in-chapter]) summary,.chapter-menu summary:hover{color:var(--gold)}
-.chapter-menu>div{position:absolute;left:-20px;top:100%;width:320px;max-width:88vw;background:#161c1b;border:1px solid #ffffff36;padding:4px 18px 7px;border-radius:9px;box-shadow:0 12px 24px #17181526}
-.chapter-menu>div a{gap:14px;padding:13px 0;line-height:1.35;white-space:normal}
-.chapter-menu a+a{border-top:1px solid #ffffff36}
-.chapter-menu a span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.nav-group{position:relative}
+.nav-group summary{list-style:none;display:flex;gap:6px;align-items:center;padding-block:12px}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group[open] summary svg{transform:rotate(180deg)}
+.nav-group:is([open],[data-current]) summary,.nav-group summary:hover{color:var(--gold)}
+.nav-group>div{position:absolute;left:-20px;top:100%;width:320px;max-width:88vw;background:#161c1b;border:1px solid #ffffff36;padding:4px 18px 7px;border-radius:9px;box-shadow:0 12px 24px #17181526}
+@media(min-width:1240px){
+ .nav-group:not([data-group="chapters"])>div{width:238px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nav-group summary svg{transition:transform .18s ease}
+ .nav-group[open]>div{animation:nav-open .18s ease-out}
+ @keyframes nav-open{from{opacity:0;transform:translateY(-4px)}}
+}
+.nav-group>div a{gap:14px;padding:13px 0;line-height:1.35;white-space:normal}
+.nav-group a+a{border-top:1px solid #ffffff36}
+.nav-group a span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--gold)}
 .chapter-pager{margin-top:clamp(44px,6vw,84px);padding-top:24px;border-top:1px solid var(--ink);display:grid;gap:24px;grid-template-columns:1fr auto 1fr;align-items:center}
 .chapter-pager a{text-decoration:none;color:var(--green);font-weight:650;line-height:1.3}
 .chapter-pager a:hover strong,.chapter-pager a[href$="#chapters"]:hover{text-decoration:underline}
@@ -160,10 +168,26 @@ body:has(dialog[open]){overflow:hidden}
 .directory li svg{color:var(--green)}
 .directory a[aria-current] svg{display:none}
 @media(max-width:1239px){
- .chapter-menu>div{position:static;width:100%;max-width:none;border:0;padding:0 0 0 10px;box-shadow:none}
- .chapter-menu summary{justify-content:space-between;border-bottom:1px solid #ffffff50}
- .chapter-menu a+a{border-top:0}
- .mast nav .chapter-menu a{padding:10px 0}
+ .nav-group>div{position:static;width:100%;max-width:none;border:0;padding:0 0 0 10px;box-shadow:none}
+ .nav-group summary{justify-content:space-between;border-bottom:1px solid #ffffff50}
+ .nav-group a+a{border-top:0}
+ .mast nav .nav-group a{padding:10px 0;min-height:44px}
+}
+@media screen and (min-width:600px) and (max-width:1239px) and (max-height:510px){
+ .mast.open #mainnav{
+  grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.22fr);column-gap:20px;
+  align-items:start;padding:4px 4vw calc(8px + env(safe-area-inset-bottom));overflow-x:hidden
+ }
+ #mainnav .nav-group summary,#mainnav>a{
+  min-height:44px;padding-block:8px;line-height:1.3;white-space:normal
+ }
+ /* Spread long lists across the menu while their summary stays in place. */
+ #mainnav :is([data-group=chapters],[data-group=resources])[open]>div{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;
+  width:92vw;padding-inline:10px;background:#25312f;border-radius:6px
+ }
+ #mainnav .nav-group a{padding:5px 0;gap:8px;font-size:15px}
+ #mainnav .main-site svg{flex:none}
 }
 @media(max-width:800px){
  .chapter-pager{grid-template-columns:1fr;gap:20px}

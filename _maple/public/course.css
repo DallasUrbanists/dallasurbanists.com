@@ -209,7 +209,8 @@ body:has(.wd-view[open]){overflow:hidden}
 .rd-scrub{display:flex;align-items:center;gap:10px;padding:8px;background:var(--surface,#fffdf7)}
 .rd-scrub button{min-height:44px;min-width:6em;padding:6px 10px;background:var(--green);color:white}
 .rd-scrub:lang(es) button{min-width:7.2em}
-.rd-scrub input{flex:1;min-width:0;width:100%;accent-color:var(--green);height:44px;margin:0}
+/* Android Chrome can swallow the next tap after a fast slider drag. */
+.rd-scrub input{touch-action:none;flex:1;min-width:0;width:100%;accent-color:var(--green);height:44px;margin:0}
 .rd-scrub output{min-width:3.3em;text-align:right;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rd-photos figcaption span,.rd-photos figcaption em{display:block}
 .rd-photos figcaption span{min-height:2.8em}

@@ -194,6 +194,24 @@ function mountPhotos(dialog){
  }
  prev.onclick=()=>display(at-1)
  next.onclick=()=>display(at+1)
+ // Android may deliver touchend without a click just after a swipe. Only
+ // translate a short, stationary, single-finger tap inside its own button.
+ const bar=dialog.querySelector('.wd-bar')
+ let tap,tapTime
+ bar.addEventListener('touchstart',event=>{
+  tapTime=event.timeStamp
+  tap=event.touches.length===1?event.touches[0]:null
+ },{passive:true})
+ bar.addEventListener('touchcancel',()=>{tap=null})
+ bar.addEventListener('touchend',event=>{
+  const button=event.target.closest('button'),from=tap,to=event.changedTouches[0]
+  tap=null
+  if(!from||event.timeStamp-tapTime>500||!button||!event.cancelable||event.defaultPrevented)return
+  if(Math.hypot(to.clientX-from.clientX,to.clientY-from.clientY)>10||
+     !button.contains(document.elementFromPoint(to.clientX,to.clientY)))return
+  event.preventDefault()
+  button.click()
+ },{passive:false})
  // One finger changes photos at fit size. Leave zoom, pinch and pan native.
  let start
  pane.addEventListener('touchstart',event=>{

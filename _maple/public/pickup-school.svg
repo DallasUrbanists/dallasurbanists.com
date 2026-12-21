@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 177">
+ <defs>
+  <g id="tree">
+   <path d="M-4 0l2-65h4L5 0" fill="#776848"/>
+   <path d="M-28-55q-17-8-10-27 0-10 10-15-1-23 23-26 18-5 27 16 19 2 15 23 15 17-4 30-13 9-31 5-19 3-30-6" fill="#88ac77"/>
+   <path d="M-29-56q38-1 50-51 19 2 16 23 15 17-4 30-13 9-31 5-19 3-31-7" fill="#457c59"/>
+   <path d="M0-31v-49m-14 11 14 14 15-21" stroke="#665d41" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="windows">
+   <path fill="#264f58" d="M0 0h56v24H0z"/>
+   <path d="M1 2h54v6H1z" fill="#73a5a3"/>
+   <path d="M14 0v24M28 0v24M42 0v24" stroke="#efe0bf" stroke-width="2"/>
+   <path d="M-2 24h60" stroke="#f6d7a0" stroke-width="3"/>
+  </g>
+  <g id="car">
+   <ellipse cx="1" cy="1" rx="50" ry="3" fill="#292923" opacity=".45"/>
+   <path d="M-45-6v-14l14-4 12-11q3-3 10-3H8q6 0 11 5l11 10 16 5 2 13h-92z" stroke="#193136" stroke-width="1.6" stroke-linejoin="round" fill="currentColor"/>
+   <path d="M-26-24l10-10h11v10zm25 0v-10h10q4 0 7 3l8 7z" fill="#d4ebe3"/>
+   <path d="M-42-11h86v5h-86z" fill="#17282c" opacity=".22"/>
+   <path d="M-45-19h6v6h-6z" fill="#e34b2d"/><path d="M40-18h6v4h-6z" fill="#fff6bb"/>
+   <g fill="#18282d" stroke="#18282d" stroke-width="3"><circle cx="-28" cy="-7" r="7"/><circle cx="30" cy="-7" r="7"/></g>
+   <g fill="#e4e6df"><circle cx="-28" cy="-7" r="3.7"/><circle cx="30" cy="-7" r="3.7"/></g>
+  </g>
+ </defs>
+ <path d="M0 126q10-39 55-29t53-13q90-45 173 0 195-34 261 10 61-3 78 32" fill="#ccdabd"/>
+ <path fill="#d28d66" d="M91 53h403v70H91z"/><path fill="#b96e53" d="M91 53h403v8H91zM91 100h403v24H91z"/>
+ <path d="M87 51h412" stroke="#414f45" stroke-width="7"/>
+ <use href="#windows" x="108" y="68"/><use href="#windows" x="182" y="68"/>
+ <use href="#windows" x="352" y="68"/><use href="#windows" x="424" y="68"/>
+ <path fill="#edcb92" d="M249 31h92v93h-92z"/>
+ <path d="M244 31h102M240 75h110" stroke="#2d504d" stroke-width="7"/>
+ <path d="M246 78h98v6h-98z" fill="#b97751"/>
+ <text x="295" y="61" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" font-weight="800" fill="#243e39">5555</text>
+ <path d="M268 85h54v39h-54z" fill="#264f58"/><path d="M295 85v39" stroke="#edcb92" stroke-width="3"/>
+ <path d="M272 89h18v17h-18zm28 0h18v17h-18z" fill="#7ca6a1"/>
+ <use href="#tree" transform="translate(52 125) scale(.82)"/><use href="#tree" x="511" y="125"/><use href="#tree" transform="translate(566 126) scale(.65)"/>
+ <path d="M0 121h620v10H0z" fill="#c6bfb0"/><path d="M0 130h620v47H0z" fill="#53615d"/>
+ <path d="M0 169h620" fill="none" stroke="#fff7dc" stroke-dasharray="28 18" stroke-width="3"/>
+ <use href="#car" x="49" y="157" color="#e36545"/><use href="#car" x="155" y="157" color="#f8f5eb"/>
+ <use href="#car" x="262" y="157" color="#3f85bf"/><use href="#car" x="369" y="157" color="#ffde12"/>
+ <use href="#car" x="476" y="157" color="#f8f5eb"/><use href="#car" x="572" y="157" color="#3f85bf" transform="translate(57 15.7) scale(.9)"/>
+</svg>

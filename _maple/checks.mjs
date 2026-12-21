@@ -60,7 +60,8 @@ for (const file of files){
   if(dest.hostname!=='dallasurbanists.org'||!dest.pathname.startsWith('/maple/'))continue
   const slug=dest.pathname.replace(/^\/maple\/(?:es\/)?/,'').split('/')[0]
   if(['media','data','three-license.txt'].includes(slug))continue
-  if(own!=='sitemap')assert(!isHidden(slug),file+' links to hidden page '+href)
+  const pickupTranslation=own==='pickup'&&href===(spanish?'/maple/pickup/':'/maple/es/pickup/')
+  if(own!=='sitemap'&&!pickupTranslation)assert(!isHidden(slug),file+' links to hidden page '+href)
  }
  assert(menu?.includes('href="https://dallasurbanists.org/">'+(spanish?'Ir a':'Go to')+' DallasUrbanists.org'),file+' main site link')
  for(const [,url] of txt.matchAll(/ (?:src|href|poster|data-view)="([^"]+)"/g)){
@@ -85,6 +86,11 @@ assert(rows.every((r,i)=>r.es&&r.en&&r.end>r.t&&(!i||rows[i-1].t<r.t)))
 for(const folder of ['','es/']){
  const base='/maple/'+folder
  const home=load(folder+'index.html')
+ const pickup=load(folder+'pickup/index.html')
+ assert.deepEqual([...pickup.matchAll(/<section class="pu-section" id="scenario-([a-d])"/g)].map(m=>m[1]),['a','b','c','d'])
+ assert.equal(pickup.match(/class="pu-mail" href="mailto:/g)?.length,3)
+ assert(pickup.includes('pickup-scenarios.csv')&&pickup.includes('pickup-arrivals.csv'))
+ assert(pickup.includes('/maple/pickup.js')&&pickup.includes('/maple/pickup.css'))
  const first=load(folder+'crash-course/index.html')
  const library=load(folder+'playback/index.html')
  const chapterLines=rows.filter(row=>row.t>=chapters[0][1]&&row.t<chapters[1][1])

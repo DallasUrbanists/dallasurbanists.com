@@ -56,13 +56,13 @@ export function pickupComparison(t,h){
  const names=[t('Today','Hoy'),t('One school','Una escuela'),t('City plan','Plan municipal'),t('Our fix','Propuesta')]
  const metrics=[
   ['over_60s',t('Over 1 min','Más de 1 min'),t('Other trips delayed over a minute','Otros viajes con más de un minuto de retraso'),
-   t('We count trips that took over a minute longer because of school pickup, excluding buses and pickup cars. Shorter bars mean fewer trips delayed by more than a minute.','Contamos los viajes que tardaron más de un minuto extra por la recogida escolar, sin incluir autobuses ni autos de recogida. Las barras más cortas indican menos viajes con más de un minuto de retraso.')],
+   t('We count trips that took over a minute longer because of school pickup, excluding buses and pickup cars. Shorter bars mean fewer trips delayed by more than a minute.','Medimos las demoras por la recogida escolar, sin contar autobuses ni autos de la fila. Las barras más cortas indican menos viajes con más de un minuto de retraso.')],
   ['over_300s',t('Over 5 min','Más de 5 min'),t('Other trips delayed over five minutes','Otros viajes con más de cinco minutos de retraso'),
    t('Trips that lost more than five minutes to school pickup also count in the “Over 1 min” tab. Shorter bars mean fewer trips delayed by more than five minutes.','Los viajes con más de cinco minutos de retraso por la recogida escolar también cuentan en «Más de 1 min». Las barras más cortas indican menos viajes con más de cinco minutos de retraso.')],
   ['slow_maple_s',t('Maple spillback','Fila en Maple'),t('Spillback onto Maple','Fila que llega a Maple'),
    t('We add up the time when at least one pickup car on Maple was stopped or moving at about 3 mph or less. Shorter bars mean less time with slow or stopped pickup cars on Maple.','Sumamos el tiempo en que al menos un auto de recogida en Maple estuvo detenido o circuló a unas 3 mph o menos. Las barras más cortas indican menos tiempo con autos de recogida lentos o detenidos en Maple.')],
   ['slow_inwood_s',t('Inwood spillback','Fila en Inwood'),t('Spillback onto Inwood','Fila que llega a Inwood'),
-   t('We count time with at least one slow or stopped pickup car in either direction on Inwood, including waits at the light. Shorter bars mean less time with slow or stopped pickup cars on Inwood.','Sumamos el tiempo con al menos un auto de recogida lento o detenido en cualquiera de los dos sentidos de Inwood, incluidas las esperas en el semáforo. Las barras más cortas indican menos tiempo con autos de recogida lentos o detenidos en Inwood.')]
+   t('We count time with at least one slow or stopped pickup car in either direction on Inwood, including waits at the light. Shorter bars mean less time with slow or stopped pickup cars on Inwood.','Contamos ambos sentidos de Inwood y las esperas en el semáforo. Las barras más cortas indican menos tiempo con al menos un auto de recogida lento o detenido en Inwood.')]
  ]
  const scenario=t('Scenario','Escenario')
  function chart(destination=''){
@@ -79,9 +79,10 @@ export function pickupComparison(t,h){
     ${metrics.map(([,label,heading,explanation],i)=>`<button data-heading="${h(heading)}" data-explanation="${h(explanation)}" aria-pressed="${!i}">${label}</button>`).join('')}
    </div>
    <p class="pu-caption" id="pu-explanation" role="status">${h(metrics[0][3])}</p>
+   ${destination?'<div class="pu-results">':''}
    <nav aria-label="${t('Go to a scenario','Ir a un escenario')}">${bars}</nav>
-   <p class="pu-caption">${t('Median of five simulations. Choose a row to see what changed.','Mediana de cinco simulaciones. Elige una fila para ver qué cambió.')}</p>
-   ${destination?`<a class="pu-full" href="${destination}">${t('Explore the full school pickup exhibit','Ver la exposición completa sobre la recogida escolar')} →</a>`:''}
+   <p class="pu-caption">${destination?t('Median of five runs. Choose a row for details.','Mediana de cinco pruebas. Elige una fila para ver más.'):t('Median of five simulations. Choose a row to see what changed.','Mediana de cinco simulaciones. Elige una fila para ver qué cambió.')}</p>
+   ${destination?`<a class="pu-full" href="${destination}">${t('Full school pickup exhibit','Ver la recogida escolar en detalle')} →</a></div>`:''}
   </section>`
  }
  return {chart,titles,names,scenario}

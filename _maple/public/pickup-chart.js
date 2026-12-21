@@ -22,7 +22,50 @@ function compare(index){
  }
 }
 tabs.hidden=false
-choices.forEach((button,i)=>button.onclick=()=>compare(i))
+choices.forEach((button,i)=>button.onclick=()=>{
+ compare(i)
+ if(full)history.replaceState({...history.state,pickupMetric:keys[i]},'')
+})
 // Keep old shared metric links usable without changing which schools each scene serves.
-const metric=keys.indexOf(new URLSearchParams(location.search).get('metric'))
+const metric=keys.indexOf((full&&history.state?.pickupMetric)||new URLSearchParams(location.search).get('metric'))
 if(metric>0)compare(metric)
+// Back from the exhibit should land on the same chart, even when readers
+// originally entered the chapter at a timestamp or another exhibit.
+if(full)for(const link of [full,...bars.map(bar=>bar.link)]){
+ link.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  history.replaceState(history.state,'','#compare')
+ })
+}
+
+// The long chapter reflows by several screens when a phone turns.
+// Retain the comparison or the animation that was being read, not the old scroll offset.
+if(full&&matchMedia('(pointer:coarse)').matches){
+ const panels=[document.querySelector('#merge'),full.closest('.pu-chart')]
+ const orientation=matchMedia('(orientation:portrait)')
+ let portrait=orientation.matches,focusPanel,settling
+ function remember(){
+  if(settling||portrait!==orientation.matches)return
+  const nav=document.querySelector('.course-nav')
+  const inset=getComputedStyle(nav).position==='sticky'?nav.offsetHeight:0
+  const center=(innerHeight+inset)/2
+  focusPanel=panels.find(panel=>{
+   const {top,bottom}=panel.getBoundingClientRect()
+   return top<=center&&bottom>=center
+  })
+ }
+ orientation.addEventListener('change',()=>{
+  clearTimeout(settling)
+  settling=setTimeout(()=>{
+   if(focusPanel&&!document.querySelector('dialog[open]')&&!document.fullscreenElement){
+    focusPanel.scrollIntoView({block:'start',behavior:'instant'})
+   }
+   portrait=orientation.matches
+   settling=null
+   remember()
+  },350)
+ })
+ window.addEventListener('scroll',remember,{passive:true})
+ window.addEventListener('pageshow',remember)
+ remember()
+}

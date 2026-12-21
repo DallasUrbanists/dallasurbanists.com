@@ -1,3 +1,4 @@
+import {followHeading} from './library-accordion.js'
 const $=s=>document.querySelector(s)
 const es=document.documentElement.lang==='es'
 const input=$('#question-search'),clear=$('#reset-faq')
@@ -65,6 +66,7 @@ function filter(){
   if(a.hidden){
    if(a===desired||a.open){
     revision++
+    headingScroll?.stop()
     desired=null
     transition?.cancel()
     a.open=false
@@ -106,9 +108,9 @@ input.addEventListener('keydown',e=>{
 $('#search-more').onclick=()=>{$('#lookup').value=input.value;$('#find').click()}
 // Native grouping also keeps the FAQ exclusive before scripts load. Close
 // the previous panel before expanding another, including across topic groups.
-let desired=null,transition,revision=0
+let desired=null,transition,headingScroll,revision=0
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-async function fold(a,opening,animate=true){
+async function fold(a,opening){
  const from=a.getBoundingClientRect().height
  transition?.cancel()
  const summary=a.querySelector('summary')
@@ -118,7 +120,7 @@ async function fold(a,opening,animate=true){
   if(activeClip?.answer===a)activeClip.player.pause()
  }
  const target=opening?a.getBoundingClientRect().height:summary.offsetHeight+1
- if(animate&&!reduced.matches&&a.animate&&!a.hidden&&Math.abs(target-from)>2){
+ if(!reduced.matches&&a.animate&&!a.hidden&&Math.abs(target-from)>2){
   const animation=a.animate([{height:from+'px'},{height:target+'px'}],
    {duration:opening?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
   transition=animation
@@ -137,23 +139,17 @@ async function selectAnswer(next,jump=false){
  const token=++revision
  desired=next
  const current=$('details.answer[open]')
- // A tall panel collapsing above the tapped question would pull its
- // heading offscreen for the entire transition. Swap before the next
- // paint in that case, still animating the incoming answer.
- if(current&&current!==next){
-  const above=next&&(current.compareDocumentPosition(next)&Node.DOCUMENT_POSITION_FOLLOWING)
-  await fold(current,false,!above)
- }
+ headingScroll?.stop()
+ const summary=next?.querySelector('summary')
+ headingScroll=summary&&followHeading(summary,$('#questions'))
+ if(current&&current!==next)await fold(current,false)
  if(token!==revision||!next||next.hidden)return
- const summary=next.querySelector('summary')
  if(jump)summary.focus({preventScroll:true})
- const moving=fold(next,true)
- // A preceding answer may be taller than a screen. Keep the new title in view.
- const top=summary.getBoundingClientRect().top
- const limit=innerHeight<500 ? .2 : .48
- if(jump||top<toolbarHeight()||top>innerHeight*limit)next.scrollIntoView({block:'start',behavior:'instant'})
- await moving
- if(token===revision)rememberPlace()
+ await fold(next,true)
+ if(token===revision){
+  headingScroll.finish()
+  rememberPlace()
+ }
 }
 
 function toolbarHeight(){

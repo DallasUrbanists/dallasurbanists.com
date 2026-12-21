@@ -146,7 +146,8 @@ async function restore(){
   if(claim.hidden||evidence.hidden){reset();writeURL(u.hash)}
   expanded=true
   filter(false)
-  if(!await panels.open(claim))return
+  await panels.open(claim)
+  return
  }
  const page=Number(anchor.dataset.page)
  const viewer=page&&card?.querySelector('.rl-frame')
@@ -356,7 +357,6 @@ function preparePreview(box,button){
  requestAnimationFrame(()=>{
   if(!view.isConnected)return
   mark()
-  revealPreview(box)
   rememberPreview()
  })
 }

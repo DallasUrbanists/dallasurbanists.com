@@ -112,13 +112,12 @@ if(page==='playback'){
  for(const scene of scenes)scene.ontoggle=()=>{
   const v=scene.querySelector('video')
   if(!scene.open){v.pause();if(location.hash==='#'+scene.id)history.replaceState(null,'',location.pathname+location.search);return}
-  if(scene.getBoundingClientRect().top<0)scene.scrollIntoView({block:'start'})
   v.preload='metadata'
   history.replaceState(null,'','#'+scene.id)
  }
- async function revealScene(){
+ function revealScene(){
   const scene=scenes.find(s=>s.id===location.hash.slice(1))
-  if(scene&&await disclosures.open(scene))scene.scrollIntoView({block:'start'})
+  if(scene)disclosures.open(scene)
  }
  revealScene()
  window.addEventListener('hashchange',revealScene)

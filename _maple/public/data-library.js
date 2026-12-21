@@ -403,12 +403,10 @@ function preview(details,headers,rows,pairs){
   resize()
   if(selected)reveal(selected)
  }
- function showMatches(intro=false){
+ function showMatches(){
   if(!mobile.matches||!details.open)return
   const bar=getComputedStyle(status).position==='sticky'?status.offsetHeight:0
-  const top=details.getBoundingClientRect().top
-  const room=innerHeight-bar-scroll.getBoundingClientRect().top+top
-  const start=intro&&room>220?top:tools.getBoundingClientRect().top
+  const start=tools.getBoundingClientRect().top
   window.scrollBy({top:start-bar-5,behavior:'instant'})
   active=details
  }
@@ -423,12 +421,12 @@ function preview(details,headers,rows,pairs){
  })
  prev.addEventListener('click',()=>{page--;draw();showMatches()})
  next.addEventListener('click',()=>{page++;draw();showMatches()})
- function restoreTable(){
+ function restoreTable(event){
   resize()
   reveal(selected)
   const row=table.tBodies[0].rows[rowIndex]
   if(row)scroll.scrollTop+=row.getBoundingClientRect().top-labels[0].getBoundingClientRect().bottom
-  showMatches()
+  if(event.type==='dl-rotate')showMatches()
  }
  details.addEventListener('dl-rotate',restoreTable)
  details.addEventListener('dl-reopen',restoreTable)
@@ -437,6 +435,4 @@ function preview(details,headers,rows,pairs){
   ?headers.indexOf(t('en','es')):0
  update()
  if(initialColumn>0)reveal(initialColumn)
- const box=details.getBoundingClientRect()
- if(box.top<innerHeight&&box.bottom>0)showMatches(true)
 }

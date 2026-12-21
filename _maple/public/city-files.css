@@ -1,0 +1,14 @@
+.city-files{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-block:7px 3px;line-height:1.3}
+.city-files>div{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 15px}
+.city-files strong{flex-basis:100%;font-size:16px;margin:0 0 4px}
+:is(.roll-docs,.rl-city) .city-files a{display:inline-flex;align-items:center;font-size:14px;text-decoration:none;padding-block:5px;min-height:34px}
+:is(.roll-docs,.rl-city) .city-files a:hover{text-decoration:underline}
+@media(max-width:960px){
+ .city-files{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+ .city-files>div{gap:0 10px}
+ :is(.roll-docs,.rl-city) .city-files a{min-height:41px}
+}
+@media(max-width:430px){
+ .city-files strong{min-height:2.6em;font-size:15px;margin:0}
+ .city-files a{width:100%}
+}

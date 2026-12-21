@@ -10,11 +10,15 @@ The English and Spanish libraries share permanent URLs under /maple/sources/ and
 4. In connections.mjs update dataset links and any page or time overrides. This mapping controls both the data cards and the source cards. It also supplies the published data catalog. Keep the source of an attributed claim distinct from the underlying data.
 5. Keep private messages, original police reports and local paths outside public. Use public exhibits and official request links. Preview external PDFs only when the publisher allows it. Recheck before updating the access date. Mark restricted or unconfirmed sites in the access set and add working alternatives where available.
 
-## Archived city drawing
+## Archived City of Dallas PDFs
 
 Source 25 keeps the original City of Dallas URL. Its preview, separate download and chapter archive links use the identical April 2024 drawing in public/data/maple-roll-map-2024-04.pdf. The copy retrieved on December 20, 2026 matched the project's existing copy byte for byte. The check below verifies its size and SHA-256 against archive.mjs. Leave this version and its path intact when Dallas publishes a revision. Give a new edition its own dated path and source entry.
 
 The inline viewer uses a 6,400-pixel-wide JPEG export of the full PDF sheet, generated with PDFium and loaded on request. Visitors can use its pan and zoom controls without a browser PDF plug-in. The Open and Download links always use the unmodified PDF.
+
+Sources 26, 78 and 27 preserve the July 2024 meeting boards and presentation and the November 2024 FAQ. The originals downloaded December 21, 2026 matched the shared research copies byte for byte. Keep their original URLs in the catalog. The archive metadata drives the alternate links, publication checks, bibliography and bilingual page selectors. The cards, chapter links and FAQ refer to the same PDFs.
+
+Each numbered preview in public/media/city is one complete PDF page exported with PDFium, annotations enabled, as WebP at quality 91. Target widths are 3,840 pixels for boards, 2,000 for slides and 1,700 for the FAQ. The viewer requests one page at a time. The fragment #source-26-p4 opens PDF page four, which is Board 3 because the city numbered its welcome board zero. Retain all page identifiers.
 
 ## Building and verifying
 

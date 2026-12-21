@@ -1,4 +1,5 @@
 import {extras} from './research-library/references.mjs'
+import {cityFAQ,previewId} from './research-library/archive.mjs'
 // The City's project page links this November 2024 edition. Page numbers refer to the printed PDF.
 const project=sources[77][2]
 const pdf=sources[27][2].split('#')[0]
@@ -235,7 +236,7 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
      <p class="faq-short">${escape(t(en,es))}</p>
      ${cue!=null?`<div class="faq-film"><a href="${video}?t=${cue}" target="_blank" rel="noopener">${icon('play')} ${contextual?t('Context on YouTube','Contexto en YouTube'):t('Watch on YouTube','Ver en YouTube')} · ${time(cue)}</a>
       <a href="${base}transcript/#t${cue}">${t('Read transcript','Leer transcripción')}</a></div>`:''}
-     ${city?`<div class="cityanswer"><p class="attribution">${t('City of Dallas','Ciudad de Dallas')} <a href="${pdf}#page=${city.page}">${t('Question','Pregunta')} ${city.number} · ${t('p.','pág.')} ${city.page} ↗</a></p><p>${escape(city.copy)}</p></div>`:''}
+     ${city?`<div class="cityanswer"><p class="attribution">${t('City of Dallas','Ciudad de Dallas')} <a href="${base}sources/#${previewId(cityFAQ.id,city.page)}">${t('Preview question','Ver pregunta')} ${city.number} · ${t('p.','pág.')} ${city.page}</a> <a href="${pdf}#page=${city.page}">${t('City original','Original municipal')} ↗</a></p><p>${escape(city.copy)}</p></div>`:''}
      ${film?`<div class="filmanswer"><p class="attribution">Dallas Urbanists</p><p>${escape(film.copy)}</p></div>`:''}
      ${exhibit?`<div class="faq-graphic" data-widget="${exhibit}"></div>`:''}
      <div class="faq-evidence"><b>${t('Check the evidence','Consulta las fuentes')}</b> ${links.split(' ').map(source).join(' ')}</div>
@@ -246,7 +247,9 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
  }
  const body=`<div class="faqpage">
   <div class="faqintro"><p>${t('Explore the City’s 10 answers from November 2024 alongside our film and research.','Explora las 10 respuestas municipales de noviembre de 2024 junto con nuestra película e investigación.')}</p>
-   <a href="${pdf}">${t('City FAQ (PDF)','Preguntas de la Ciudad (PDF en inglés)')} ↗</a> <a href="${project}">${t('Project page','Proyecto municipal')} ↗</a></div>
+   <a href="${base}sources/#${previewId(cityFAQ.id)}">${t('Preview the city FAQ','Ver preguntas de la Ciudad')}</a>
+   <a href="${cityFAQ.path}" download>${t('Download archived PDF','Descargar PDF archivado en inglés')} ↓</a>
+   <a href="${pdf}">${t('City original','Original municipal')} ↗</a> <a href="${project}">${t('Project page','Proyecto municipal')} ↗</a></div>
   <div class="faqtools" id="questions">
    <div class="faq-search" hidden><label class="search">${icon('search')}<input type="search" id="question-search" autocomplete="off" enterkeyhint="search" aria-label="${t('Search questions and answers','Buscar preguntas y respuestas')}" placeholder="${t('Search the FAQ','Buscar preguntas')}"><span role="status" aria-live="polite"></span></label>
     <button class="textbtn" hidden id="reset-faq">${t('Clear','Borrar')}</button></div>

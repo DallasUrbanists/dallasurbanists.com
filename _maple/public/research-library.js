@@ -136,10 +136,21 @@ function restore(){
   filter(false)
   claim.open=true
  }
- const dest=card||anchor
+ const page=Number(anchor.dataset.page)
+ const viewer=page&&card?.querySelector('.rl-frame')
+ if(viewer){
+  if(viewer.hidden)card.querySelector('.rl-preview').click()
+  const select=viewer.querySelector('select')
+  if(select&&+select.value!==page){
+   select.value=page
+   select.dispatchEvent(new Event('change'))
+  }
+ }
+ const dest=viewer||card||anchor
  requestAnimationFrame(()=>{
   dest.scrollIntoView({block:'start'})
-  if(card)card.focus({preventScroll:true})
+  if(viewer)viewer.querySelector('select,button')?.focus({preventScroll:true})
+  else if(card)card.focus({preventScroll:true})
  })
 }
 readSaved()
@@ -207,6 +218,50 @@ for(const a of all('.rl-export [data-ext]'))a.addEventListener('click',e=>{
  setTimeout(()=>URL.revokeObjectURL(link.href),20000)
 })
 $('.rl-print').onclick=()=>window.print()
+// Only request the current sheet. Keep page-specific links independent of search filters.
+function readPages(el,reader){
+ const choose=reader.querySelector('select'),total=choose.options.length
+ const view=reader.querySelector('.rl-sheet'),img=view.querySelector('img')
+ const failure=view.nextElementSibling
+ const status=reader.querySelector('[role=status]')
+ const previous=reader.querySelector('[data-step="-1"]'),next=reader.querySelector('[data-step="1"]')
+ const zoom=Array.from(reader.querySelectorAll('[data-zoom]'))
+ const scales=[1,1.5,2,3,4,6,8]
+ let level=0
+ const resize=step=>{
+  const x=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth
+  const y=(view.scrollTop+view.clientHeight/2)/Math.max(view.scrollHeight,1)
+  level=step?level+step:0
+  img.style.width=(100*scales[level])+'%'
+  view.scrollLeft=level?x*view.scrollWidth-view.clientWidth/2:0
+  view.scrollTop=level?y*view.scrollHeight-view.clientHeight/2:0
+  for(const b of zoom)b.disabled=+b.dataset.zoom>0?level===scales.length-1:level===0
+ }
+ const anchor=()=>el.id+'-p'+choose.value
+ const show=(page,sync=true)=>{
+  choose.value=String(page)
+  previous.disabled=page===1
+  next.disabled=page===total
+  status.textContent='PDF '+page+'/'+total
+  const title=choose.selectedOptions[0].textContent
+  img.alt=title
+  failure.hidden=true
+  img.src=reader.dataset.images+'-'+page+'.webp'
+  view.scrollTo(0,0)
+  reader.querySelector('[data-full]').href=el.querySelector('.rl-open').href+'#page='+page
+  if(sync)writeURL(anchor())
+ }
+ img.onerror=()=>{failure.hidden=false}
+ for(const b of zoom)b.onclick=()=>resize(+b.dataset.zoom)
+ choose.onchange=()=>show(+choose.value)
+ previous.onclick=()=>show(+choose.value-1)
+ next.onclick=()=>show(+choose.value+1)
+ reader.querySelector('[data-page-link]').onclick=()=>copy(location.origin+location.pathname+'#'+anchor(),t('Page link copied','Enlace a la página copiado'))
+ const target=document.getElementById(location.hash.slice(1))
+ const start=el.contains(target)?Number(target.dataset.page):0
+ show(start||1,false)
+ resize(0)
+}
 for(const {el,record:r,save} of cards){
  save.onclick=()=>{
   const had=saved.has(r.id)
@@ -220,6 +275,10 @@ for(const {el,record:r,save} of cards){
  el.querySelector('.rl-copy').onclick=()=>copy(location.origin+location.pathname+'#'+el.id,t('Source link copied','Enlace copiado'))
  el.querySelector('.rl-cite').onclick=()=>copy(el.querySelector('.rl-citation').textContent,t('Citation copied','Cita copiada'))
  const button=el.querySelector('.rl-preview')
+ if(r.archive_url)for(const a of el.querySelectorAll('.rl-parts a')){
+  const page=/^#page=(\d+)$/.exec(a.hash)?.[1]
+  if(page&&el.querySelector('[data-page="'+page+'"]'))a.href='#'+el.id+'-p'+page
+ }
  if(button)button.onclick=()=>{
   const box=el.querySelector('.rl-frame')
   const opening=box.hidden
@@ -227,8 +286,11 @@ for(const {el,record:r,save} of cards){
   button.textContent=opening?t('Close PDF','Cerrar PDF'):t('Preview PDF','Vista previa')
   box.hidden=!opening
   box.replaceChildren()
+  if(!opening&&location.hash.startsWith('#'+el.id+'-p'))writeURL(el.id)
   if(opening&&el.querySelector('template')){
    box.append(el.querySelector('template').content.cloneNode(true))
+   const reader=box.querySelector('.rl-reader')
+   if(reader){readPages(el,reader);return}
    const view=box.querySelector('.rl-sheet'),sheet=view.querySelector('img')
    const scales=['100%','2400px','4000px','6400px']
    let level=1

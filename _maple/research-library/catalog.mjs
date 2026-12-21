@@ -2,9 +2,8 @@ import {sources,files} from '../library.mjs'
 import {meta,topics,kinds,formats,places} from './guide.mjs'
 import {alias,canonical,extras} from './references.mjs'
 import {chapters} from '../chapters.mjs'
-import {rollMap} from './archive.mjs'
-export const featured=[77,25,78,26,27]
-export const cityLabels=[['Project updates','Proyecto'],['Roll map','Plano completo'],['Presentation','Presentación'],['Meeting boards','Láminas'],['City FAQ','Preguntas frecuentes']]
+import {archive} from './archive.mjs'
+export const featured=[77,...archive.keys()]
 export const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
 const pages={
  20:[[29,'Printed p. 16','Página impresa 16']],
@@ -57,7 +56,7 @@ const trails=[
 ]
 export const claims=trails.map(([id,time,where,faq,ids,keys,a,b,c,d,tags])=>({id,time,...location(where),faq,ids,keys,title:[a,b],note:[c,d],tags}))
 const access=new Set([34,47,52,53,89,94])
-const previews=new Set([20,21,rollMap.id,36,50,56,58,63,64,76])
+const previews=new Set([20,21,...archive.keys(),36,50,56,58,63,64,76])
 export const records=sources.flatMap(([en,es,url],i)=>{
  if(i in alias)return []
  const info=meta.get(i)

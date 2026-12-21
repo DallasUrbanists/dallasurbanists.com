@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs'
-import {rollMap} from './research-library/archive.mjs'
+import {cityFiles} from './research-library/archive.mjs'
 const records=JSON.parse(readFileSync(new URL('./plan-crashes.json',import.meta.url),'utf8'))
 // City PDF coordinates are points from the upper left. The two original strips
 // meet at the yellow turn-lane markings at Matchline A. Keep both at one scale.
@@ -58,14 +58,10 @@ function legend({t}){
   <details><summary>${t('City symbols and signs','Símbolos y señales de la Ciudad')}</summary><ul>${keys.map(item).slice(4).join('')}</ul></details>
  </div>`
 }
-function documents({sources,t,escape}){
- const presentation=sources[78][2]
- const pdf=i=>sources[i][2].split('#')[0]
- const links=[[pdf(26),t('Meeting boards','Paneles de la reunión')],[pdf(27),t('City FAQ','Preguntas frecuentes')],[presentation,t('Presentation','Presentación')],[pdf(25),t('Original roll map','Plano original')]]
+function documents({sources,t,escape,es}){
  return `<div id="city-docs" class="roll-docs">
   <b>${t('City of Dallas · 2024 PDFs','Ciudad de Dallas · PDF de 2024')}</b>
-  ${links.map(([href,label])=>`<a href="${escape(href)}" target="_blank" rel="noopener">${label} ↗</a>`).join('')}
-  <a href="${rollMap.path}" download>${t('Download archived map','Descargar plano archivado')} · ${(rollMap.bytes/1e6).toFixed(1)} MB ↓</a>
+  ${cityFiles({t,escape,library:es?'/maple/es/sources/':'/maple/sources/',original:i=>sources[i][2].split('#')[0]})}
  </div>`
 }
 export function rollPlan(ctx){

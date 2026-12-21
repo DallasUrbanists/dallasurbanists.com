@@ -36,7 +36,7 @@ export function dataLibrary({es,t,base,escape:h,icon,sources,chapters}){
    <p class="dl-credit">${t('Source','Fuente')} · ${h(t(...d.source))}</p>
    ${extra.length>1?`<div class="dl-alternates">${alternate}</div>`:''}
    <div class="dl-utilities">
-    <details class="dl-preview" data-url="/maple/data/${csv}">
+    <details name="library-item" class="dl-preview" data-url="/maple/data/${csv}">
      <summary>${t('Preview table','Ver tabla')}</summary>
      <div class="dl-view">
       <p class="dl-guide">${t('First rows of the CSV. Download it to see every row.','Primeras filas del CSV. Descárgalo para ver todas las filas.')}</p>
@@ -46,7 +46,7 @@ export function dataLibrary({es,t,base,escape:h,icon,sources,chapters}){
       </div>
      </div>
     </details>
-    <details class="dl-notes">
+    <details name="library-item" class="dl-notes">
      <summary>${t('Methods & columns','Método y columnas')}</summary>
      <div class="dl-notebody"><p>${h(t(...d.method))}</p>
       ${d.links.length?`<ul>${d.links.map(i=>{const [en,sp]=sources[i],u=citationTarget(d.key,i,sources),url=address(u,base),same=url===base+'downloads/#'+d.id

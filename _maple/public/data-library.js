@@ -1,3 +1,4 @@
+import {libraryAccordion} from './library-accordion.js'
 import {parseCSV} from './library-csv.js'
 
 const es=document.documentElement.lang.startsWith('es')
@@ -7,6 +8,7 @@ const {q,topic,chapter,kind}=form.elements
 const nav=[...document.querySelectorAll('[data-topic]')]
 const groups=[...document.querySelectorAll('.dl-section')]
 const status=document.querySelector('.dl-status')
+const panels=libraryAccordion(document.querySelector('.dl-library'),status)
 const mobile=matchMedia('(max-width:980px)')
 const landscape=matchMedia('(orientation:landscape)')
 const jump=node('button','','dl-show')
@@ -53,6 +55,7 @@ function filter(sync=true){
  jump.hidden=status.querySelector('button').hidden
  jump.textContent=total?t('Show '+total+(total===1?' dataset':' datasets'),'Ver '+total+(total===1?' conjunto':' conjuntos'))+' ↓':t('No matches · Clear filters','Sin resultados · Borrar filtros')
  document.querySelector('.dl-empty').hidden=total!==0
+ panels.prune()
  if(sync){
   const url=new URL(location.href)
   for(const field of [q,topic,chapter,kind]){

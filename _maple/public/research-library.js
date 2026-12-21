@@ -1,3 +1,4 @@
+import {libraryAccordion} from './library-accordion.js'
 import {bibliography} from './research-export.js'
 import {pagePosition,focusPage,pageSwipe,toolbarTaps} from './document-view.js'
 const es=document.documentElement.lang==='es'
@@ -6,6 +7,7 @@ const $=sel=>document.querySelector(sel)
 const all=sel=>Array.from(document.querySelectorAll(sel))
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/(\d),(\d{3})/g,'$1$2').replace(/[’']/g,'').replace(/[\/._–—-]/g,' ')
 const form=$('.rl-form')
+const panels=libraryAccordion($('.rl'),$('.rl-resultbar'))
 const {q,topic,kind,format,chapter,publisher}=form.elements
 const fields=[q,topic,kind,format,chapter,publisher]
 const more=$('.rl-more'),controls=$('#rl-options'),savedButton=$('.rl-saved'),clear=$('.rl-clear')
@@ -111,6 +113,7 @@ function filter(sync=true){
  expand.hidden=eligible.length<=3||!clear.hidden
  expand.textContent=expanded?t('Show fewer questions','Ver menos preguntas'):t('See all '+cases.length+' questions','Ver las '+cases.length+' preguntas')
  expand.setAttribute('aria-expanded',String(showAll))
+ panels.prune()
  if(sync)writeURL()
 }
 function reset(){
@@ -119,7 +122,7 @@ function reset(){
  expanded=false
  showFilters(false)
 }
-function restore(){
+async function restore(){
  const u=new URL(location.href)
  for(const f of fields){
   const v=u.searchParams.get(f.name)||''
@@ -143,12 +146,12 @@ function restore(){
   if(claim.hidden||evidence.hidden){reset();writeURL(u.hash)}
   expanded=true
   filter(false)
-  claim.open=true
+  if(!await panels.open(claim))return
  }
  const page=Number(anchor.dataset.page)
  const viewer=page&&card?.querySelector('.rl-frame')
  if(viewer){
-  if(viewer.hidden)card.querySelector('.rl-preview').click()
+  if(!await panels.open(viewer))return
   const select=viewer.querySelector('select')
   if(select&&+select.value!==page){
    select.value=page
@@ -270,7 +273,7 @@ function updateExport(n){
  panel.querySelector('p').textContent+=' '+t('Use CSV for spreadsheets or BibTeX and RIS for citation managers.','Usa CSV para hojas de cálculo o BibTeX y RIS para gestores de citas.')
  if(!n&&panel.open)panel.close()
 }
-phone.addEventListener('change',()=>updateExport(getRows().length))
+phone.addEventListener('change',()=>{updateExport(getRows().length);panels.prune()})
 exportButton.onclick=()=>{
  panel.append(actions)
  panel.showModal()
@@ -429,15 +432,16 @@ for(const {el,record:r,save} of cards){
   const page=/^#page=(\d+)$/.exec(a.hash)?.[1]
   if(page&&a.href.split('#')[0]===r.url.split('#')[0]&&el.querySelector('[data-page="'+page+'"]'))a.href='#'+el.id+'-p'+page
  }
- if(button)button.onclick=()=>{
-  const box=el.querySelector('.rl-frame')
-  const opening=box.hidden
+ if(!button)continue
+ const box=el.querySelector('.rl-frame')
+ panels.register(box,button,(opening,restoreFocus)=>{
+  if(opening&&!box.hidden)return
   button.setAttribute('aria-expanded',String(opening))
   button.textContent=opening?t('Close PDF','Cerrar PDF'):buttonLabel
   box.hidden=!opening
   box.replaceChildren()
   if(!opening&&location.hash.startsWith('#'+el.id+'-p'))writeURL(el.id)
-  if(!opening){
+  if(!opening&&restoreFocus){
    button.focus({preventScroll:true})
    const rect=button.getBoundingClientRect()
    if(rect.top<60||rect.bottom>innerHeight)button.scrollIntoView({block:'center',behavior:'instant'})
@@ -470,7 +474,7 @@ for(const {el,record:r,save} of cards){
    note.textContent=t('If the preview is unavailable, choose Open PDF above.','Si no aparece la vista previa, usa Abrir PDF arriba.')
    box.append(note,iframe)
   }
- }
+ })
 }
 window.addEventListener('storage',e=>{if(e.key===storageKey||e.key===null){readSaved();filter(false)}})
 window.addEventListener('hashchange',restore)

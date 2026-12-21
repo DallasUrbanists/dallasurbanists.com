@@ -12,7 +12,7 @@ const unique=arr=>[...new Set(arr)]
 function trafficCounts(t,dir){
  const rows=parseCSV(fs.readFileSync(dir+'data/counts.csv','utf8')).slice(1)
  const total=rows.reduce((sum,[,nw,se])=>sum+Number(nw)+Number(se),0)
- return `<details class="rl-related rl-counts">
+ return `<details name="library-item" class="rl-related rl-counts">
   <summary>${t('Preview the counts from page 37','Ver los conteos de la página 37')}</summary>
   <p>${t('Our table shows vehicles counted on Maple between Throckmorton and Reagan on February 23, 2021. Each row covers 15 minutes.','Nuestra tabla muestra los vehículos contados en Maple entre Throckmorton y Reagan el 23 de febrero de 2021. Cada fila cubre 15 minutos.')}</p>
   <div tabindex="0" role="region" aria-label="${t('Traffic counts','Conteos de tráfico')}"><table>
@@ -69,7 +69,7 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
  const nav=`<nav class="rl-nav" aria-label="${t('Filter by topic','Filtrar por tema')}"><h2>${t('Topics','Temas')}</h2>
   ${[['',['All research','Toda la investigación']],...labels,['all',['All sources','Todas las fuentes']]].map(([v,a])=>`<a href="#${v&&v!=='all'?'topic-'+v:'rl-results'}" data-topic="${v}">${pick(a)} <span></span></a>`).join('')}
  </nav>`
- const evidence=c=>`<details class="rl-case" id="claim-${c.id}" data-ids="${c.ids.join(' ')}" data-keywords="${h([...c.title,...c.note,c.tags,stamp(c.time)].join(' '))}">
+ const evidence=c=>`<details name="library-item" class="rl-case" id="claim-${c.id}" data-ids="${c.ids.join(' ')}" data-keywords="${h([...c.title,...c.note,c.tags,stamp(c.time)].join(' '))}">
    <summary><span>${stamp(c.time)}</span>${h(pick(c.title))}</summary>
    <p>${h(pick(c.note))}</p>
    <div class="rl-trail">
@@ -132,7 +132,7 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
     </div>
    </template>`:''}
    ${r.preview?`<div class="rl-frame" id="pdf-${i}" hidden></div>`:''}
-   <details class="rl-related">
+   <details name="library-item" class="rl-related">
     <summary>${[cross.length&&t('Data','Datos')+' ('+cross.length+')',r.claims.length&&t('Film passages','Pasajes')+' ('+r.claims.length+')',t('Citation & corrections','Cita y correcciones')].filter(Boolean).join(' · ')}</summary>
     ${cross.length?`<h4>${t('In the Data Library','En la biblioteca de datos')}</h4><ul>${cross.map(d=>`<li>${dataLink(d)}</li>`).join('')}</ul>`:''}
     ${r.claims.length?`<h4>${t('Find the evidence','Ver las pruebas')}</h4><ul>${r.claims.map(c=>`<li>${link('#claim-'+c.id,stamp(c.time)+' · '+pick(c.title))}</li>`).join('')}</ul>`:''}
@@ -174,7 +174,7 @@ export function researchLibrary({t,es,base,escape:h,icon,id,dir}){
   <div id="rl-results">
    <div class="rl-resultbar"><div><strong role="status"></strong> <button class="rl-clear" type="button" hidden>${t('Clear filters','Borrar filtros')}</button></div>
    <a class="rl-return" href="#research">↑ ${t('Filters','Filtros')}</a>
-   <details class="rl-export"><summary>${t('Export bibliography','Exportar bibliografía')}</summary>
+   <details name="library-item" class="rl-export"><summary>${t('Export bibliography','Exportar bibliografía')}</summary>
     <p>${t('Download the listed sources. Choose CSV for a spreadsheet, BibTeX or RIS for a citation manager.','Descarga las fuentes de la lista. Elige CSV para una hoja de cálculo, BibTeX o RIS para un gestor de referencias.')}</p>
     <div>${downloads}<button class="rl-print" type="button" hidden>${t('Print list','Imprimir lista')}</button></div>
     <p class="rl-exportnote" hidden>${t('Use Saved to export your selection. Clear filters and select All sources to include creative credits.','Usa Guardadas para exportar tu selección. Borra los filtros y selecciona Todas las fuentes para incluir créditos creativos.')}</p>

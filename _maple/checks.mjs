@@ -114,6 +114,11 @@ for(const folder of ['','es/']){
  const math=load(folder+'math/index.html')
  assert(!/id="(?:types|segment|calculator|reset-calc|sum)"|type="checkbox"/.test(math))
  assert(math.includes('id="crash-types"')&&math.includes('81.9')&&math.includes('id="injuries"'))
+ for(const key of ['downloads','sources']){
+  const library=load(folder+key+'/index.html')
+  const panels=[...library.matchAll(/<details\b[^>]*class="(?:dl-|rl-)[^>]*>/g)]
+  assert(panels.length&&panels.every(([tag])=>tag.includes('name="library-item"')),key+' accordion group')
+ }
  const faq=load(folder+'faq/index.html')
  assert(faq.includes('id="question-search"'))
  assert.equal(faq.match(/class="answer"/g)?.length,35)

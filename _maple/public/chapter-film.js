@@ -158,6 +158,11 @@ function play(row,source){
   player.querySelector('iframe')?.focus({preventScroll:true})
  }
 }
+// Reading an enlarged source should leave the transcript at this passage.
+view.addEventListener('chapter-document-open',()=>{
+ pauseClips()
+ if(view.classList.contains('watching'))film.pause()
+})
 manualReading(manual)
 window.addEventListener('hashchange',manual)
 for(const clip of videos)clip.addEventListener('play',()=>{

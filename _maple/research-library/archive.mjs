@@ -66,11 +66,11 @@ const publications=JSON.parse(readFileSync(new URL('./publications.json',import.
 export const archive=new Map([...citySet,...publications].map(doc=>[doc.id,doc]))
 export const previewId=(id,page=1)=>'source-'+id+'-p'+page
 export const fileSize=d=>d.bytes<1e6?Math.round(d.bytes/1000)+' KB':(d.bytes/1e6).toFixed(1)+' MB'
-export function cityFiles({t,escape,library='',original}){
+export function cityFiles({t,escape,preview,original}){
  return `<div class="city-files">${citySet.map(d=>{
   const title=t(...d.label),read=t('Preview','Vista previa'),save=t('Download','Descargar'),city=t('City original','Original municipal')
   return `<div><strong>${title}</strong>
-   <a href="${library}#${previewId(d.id)}" aria-label="${read} · ${title}">${read}</a>
+   <a ${preview?preview(d):`href="#${previewId(d.id)}"`} aria-label="${read} · ${title}">${read}</a>
    <a href="${d.path}" download aria-label="${save} · ${title} · ${fileSize(d)}">PDF ↓ ${fileSize(d)}</a>
    <a href="${escape(original(d.id))}" aria-label="${city} · ${title}">${city} ↗</a>
   </div>`

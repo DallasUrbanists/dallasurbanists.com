@@ -38,7 +38,7 @@ const images={
  city21:['A sign above the awning of a business.','Un letrero encima del toldo de un negocio.'],
  city22:['The changed signage at the same business.','Los nuevos letreros del mismo negocio.']
 }
-export function worthScenes({t,es,escape,sources},source){
+export function worthScenes({t,es,escape,sources},source,documents){
  const img=(key,large=true)=>{
   const [width,height]=sizes[key],alt=escape(t(...images[key])),url=`/maple/media/worth/${key}.webp`
   const tag=`<img loading="lazy" decoding="async" alt="${alt}" width="${width}" height="${height}" src="${url}">`
@@ -74,7 +74,7 @@ export function worthScenes({t,es,escape,sources},source){
     <label><input type="checkbox" data-more-retail> ${t('Add two larger districts','Añadir dos zonas más grandes')}</label></div>
    <div class="wd-bars">${areas.map(([name,old,n],i)=>`<div class="wd-retailer" style="--i:${i};--n:${n/80*100}%" data-retail="${old},${n}" ${i>3?'hidden':''}><b>${name}</b><div class="wd-track"><i></i></div><strong>${n}</strong></div>`).join('')}</div>
    <p class="wd-retail-note" aria-live="polite">${t('Maple had five more retailers than Snider Plaza and Knox–McKinney each.','Maple tenía cinco comercios más que Snider Plaza y cinco más que Knox–McKinney.')}</p>
-  </div>${img('retail')}</div>
+  </div>${documents.table()}</div>
   <figcaption>${t('We selected these districts for comparison. Their sizes differ, and the count measures establishments, not revenue. Select the page to enlarge it.','Elegimos estas zonas para comparar. Tienen diferentes tamaños y las cifras cuentan establecimientos, no ingresos. Selecciona la página para ampliarla.')} ${source(53,t('U.S. Census Bureau · Table 4','Oficina del Censo · Tabla 4'))}</figcaption>
  </figure>`
  const timeline=`<figure class="wd-history" data-album data-reveal>
@@ -86,11 +86,11 @@ export function worthScenes({t,es,escape,sources},source){
   [1996,'approval',t('A Main Street program','Un programa de tipo Main Street'),t('The City Council authorized up to $50,000 for a 1997 agreement with the Greater Dallas Hispanic Chamber of Commerce.','El Concejo autorizó hasta $50,000 para un acuerdo de 1997 con la Cámara de Comercio Hispana del Gran Dallas.'),56,t('Council · Item 70','Concejo · Punto 70')],
   [2008,'city1',t('The Maple Avenue Project','El proyecto de Maple Avenue'),t('Pauline Medrano led an effort that reached about 200 businesses with bilingual letters. Inspections followed that December.','Pauline Medrano encabezó una iniciativa que envió cartas bilingües a unos 200 negocios. Las inspecciones comenzaron en diciembre.'),58,t('City report · 2009','Informe municipal · 2009')]
  ].map(([year,key,title,desc,id,link],i)=>`<li style="--i:${i}"><span>${year}</span>${key?img(key):''}<div><h4>${title}</h4><p>${desc}</p>${source(id,link)}</div></li>`).join('')}</ol></figure>`
- const pairs=[[13,t('Window signs','Letreros en ventanas')],[15,t('Litter','Basura')],[19,t('Graffiti','Grafiti')],[21,t('Storefront sign','Rótulo comercial')]]
+ const pairs=[[13,t('Window signs','Letreros en ventanas')],[15,t('Litter','Basura')],[17,t('Fence','Cerca')],[19,t('Graffiti','Grafiti')],[21,t('Storefront sign','Rótulo comercial')]]
  const cleanup=`<figure class="wd-clean" data-album><h3>${t('What changed on the block?','¿Qué cambió en la cuadra?')}</h3>
  <p>${t('By March 2009, Dallas reported closing all 169 code cases. Choose an example to compare the City’s photos.','En marzo de 2009, Dallas informó que había resuelto los 169 casos de infracciones. Elige un ejemplo para comparar las fotos de la Ciudad.')}</p>
  <div class="wd-switch" hidden>${pairs.map(([,label],i)=>`<button data-pair="${i}" aria-pressed="${!i}">${label}</button>`).join('')}</div>
- ${pairs.map(([n,label],i)=>`<div class="wd-pair" data-pair-view="${i}" aria-label="${label}"><div><b>${t('Before','Antes')}</b>${img('city'+n)}</div><div><b>${t('After','Después')}</b>${img('city'+(n+1))}</div></div>`).join('')}
+ ${pairs.map(([n,label],i)=>`<div class="wd-pair" data-pair-view="${i}" aria-label="${label}">${documents.comparison(n,t('Before','Antes')+' · '+label)}${documents.comparison(n+1,t('After','Después')+' · '+label)}</div>`).join('')}
  <figcaption>${t('The photographs show changes at these addresses. The City counted resolved violations and did not track long-term retail sales in this report.','Las fotografías muestran cambios en estos lugares. La Ciudad registró las infracciones resueltas y no midió las ventas a largo plazo en este informe.')} ${source(58,t('May 2009 briefing · Original photographs','Informe de mayo de 2009 · Fotografías originales'))}</figcaption></figure>`
  const comparison=`<figure class="wd-plate wd-compare" data-reveal>
   <h3>${t('What did both avenues try?','¿Qué se intentó en las dos avenidas?')}</h3>

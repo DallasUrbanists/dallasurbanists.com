@@ -98,7 +98,7 @@ export function roadDiet(options){
   ['s1',752,t('Driving','Al volante'),t('Left turns, braking and weaving','Giros, frenadas y cambios de carril')],
   ['emergency',816,t('Ambulances','Ambulancias'),t('Can an ambulance get through?','¿Puede pasar una ambulancia?')]
  ]
- const {through,nav,index,source}=chapterReader(options,3,stops)
+ const {through,nav,index,source,documents}=chapterReader(options,3,stops)
  const {scene}=reconstructions(options)
  const {traffic,impact}=speedGraphic(options)
  const part=id=>`<section class="course-part" id="${id}"><h2>${stops.find(row=>row[0]===id)[3]}</h2>`
@@ -106,9 +106,11 @@ export function roadDiet(options){
  <p class="course-guide">${t('In each 3D scene, press Play, drag to rotate or select a moment below the model.','En cada escena 3D, pulsa Reproducir, arrastra para girar o selecciona un momento debajo del modelo.')}</p>
  ${part('proposal')}
  ${through(630)}
+ ${documents('history')}
  ${rollPlan(options)}
  ${through(652)}
  ${changes(options)}
+ ${documents('lanes')}
  ${model(options,['4','3'],t('The same 44 feet, curb to curb','Los mismos 44 pies de borde a borde'),
  t('Press Play and follow the red car. Choose “Wait to turn,” then switch between four lanes and three. The clock and camera stay in place.','Pulsa Reproducir y sigue el auto rojo. Elige «Espera para girar» y cambia entre cuatro y tres carriles. Se conservan el tiempo y la vista.'),
  [[4,t('Approach','Acercamiento')],[5.2,t('Move left','A la izquierda')],[6.45,t('Wait to turn','Espera para girar')],[7.1,t('Through traffic','Tráfico de paso')]],
@@ -117,31 +119,36 @@ export function roadDiet(options){
  t('Choose “Front wheels” and switch sidewalks. Watch the small wheels as they reach the edge of the next slab.','Elige «Ruedas delanteras» y cambia de banqueta. Observa las ruedas pequeñas al llegar al borde de la siguiente losa.'),
  [[0,t('Approach','Inicio')],[2.1,t('Front wheels','Ruedas delanteras')],[4,t('Second attempt','Segundo intento')],[5.7,t('Where the chair ends up','Posición final')]],
  t('On the uneven sidewalk the wheels catch and the rider backs up. On the repaired sidewalk the rider continues past the same spot.','En la banqueta desnivelada las ruedas se atoran y la persona retrocede. En la banqueta reparada pasa por el mismo punto sin detenerse.'))}
+ ${documents('sidewalks','treatment')}
  ${model(options,['clara'],t('A shorter walk from the bus stop','Una caminata más corta desde la parada'),
  t('Choose Overhead. Find the shelter at Clara and Denton, then compare its two positions relative to the striped crossing.','Elige Desde arriba. Busca la marquesina en Clara y Denton y compara sus dos ubicaciones con respecto al cruce marcado.'),
  [[1,t('Original stop','Parada original')],[2.5,t('Moving the shelter','Traslado')],[3.1,t('Proposed stop','Parada propuesta')]],
- t('Moving the stop brings riders closer to the marked crossing.','Al reubicar la parada, los pasajeros quedan más cerca del cruce marcado.')+' '+source(26,t('City open house · July 31, 2024','Reunión municipal · 31 de julio de 2024')))}
+ t('Moving the stop brings riders closer to the marked crossing.','Al reubicar la parada, los pasajeros quedan más cerca del cruce marcado.'))}
+ ${documents('clara')}
  ${busStop(options)}
  </section>
- ${part('s3')}${through(659)}${evidence(options,source)}</section>
+ ${part('s3')}${through(659)}${evidence(options,source)}${documents('study')}</section>
  ${part('s2')}
  <div class="course-split"><div>${through(675)}</div>${photos(options)}</div>
  ${through(696)}
+ ${documents('hidden')}
  ${model(options,['island'],t('What can the second driver see?','¿Qué puede ver el segundo conductor?'),
  t('At the first stop, rotate down behind the cars. Then jump to the proposed crossing and look from above. Where can someone wait?','En la primera parada, gira la vista para situarte detrás de los autos. Luego ve al cruce propuesto y míralo desde arriba. ¿Dónde se puede esperar?'),
  [[10,t('Step off the curb','Bajar de la banqueta')],[12.4,t('First car moves','Avanza el primer auto')],[22,t('Change the street','Cambiar la calle')],[27.5,t('Walk signal','Señal de cruce')],[30.9,t('Reach the island','Llegar a la isla')]],
  t('Between Bomar and Stutz, a stopped vehicle can hide a person from a driver in the next lane. The new layout removes that second lane. A refuge island gives people a place to pause between directions. Signal timing is illustrative.','Entre Bomar y Stutz, un vehículo detenido puede ocultar a una persona del conductor del carril contiguo. El nuevo diseño elimina ese segundo carril. Una isla de refugio permite hacer una pausa entre los dos sentidos. Los tiempos del semáforo son ilustrativos.')+' '+source(29,t('Federal design guide','Guía federal de diseño')),10)}
  </section>
- ${part('traffic')}${through(711)}${traffic}</section>
- ${part('speed')}${through(735)}${impact}</section>
- ${part('crashes')}${through(752)}${crashChart(options)}</section>
+ ${part('traffic')}${through(711)}${traffic}${documents('speeds')}</section>
+ ${part('speed')}${through(735)}${impact}${documents('risk')}</section>
+ ${part('crashes')}${through(752)}${crashChart(options)}${documents('crashes')}</section>
  ${part('s1')}
  ${through(777)}${conflictScene(options,'visibility')}
+ ${documents('sight','conflicts')}
  ${through(797)}${conflictScene(options,'braking')}
  ${through(816)}${conflictScene(options,'weaving')}
  </section>
  ${part('emergency')}${through(836)}
  <div class="rd-ambulances">${['four','three'].map((id,i)=>`<div class="cut"><h3>${i?t('Three lanes · Proposed','Tres carriles · Propuesta'):t('Four lanes · Today','Cuatro carriles · Hoy')}</h3>${scene(id)}</div>`).join('')}</div>
+ ${documents('path')}
  ${through(843)}
  <aside class="rd-result"><h3>${t('What researchers measured in Cedar Rapids, Iowa','Qué se midió en Cedar Rapids, Iowa')}</h3>
  <p>${t('Researchers compared more than 3,800 emergency trips on four streets before and after the change. After accounting for distance, they found no statistically significant change in the time from alarm to arrival. The study had no comparison group of unchanged streets, so it can’t tell us exactly what would happen on Maple.','Se compararon más de 3,800 recorridos de emergencia en cuatro calles antes y después del cambio. Al ajustar por distancia, no hubo un cambio estadísticamente significativo en el tiempo entre la alarma y la llegada. El estudio no incluyó calles sin cambios como grupo de comparación, así que no permite saber con exactitud qué pasaría en Maple.')}</p>${source(30,t('Corcoran and colleagues · 2024','Corcoran y colaboradores · 2024'))}</aside>
@@ -152,6 +159,7 @@ export function roadDiet(options){
  <figure><h3>Dallas, Texas</h3><blockquote>${t('“Dallas Fire-Rescue has expressed support for the project, as it would mean fewer trips to crash sites along Maple Avenue.”','«Dallas Fire-Rescue ha expresado su apoyo al proyecto, ya que implicaría menos viajes a sitios de choques en Maple Avenue».')}</blockquote>
  <figcaption>${source(27,t('City of Dallas · November 2024 FAQ, question 7','Ciudad de Dallas · Pregunta 7, noviembre de 2024'))}</figcaption></figure>
  </div>
+ ${documents('woodbury','fire')}
  </section></article>`
  index.push(['page',t('Full Maple Avenue roll map and fatal crashes','Plano de Maple Avenue y choques mortales'),options.base+'road-diet/#roll-map','Oak Lawn · Mockingbird'],
   ['page',t('City boards, FAQ, presentation and roll map','Paneles, preguntas frecuentes, presentación y plano municipal'),options.base+'road-diet/#city-docs','Dallas · 2024'])

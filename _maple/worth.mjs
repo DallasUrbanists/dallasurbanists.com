@@ -53,20 +53,22 @@ export function worth(options){
   ['s3',2169,t('The plan','El plan'),t('Can customers reach the door?','¿Pueden los clientes llegar a la puerta?')],
   ['share',2251,t('Take action','Participa'),t('Start with a trip you make','Piensa en un recorrido que haces')]
  ]
- const {nav,index,source,through}=chapterReader(options,5,stops)
- const {gallery,dialog,portraits,person,clock,census,timeline,cleanup,comparison}=worthScenes(options,source)
+ const {nav,index,source,through,documents}=chapterReader(options,5,stops)
+ const {gallery,dialog,portraits,person,clock,census,timeline,cleanup,comparison}=worthScenes(options,source,documents)
  const changes=greenvilleChange(options)
  const part=(i,body)=>`<section class="course-part" id="${stops[i][0]}"><h2>${stops[i][3]}</h2>${body}</section>`
  const pair=(left,right)=>`<div class="wd-split"><div>${left}</div>${right}</div>`
  const filmUrl=id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'#film'
  const html=`<article class="course worth">${nav}
- <p class="course-guide">${t('Use the arrows on photos and documents to enlarge them.','Usa las flechas en las fotos y documentos para ampliarlos.')}</p>
+ <p class="course-guide">${t('Select a photo or a document to enlarge it. Use the page number to jump within a document.','Selecciona una foto o un documento para ampliarlo. Usa el número de página para saltar a otra parte del documento.')}</p>
  ${part(0,`
  ${through(1860)}
  ${driveLocator(options)}
+ ${documents('center')}
  ${through(1872)}
  ${changes.before}
  ${pair(through(1882),portraits)}
+ ${documents('hunt','medrano')}
  ${through(1891)}
  ${gallery(['g04','g07'],t('Lower Greenville on Sunday, May 22, 2022. Look at the space between the parked cars and storefronts.','Lower Greenville el domingo 22 de mayo de 2022. Fíjate en el espacio entre los autos estacionados y los negocios.'))}
  ${through(1907)}
@@ -76,7 +78,8 @@ export function worth(options){
  ${through(1932)}
  ${changes.development}`)}
  ${part(1,`
- ${pair(through(1942),gallery(['council'],source(50,t('Dallas City Council · January 4, 2012, p. 26','Concejo de Dallas · 4 de enero de 2012, pág. 26'))))}
+ ${through(1942)}
+ ${documents('greenville')}
  ${through(1965)}
  <figure class="wd-quote" data-album>
  <a class="wd-img" data-wd-image href="/maple/media/greenville-change/greenville-before.jpg"><img loading="lazy" width="1200" height="900" src="/maple/media/greenville-change/greenville-before.jpg" alt="${t('Greenville’s four through lanes before reconstruction.','Los cuatro carriles de Greenville antes de las obras.')}"><span aria-hidden="true">⤢</span></a>
@@ -102,11 +105,14 @@ export function worth(options){
  ${part(4,`
  ${through(2099)}
  ${census}
+ ${documents('catalog')}
  ${through(2118)}
- ${timeline}`)}
+ ${timeline}
+ ${documents('action','outreach')}`)}
  ${part(5,`
  ${through(2133)}
  ${cleanup}
+ ${documents('results')}
  ${pair(`<h3>${t('Beyond the storefronts','Más allá de los locales')}</h3>
  <p>${t('At Maple at Med Center, 50 of 249 apartments were set aside as affordable housing.','En Maple at Med Center se reservaron 50 de los 249 departamentos como vivienda asequible.')} ${source(59,t('City TIF report · p. 7','Informe TIF municipal · pág. 7'))}</p>
  <p>${t('In 2012, Dallas Voice reported on increased patrols near Maple and Wycliff.','En 2012, Dallas Voice informó de un aumento de patrullas cerca de Maple y Wycliff.')} ${source(60,'Dallas Voice')}</p>`,gallery(['m024'],t('Decorative streetlights near Hawthorne.','Faroles decorativos cerca de Hawthorne.')))}
@@ -118,14 +124,18 @@ export function worth(options){
  <p>${t('The tower’s plaque names the corporation. The Chamber’s committee and the merchants association were separate groups.','La placa de la torre nombra a la corporación. El comité de la Cámara y la asociación de comerciantes eran grupos distintos.')}</p></div>
  ${gallery(['m022','m148'],t('La Torre de la Amistad and its dedication plaque, dated June 7, 1987.','La Torre de la Amistad y su placa de inauguración del 7 de junio de 1987.'))}
  ${pair(through(2151),`<aside class="wd-medrano">${person('medrano')}<p>${source(58,'Maple · 2008')}<br>${source(50,'Greenville · 2012')}</p></aside>`)}
+ ${documents('medrano','outreach','greenville')}
  ${through(2169)}
- ${comparison}`)}
+ ${comparison}
+ ${documents('hawthornePlan')}`)}
  ${part(6,`
  ${through(2185)}
  ${neighborhoodMaps(options).crossings()}
+ ${documents('crossings','pedestrians')}
  ${pair(through(2199),gallery(['m089'],`${t('Crossing from the bus stop toward El Rey. Jorge Garza describes the crossing he faces in a separate interview.','Cruce desde la parada hacia El Rey. En otra entrevista Jorge Garza describe el cruce que enfrenta.')} ${source(7,'FOX 4 · 2024')}`))}
  ${through(2221)}
  ${funding(t,source)}
+ ${documents('grant','memo','vote')}
  ${through(2251)}
  <p class="wd-plan-intro">${t('Look for a crossing or driveway you use on the City’s April 2024 proposal. What would you keep or change?','Busca un cruce o una entrada que uses en la propuesta municipal de abril de 2024. ¿Qué conservarías o cambiarías?')} ${source(25,t('Original plan','Plano original'))}</p>
  ${rollPlan(options)}`)}

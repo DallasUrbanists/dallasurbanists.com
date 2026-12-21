@@ -1,3 +1,4 @@
+import {chapterDocuments} from './chapter-docs.mjs'
 import {duration} from './public/film-clock.mjs'
 import {readerActions,timeLink,shareLink,youtubeAt} from './film-controls.mjs'
 
@@ -28,7 +29,7 @@ export function chapterReader(options,number,stops){
  const source=(i,label)=>`<a href="${escape(sources[i][2])}">${escape(label||sources[i][Number(es)])} ↗</a>`
  const index=stops.map(([id,sec,name,desc])=>['page',desc,base+slug+'/#'+id,name+' '+time(sec)])
  const nav=`<nav class="course-nav" data-number="${number}" aria-label="${t('In Chapter '+number,'En el capítulo '+number)}">${stops.map(([id,,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav>`
- return {nav,index,through,source,slug}
+ return {nav,index,through,source,slug,documents:chapterDocuments(options)}
 }
 
 export function chapterFilm({chapters,id,t,time,icon,base,transcript},index,article){

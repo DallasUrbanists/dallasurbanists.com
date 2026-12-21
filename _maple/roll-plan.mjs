@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs'
+import {readerAttributes} from './chapter-docs.mjs'
 import {cityFiles} from './research-library/archive.mjs'
 const records=JSON.parse(readFileSync(new URL('./plan-crashes.json',import.meta.url),'utf8'))
 // City PDF coordinates are points from the upper left. The two original strips
@@ -58,10 +59,10 @@ function legend({t}){
   <details><summary>${t('City symbols and signs','Símbolos y señales de la Ciudad')}</summary><ul>${keys.map(item).slice(4).join('')}</ul></details>
  </div>`
 }
-function documents({sources,t,escape,es}){
+function documents({sources,t,escape}){
  return `<div id="city-docs" class="roll-docs">
   <b>${t('City of Dallas · 2024 PDFs','Ciudad de Dallas · PDF de 2024')}</b>
-  ${cityFiles({t,escape,library:es?'/maple/es/sources/':'/maple/sources/',original:i=>sources[i][2].split('#')[0]})}
+  ${cityFiles({t,escape,preview:d=>`href="${d.path}#page=1" ${readerAttributes(d,1,t(...d.label),escape)}`,original:i=>sources[i][2].split('#')[0]})}
  </div>`
 }
 export function rollPlan(ctx){

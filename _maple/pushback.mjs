@@ -184,7 +184,7 @@ export function pushback(options){
   ['lunch',1646,t('Lunch trips','Almuerzo'),t('How much of the trip is on Maple?','¿Qué parte del viaje se hace por Maple?')],
   ['forecast',1701,t('Delay','Demora'),t('What changes with three lanes?','¿Qué cambia con tres carriles?')]
  ]
- const {nav,index,through,source,slug}=chapterReader(options,4,stops)
+ const {nav,index,through,source,slug,documents}=chapterReader(options,4,stops)
  const part=id=>`<section class="course-part" id="${id}"><h2>${stops.find(s=>s[0]===id)[3]}</h2>`
  const traffic=(key,copy)=>`<div data-traffic="${key}" class="pb-module"><p>${copy} <a href="${base}downloads/#file-${{pickup:7,capacity:9,drive:11}[key]}">${t('Get the data','Consultar los datos')} →</a></p></div>`
  const refs=items=>`<p class="pb-links">${items.map(([i,name])=>source(i,name)).join(' · ')}</p>`
@@ -195,6 +195,7 @@ export function pushback(options){
  <div class="course-split"><div>${through(905)}${refs([[1,'NBC 5'],[2,'WFAA'],[4,'The Shipp Channel']])}</div>
  <figure class="pb-flyer"><img width="840" height="472" src="${media}window.webp" alt="${t('A flyer for a Maple Avenue walkability conversation taped inside a storefront window.','Una invitación a conversar sobre caminar por Maple Avenue pegada en el escaparate de una tienda.')}"><figcaption>${t('Our walkability flyer on Maple, photographed November 15, 2026. A notice in a window tells us where we posted it. It can’t tell us who saw it.','Nuestro volante sobre la caminabilidad de Maple, fotografiado el 15 de noviembre de 2026. Sabemos dónde lo colocamos. No podemos saber quién lo vio.')}</figcaption></figure></div>
  ${through(938)}${meeting(options)}
+ ${documents('meeting','notice')}
  </section>
  ${part('records')}
  ${through(976)}
@@ -209,10 +210,13 @@ export function pushback(options){
  <div class="pb-injury" aria-hidden="true">${Array.from({length:109},(_,i)=>`<i class="${i<7?'serious':i<57?'minor':'possible'}"></i>`).join('')}</div>
  <div class="pb-key"><span><i class="serious"></i> 7 ${t('suspected serious','posibles lesiones graves')}</span><span><i class="minor"></i> 50 ${t('suspected minor','probables lesiones leves')}</span><span><i class="possible"></i> 52 ${t('possible injury','posibles lesiones')}</span></div>
  <figcaption>${t('The news report cited eight serious injuries. Of the 109 nonfatal injury crashes we found, seven were classified as suspected serious. A small difference in search criteria, such as how a cross street was recorded, could explain the discrepancy. We don’t have the reporter’s case list to confirm it.','El reportaje citó ocho lesiones graves. De los 109 choques con lesiones no mortales que encontramos, siete se clasificaron como de presunta gravedad. Una pequeña diferencia en la búsqueda, como la forma de registrar una calle transversal, podría explicar la diferencia. No tenemos la lista de casos del reportero para confirmarlo.')} ${source(5,t('News report','Reportaje'))}</figcaption></figure>
+ ${documents('search')}
  ${through(1056)}
  <aside class="pb-note" id="trauma"><strong>106 / 265 · 40%</strong><p>${t('The Harris County researchers started with patients who had clinically serious injuries. Police had recorded 106 of them as having minor or possible injuries. That percentage cannot tell us how many injuries on Maple were serious.','El estudio del condado de Harris partió de pacientes con lesiones graves diagnosticadas. La policía había clasificado 106 casos como lesiones leves o posibles. Ese porcentaje no permite calcular cuántas lesiones fueron graves en Maple.')}</p>${source(20,t('Texas A&M Transportation Institute · p. 16','Instituto de Transporte de Texas A&M · pág. 16'))}</aside>
+ ${documents('injury')}
  </section>
  ${part('lanes')}${through(1085)}${countLanes(options)}
+ ${documents('lanes','center')}
  ${model(options,'4,3,2',t('Where does a driver wait to turn?','¿Dónde espera quien va a girar?'),
  t('Choose three lanes and “Wait to turn.” Switch to two and look behind the red car. Switch to four to compare today’s street.','Elige tres carriles y «Esperar para girar». Cambia a dos carriles y mira detrás del auto rojo. Elige cuatro para comparar con la calle actual.'),
  [[4,t('Approach','Acercarse')],[6.45,t('Wait to turn','Esperar para girar')],[7.1,t('Follow the next car','Ver el siguiente auto')]],
@@ -224,10 +228,11 @@ export function pushback(options){
  <figcaption>${t('We tallied mentions across the longer selection of 23 news and YouTube excerpts. A clip can use more than one phrase. These counts describe the language in those clips, not the number of outlets or merchants.','Contamos las menciones en la selección ampliada de 23 fragmentos de noticias y YouTube. Un fragmento puede usar varias expresiones. Las cifras describen el lenguaje utilizado, no el número de medios ni de comerciantes.')}</figcaption>
  ${refs([[1,'NBC 5'],[2,'WFAA'],[7,'FOX 4'],[4,'The Shipp Channel']])}</figure>
  ${through(1165)}</section>
- ${part('s3')}${through(1193)}${driveway(options,source)}${through(1215)}</section>
+ ${part('s3')}${through(1193)}${driveway(options,source)}${documents('driveway')}${through(1215)}</section>
  ${part('school')}${through(1247)}
  <div class="pb-split"><div><b>230</b> Obadiah Knight Elementary ${source(43,t('students','estudiantes'))}</div><div><b>366</b> Montessori Academy at Onésimo Hernández ${source(45,t('students','estudiantes'))}</div></div>
  <p class="pb-foot">${t('Dallas ISD enrollment on December 18, 2026. We modeled 38 Knight pickup cars and 104 Montessori cars. The student counts alone don’t tell us how many cars arrive.','Matrícula de Dallas ISD al 18 de diciembre de 2026. Simulamos 38 autos de Knight y 104 de Montessori. La matrícula por sí sola no indica cuántos autos llegan.')}</p>
+ ${refs([[76,t('Dallas ISD · Arrival and dismissal, p. 52','Dallas ISD · Entrada y salida, pág. 52')]])}
  ${through(1282)}
  <figure class="pb-panel pb-copy" id="replay" data-reveal><h3>${t('Time the pickup line reached Maple','Tiempo con fila de recogida en Maple')}</h3>
  ${replay.map((r,i)=>`<div><b>${i?t('Montessori only','Solo Montessori'):t('Both schools','Ambas escuelas')}</b><span><i style="width:${+r[3]/replay[0][3]*100}%"></i></span><strong>${(+r[3]).toFixed(1)} min</strong></div>`).join('')}
@@ -243,10 +248,11 @@ export function pushback(options){
  <p class="pb-help">${t('Choose a campus, compare the two three-lane bars, then switch from delays to time on Maple. A long line can remain even when fewer through drivers lose a minute.','Elige las escuelas, compara las dos barras de tres carriles y cambia de retrasos a tiempo con fila. La fila puede durar aunque menos conductores pierdan un minuto.')}</p>
  ${traffic('pickup',t('Compare five runs per layout.','Compara cinco pruebas por diseño.'))}
  <h3 class="pb-sub" id="customers">${t('Would customers stop coming?','¿Dejarían de venir los clientes?')}</h3>
- ${through(1351)}${refs([[7,'FOX 4 · Avila’s'],[2,'WFAA · Sunshine Cleaners']])}</section>
+ ${through(1351)}${refs([[7,'FOX 4 · Avila’s'],[2,'WFAA · Sunshine Cleaners']])}${documents('business')}</section>
  ${part('s1')}${through(1375)}${trio()}${through(1423)}
  <p class="pb-help">${t('Select an approach, then compare Noon with Peak. The graph shows demand as a share of modeled capacity.','Elige un acceso y compara el mediodía con la hora de máxima demanda. La gráfica muestra la demanda como porcentaje de la capacidad simulada.')}</p>
  ${traffic('capacity',t('Explore the 24-hour capacity chart.','Explora la gráfica de capacidad de 24 horas.'))}
+ ${refs([[38,t('Tuesday traffic counts · Old Parkland East study, p. 37','Conteos del martes · Estudio de Old Parkland East, pág. 37')]])}
  ${through(1451)}
  <div id="wave">${model(options,'wave',t('Watch a queue become a wave','Cómo se mueve una fila al cambiar la luz'),
  t('Start with the red light. Press Play and watch the space behind the last car as the line moves through.','Empieza con la luz roja. Pulsa Reproducir y observa el espacio que queda detrás del último auto cuando la fila avanza.'),
@@ -274,6 +280,7 @@ export function pushback(options){
  <aside class="pb-note"><strong>${t('Two minutes · A 2045 forecast','Dos minutos · Proyección para 2045')}</strong>
  <p>${t('Dallas projected a maximum increase during the busiest morning and evening hours. That projection doesn’t set a limit on any one customer’s trip.','Dallas proyectó un aumento máximo durante las horas de mayor demanda de la mañana y la tarde. Esa proyección no fija un límite para el viaje de cada cliente.')}</p>
  <a href="${escape(options.sources[27][2].split('#')[0])}#page=9">${t('City FAQ · Question 4','Preguntas municipales · Pregunta 4')} ↗</a></aside>
+ ${documents('delay','rerouting')}
  ${through(1751)}
  <div id="delay" class="pb-split"><div><b>6:46</b>${t('Four lanes · average','Cuatro carriles · promedio')}</div><div><b>7:44</b>${t('Three lanes · average','Tres carriles · promedio')}</div></div>
  <p class="pb-foot">${t('We held traffic demand fixed from 5:15 to 6:15 p.m. for the full 2.42 miles toward Oak Lawn. The difference between averages was 58 seconds.','Mantuvimos fija la demanda de 5:15 a 6:15 p. m. en las 2.42 millas hacia Oak Lawn. Los promedios difieren en 58 segundos.')}</p>

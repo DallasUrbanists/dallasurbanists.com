@@ -76,7 +76,9 @@ for(const lang of ['en','es']){
   for(const section of ['sources','road-diet','worth-the-drive',...(d===cityFAQ?['faq']:[])]){
    const text=get(base+section+'/index.html')
    assert(text.includes('href="'+d.path+'" download'))
-   assert(text.includes('#'+previewId(d.id)+'"'))
+   if(['road-diet','worth-the-drive'].includes(section)){
+    assert(text.includes('href="'+d.path+'#page=1" data-chapter-pdf="'+d.id+'"'))
+   }else assert(text.includes('#'+previewId(d.id)+'"'))
   }
  }
  const home=get(base+'index.html')

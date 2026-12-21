@@ -15,7 +15,7 @@ export function course(options){
   ['shops',308,t('Storefronts','Comercios'),t('Walking to local businesses','Ir a pie a los negocios locales')],
   ['fermin',361,t('Fermín','Fermín'),t('Remembering Fermín Torres Durán','En memoria de Fermín Torres Durán')]
  ]
- const {nav,index,through,source,slug}=chapterReader(options,1,stops)
+ const {nav,index,through,source,slug,documents}=chapterReader(options,1,stops)
  for(const [key,[num]] of Object.entries(reports)){
   const v=options.videos.find(row=>row[0]===key)
   index.push(['page',t('Crash report and diagram','Informe y diagrama')+' · '+t(v[1],v[2]),base+slug+'/#'+key,num+' TxDOT'])
@@ -82,6 +82,7 @@ export function course(options){
   ${through(289)}
   ${chapterMap({t,es})}
   <aside class="field-note"><b>${t('Why the dates matter','Por qué importan las fechas')}</b> ${t('The 19 deaths on this map include Fermín. We closed that count in August, before the November crash at Kings Road.','Las 19 muertes del mapa incluyen la de Fermín. Cerramos el conteo en agosto, antes del choque de noviembre en Kings Road.')} ${source(18,'NHTSA FARS')}</aside>
+  ${documents('search')}
  </section>
  <section class="course-part" id="cost">
   <h2>${t('Who pays for a crash?','¿Quién paga por un choque?')}</h2>
@@ -93,9 +94,9 @@ export function course(options){
     <div class="cost-bar" aria-hidden="true"><i></i></div>
     <div class="cost-legend"><span>${t('75% paid by people outside the crash','75% a cargo de otras personas')}</span><span>${t('25% by those involved','25% a cargo de los involucrados')}</span></div>
     <figcaption>${t('Insurance premiums, taxes for emergency response and time lost in traffic spread costs beyond the crash. The national average can’t tell us the split for a particular crash on Maple.','Las primas de seguro, los impuestos para cubrir emergencias y el tiempo perdido en el tráfico reparten el costo entre muchas personas. El promedio nacional no indica cómo se distribuyó el costo de un choque en Maple.')}</figcaption>
-    ${documentLink(19,'nhtsa',t('NHTSA · The Economic and Societal Impact of Motor Vehicle Crashes, 2019','NHTSA · El impacto económico y social de los choques de 2019'))}
    </figure>
   </div>
+  ${documents('costs')}
  </section>
  <section class="course-part" id="shops">
   <h2>${t('Six blocks to get tacos','Seis cuadras para ir por tacos')}</h2>
@@ -113,6 +114,7 @@ export function course(options){
    </div>
    <figcaption>${t('The two studies measured vacancies differently. Both cities made several changes at once, so we can’t isolate the effect of a single change or predict how many customers a business on Maple would gain.','Los estudios midieron la desocupación de distintas maneras. Ambas ciudades hicieron varios cambios a la vez. No podemos aislar el efecto de uno solo ni predecir cuántos clientes ganaría un negocio en Maple.')}</figcaption>
   </figure>
+  ${documents('vacancies')}
  </section>
  <section class="course-part" id="fermin">
   <h2>Fermín Torres Durán <span>1979–2026</span></h2>

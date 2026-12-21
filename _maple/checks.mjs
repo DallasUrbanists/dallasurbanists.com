@@ -1,3 +1,4 @@
+import {archive} from './research-library/archive.mjs'
 import {creditCues} from './closing-captions.mjs'
 import {listed,isHidden,resources,chapterKeys} from './publication.mjs'
 // Run with node _maple/checks.mjs after generating the pages.
@@ -61,7 +62,10 @@ for (const file of files){
   if(u.host!=='example.org'||!u.pathname.startsWith('/maple/'))continue
   const p=u.pathname.slice(7)+(u.pathname.endsWith('/')?'index.html':'')
   assert(files.includes(p),file+' -> '+p)
-  if(u.hash){
+  if(u.hash&&p.endsWith('.pdf')){
+   const doc=[...archive.values()].find(d=>d.path===u.pathname)
+   assert(doc&&/^#page=[1-9]\d*$/.test(u.hash)&&Number(u.hash.slice(6))<=doc.pages,file+' -> '+url)
+  }else if(u.hash){
    const target=p.endsWith('capacity/index.html')&&u.hash==='#rush'?'traffic.js':p
    assert(load(target).includes('id="'+u.hash.slice(1)+'"'),file+' -> '+url)
   }
@@ -142,10 +146,24 @@ for(const folder of ['','es/']){
   closing.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
  assert(!/<video\b|\.mp4\b/i.test(worth))
  for(const marker of ['data-number="5"','data-drive-locator','data-gc-change','data-gc-crime','data-more-retail','wd-clock','id="funding"','id="roll-map"','id="letter"','id="copy"','wd-credits'])assert(worth.includes(marker),marker)
- assert.equal(worth.match(/data-pair-view="/g).length,4)
+ assert.equal(worth.match(/data-pair-view="/g).length,5)
  assert.equal(worth.match(/data-idx="/g).length,12)
  const neighborhood=load(folder+'neighborhood/index.html')
  const diet=load(folder+'road-diet/index.html')
+ const seen=new Set()
+ for(const [chapter,slug] of chapters.entries()){
+  const html=load(folder+slug[0]+'/index.html')
+  assert(html.includes('/maple/chapter-docs.js')&&html.includes('/maple/chapter-docs.css'))
+  const sheets=[...html.matchAll(/data-chapter-pdf="(\d+)" data-page-number="(\d+)" data-total="(\d+)" data-images="([^"]+)"/g)]
+  assert(sheets.length>0,'No inline sources in chapter '+(chapter+1))
+  for(const [,id,num,total,images] of sheets){
+   const d=archive.get(Number(id))
+   assert(d&&Number(total)===d.pages&&d.preview===images&&Number(num)>0&&Number(num)<=d.pages)
+   assert(html.includes('href="'+d.path+'#page='+num+'"'))
+   if(html.includes('src="'+images+'-'+num+'.webp"')||html.includes('src="'+images+'"'))seen.add(d.id)
+  }
+ }
+ assert.deepEqual(seen,new Set(archive.keys()),'Every archived source is shown in the chapters')
  const passages=rows.filter(row=>row.t>=chapters[2][1]&&row.t<chapters[3][1])
  assert.deepEqual([...diet.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
   passages.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))

@@ -37,7 +37,7 @@ export function neighborhood(options){
   ['jacob',508,t('By bike','En bici'),t('Jacob Marek’s commute from Uptown to the Medical District','El viaje de Jacob Marek de Uptown al Distrito Médico')],
   ['street',598,t('Street design','Diseño'),t('Who needs Maple Avenue?','¿Quién necesita Maple Avenue?')]
  ]
- const {through,nav,index}=chapterReader(options,2,stops)
+ const {through,nav,index,documents}=chapterReader(options,2,stops)
  index.push(['page',t('What is a right hook?','¿Qué es un «gancho de derecha»?'),options.base+'neighborhood/#right-hook',t('Cycling and turning cars','Ciclistas y autos que giran')])
  const maps=neighborhoodMaps(options)
  const html=`<article class="course neighborhood">
@@ -47,11 +47,13 @@ export function neighborhood(options){
   <h2>${t('Where do people cross Maple?','¿Dónde cruza la gente Maple?')}</h2>
   ${through(431)}
   ${maps.crossings()}
+  ${documents('crossings')}
  </section>
  <section class="course-part" id="hawthorne">
   <h2>${t('A walk along Hawthorne Avenue','Una caminata por Hawthorne Avenue')}</h2>
   ${through(447)}
   ${maps.hawthorne()}
+  ${documents('hawthorne')}
  </section>
  <section class="course-part" id="s1">
   <h2>${t('Who lives within a 15-minute walk?','¿Quién vive a 15 minutos a pie?')}</h2>

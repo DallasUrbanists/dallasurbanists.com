@@ -1,3 +1,4 @@
+import {pagePosition,focusPage,pageSwipe,toolbarTaps} from './document-view.js'
 // Ordinary links still reach the cited PDF page if scripts or dialogs are unavailable.
 const t=(en,es)=>document.documentElement.lang==='es'?es:en
 const links=document.querySelectorAll('[data-chapter-pdf]')
@@ -26,25 +27,37 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
   </div>`
  document.body.append(dialog)
  const get=s=>dialog.querySelector(s)
+ for(const area of ['header','.sheet-toolbar','.sheet-footer'])toolbarTaps(get(area))
  const canvas=get('.sheet-canvas'),image=get('img'),problem=get('p')
  const input=get('input'),prev=get('[data-prev]'),next=get('[data-next]'),cited=get('[data-cited]')
  const less=get('[data-less]'),more=get('[data-more]'),fit=get('[data-fit]')
  const scales=[1,1.5,2.5,4,6,10,16]
- let link,meta,page,zoom=0,loaded=false
+ let link,meta,page,zoom=0,loaded=false,position,layoutWidth,layoutHeight
+ function remember(){
+  if(!loaded||canvas.clientWidth!==layoutWidth||canvas.clientHeight!==layoutHeight)return
+  const point=pagePosition(canvas)
+  if(canvas.scrollWidth>layoutWidth)position.x=point.x
+  if(canvas.scrollHeight>layoutHeight)position.y=point.y
+ }
+ canvas.addEventListener('scroll',remember)
  function layout(level=0,x=.5,y=.5){
   if(!loaded)return
   zoom=Math.max(0,Math.min(scales.length-1,level))
   const size=Math.min(canvas.clientWidth/image.naturalWidth,canvas.clientHeight/image.naturalHeight)
   image.style.width=Math.floor(image.naturalWidth*size*scales[zoom])+'px'
-  canvas.scrollLeft=image.offsetWidth*x-canvas.clientWidth/2
-  canvas.scrollTop=image.offsetHeight*y-canvas.clientHeight/2
+  layoutWidth=canvas.clientWidth
+  layoutHeight=canvas.clientHeight
+  position={x,y}
+  focusPage(canvas,{x,y})
+  remember()
+  canvas.classList.toggle('sheet-swipe',!zoom&&Number(meta.total)>1)
   image.style.cursor=zoom?'zoom-out':'zoom-in'
   less.disabled=fit.disabled=!zoom
   more.disabled=zoom===scales.length-1
  }
  function step(delta){
-  const fraction=(pos,extent,size)=>size<=extent ? .5 : (pos+extent/2)/size
-  layout(zoom+delta,fraction(canvas.scrollLeft,canvas.clientWidth,image.offsetWidth),fraction(canvas.scrollTop,canvas.clientHeight,image.offsetHeight))
+  remember()
+  layout(zoom+delta,position.x,position.y)
  }
  function show(n){
   const total=Number(meta.total)
@@ -78,8 +91,12 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
  }
  prev.onclick=()=>show(page-1)
  next.onclick=()=>show(page+1)
+ pageSwipe(canvas,delta=>{
+  if(loaded&&!zoom&&Number(meta.total)>1)show(page+delta)
+ })
  cited.onclick=()=>show(Number(meta.pageNumber))
  input.onchange=()=>show(input.valueAsNumber)
+ input.onfocus=()=>input.select()
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}}
  fit.onclick=()=>layout()
  less.onclick=()=>step(-1)
@@ -91,11 +108,17 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
    show(page+(e.key==='ArrowRight'?1:-1))
   }
  }
- window.addEventListener('resize',()=>{if(dialog.open)layout(zoom)})
+ function refit(){
+  if(dialog.open&&loaded)layout(zoom,position.x,position.y)
+ }
+ if('ResizeObserver' in window)new ResizeObserver(refit).observe(canvas)
+ else window.addEventListener('resize',refit)
  dialog.onclose=()=>{
   loaded=false
   image.removeAttribute('src')
   link.focus({preventScroll:true})
+  const box=link.getBoundingClientRect()
+  if(box.top<50||box.bottom>innerHeight)link.scrollIntoView({block:'center',behavior:'instant'})
  }
  for(const a of links){
   a.setAttribute('aria-haspopup','dialog')

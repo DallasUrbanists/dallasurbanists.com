@@ -1,4 +1,5 @@
 import {bibliography} from './research-export.js'
+import {pagePosition,focusPage,pageSwipe,toolbarTaps} from './document-view.js'
 const es=document.documentElement.lang==='es'
 const t=(en,sp)=>es?sp:en
 const $=sel=>document.querySelector(sel)
@@ -88,7 +89,7 @@ function filter(sync=true){
  clear.hidden=!onlySaved&&!fields.some(f=>f.value)
  status.textContent=n+' '+(n===1?t('source','fuente'):t('sources','fuentes'))+(topic.value?' · '+topic.selectedOptions[0].text.replace(/ \(\d+\)$/,''):'')
  $('.rl-export').hidden=n===0
- $('.rl-export summary').textContent=(matchMedia('(max-width:620px)').matches?t('Export','Exportar'):t('Export bibliography','Exportar bibliografía'))+' ('+n+')'
+ $('.rl-export summary').textContent=(phone.matches?t('Export','Exportar'):t('Export bibliography','Exportar bibliografía'))+' ('+n+')'
  $('.rl-empty').hidden=!!n
  $('.rl-empty h2').textContent=onlySaved&&!saved.size?t('No saved sources yet','Aún no hay fuentes guardadas'):t('No matching sources','Sin coincidencias')
  $('.rl-empty p').textContent=onlySaved&&!saved.size?t('Clear filters, then use Save on any source. Your list stays in this browser.','Borra los filtros y pulsa Guardar en una fuente. La lista se conserva en este navegador.'):t('Try fewer words or clear a filter.','Prueba con menos palabras o borra un filtro.')
@@ -149,7 +150,8 @@ function restore(){
  }
  const dest=viewer||card||anchor
  requestAnimationFrame(()=>{
-  dest.scrollIntoView({block:'start'})
+  if(viewer&&viewer.querySelector('.rl-sheet'))revealPreview(viewer)
+  else dest.scrollIntoView({block:'start'})
   if(viewer)viewer.querySelector('select,button')?.focus({preventScroll:true})
   else if(card)card.focus({preventScroll:true})
  })
@@ -188,12 +190,19 @@ form.addEventListener('submit',e=>{
  target.focus({preventScroll:true})
 })
 more.onclick=()=>showFilters(controls.hidden)
-clear.onclick=()=>{reset();filter();q.focus()}
+clear.onclick=()=>{
+ reset()
+ filter()
+ if(!phone.matches)return q.focus()
+ form.focus({preventScroll:true})
+ form.scrollIntoView({block:'start'})
+}
 savedButton.onclick=()=>{
  const on=!onlySaved
  reset()
  onlySaved=on
  filter()
+ if(onlySaved&&phone.matches)$('#rl-results').scrollIntoView({block:'start'})
 }
 for(const a of nav)a.onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -220,6 +229,68 @@ for(const a of all('.rl-export [data-ext]'))a.addEventListener('click',e=>{
 })
 $('.rl-print').onclick=()=>window.print()
 // Only request the current sheet. Keep page-specific links independent of search filters.
+const sideways=matchMedia('(orientation:landscape)')
+const phone=matchMedia('(max-width:960px), (max-height:500px)')
+function revealPreview(box){
+ const controls=box.querySelector('.rl-pager,.rl-sheet-tools')
+ if(!controls||!phone.matches){box.scrollIntoView({block:'start'});return}
+ const bar=$('.rl-resultbar')
+ const inset=getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0
+ const start=sideways.matches?controls:box
+ const top=start.getBoundingClientRect().top
+ const end=box.querySelector('.rl-sheet').getBoundingClientRect().bottom
+ const y=end-top>innerHeight-inset-12?controls.getBoundingClientRect().top:top
+ window.scrollBy({top:y-inset-5,behavior:'instant'})
+}
+// Source cards can shift many screens as the Library changes column count.
+let activePreview,activeCard,rotating,wide=sideways.matches
+function rememberPreview(){
+ if(rotating||wide!==sideways.matches)return
+ activeCard=document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('.rl-card')
+ activePreview=all('.rl-frame:not([hidden]) .rl-sheet').find(view=>{
+  const r=view.getBoundingClientRect()
+  return r.height&&r.top<innerHeight*.85&&r.bottom>innerHeight*.15
+ })
+}
+window.addEventListener('scroll',rememberPreview,{passive:true})
+sideways.addEventListener('change',()=>{
+ clearTimeout(rotating)
+ const view=activePreview
+ const card=activeCard
+ rotating=setTimeout(()=>{
+  if(view?.offsetWidth&&phone.matches){
+   revealPreview(view.closest('.rl-frame'))
+   if(view.readingPoint)focusPage(view,view.readingPoint)
+  }else if(card?.offsetWidth&&phone.matches)card.scrollIntoView({block:'start',behavior:'instant'})
+  rotating=null
+  wide=sideways.matches
+  rememberPreview()
+ },350)
+})
+function preparePreview(box,button){
+ const view=box.querySelector('.rl-sheet')
+ box.querySelectorAll('.rl-pager,.rl-sheet-tools').forEach(toolbarTaps)
+ function mark(){
+  if(rotating||wide!==sideways.matches)return
+  const point=pagePosition(view)
+  if(!view.scrollTop)point.y=0
+  if(!view.scrollLeft)point.x=0
+  view.readingPoint=point
+ }
+ view.addEventListener('scroll',mark,{passive:true})
+ const close=document.createElement('button')
+ close.type='button'
+ close.className='rl-dismiss'
+ close.textContent=t('Close preview ×','Cerrar vista previa ×')
+ close.onclick=()=>button.click()
+ box.append(close)
+ requestAnimationFrame(()=>{
+  if(!view.isConnected)return
+  mark()
+  revealPreview(box)
+  rememberPreview()
+ })
+}
 function readPages(el,reader){
  const choose=reader.querySelector('select'),total=Number(reader.dataset.pages)
  const cited=Number(reader.dataset.start)
@@ -237,12 +308,12 @@ function readPages(el,reader){
  const scales=[1,1.5,2,3,4,6,8]
  let level=0
  const resize=step=>{
-  const x=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth
-  const y=(view.scrollTop+view.clientHeight/2)/Math.max(view.scrollHeight,1)
+  const point=pagePosition(view)
   level=step?level+step:0
   img.style.width=(100*scales[level])+'%'
-  view.scrollLeft=level?x*view.scrollWidth-view.clientWidth/2:0
-  view.scrollTop=level?y*view.scrollHeight-view.clientHeight/2:0
+  if(level)focusPage(view,point)
+  else view.scrollTo(0,0)
+  view.classList.toggle('rl-swipe',!level)
   for(const b of zoom)b.disabled=+b.dataset.zoom>0?level===scales.length-1:level===0
  }
  const anchor=()=>el.id+'-p'+choose.value
@@ -260,6 +331,10 @@ function readPages(el,reader){
   if(sync)writeURL(anchor())
  }
  img.onerror=()=>{failure.hidden=false}
+ pageSwipe(view,delta=>{
+  const page=+choose.value+delta
+  if(!level&&page>=1&&page<=total)show(page)
+ })
  for(const b of zoom)b.onclick=()=>resize(+b.dataset.zoom)
  choose.onchange=()=>show(+choose.value)
  previous.onclick=()=>show(+choose.value-1)
@@ -296,24 +371,30 @@ for(const {el,record:r,save} of cards){
   box.hidden=!opening
   box.replaceChildren()
   if(!opening&&location.hash.startsWith('#'+el.id+'-p'))writeURL(el.id)
+  if(!opening){
+   button.focus({preventScroll:true})
+   const rect=button.getBoundingClientRect()
+   if(rect.top<60||rect.bottom>innerHeight)button.scrollIntoView({block:'center',behavior:'instant'})
+  }
   if(opening&&el.querySelector('template')){
    box.append(el.querySelector('template').content.cloneNode(true))
+   preparePreview(box,button)
    const reader=box.querySelector('.rl-reader')
    if(reader){readPages(el,reader);return}
    const view=box.querySelector('.rl-sheet'),sheet=view.querySelector('img')
    const scales=['100%','2400px','4000px','6400px']
    let level=1
    const resize=next=>{
-    const center=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth
+    const center=pagePosition(view)
     level=next
     sheet.style.width=scales[level]
-    view.scrollLeft=center*view.scrollWidth-view.clientWidth/2
+    focusPage(view,center)
     for(const b of box.querySelectorAll('[data-scale]'))b.disabled=level===0?+b.dataset.scale<=0:level===scales.length-1&&+b.dataset.scale>0
    }
    for(const b of box.querySelectorAll('[data-scale]'))b.onclick=()=>resize(+b.dataset.scale?level+(+b.dataset.scale):0)
    for(const b of box.querySelectorAll('[data-pan]'))b.onclick=()=>view.scrollBy(+b.dataset.pan*view.clientWidth*.8,0)
    resize(level)
-   view.scrollLeft=0
+   view.scrollTo(0,0)
   }else if(opening){
    const iframe=document.createElement('iframe')
    iframe.title=r.title

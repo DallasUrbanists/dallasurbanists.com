@@ -48,6 +48,7 @@ html:has(.sheet-reader[open]){overflow:hidden}
 .sheet-toolbar input{border:1px solid var(--rule);width:4.6em;text-align:center;height:40px;background:white;border-radius:3px}
 .sheet-canvas{display:flex;min-height:0;min-width:0;overflow:auto;background:#383936;overscroll-behavior:contain;color:white}
 .sheet-canvas:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.sheet-canvas.sheet-swipe{touch-action:pan-y pinch-zoom}
 .sheet-canvas img{display:block;flex:none;max-width:none;height:auto;align-self:flex-start;margin:auto}
 .sheet-canvas p{padding:25px;margin:auto}
 .sheet-footer a{color:var(--green)}
@@ -59,12 +60,25 @@ html:has(.sheet-reader[open]){overflow:hidden}
  .sheet-reader .sheet-toolbar>div{gap:4px}
  .sheet-reader :is(a,button){padding-inline:7px}
  .sheet-reader .sheet-footer:has(button:not([hidden])) span{display:none}
- .sheet-toolbar input{width:3em;appearance:textfield}
+ .sheet-reader :is(button,a,input){min-height:44px;min-width:44px}
+ .sheet-toolbar input{width:3em;appearance:textfield;font-size:16px}
  .sheet-toolbar input::-webkit-inner-spin-button{appearance:none}
 }
-@media(max-width:420px){
+@media(max-width:495px){
  .sheet-reader .sheet-toolbar{justify-content:center}
  .sheet-reader .sheet-toolbar>div{justify-content:center;flex:1 0 auto}
+}
+/* Leave the full height for the page on a sideways phone. */
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:510px){
+ .sheet-reader[open]{grid-template:minmax(52px,1fr) auto auto / minmax(0,1fr) clamp(260px,34vw,308px)}
+ .sheet-canvas{grid-area:1/1/4/2}
+ .sheet-reader header{grid-area:1/2;align-items:flex-start;padding:7px 8px}
+ .sheet-reader header strong{max-height:100%;overflow:auto;align-self:center;font-size:15px}
+ .sheet-reader .sheet-toolbar{grid-area:2/2;justify-content:center;padding:6px;gap:6px}
+ .sheet-reader .sheet-toolbar>div{justify-content:space-between;width:100%}
+ .sheet-reader .sheet-toolbar button[data-fit]{flex:1}
+ .sheet-reader .sheet-footer{grid-area:3/2;font-size:14px;padding:2px 6px}
+ .sheet-reader .sheet-footer a{padding-inline:2px}
 }
 @media print{
  .sheet-image>span,.sheet-reader{display:none!important}

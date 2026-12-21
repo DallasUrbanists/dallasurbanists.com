@@ -107,6 +107,47 @@ if('IntersectionObserver' in window){
  for(const video of videos)visibility.observe(video)
 }
 
+// Reflow can move a photo thousands of pixels when a long chapter rotates.
+// Keep the whole crossing, including its controls, above the fold together.
+function revealPhoto(link){
+ const crossing=link.closest('.rd-photos')
+ const top=(crossing?.querySelector('.street-frames')||link).getBoundingClientRect().top
+ const bottom=(crossing?.querySelector('.rd-scrub')||link).getBoundingClientRect().bottom
+ const nav=document.querySelector('.course-nav')
+ const inset=nav&&getComputedStyle(nav).position==='sticky'?nav.offsetHeight:0
+ if(top<inset||bottom>innerHeight)
+  window.scrollBy({top:(top+bottom-innerHeight-inset)/2,behavior:'instant'})
+}
+
+function trackPhotoRotation(){
+ if(!('IntersectionObserver' in window))return
+ const orientation=matchMedia('(orientation:portrait)')
+ const visible=new Map()
+ let portrait=orientation.matches,settling
+ const observer=new IntersectionObserver(entries=>{
+  if(settling||portrait!==orientation.matches)return
+  for(const {target,intersectionRatio} of entries){
+   if(intersectionRatio>=.25)visible.set(target,intersectionRatio)
+   else visible.delete(target)
+  }
+ },{threshold:[.25,.5,.75,1]})
+ const photos=all('.street-frames, .wd-img:not(.rd-photos .wd-img)')
+ photos.forEach(photo=>observer.observe(photo))
+ orientation.addEventListener('change',()=>{
+  clearTimeout(settling)
+  const [current]=[...visible.keys()].sort((a,b)=>visible.get(b)-visible.get(a))
+  settling=setTimeout(()=>{
+   if(current&&!document.querySelector('dialog[open]')&&!document.fullscreenElement)
+    revealPhoto(current)
+   portrait=orientation.matches
+   settling=null
+   visible.clear()
+   observer.disconnect()
+   photos.forEach(photo=>observer.observe(photo))
+  },350)
+ })
+}
+
 function mountPhotos(dialog){
  if(!dialog?.showModal)return
  const t=(en,sp)=>es?sp:en
@@ -131,6 +172,7 @@ function mountPhotos(dialog){
   dialog.querySelector('p').textContent=original.alt
   count.textContent=(at+1)+' / '+album.length
   prev.hidden=next.hidden=count.hidden=album.length===1
+  pane.classList.toggle('wd-swipe',album.length>1)
   enlarge(false)
  }
  for(const link of all('[data-wd-image]')){
@@ -152,12 +194,27 @@ function mountPhotos(dialog){
  }
  prev.onclick=()=>display(at-1)
  next.onclick=()=>display(at+1)
+ // One finger changes photos at fit size. Leave zoom, pinch and pan native.
+ let start
+ pane.addEventListener('touchstart',event=>{
+  start=event.touches.length===1&&!pane.classList.contains('wd-big')&&album.length>1
+   ?event.touches[0]:null
+ },{passive:true})
+ pane.addEventListener('touchcancel',()=>{start=null})
+ pane.addEventListener('touchend',event=>{
+  if(!start)return
+  const end=event.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>Math.max(40,Math.abs(dy)*1.5))display(at+(dx<0?1:-1))
+ },{passive:true})
  dialog.addEventListener('close',()=>{
-  const slider=album[at]?.closest('.rd-photos')?.querySelector('input')
-  if(!slider||slider.valueAsNumber===at+1)return
-  slider.value=at+1
-  slider.dispatchEvent(new Event('input'))
-  album[at].focus({preventScroll:true})
+  const link=album[at],slider=link.closest('.rd-photos')?.querySelector('input')
+  if(slider&&slider.valueAsNumber!==at+1){
+   slider.value=at+1
+   slider.dispatchEvent(new Event('input'))
+  }
+  link.focus({preventScroll:true})
+  revealPhoto(link)
  })
  dialog.addEventListener('keydown',event=>{
   if(pane.classList.contains('wd-big')||album.length<2)return
@@ -172,6 +229,7 @@ function mountPhotos(dialog){
 }
 
 mountPhotos(document.querySelector('.wd-view'))
+trackPhotoRotation()
 
 // Keep every photo available without JavaScript. With controls, use the
 // original sequence order and wait for each image on slower connections.
@@ -212,14 +270,22 @@ function mountCrossing(figure){
  }
  play.onclick=()=>{
   if(playing)return pause()
+  revealPhoto(figure)
   playing=true
   show(at===frames.length-1?0:at)
   step()
  }
- slider.oninput=()=>{pause();show(slider.valueAsNumber-1)}
+ slider.oninput=()=>{pause();show(slider.valueAsNumber-1);revealPhoto(figure)}
  figure.querySelector('.street-frames').addEventListener('click',pause)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
- if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)pause()}).observe(figure)
+ if('IntersectionObserver' in window){
+  let offscreen
+  new IntersectionObserver(([entry])=>{
+   clearTimeout(offscreen)
+   // Let a rotation settle before treating a reflow as scrolling away.
+   if(!entry.isIntersecting&&playing)offscreen=setTimeout(pause,500)
+  }).observe(figure)
+ }
  show(0)
  figure.querySelector('.rd-scrub').hidden=false
  figure.querySelector('figcaption em').hidden=false

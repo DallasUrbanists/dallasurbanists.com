@@ -1,4 +1,6 @@
 import './find.js'
+import {contentAccordion} from './library-accordion.js'
+const disclosures=contentAccordion(document.querySelector('main'))
 if(document.body.dataset.page==='faq')import('./faq.js')
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const es=document.documentElement.lang==='es',t=(a,b)=>es?b:a,page=document.body.dataset.page
@@ -40,18 +42,52 @@ document.addEventListener('click',event=>{
   break
  }
 })
+// The chapter menu floats on desktop and expands in the mobile navigation.
+// Animate its links separately so menu use never collapses the article.
+const chapterLinks=chapters.querySelector('div')
+let menuMotion,menuClosing=false
+function chapterList(open,instant=false){
+ if(!instant&&open===(chapters.open&&!menuClosing))return
+ const from=chapters.open?chapterLinks.getBoundingClientRect().height:0
+ menuMotion?.cancel()
+ menuMotion=null
+ menuClosing=false
+ chapterLinks.style.overflow=''
+ if(instant||!chapterLinks.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  chapters.open=open
+  return
+ }
+ chapters.open=true
+ menuClosing=!open
+ const to=open?chapterLinks.getBoundingClientRect().height:0
+ chapterLinks.style.overflow='clip'
+ const motion=chapterLinks.animate([{height:from+'px',opacity:open?0:1},{height:to+'px',opacity:open?1:0}],
+  {duration:open?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
+ menuMotion=motion
+ motion.onfinish=()=>{
+  if(menuMotion!==motion)return
+  chapters.open=open
+  menuMotion=null
+  menuClosing=false
+  chapterLinks.style.overflow=''
+ }
+}
+summary.addEventListener('click',event=>{
+ event.preventDefault()
+ chapterList(!chapters.open||menuClosing)
+})
 function nav(on){
  if(!on&&menu.getAttribute('aria-expanded')==='false'&&!chapters.open)return
  menu.setAttribute('aria-label',on?t('Close menu','Cerrar menú'):menuLabel)
  menu.setAttribute('aria-expanded',String(on))
  $('.mast').classList.toggle('open',on)
- chapters.open=on&&mobile.matches
+ chapterList(on&&mobile.matches,!on&&mobile.matches)
  if(on)$('#mainnav').scrollTop=0
 }
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape')return
  if(menu.getAttribute('aria-expanded')==='true'){nav(false);menu.focus()}
- else if(chapters.open){chapters.open=false;summary.focus()}
+ else if(chapters.open){chapterList(false);summary.focus()}
 })
 document.addEventListener('click',e=>{
  if(menu.contains(e.target)||summary.contains(e.target))return
@@ -64,7 +100,7 @@ menu.onclick=()=>{
 }
 document.addEventListener('focusin',e=>{
  if(!e.target.closest('.mast'))nav(false)
- else if(!mobile.matches&&!chapters.contains(e.target))chapters.open=false
+ else if(!mobile.matches&&!chapters.contains(e.target))chapterList(false)
 })
 mobile.addEventListener('change',()=>nav(false))
 if(['watch','transcript'].includes(page)){
@@ -76,14 +112,16 @@ if(page==='playback'){
  for(const scene of scenes)scene.ontoggle=()=>{
   const v=scene.querySelector('video')
   if(!scene.open){v.pause();if(location.hash==='#'+scene.id)history.replaceState(null,'',location.pathname+location.search);return}
-  scenes.forEach(s=>{if(s!==scene)s.open=false})
   if(scene.getBoundingClientRect().top<0)scene.scrollIntoView({block:'start'})
   v.preload='metadata'
   history.replaceState(null,'','#'+scene.id)
  }
- const initial=scenes.find(s=>s.id===location.hash.slice(1))
- if(initial){initial.open=true;initial.scrollIntoView()}
- window.addEventListener('hashchange',()=>{const scene=scenes.find(s=>s.id===location.hash.slice(1));if(scene){scene.open=true;scene.scrollIntoView()}})
+ async function revealScene(){
+  const scene=scenes.find(s=>s.id===location.hash.slice(1))
+  if(scene&&await disclosures.open(scene))scene.scrollIntoView({block:'start'})
+ }
+ revealScene()
+ window.addEventListener('hashchange',revealScene)
 }
 if($('#copy')&&$('#letter')){
  $('#copy').onclick=async()=>{

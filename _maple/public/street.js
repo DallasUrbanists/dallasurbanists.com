@@ -48,11 +48,14 @@ export async function mount(root,es,options={}){
  </div>
  ${inline?'':`<div class="paper"><p class="modelnote"></p>
  <p class="fine">${t('We adapted our Blender models for the browser. All three layouts use about 44 feet between curbs. Dimensions, speed and movement illustrate possible situations. They do not predict travel times.','Adaptamos nuestros modelos de Blender para el navegador. Los tres diseños ocupan unos 44 pies entre bordillos. Las medidas, velocidades y movimientos ilustran situaciones posibles. No predicen tiempos de viaje.')}</p></div>
- <details class="scene" id="lanes-video"><summary>${t('Watch all three lane layouts together','Ver los tres diseños de carriles juntos')}</summary><video controls playsinline muted preload="none" aria-label="${t('Silent comparison of four, three and two lanes','Comparación sin sonido de cuatro, tres y dos carriles')}" poster="/maple/media/lanes.webp" src="/maple/media/layouts.mp4"></video></details>
- `}<details class="scene"><summary>${t('Keyboard controls','Controles de teclado')}</summary><p class="fine">${t('Tab to the model. Use Space to play or pause, the arrow keys to rotate or tilt, + and − to zoom, and Home to reset the camera. Tab to the time slider to step through the scene with the arrow keys.','Usa Tab para enfocar el modelo. La barra espaciadora inicia o pausa la animación. Las flechas giran e inclinan la cámara, + y − cambian el zoom e Inicio restablece la vista. Usa Tab para ir al control de tiempo y las flechas para avanzar o retroceder.')}</p></details>`
+ <details name="maple-content" class="scene" id="lanes-video"><summary>${t('Watch all three lane layouts together','Ver los tres diseños de carriles juntos')}</summary><video controls playsinline muted preload="none" aria-label="${t('Silent comparison of four, three and two lanes','Comparación sin sonido de cuatro, tres y dos carriles')}" poster="/maple/media/lanes.webp" src="/maple/media/layouts.mp4"></video></details>
+ `}<details name="maple-content" class="scene"><summary>${t('Keyboard controls','Controles de teclado')}</summary><p class="fine">${t('Tab to the model. Use Space to play or pause, the arrow keys to rotate or tilt, + and − to zoom, and Home to reset the camera. Tab to the time slider to step through the scene with the arrow keys.','Usa Tab para enfocar el modelo. La barra espaciadora inicia o pausa la animación. Las flechas giran e inclinan la cámara, + y − cambian el zoom e Inicio restablece la vista. Usa Tab para ir al control de tiempo y las flechas para avanzar o retroceder.')}</p></details>`
  const q=s=>root.querySelector(s)
  const timer=q('output'), stage=q('.stage'), status=q('.stage span'), slider=q('.transport input'), play=q('.play3d')
  const copy=q('.copy-view'), details=q('#lanes-video'), video=q('video')
+ const openComparison=()=>{
+  if(details&&!details.open)details.querySelector('summary').click()
+ }
  const find=k=>items.find(a=>a[0]===k)
  const params=new URL(location.href).searchParams
  const initial=inline?{sec:options.start||0,...options.camera}:Object.fromEntries(['sec','az','polar','z'].filter(k=>params.has(k)&&Number.isFinite(+params.get(k))).map(k=>[k,+params.get(k)]))
@@ -91,7 +94,7 @@ export async function mount(root,es,options={}){
   controls(false)
   stage.setAttribute('aria-busy','false')
   status.textContent=inline?t('The 3D model could not load. You can still read the explanation here.','No se pudo cargar el modelo 3D. Puedes leer la explicación aquí.'):t('The 3D view couldn’t load. Read the scene description or watch the lane comparison below.','No se pudo abrir la vista en 3D. Lee la descripción de la escena o mira el video comparativo de abajo.')
-  if(details)details.open=true
+  openComparison()
   q('.retry').hidden=false
   q('.retry').onclick=()=>reload?location.reload():show(active)
  }
@@ -148,10 +151,10 @@ export async function mount(root,es,options={}){
    copyTask=setTimeout(()=>copy.textContent=t('Copy view link','Copiar enlace a la vista'),2200)
   }catch{window.prompt(t('Copy view link','Copiar enlace a la vista'),location.href)}
  }
- q('.lab-tools a').onclick=()=>{details.open=true}
+ q('.lab-tools a').onclick=openComparison
  video.onplay=()=>state.pause?.()
  details.ontoggle=()=>{if(!details.open)video.pause()}
- if(location.hash==='#lanes-video')details.open=true
+ if(location.hash==='#lanes-video')openComparison()
  document.querySelector('#language')?.addEventListener('click',save,{capture:true})
  const key=params.get('model')
  await show(find(key)?key:'3',true)

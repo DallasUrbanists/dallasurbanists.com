@@ -27,7 +27,7 @@ function funding(t,source){
  ${t('Dallas City Council authorized the City to accept it. This is the vote we refer to in the film.','El Concejo de Dallas autorizó a la Ciudad a aceptar los fondos. A esta votación nos referimos en la película.')} ${source(64,t('Resolution 26-1064','Resolución 26-1064'))}</li></ol>
  </div>
  <p>${t('The award leaves three questions open. How much goes to Maple? What will the final street look like? When will construction start?','Quedan tres preguntas abiertas. ¿Cuánto le toca a Maple? ¿Cómo será el diseño final? ¿Cuándo comenzarán las obras?')}</p>
- <details><summary>${t('Which five corridors?','¿Cuáles son los cinco corredores?')}</summary>
+ <details name="maple-content"><summary>${t('Which five corridors?','¿Cuáles son los cinco corredores?')}</summary>
  <ul>${streets.map(([name,a,b])=>`<li><b>${name}</b> · ${a} – ${b}</li>`).join('')}</ul>
  <p>${t('The City’s grant memo lists the tollway as one end of the Maple project. The April 2024 street plan below goes farther, to Oak Lawn.','El memorando de la Ciudad sobre la subvención fija un extremo del proyecto de Maple en la autopista de peaje. El plano de abril de 2024 que aparece abajo llega más lejos, hasta Oak Lawn.')}</p>
  ${source(62,t('City memo · September 13, 2024, p. 75','Memorando municipal · 13 de septiembre de 2024, pág. 75'))}</details>

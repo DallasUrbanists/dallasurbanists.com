@@ -187,7 +187,7 @@ export async function mount(root,es=false) {
       select.innerHTML=[...active].map(k=>`<optgroup label="${layers[k].label}">${layers[k].features.map(({n},i)=>`<option value="${k}:${i}">${escape(n)}</option>`).join('')}</optgroup>`).join('')
       $('.ma-notes').innerHTML=[...active].reverse().map(k=>{
         const {label,color,description,source,table,file}=layers[k]
-        const tableHtml=table?`<details><summary>${t('View data','Ver datos')} · ${label}</summary>
+        const tableHtml=table?`<details name="maple-content"><summary>${t('View data','Ver datos')} · ${label}</summary>
           <div class="ma-scroll" tabindex="0" role="region" aria-label="${label}"><table aria-label="${label}">
           <thead><tr>${table[0].map(x=>`<th scope="col">${escape(x)}</th>`).join('')}</tr></thead>
           <tbody>${table.slice(1).map(row=>`<tr>${row.map(x=>`<td>${escape(x)}</td>`).join('')}</tr>`).join('')}</tbody>

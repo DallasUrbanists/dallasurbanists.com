@@ -1,8 +1,16 @@
-// One open item per library, including readers that are created on demand.
-// Native details with the same name also work without the enhancement.
+// Independent groups keep a control inside an FAQ answer from closing its parent.
 export function libraryAccordion(root,bar){
+ return accordion(root,bar,'details[name="library-item"]')
+}
+
+export function contentAccordion(root){
+ const bar=root.querySelector('.course-nav,#questions')
+ return accordion(root,bar,'details:not(.answer,[name="library-item"])')
+}
+
+function accordion(root,bar,selector){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const items=new Map()
+ const items=new WeakMap()
  let current=null,wanted=null,revision=0,motion
 
  async function slide(item,opening){
@@ -51,7 +59,7 @@ export function libraryAccordion(root,bar){
   if(!next||token!==revision)return false
   const moving=slide(next,true)
   const rect=next.trigger.getBoundingClientRect()
-  const edge=getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0
+  const edge=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().bottom:0
   if(rect.top<edge||rect.bottom>innerHeight-72)
    next.trigger.scrollIntoView({block:'center',behavior:'instant'})
   await moving
@@ -67,15 +75,28 @@ export function libraryAccordion(root,bar){
   })
   return item
  }
- for(const panel of root.querySelectorAll('details[name="library-item"]')){
-  const item=register(panel,panel.querySelector('summary'),show=>{panel.open=show})
-  if(panel.open)current=wanted=item
-  // Browser Find can expand a native disclosure without clicking its summary.
-  panel.addEventListener('toggle',()=>{
-   if(panel.open&&current!==item)select(item)
-   else if(!panel.open&&current===item)reset()
-  })
+ function attach(panel){
+  return items.get(panel)||register(panel,panel.querySelector(':scope > summary'),show=>{panel.open=show})
  }
+ for(const panel of root.querySelectorAll(selector)){
+  const item=attach(panel)
+  if(panel.open)current=wanted=item
+ }
+ // Tables, maps and 3D controls can be inserted or rebuilt after page load.
+ root.addEventListener('click',e=>{
+  const panel=e.target.closest('summary')?.parentElement
+  if(panel?.matches(selector))attach(panel)
+ },true)
+ root.addEventListener('toggle',({target:panel})=>{
+  if(!panel.matches(selector)){
+   if(panel.matches('details:not([open])')&&current&&panel.contains(current.panel))reset()
+   return
+  }
+  // Browser Find can expand a disclosure without clicking its summary.
+  const item=attach(panel)
+  if(panel.open&&current!==item)select(item)
+  else if(!panel.open&&current===item)reset()
+ },true)
  function reset(){
   ++revision
   motion?.cancel()
@@ -85,5 +106,5 @@ export function libraryAccordion(root,bar){
  function prune(){
   if(current?.trigger.closest('[hidden]')||wanted?.trigger.closest('[hidden]'))reset()
  }
- return {register,prune,open:panel=>select(items.get(panel))}
+ return {register,prune,open:panel=>select(attach(panel))}
 }

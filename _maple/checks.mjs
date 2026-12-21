@@ -42,6 +42,12 @@ for (const file of files){
  assert(header?.includes('href="'+(spanish?'/maple/es/':'/maple/')+'" class="brand"'),file+' brand destination')
  assert(header.includes('/assets/branding/brand%20logo%20gold.svg')&&header.includes('>Maple Ave</a>'),file+' Maple logo')
  const menu=header.match(/<nav id="mainnav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+ const article=txt.split('<main id="main">')[1].split('</main>')[0]
+ const disclosures=[...article.matchAll(/<details\b[^>]*>/g)].map(([tag])=>tag)
+ if(disclosures.length>1){
+  const names=disclosures.map(tag=>tag.match(/ name="([^"]+)"/)?.[1])
+  assert(names.every(name=>name&&name===names[0]),file+' has ungrouped panels')
+ }
  const own=txt.match(/<body data-page="([^"]*)"/)[1]
  assert.equal(txt.includes('<meta name="robots" content="noindex">'),isHidden(own),file)
  assert(!txt.match(/<footer>[\s\S]*?sitemap\//),file+' links to the site map in the footer')

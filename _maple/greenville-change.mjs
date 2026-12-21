@@ -63,7 +63,7 @@ export function greenvilleChange({t,es,escape,sources}) {
       <div aria-live="polite" aria-atomic="true">${areas.map(([id,,,note])=>`<p class="gc-explain" data-explain="${id}">${note}</p>`).join('')}</div>
     </div>
     <figcaption>
-      <details><summary>${t('See the original cross sections','Ver los perfiles originales')}</summary>
+      <details name="maple-content"><summary>${t('See the original cross sections','Ver los perfiles originales')}</summary>
         ${description.map((desc,i)=>`<strong>${phase[i]}</strong>${renderPhoto(i?'section-after.png':'section-before.png',1200,i?803:655,desc)}`).join('')}
       </details>
       <p class="gc-credit">${t('Work began in 2011 and continued in phases. These drawings show one street layout. The photo viewpoints differ slightly. Photographs and dimensions from','Las obras empezaron en 2011 y continuaron por etapas. Los perfiles muestran un ejemplo del diseño. Las fotos se tomaron desde ángulos ligeramente diferentes. Fotografías y medidas de')} ${cnu}.</p>

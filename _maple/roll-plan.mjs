@@ -56,7 +56,7 @@ function legend({t}){
  const item=([pos,en,sp],i)=>`<li><i class="rk-icon${i===14?' rk-removed':''}" style="background-position:center ${15-pos/3}px" aria-hidden="true"></i>${t(en,sp)}</li>`
  return `<div class="roll-key">
   <ul>${keys.slice(0,4).map(item).join('')}</ul>
-  <details><summary>${t('City symbols and signs','Símbolos y señales de la Ciudad')}</summary><ul>${keys.map(item).slice(4).join('')}</ul></details>
+  <details name="maple-content"><summary>${t('City symbols and signs','Símbolos y señales de la Ciudad')}</summary><ul>${keys.map(item).slice(4).join('')}</ul></details>
  </div>`
 }
 function documents({sources,t,escape}){

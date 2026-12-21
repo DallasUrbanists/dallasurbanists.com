@@ -9,6 +9,12 @@ const form=$('.rl-form')
 const {q,topic,kind,format,chapter,publisher}=form.elements
 const fields=[q,topic,kind,format,chapter,publisher]
 const more=$('.rl-more'),controls=$('#rl-options'),savedButton=$('.rl-saved'),clear=$('.rl-clear')
+const phone=matchMedia('(max-width:960px), (max-height:500px)')
+const jump=document.createElement('button')
+jump.type='button'
+jump.className='rl-show-results'
+form.append(jump)
+let previousSearch
 const evidence=$('.rl-evidence'),expand=$('.rl-allclaims')
 const nav=all('.rl-nav a'),cases=all('.rl-case'),status=$('.rl-resultbar strong'),notice=$('.rl-toast')
 const groups=all('.rl-group')
@@ -81,6 +87,8 @@ function filter(sync=true){
   opt.textContent=opt.textContent.replace(/ \(\d+\)$/,'')+' ('+counts.get(k)+')'
  }
  const n=visible.size
+ jump.hidden=!fields.some(f=>f.value)&&controls.hidden
+ jump.textContent=n?t('Show '+n+(n===1?' source':' sources'),'Ver '+n+(n===1?' fuente':' fuentes'))+' ↓':t('No matches · See options','Sin resultados · Ver opciones')+' ↓'
  $('.rl-scope').hidden=!onlySaved
  const filterCount=[topic,kind,format,publisher].filter(f=>f.value).length
  more.textContent=t('More filters','Más filtros')+(filterCount?' ('+filterCount+')':'')
@@ -88,8 +96,7 @@ function filter(sync=true){
  savedButton.textContent=t('Saved','Guardadas')+' ('+saved.size+')'
  clear.hidden=!onlySaved&&!fields.some(f=>f.value)
  status.textContent=n+' '+(n===1?t('source','fuente'):t('sources','fuentes'))+(topic.value?' · '+topic.selectedOptions[0].text.replace(/ \(\d+\)$/,''):'')
- $('.rl-export').hidden=n===0
- $('.rl-export summary').textContent=(phone.matches?t('Export','Exportar'):t('Export bibliography','Exportar bibliografía'))+' ('+n+')'
+ updateExport(n)
  $('.rl-empty').hidden=!!n
  $('.rl-empty h2').textContent=onlySaved&&!saved.size?t('No saved sources yet','Aún no hay fuentes guardadas'):t('No matching sources','Sin coincidencias')
  $('.rl-empty p').textContent=onlySaved&&!saved.size?t('Clear filters, then use Save on any source. Your list stays in this browser.','Borra los filtros y pulsa Guardar en una fuente. La lista se conserva en este navegador.'):t('Try fewer words or clear a filter.','Prueba con menos palabras o borra un filtro.')
@@ -180,17 +187,31 @@ for(const link of [$('.rl-return'),$('.rl-back')]){
   form.scrollIntoView({block:'start'})
  })
 }
-form.addEventListener('submit',e=>{
- e.preventDefault()
+function showMatches(includeQuestions){
+ const viewport=window.visualViewport
+ const keyboard=viewport&&viewport.height<innerHeight-100
  q.blur()
  filter()
- const target=evidence.hidden?$('#rl-results'):evidence
- target.scrollIntoView({block:'start'})
- target.setAttribute('tabindex','-1')
- target.focus({preventScroll:true})
+ const target=includeQuestions&&!evidence.hidden?evidence:$('#rl-results')
+ const focus=target===evidence?evidence.querySelector('h2')||evidence:status
+ const reveal=()=>target.scrollIntoView({block:'start',behavior:'instant'})
+ focus.tabIndex=-1
+ focus.focus({preventScroll:true})
+ reveal()
+ // Chrome settles its scroll position after the Android keyboard disappears.
+ if(keyboard)setTimeout(()=>{if(document.activeElement===focus)reveal()},350)
+}
+jump.onclick=()=>showMatches(false)
+form.addEventListener('submit',e=>{
+ e.preventDefault()
+ showMatches(true)
 })
-more.onclick=()=>showFilters(controls.hidden)
+more.onclick=()=>{
+ showFilters(controls.hidden)
+ jump.hidden=!fields.some(f=>f.value)&&controls.hidden
+}
 clear.onclick=()=>{
+ previousSearch=null
  reset()
  filter()
  if(!phone.matches)return q.focus()
@@ -199,10 +220,17 @@ clear.onclick=()=>{
 }
 savedButton.onclick=()=>{
  const on=!onlySaved
+ if(on)previousSearch={values:fields.map(f=>f.value),open:!controls.hidden,expanded}
  reset()
  onlySaved=on
+ if(!on&&previousSearch){
+  fields.forEach((f,i)=>f.value=previousSearch.values[i])
+  showFilters(previousSearch.open)
+  expanded=previousSearch.expanded
+  previousSearch=null
+ }
  filter()
- if(onlySaved&&phone.matches)$('#rl-results').scrollIntoView({block:'start'})
+ if(phone.matches)$('#rl-results').scrollIntoView({block:'start'})
 }
 for(const a of nav)a.onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -214,23 +242,61 @@ for(const a of nav)a.onclick=e=>{
 expand.onclick=()=>{expanded=!expanded;filter()}
 $('.rl-empty button').onclick=()=>{$('#lookup').value=q.value;$('#find').click()}
 function getRows(){return cards.filter(r=>!r.el.hidden).map(d=>d.record)}
+// Opening a sticky disclosure used to send its links back to the top of the
+// full list. Reuse the original controls in a phone dialog at the current card.
+const downloads=$('.rl-export'),summary=downloads.querySelector('summary')
+const exportButton=document.createElement('button')
+exportButton.type='button'
+exportButton.className='rl-download-button'
+exportButton.setAttribute('aria-haspopup','dialog')
+downloads.after(exportButton)
+const panel=document.createElement('dialog')
+panel.className='rl-download'
+panel.setAttribute('aria-labelledby','rl-download-title')
+panel.innerHTML=`<header><strong id="rl-download-title"></strong><form method="dialog"><button autofocus>${t('Close','Cerrar')} ×</button></form></header><p></p>`
+$('.rl').append(panel)
+const actions=downloads.querySelector('div')
+function updateExport(n){
+ const mobile=phone.matches&&!!panel.showModal
+ downloads.hidden=!n||mobile
+ exportButton.hidden=!n||!mobile
+ summary.textContent=t('Export bibliography','Exportar bibliografía')+' ('+n+')'
+ exportButton.textContent=t('Export','Exportar')+' ('+n+')'
+ const count=n+' '+(n===1?t('source','fuente'):t('sources','fuentes'))
+ panel.querySelector('strong').textContent=t('Export ','Exportar ')+count
+ panel.querySelector('p').textContent=onlySaved
+  ?t('Includes only saved sources in these results.','Incluye solo las fuentes guardadas de estos resultados.')
+  :t('Includes the current results. Choose Saved to export your bookmarks.','Incluye los resultados actuales. Elige Guardadas para exportar tu selección.')
+ panel.querySelector('p').textContent+=' '+t('Use CSV for spreadsheets or BibTeX and RIS for citation managers.','Usa CSV para hojas de cálculo o BibTeX y RIS para gestores de citas.')
+ if(!n&&panel.open)panel.close()
+}
+phone.addEventListener('change',()=>updateExport(getRows().length))
+exportButton.onclick=()=>{
+ panel.append(actions)
+ panel.showModal()
+}
+panel.onclose=()=>downloads.insertBefore(actions,downloads.querySelector('.rl-exportnote'))
 for(const a of all('.rl-export [data-ext]'))a.addEventListener('click',e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  e.preventDefault()
  const ext=a.dataset.ext
- const blob=new Blob([bibliography(getRows(),ext)],{type:({csv:'text/csv',ris:'application/x-research-info-systems',bib:'application/x-bibtex'})[ext]+';charset=utf-8'})
+ const rows=getRows()
+ const blob=new Blob([bibliography(rows,ext)],{type:({csv:'text/csv',ris:'application/x-research-info-systems',bib:'application/x-bibtex'})[ext]+';charset=utf-8'})
  const link=document.createElement('a')
  link.href=URL.createObjectURL(blob)
- link.download='maple-sources-'+document.documentElement.lang+'.'+ext
+ const scope=onlySaved?'saved':fields.some(f=>f.value)?'filtered':'research'
+ link.download='maple-sources-'+document.documentElement.lang+'-'+scope+'-'+rows.length+'.'+ext
  document.body.append(link)
  link.click()
  link.remove()
  setTimeout(()=>URL.revokeObjectURL(link.href),20000)
 })
-$('.rl-print').onclick=()=>window.print()
+$('.rl-print').onclick=()=>{
+ if(panel.open)panel.close()
+ window.print()
+}
 // Only request the current sheet. Keep page-specific links independent of search filters.
 const sideways=matchMedia('(orientation:landscape)')
-const phone=matchMedia('(max-width:960px), (max-height:500px)')
 function revealPreview(box){
  const controls=box.querySelector('.rl-pager,.rl-sheet-tools')
  if(!controls||!phone.matches){box.scrollIntoView({block:'start'});return}

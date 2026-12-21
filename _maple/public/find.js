@@ -97,9 +97,24 @@ dialog.addEventListener('close',()=>{
  viewport?.removeEventListener('scroll',fitSearch)
 })
 dialog.querySelector('button').onclick=()=>dialog.close()
+// A phone keyboard in landscape can obscure the entire result list.
+const shortScreen=matchMedia('(orientation:landscape) and (max-height:500px)')
+const submit=document.createElement('button')
+submit.type='button'
+submit.className='find-submit'
+submit.textContent=t('Search','Buscar')
+function showResults(){
+ field.blur()
+ dialog.querySelector('.findmain').scrollTop=0
+}
+submit.onclick=showResults
+field.closest('label').after(submit)
 dialog.onclick=e=>{if(e.target===dialog||e.target.closest('a'))dialog.close()}
 field.oninput=find
 field.onkeydown=e=>{
  if(e.key==='Escape'){e.preventDefault();dialog.close()}
- if(e.key==='Enter'&&!e.isComposing)pane.querySelector('a')?.click()
+ if(e.key==='Enter'&&!e.isComposing){
+  if(shortScreen.matches){e.preventDefault();showResults()}
+  else pane.querySelector('a')?.click()
+ }
 }

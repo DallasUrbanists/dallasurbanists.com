@@ -118,3 +118,8 @@
  .rd-window.rd-detail img{width:100%}
  .rd-plate,.rd-demo{break-inside:avoid}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .rd-photos img{max-height:calc(100svh - 62px);object-fit:contain}
+ .rd-photos .rd-scrub{padding:5px 10px}
+}

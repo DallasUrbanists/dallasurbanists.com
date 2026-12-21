@@ -78,8 +78,15 @@ status.tabIndex=-1
 document.querySelector('.dl-library').classList.add('dl-ready')
 form.addEventListener('input',e=>{
  filter()
- if(e.target===q&&q.value&&matchMedia('(max-width:980px)').matches&&form.getBoundingClientRect().top>40)
-  form.scrollIntoView({block:'start'})
+ if(e.target===q&&q.value&&matchMedia('(max-width:980px)').matches){
+  const view=window.visualViewport
+  if(view&&view.height<140){
+   // Some landscape keyboards only leave enough room for the input itself.
+   const box=q.getBoundingClientRect()
+   if(box.top<view.offsetTop||box.bottom>view.offsetTop+view.height)
+    q.scrollIntoView({block:'center',behavior:'instant'})
+  }else if(form.getBoundingClientRect().top>40)form.scrollIntoView({block:'start'})
+ }
 })
 form.addEventListener('submit',e=>{
  e.preventDefault()
@@ -287,7 +294,7 @@ function preview(details,headers,rows,pairs){
  next.addEventListener('click',()=>{page++;draw()})
  update()
  // Keep the timestamp pinned and show the reader's language on small screens.
- if(details.closest('[data-key="transcript"]')&&matchMedia('(max-width:660px)').matches){
+ if(details.closest('[data-key="transcript"]')&&matchMedia('(max-width:660px),(orientation:landscape) and (max-height:500px)').matches){
   const i=headers.indexOf(t('en','es'))
   if(i>0){
    column.selectedIndex=i

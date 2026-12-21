@@ -87,3 +87,10 @@
   .dl-switch {display:none}
   .drive-locator {break-inside:avoid}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .drive-locator:has(.dl-switch:not([hidden])){display:grid;grid-template-columns:175px minmax(0,1fr);align-items:center}
+ .drive-locator .dl-switch{grid-template-columns:1fr;border-bottom:1px solid #171815}
+ .drive-locator .dl-stage{width:100%;max-width:166svh;margin-inline:auto;aspect-ratio:16/9}
+ .drive-locator figcaption{grid-column:1/-1}
+}

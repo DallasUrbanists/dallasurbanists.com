@@ -103,3 +103,7 @@
   .gc .gc-measures [aria-pressed=true] i span {animation:gc-fill .46s ease-out both}
 }
 @keyframes gc-fill {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media screen and (orientation:landscape) and (max-height:500px){
+ .gc .gc-images.gc-ready{max-width:164svh;margin-inline:auto}
+}

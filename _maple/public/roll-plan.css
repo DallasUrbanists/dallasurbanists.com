@@ -108,3 +108,10 @@
 @media print{
  .roll-tools,.roll-scroll,.roll-scale,.roll-filter,.roll-crashes{display:none}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px){
+ .ready .roll-scroll{height:clamp(192px,calc(100svh - 60px),380px)}
+ .roll-tools{gap:8px;padding:5px 8px}
+ .roll-streets{min-width:min(100%,238px)}
+ .roll-tools label{font-size:14px}
+}

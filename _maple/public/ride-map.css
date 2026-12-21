@@ -114,3 +114,17 @@
   .ride-map .rm-jumps button {font-size:.875rem;padding-inline:2px}
   .ride-map .rm-play {min-width:0;font-size:.96rem;padding:0 .6rem}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .ride-map:has(.rm-controls:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 212px}
+ .ride-map .rm-window{width:100%;max-width:166svh;align-self:center;justify-self:center}
+ .ride-map .rm-controls{grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:5px 6px;border:1px solid #cfcabf}
+ .ride-map .rm-play{min-width:0;padding:0 4px;font-size:14px;gap:4px}
+ .ride-map .rm-counter{font-size:13px;text-align:right}
+ .ride-map .rm-controls input{grid-column:1/-1;grid-row:2}
+ .ride-map .rm-jumps{grid-column:1/-1;flex-direction:column;gap:0;padding:0;border:0;border-top:1px solid #cfcabf}
+ .ride-map .rm-jumps button{width:100%}
+ .ride-map .rm-jumps svg{display:none}
+ .ride-map figcaption{grid-column:1/-1}
+ .ride-map .rm-stat{font-size:12px}
+}

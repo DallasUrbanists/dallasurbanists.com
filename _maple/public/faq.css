@@ -143,3 +143,11 @@ body[data-page="faq"] .heading{margin-bottom:14px}
  .faqresults{margin-top:25px}
  .answer{break-inside:avoid}
 }
+
+/* The toolbar should scroll out of the way of short landscape exhibits. */
+@media screen and (orientation:landscape) and (max-height:500px){
+ .faqtools{position:static}
+ .faq-group,.answer,.faqpage :is(summary,button,a,select,input):not(.faqtools *),.faq-film,.faq-evidence{scroll-margin-top:10px}
+ .faqresults{scroll-margin-top:68px}
+ .faq-player{max-width:158svh;margin-inline:auto}
+}

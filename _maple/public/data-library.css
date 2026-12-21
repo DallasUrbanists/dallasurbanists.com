@@ -165,3 +165,12 @@ body[data-page=downloads] .heading{margin-bottom:20px}
  .dl-status{column-gap:9px}
  .dl-scroll th.dl-long{min-width:calc(100vw - 175px)}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px){
+ .dl-scroll{max-height:calc(100svh - 62px)}
+ .dl-scroll :is(td,th):first-child{position:sticky;left:0;max-width:140px;overflow-wrap:anywhere;background:#f1eee1;box-shadow:1px 0 var(--rule)}
+ .dl-scroll th:first-child{background:#daebe3;z-index:2}
+ .dl-card[data-key="transcript"] .dl-scroll :is(th,td):is(:nth-child(2),:last-child){min-width:124px}
+ .dl-card[data-key="transcript"] .dl-scroll th.dl-long{min-width:clamp(280px,48vw,390px)}
+ .dl-columns{margin-bottom:6px}
+}

@@ -181,3 +181,17 @@ body:has(dialog[open]){overflow:hidden}
  .download-set .ref{font-size:16px;gap:8px}
 }
 @media print{.chapter-pager,.download-topics{display:none}.download-grid{display:block}}
+
+/* In landscape the Android keyboard can leave only one row visible. */
+@media screen and (orientation:landscape) and (max-height:500px){
+ #finder[open]{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto minmax(0,1fr);align-items:center}
+ #finder .cin-top{grid-column:3;grid-row:1;padding:0 5px 0 0}
+ #finder h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #finder .search{grid-column:1;grid-row:1;min-width:0;margin:4px 8px;padding:0 10px;min-height:44px}
+ #finder .find-submit{display:block;grid-column:2;grid-row:1;min-height:44px;padding:0 14px;background:var(--green);color:white;border-radius:7px;font-weight:650}
+ #finder .findmain{grid-column:1/-1;align-self:stretch;padding:0 16px 10px}
+ #finder .findmain :is(p,h3){margin:6px 0}
+ #finder .findmain a{padding:8px 0}
+ .feature-film #player,.film-reader.watching #player{width:min(100%,165svh);margin-inline:auto}
+}
+.find-submit{display:none}

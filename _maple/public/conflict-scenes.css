@@ -64,3 +64,15 @@
   .cf-jumps {margin-top:0}
   .cf figcaption {font-size:.88rem}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
+ /* Keep the scrubber between the moving diagrams and their longer explanations. */
+ .cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+ .cf .cf-grid,.cf .cf-side,.cf .cf-tools:not([hidden]){display:contents}
+ .cf .cf-instruction,.cf .cf-playback,.cf .cf-jumps,.cf figcaption{grid-column:1/-1}
+ .cf .cf-label{grid-row:2;padding:4px 0}
+ .cf .cf-scene{grid-row:3;aspect-ratio:16/9;max-width:calc((100svh - 86px)*16/9);margin-inline:auto}
+ .cf .cf-playback{grid-row:4;padding-top:4px;gap:10px}
+ .cf .cf-text{grid-row:5}
+ .cf .cf-jumps{grid-row:6}
+}

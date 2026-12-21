@@ -173,3 +173,9 @@
  .course-nav a{padding:8px 0;border-width:2px}
 }
 @media print{.course-nav,.clip-cues,.case-image span{display:none!important}.case-file,.cut,.interview,.speed-key{break-inside:avoid}}
+
+@media screen and (orientation:landscape) and (max-height:500px){
+ .course-nav,.course-nav:has(select){position:static}
+ .course .course-part,.course [id],.course .case-file{scroll-margin-top:12px}
+ .course video{max-height:90svh;object-fit:contain}
+}

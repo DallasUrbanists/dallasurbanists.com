@@ -79,6 +79,13 @@
  .chapter-view.watching .reader-player{position:static}
  .chapter-view.watching .course [id]{scroll-margin-top:20px}
 }
+@media screen and (orientation:landscape) and (max-height:500px) and (max-width:1199px){
+ .chapter-view.watching .reader-player{display:flex;flex-wrap:nowrap;gap:15px;max-height:none}
+ .chapter-view.watching :is(#player,.chapter-controls){max-width:none}
+ .chapter-view.watching #player{flex:none;width:min(60%,160svh)}
+ .chapter-view.watching .chapter-controls{flex:1}
+ .chapter-view.watching .screen-label{flex-wrap:wrap;gap:3px}
+}
 @media print{
  .chapter-view .reader-player,.chapter-view .share-cue,.chapter-view .stamp span{display:none!important}
  .chapter-view.watching{display:block;width:100%;margin:0}

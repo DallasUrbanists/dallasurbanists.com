@@ -165,3 +165,7 @@
  .pb figure{break-inside:avoid}
  .pb .nc-map{min-width:0}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .pb .pb-turn{max-width:calc((100svh - 68px)*16/9);margin-inline:auto}
+}

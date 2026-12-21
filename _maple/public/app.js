@@ -17,6 +17,29 @@ if(!language.hasAttribute('data-home-language'))language.addEventListener('click
 const menu=$('.menu'),chapters=$('.chapter-menu'),summary=chapters.querySelector('summary')
 const menuLabel=menu.getAttribute('aria-label')
 const mobile=matchMedia('(max-width:1239px)')
+// On short screens a Play button can be visible while its animation is off screen.
+// Only move the page when needed and keep the tapped control within reach.
+const landscape=matchMedia('(orientation:landscape) and (max-height:500px)')
+const playbackViews=[
+ ['.modelbox','.stage'],['.tr-scene','.tr-viewport'],['.ride-map','.rm-window'],
+ ['.tm-view','svg'],['.cf','.cf-label'],['.cw-panel','.cw-strip'],['.rd-photos','img']
+]
+document.addEventListener('click',event=>{
+ if(!landscape.matches||window.visualViewport?.scale>1)return
+ const button=event.target.closest('.play3d,.rm-play,.tm-play,.cf-play,.cw-play,.rd-scrub button,.tr-transport button')
+ if(!button)return
+ for(const [container,visual] of playbackViews){
+  const scene=button.closest(container)?.querySelector(visual)
+  if(!scene)continue
+  const a=scene.getBoundingClientRect(),b=button.getBoundingClientRect()
+  const top=Math.min(a.top,b.top),bottom=Math.max(a.bottom,b.bottom)
+  if(top<0||bottom>innerHeight){
+   const offset=bottom-top<=innerHeight?(top+bottom-innerHeight)/2:b.top<a.top?top:bottom-innerHeight
+   window.scrollBy({top:offset,behavior:'instant'})
+  }
+  break
+ }
+})
 function nav(on){
  if(!on&&menu.getAttribute('aria-expanded')==='false'&&!chapters.open)return
  menu.setAttribute('aria-label',on?t('Close menu','Cerrar menú'):menuLabel)

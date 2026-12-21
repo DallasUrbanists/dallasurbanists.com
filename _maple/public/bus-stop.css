@@ -35,3 +35,8 @@
   .clara-walk .cw-tools{display:none}
   .clara-walk{break-inside:avoid}
 }
+
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .clara-walk .cw-strip{max-width:calc((100svh - 60px)*72/29)}
+ .clara-walk .cw-tools{padding:5px 10px}
+}

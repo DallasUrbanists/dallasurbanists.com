@@ -47,3 +47,17 @@
  .street-lab .camera{gap:4px;padding:8px}
  .street-lab .modelnote{font-size:17px}
  }
+
+/* Keep playback and camera controls alongside the entire model. */
+@media screen and (orientation:landscape) and (max-height:500px) and (min-width:660px){
+ .street-lab .modelbox{display:grid;grid-template-columns:minmax(0,1fr) 244px;grid-template-rows:auto auto 1fr}
+ .street-lab .modelbox .question{grid-column:1/-1}
+ .street-lab .modelbox .stage{grid-row:2/4;height:auto;min-height:clamp(225px,92svh,370px)}
+ .street-lab .modelbox .transport{display:grid;grid-template-columns:1fr 44px auto;gap:2px 6px;padding:5px 6px}
+ .street-lab .modelbox .play3d{font-size:14px;min-width:0;padding:6px}
+ .street-lab .modelbox .transport output{grid-area:1/3;min-width:68px;font-size:13px}
+ .street-lab .modelbox .transport input{grid-column:1/-1;width:100%;min-width:0;margin:0}
+ .street-lab .modelbox .camera{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 6px;align-content:start}
+ .street-lab .modelbox .camera button{min-height:44px;padding:4px;font-size:14px;line-height:1.2}
+ .street-lab .modelbox .swipe-tip{inset:auto 4px 2px auto;padding:2px 6px;font-size:12px;border-radius:4px}
+}

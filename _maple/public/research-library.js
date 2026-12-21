@@ -163,7 +163,7 @@ async function restore(){
  requestAnimationFrame(()=>{
   if(viewer&&viewer.querySelector('.rl-sheet'))revealPreview(viewer)
   else dest.scrollIntoView({block:'start'})
-  if(viewer)viewer.querySelector('select,button')?.focus({preventScroll:true})
+  if(viewer)viewer.querySelector('select,button:not(.rl-pdf-heading)')?.focus({preventScroll:true})
   else if(card)card.focus({preventScroll:true})
  })
 }
@@ -305,8 +305,9 @@ function revealPreview(box){
  const controls=box.querySelector('.rl-pager,.rl-sheet-tools')
  if(!controls||!phone.matches){box.scrollIntoView({block:'start'});return}
  const bar=$('.rl-resultbar')
- const inset=getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0
- const start=sideways.matches?controls:box
+ const inset=(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)
+  +box.querySelector('.rl-pdf-heading').offsetHeight
+ const start=sideways.matches?controls:box.querySelector('.rl-pdf-heading').nextElementSibling
  const top=start.getBoundingClientRect().top
  const end=box.querySelector('.rl-sheet').getBoundingClientRect().bottom
  const y=end-top>innerHeight-inset-12?controls.getBoundingClientRect().top:top

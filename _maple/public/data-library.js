@@ -407,7 +407,7 @@ function preview(details,headers,rows,pairs){
   if(!mobile.matches||!details.open)return
   const bar=getComputedStyle(status).position==='sticky'?status.offsetHeight:0
   const start=tools.getBoundingClientRect().top
-  window.scrollBy({top:start-bar-5,behavior:'instant'})
+  window.scrollBy({top:start-bar-details.querySelector('summary').offsetHeight-5,behavior:'instant'})
   active=details
  }
  search.addEventListener('input',()=>{

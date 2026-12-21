@@ -1,4 +1,4 @@
-import {addClose,followHeading,returnMotion} from './library-accordion.js'
+import {addClose,followHeading,pinned,returnMotion} from './library-accordion.js'
 const $=s=>document.querySelector(s)
 const es=document.documentElement.lang==='es'
 const input=$('#question-search'),clear=$('#reset-faq')
@@ -178,7 +178,7 @@ function rememberPlace(){
  }
  const title=$('.answer[open]>summary')
  const y=title?.getBoundingClientRect().top
- if(y>=edge-2&&y<innerHeight*.45){
+ if(y>=edge-2&&y<innerHeight*.45&&!pinned(title)){
   place=title
   return
  }
@@ -294,7 +294,7 @@ function enableClips({attachFilm}){
    player.play(seconds)
    // Keep the close control and video together below the sticky mobile search.
    const top=row.getBoundingClientRect().top
-   const margin=$('.faq-search').getBoundingClientRect().height+8
+   const margin=toolbarHeight()+answer.querySelector('summary').offsetHeight+8
    if(box.getBoundingClientRect().bottom>innerHeight||top<margin){
     if(box.getBoundingClientRect().bottom-top+margin<=innerHeight)row.scrollIntoView({block:'start'})
     else box.scrollIntoView({block:'nearest'})
@@ -350,7 +350,8 @@ for(const a of answers){
  a.querySelector('summary').addEventListener('click',e=>{
   if(e.defaultPrevented)return
   e.preventDefault()
-  selectAnswer(desired===a?null:a)
+  if(desired===a)selectAnswer(null,false,pinned(e.currentTarget)?e.currentTarget:null)
+  else selectAnswer(a)
  })
  a.addEventListener('toggle',()=>{
   if(a.open){

@@ -1,3 +1,48 @@
+// Let the browser pin each heading within its own panel. Measure the bars
+// above it only on layout changes, including phone rotation and video playback.
+function barsFor(heading,bar){
+ const parent=heading.parentElement.parentElement.closest('details[open]')
+ return [bar,heading.closest('.watching')?.querySelector('.reader-player'),
+  parent?.querySelector(':scope > summary')].filter(Boolean)
+}
+function stickyEdge(heading,bars){
+ const rect=heading.getBoundingClientRect()
+ let edge=0
+ for(const tool of bars){
+  // Ignore sidebars, bars below this section and the export menu's own bar.
+  if(tool.contains(heading)||!(tool.compareDocumentPosition(heading)&Node.DOCUMENT_POSITION_FOLLOWING))continue
+  const box=tool.getBoundingClientRect()
+  if(box.right<=rect.left||box.left>=rect.right)continue
+  const style=getComputedStyle(tool)
+  if(style.position==='sticky')edge=Math.max(edge,box.height+(parseFloat(style.top)||0))
+ }
+ return edge
+}
+function placeHeadings(){
+ for(const heading of document.querySelectorAll('main details[open] > summary,.rl-pdf-heading')){
+  const panel=heading.parentElement
+  const bar=heading.closest('.rl')?document.querySelector('.rl-resultbar'):
+   document.querySelector('.course-nav,#questions,.pu-nav,.dl-status')
+  const edge=stickyEdge(heading,barsFor(heading,bar))
+  panel.style.setProperty('--pin-top',edge+'px')
+  panel.style.setProperty('--pin-bottom',(edge+heading.offsetHeight)+'px')
+ }
+}
+if('ResizeObserver' in window){
+ const tools=new ResizeObserver(placeHeadings)
+ for(const el of document.querySelectorAll('.course-nav,#questions,.pu-nav,.reader-player,.dl-status,.rl-resultbar'))tools.observe(el)
+}
+window.addEventListener('resize',placeHeadings)
+document.addEventListener('toggle',e=>{
+ if(e.target.matches('main details[open]'))placeHeadings()
+},true)
+
+export function pinned(summary){
+ if(!summary?.matches('summary'))return false
+ const panel=summary.parentElement
+ return panel.open&&panel.getBoundingClientRect().top<parseFloat(getComputedStyle(summary).top)-1
+}
+
 // Count only the panel itself. Tables, images and translated text can change
 // its height after opening, and a short item on desktop can fill a phone.
 function sizeClose(panel){
@@ -24,8 +69,26 @@ export function addClose(panel,close){
  if(!panel.matches('details')){
   button.className='rl-dismiss'
   button.textContent=es?'Cerrar vista previa ×':'Close preview ×'
+  const title=panel.closest('.rl-card').querySelector('h3').textContent
+  const heading=document.createElement('button')
+  heading.type='button'
+  heading.className='rl-pdf-heading'
+  heading.setAttribute('aria-label',(es?'Cerrar PDF · ':'Close PDF · ')+title)
+  const label=document.createElement('span')
+  label.textContent=title
+  heading.append(label)
+  heading.onclick=close
+  panel.prepend(heading)
   panel.append(button)
+  placeHeadings()
   return
+ }
+ const card=panel.closest('.dl-card,.rl-card')
+ if(card){
+  const context=document.createElement('span')
+  context.className='accordion-context'
+  context.textContent=card.querySelector('h3').textContent
+  panel.querySelector(':scope > summary').append(context)
  }
  const end=document.createElement('div')
  end.className='accordion-end'
@@ -56,10 +119,12 @@ export function followHeading(heading,bar,returning=false){
  const root=document.documentElement
  const anchor=root.style.overflowAnchor
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const start=heading.getBoundingClientRect().top
+ // The pinned summary stays put while the panel's natural top moves.
+ const origin=heading.matches('summary')?heading.parentElement:heading
+ const start=origin.getBoundingClientRect().top
  if(returning)heading.focus({preventScroll:true})
  const started=performance.now()
- const bars=[bar,heading.closest('.watching')?.querySelector('.reader-player')].filter(Boolean)
+ const bars=barsFor(heading,bar)
  const events=new AbortController()
  let frame,finished=false
  root.style.overflowAnchor='none'
@@ -78,15 +143,7 @@ export function followHeading(heading,bar,returning=false){
  function align(){
   if(!heading.getClientRects().length)return stop()
   const rect=heading.getBoundingClientRect()
-  let edge=0
-  for(const tool of bars){
-   const box=tool.getBoundingClientRect()
-   // Ignore desktop sidebars and toolbars below this heading.
-   if(box.right<=rect.left||box.left>=rect.right)continue
-   if(!(tool.compareDocumentPosition(heading)&Node.DOCUMENT_POSITION_FOLLOWING))continue
-   const style=getComputedStyle(tool)
-   if(style.position==='sticky')edge=Math.max(edge,box.height+(parseFloat(style.top)||0))
-  }
+  const edge=stickyEdge(heading,bars)
   const gap=innerHeight<500?6:16
   const top=edge+gap
   const room=innerHeight-top-rect.height
@@ -96,7 +153,8 @@ export function followHeading(heading,bar,returning=false){
   const progress=returning?t*t*(3-2*t):1-(1-t)**3
   const y=start+(target-start)*progress
   // Only the layout compensation is immediate. The heading itself eases up.
-  if(Math.abs(rect.top-y)>.5)window.scrollBy({top:rect.top-y,behavior:'instant'})
+  const delta=origin.getBoundingClientRect().top-y
+  if(Math.abs(delta)>.5)window.scrollBy({top:delta,behavior:'instant'})
   if(finished&&t===1)stop()
   else frame=requestAnimationFrame(align)
  }
@@ -115,7 +173,7 @@ export function libraryAccordion(root,bar){
 }
 
 export function contentAccordion(root){
- const bar=root.querySelector('.course-nav,#questions')
+ const bar=root.querySelector('.course-nav,#questions,.pu-nav')
  return accordion(root,bar,'details:not(.answer,[name="library-item"])')
 }
 
@@ -188,7 +246,8 @@ function accordion(root,bar,selector){
   trigger.addEventListener('click',e=>{
    if(e.defaultPrevented||e.target.closest('a'))return
    e.preventDefault()
-   select(wanted===item?null:item)
+   if(wanted===item)select(null,true,pinned(trigger)?trigger:null)
+   else select(item)
   })
   return item
  }

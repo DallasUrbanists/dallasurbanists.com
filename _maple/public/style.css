@@ -276,3 +276,30 @@ textarea{display:block;margin-top:8px;width:100%;font-size:17px}
 #history .cuelinks{font-size:13px;gap:6px 12px}#history .cuelinks a{font-size:14px}#history .cuelinks a:hover{text-decoration:underline}
 .watchgrid .notice .trace{display:flex;width:fit-content;margin-top:8px;font-size:15px}
 @media(min-width:841px){.stage{height:clamp(350px,51vh,555px)}}
+@media screen{
+ main details[open]>summary,.rl .rl-pdf-heading{
+  position:sticky;top:var(--pin-top,0px);z-index:3;min-height:44px;
+  background:var(--paper);box-shadow:0 1px var(--rule)
+ }
+ main details.answer[open]>summary{background:#fffdf7;z-index:5}
+ main :is(.rl,.dl-library) details[open]>summary,.rl .rl-pdf-heading{background:var(--panel)}
+ main :is(.dl-utilities,.rl-card) details[open]>summary,.rl .rl-pdf-heading{
+  display:flex;align-items:center;gap:6px;line-height:1.35
+ }
+ .accordion-context{display:none}
+ details[open]>summary>.accordion-context,.rl-pdf-heading span{
+  display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font-size:14px;color:var(--ink);text-align:left
+ }
+ details[open]>summary>.accordion-context{border-left:1px solid var(--rule);padding-left:9px;margin-left:3px}
+ .rl .rl-pdf-heading{width:100%;padding:6px 0;font-size:16px}
+ .rl-pdf-heading:after{content:'×';font-size:24px}
+ @media(min-height:501px){
+  details[open]>summary>.accordion-context,.rl-pdf-heading span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+ }
+ main .pu-data details[open] thead{top:var(--pin-bottom)}
+ main .roll-box,main .maple-atlas .ma-card{overflow:clip}
+ main details[open] :is(a,button,input,select,textarea,.faq-film,.faq-evidence,.dl-scroll):not(summary *),#dl-results details[open] :is(input,select,button,.dl-scroll){
+  scroll-margin-top:calc(var(--pin-bottom,0px) + 8px)
+ }
+}

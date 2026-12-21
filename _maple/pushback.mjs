@@ -1,3 +1,5 @@
+import {pickupComparison} from './pickup.mjs'
+import {pickupLoop} from './pickup-loop.mjs'
 import {streetPhotos,photoLink} from './street-photos.mjs'
 import {readFileSync} from 'node:fs'
 import {chapterReader} from './chapter-reader.mjs'
@@ -240,14 +242,8 @@ export function pushback(options){
  <p>${t('One four-lane run, adding up separate intervals. The film uses school-only run 54. The later corridor model gives 20.9 minutes with both schools in run 54. The comparison below shows the middle result of five runs.','Una simulación de cuatro carriles que suma intervalos separados. La película usa la prueba 54 del modelo escolar. En la prueba 54 del modelo posterior del corredor son 20.9 minutos con ambas escuelas. Abajo mostramos la mediana de cinco pruebas.')}</p>
  <figcaption><a href="/maple/data/traffic-replay.csv" download>${t('Film data','Datos de la película')} (CSV)</a> · ${source(44,t('Dallas ISD campus project','Proyecto del campus de Dallas ISD'))}</figcaption></figure>
  ${through(1299)}
- <div id="merge">${model(options,'dismissal',t('A temporary passing lane at dismissal','Un carril de paso temporal a la salida'),
- t('Press Play or jump to the merge. The white car passes the blue Montessori and red Knight pickup cars, then returns to the curb lane.','Pulsa Reproducir o ve a la incorporación. El auto blanco rebasa a los autos azules de Montessori y rojos de Knight y vuelve al carril junto a la banqueta.'),
- [[3,t('Pass the line','Rebasar la fila')],[5.95,t('Begin merge','Iniciar el cambio')],[7.7,t('Move right','Moverse a la derecha')],[9.4,t('One lane again','Volver a un carril')]],
- t('Our illustration starts the merge about 25 feet past the school entrance and moves right over 100 feet at an assumed 20 mph. The yellow posts mark that interval. The traffic study used a different merge point. Dallas would need to review operations and lane controls.','La ilustración inicia el cambio unos 25 pies después de la entrada y recorre 100 pies a 20 mph supuestas. Los postes amarillos marcan ese intervalo. El estudio de tráfico utilizó otro punto de incorporación. Dallas tendría que revisar la operación y la señalización.'),
- t('Illustration · Follow the white car','Ilustración · Sigue el auto blanco'))}</div>
- <h3 class="pb-sub">${t('Would the passing lane help drivers?','¿Ayudaría el carril de paso?')}</h3>
- <p class="pb-help">${t('Choose a campus, compare the two three-lane bars, then switch from delays to time on Maple. A long line can remain even when fewer through drivers lose a minute.','Elige las escuelas, compara las dos barras de tres carriles y cambia de retrasos a tiempo con fila. La fila puede durar aunque menos conductores pierdan un minuto.')}</p>
- ${traffic('pickup',t('Compare five runs per layout.','Compara cinco pruebas por diseño.'))}
+ <div id="merge">${pickupLoop(t,true,true)}</div>
+ ${pickupComparison(t,escape).chart(base+'pickup/')}
  <h3 class="pb-sub" id="customers">${t('Would customers stop coming?','¿Dejarían de venir los clientes?')}</h3>
  ${through(1351)}${refs([[7,'FOX 4 · Avila’s'],[2,'WFAA · Sunshine Cleaners']])}${documents('business')}</section>
  ${part('s1')}${through(1375)}${trio()}${through(1423)}
@@ -299,6 +295,6 @@ export function pushback(options){
  <figcaption>${t('Bank of America Plaza · December 17, 2026. Outbound at noon, 9–18 minutes. Return at 12:40 p.m., 8–18 minutes. Adding the endpoints gives 17–36 minutes. These are sample Google Maps estimates.','Bank of America Plaza · 17 de diciembre de 2026. Ida al mediodía, 9–18 minutos. Regreso a las 12:40 p. m., 8–18 minutos. La suma de los extremos da 17–36 minutos. Son ejemplos de Google Maps.')} <a href="/maple/data/traffic-lunch.csv" download>${t('Route estimates','Estimaciones de rutas')} (CSV)</a></figcaption>
  </figure>
  ${through()}</section></article>`
- for(const [id,time,en,sp] of [['merge',1282,'School merge in 3D','Incorporación escolar en 3D'],['wave',1451,'Traffic waves in 3D','Oleadas de tráfico en 3D'],['s2',1601,'Jacob’s weekday commute','Viajes de Jacob'],['cleaners',1667,'Drive to Sunshine Cleaners','Viaje a Sunshine Cleaners'],['choice',1804,'Lunch in one hour','Almuerzo en una hora']])index.push(['page',t(en,sp),base+slug+'/#'+id,options.time(time)])
+ for(const [id,time,en,sp] of [['merge',1282,'School pickup lane comparison','Comparación de carriles a la salida escolar'],['wave',1451,'Traffic waves in 3D','Oleadas de tráfico en 3D'],['s2',1601,'Jacob’s weekday commute','Viajes de Jacob'],['cleaners',1667,'Drive to Sunshine Cleaners','Viaje a Sunshine Cleaners'],['choice',1804,'Lunch in one hour','Almuerzo en una hora']])index.push(['page',t(en,sp),base+slug+'/#'+id,options.time(time)])
  return {html,index}
 }

@@ -1,0 +1,8 @@
+.pu-loop h3{font-size:clamp(21px,2vw,27px);line-height:1.2}
+.pu-loop canvas{display:block;width:100%;height:auto;background:url(media/pickup/traffic-loop.webp) left top/800% auto;margin:14px 0}
+.pu-loop figcaption{color:var(--soft);font-size:16px;line-height:1.45;margin-top:12px}
+
+#merge{scroll-margin-top:85px}
+#merge .pu-loop{max-width:680px;margin:32px auto}
+#merge .pu-play{background:var(--green);color:white;border-radius:28px;font-size:16px;min-height:44px;font-weight:650;padding:6px 15px}
+#merge .pu-play:hover{background:var(--ink)}

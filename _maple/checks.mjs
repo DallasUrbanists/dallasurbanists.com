@@ -61,7 +61,8 @@ for (const file of files){
   const slug=dest.pathname.replace(/^\/maple\/(?:es\/)?/,'').split('/')[0]
   if(['media','data','three-license.txt'].includes(slug))continue
   const pickupTranslation=own==='pickup'&&href===(spanish?'/maple/pickup/':'/maple/es/pickup/')
-  if(own!=='sitemap'&&!pickupTranslation)assert(!isHidden(slug),file+' links to hidden page '+href)
+  const pickupLink=own==='pushback'&&slug==='pickup'&&href.startsWith(prefix+'pickup/')
+  if(own!=='sitemap'&&!pickupTranslation&&!pickupLink)assert(!isHidden(slug),file+' links to hidden page '+href)
  }
  assert(menu?.includes('href="https://dallasurbanists.org/">'+(spanish?'Ir a':'Go to')+' DallasUrbanists.org'),file+' main site link')
  for(const [,url] of txt.matchAll(/ (?:src|href|poster|data-view)="([^"]+)"/g)){
@@ -161,8 +162,8 @@ for(const folder of ['','es/']){
  assert.deepEqual([...fourth.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
   script4.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
  assert(!/<video\b|\.mp4\b/i.test(fourth))
- for(const marker of ['data-number="4"','data-traffic="capacity"','data-traffic="pickup"','data-traffic="drive"','data-scenes="4,3,2"','data-scenes="wave"','data-scenes="dismissal"','84.4','109','106','265'])assert(fourth.includes(marker),marker)
- for(const model of ['4','3','2','wave','dismissal'])assert(files.includes('media/street-'+model+'.glb'))
+ for(const marker of ['data-number="4"','data-traffic="capacity"','class="pu-chart"','data-traffic="drive"','data-scenes="4,3,2"','data-scenes="wave"','id="merge"','class="pu-loop"','84.4','109','106','265'])assert(fourth.includes(marker),marker)
+ for(const model of ['4','3','2','wave'])assert(files.includes('media/street-'+model+'.glb'))
  assert.equal(fourth.match(/data-person="/g).length,19)
  assert.equal(fourth.match(/data-photo="/g).length,40)
  assert.equal(fourth.match(/class="course-part"/g)?.length,9)

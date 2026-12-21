@@ -61,10 +61,10 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
  }
  function show(n){
   const total=Number(meta.total)
-  if(!Number.isInteger(n)||n<1||n>total){input.value=page;return}
+  if(!Number.isInteger(n)||n<Number(input.min)||n>Number(input.max)){input.value=page;return}
   input.value=page=n
-  prev.disabled=page<=1
-  next.disabled=page>=total
+  prev.disabled=page<=Number(input.min)
+  next.disabled=page>=Number(input.max)
   cited.hidden=page===Number(meta.pageNumber)
   get('a').href=meta.pdf+'#page='+page
   const text=t('Page ','Página ')+page+t(' of ',' de ')+total
@@ -129,8 +129,10 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
    meta=a.dataset
    a.dispatchEvent(new Event('chapter-document-open',{bubbles:true}))
    get('#sheet-title').textContent=meta.document
-   get('.sheet-browse').hidden=Number(meta.total)===1
-   get('label span').textContent=input.max=meta.total
+   input.min=meta.firstPage||1
+   input.max=meta.lastPage||meta.total
+   get('.sheet-browse').hidden=input.min===input.max
+   get('label span').textContent=meta.total
    cited.textContent=t('Back to p. ','Volver a pág. ')+meta.pageNumber
    dialog.showModal()
    show(Number(meta.pageNumber))

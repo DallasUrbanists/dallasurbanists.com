@@ -303,3 +303,15 @@ textarea{display:block;margin-top:8px;width:100%;font-size:17px}
   scroll-margin-top:calc(var(--pin-bottom,0px) + 8px)
  }
 }
+/* Keep the entire open heading tappable, including on short phone screens. */
+@media screen and (max-width:880px), screen and (orientation:landscape) and (max-height:500px){
+ #main details[open]>summary,#main .rl-pdf-heading{
+  min-height:44px;align-content:center;line-height:1.2;padding-block:6px;gap:8px
+ }
+ #main details[open]:not(.dl-preview,.dl-notes,.rl-related,.rl-export)>summary{font-size:16px}
+ #main details[open]:is(.answer,.scene)>summary:after{font-size:22px;line-height:1}
+}
+@media screen and (orientation:landscape) and (max-height:500px){
+ #main details[open]>summary,#main .rl-pdf-heading{padding-block:4px}
+ #main details[open]:not(.dl-preview,.dl-notes,.rl-related,.rl-export)>summary{font-size:15px}
+}

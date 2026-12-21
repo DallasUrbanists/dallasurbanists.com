@@ -1,145 +1,54 @@
 // The story, source links, figures and email drafts also work without JS.
 const t=(en,es)=>document.documentElement.lang==='es'?es:en
-const tabs=document.querySelector('.pu-tabs')
-const choices=[...tabs.querySelectorAll('button')]
-const bars=[...document.querySelectorAll('.pu-bar')].map(link=>({link,values:JSON.parse(link.dataset.values)}))
-function compare(index){
- document.querySelector('#pu-question').textContent=choices[index].dataset.heading
- const explanation=document.querySelector('#pu-explanation')
- if(explanation)explanation.textContent=choices[index].dataset.explanation
- choices.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
- for(const {link,values} of bars){
-  const [num,width]=values[index]
-  link.querySelector('strong').textContent=num
-  link.querySelector('i').style.width=width+'%'
+for(const guide of document.querySelectorAll('.pu-guide')){
+ const track=guide.querySelector('.pu-slides')
+ const controls=guide.querySelector('.pu-guide-controls')
+ const [prev,next]=controls.querySelectorAll('button')
+ const count=controls.querySelector('span')
+ const slides=[...track.children]
+ const total=slides.length
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let active=0,target=null
+ function update(){
+  const width=track.getBoundingClientRect().width
+  if(!width)return
+  // The native scroll animation (or the reader's finger) sets the pace
+  // for both axes. Measure the full captions even on the shorter slides.
+  const position=Math.max(0,Math.min(total-1,track.scrollLeft/width))
+  active=Math.round(position)
+  const left=reduced.matches?active:Math.floor(position)
+  const right=Math.min(total-1,left+1)
+  const start=slides[left].getBoundingClientRect().height
+  const end=slides[right].getBoundingClientRect().height
+  const fraction=reduced.matches?0:position-left
+  track.style.height=Math.ceil(start+(end-start)*fraction)+'px'
+  if(Math.abs(position-target)*width<1)target=null
+  const text=(active+1)+t(' of ',' de ')+total
+  if(count.textContent!==text)count.textContent=text
  }
-}
-tabs.hidden=false
-choices.forEach((button,i)=>button.onclick=()=>compare(i))
-// Keep old shared metric links usable without changing which schools each scene serves.
-const metric=['minute','five','line','inwood'].indexOf(new URLSearchParams(location.search).get('metric'))
-if(metric>0)compare(metric)
-
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let pauseActive
-// Compare the same arrival or point in the drive without scrolling to
-// the previous section. Reuse its drawing and its underlying assignments.
-function pair(before,after,labels){
- const demo=document.querySelector('#scenario-'+after+' .pu-demo')
- const previous=document.querySelector('#scenario-'+before+' figure').cloneNode(true)
- const current=demo.querySelector('figure')
- const label=previous.querySelector('label')
- if(label){
-  label.htmlFor+='-compare'
-  previous.querySelector('input').id=label.htmlFor
+ function move(step){
+  target=((target??active)+step+total)%total
+  track.scrollTo({left:target*track.getBoundingClientRect().width,behavior:reduced.matches?'instant':'smooth'})
  }
- const picker=document.createElement('div')
- picker.setAttribute('role','group')
- picker.setAttribute('aria-label',t('Compare illustrations','Comparar ilustraciones'))
- picker.className='pu-picker'
- const views=[previous,current]
- previous.hidden=true
- demo.prepend(picker,previous)
- labels.forEach((text,i)=>{
-  const button=document.createElement('button')
-  button.textContent=text
-  button.setAttribute('aria-pressed',i===1)
-  button.onclick=()=>{
-   if(!views[i].hidden)return
-   pauseActive?.()
-   const slider=views[i].querySelector('input')
-   slider.value=views[1-i].querySelector('input').value
-   views.forEach((view,j)=>{
-    view.hidden=i!==j
-    picker.children[j].setAttribute('aria-pressed',i===j)
-   })
-   slider.dispatchEvent(new Event('input'))
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ track.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault()
+   move(e.key==='ArrowRight'?1:-1)
   }
-  picker.append(button)
- })
-}
-pair('a','b',[t('A · Both schools','A · Dos escuelas'),t('B · One school','B · Una escuela')])
-pair('c','d',[t('C · City plan','C · Plan municipal'),t('D · Our solution','D · Propuesta')])
-
-function controls(panel,duration,paint){
- const group=panel.querySelector('.pu-step'),play=group.querySelector('button')
- const slider=group.querySelector('input'),min=+slider.min,max=+slider.max
- const label=play.lastChild,again=t('Replay','Repetir')
- let frame,progress=0
- function update(position){
-  progress=position
-  slider.value=Math.round(min+position*(max-min))
-  paint(+slider.value,position)
  }
- function stop(){
-  if(frame)cancelAnimationFrame(frame)
-  frame=null
-  if(pauseActive===stop)pauseActive=null
-  label.textContent=progress>=1?again:t('Play','Ver')
-  play.querySelector('svg').style.display=''
+ track.addEventListener('scroll',update,{passive:true})
+ for(const event of ['pointerdown','wheel','scrollend']){
+  track.addEventListener(event,()=>{target=null},{passive:true})
  }
- function start(){
-  pauseActive?.()
-  pauseActive=stop
-  if(progress>=1)update(0)
-  const begin=performance.now()-progress*duration
-  label.textContent=t('Pause','Pausa')
-  play.querySelector('svg').style.display='none'
-  function tick(now){
-   const p=Math.min(1,Math.max(0,(now-begin)/duration))
-   update(reduce.matches?Math.floor(p*8)/8:p)
-   if(p>=1)stop()
-   else frame=requestAnimationFrame(tick)
-  }
-  frame=requestAnimationFrame(tick)
- }
- play.onclick=()=>frame?stop():start()
- slider.oninput=()=>{
-  update((+slider.value-min)/(max-min))
-  stop()
- }
- update((+slider.value-min)/(max-min))
- stop()
- group.hidden=false
- if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
-  if(!entries[0].isIntersecting&&frame)stop()
- }).observe(panel)
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseActive?.()})
-for(const panel of document.querySelectorAll('.pu-stage')){
- const lanes=JSON.parse(panel.dataset.lanes)
- const rows=[...panel.querySelectorAll('.pu-row')]
- const cars=[...panel.querySelectorAll('[data-arrival]')]
- const count=panel.querySelector('output'),result=panel.querySelector('.pu-staging-result')
- let last
- controls(panel,6400,n=>{
-  if(n===last)return
-  last=n
-  count.textContent=n+' / '+lanes.length
-  for(const el of cars){
-   el.hidden=+el.dataset.arrival>n
-   el.classList.toggle('pu-new',+el.dataset.arrival===n)
-  }
-  const totals=rows.map((row,i)=>{
-   const number=lanes.slice(0,n).filter(lane=>lane===i+1).length
-   row.querySelector('b').textContent=number
-   return number
-  })
-  result.textContent=t('Car ','Auto ')+n+' → '+t('lane ','carril ')+lanes[n-1]+' · '+totals.join(' / ')
- })
-}
-for(const scene of document.querySelectorAll('.pu-road')){
- const car=scene.querySelector('[data-through]'),path=scene.querySelector('[data-route]')
- const distance=path.getTotalLength()
- controls(scene,distance>100?4600:1800,(_,pct)=>{
-  const s=distance*pct
-  const point=path.getPointAtLength(s),ahead=path.getPointAtLength(Math.min(distance,s+1))
-  const angle=Math.atan2(ahead.y-point.y,ahead.x-point.x)*180/Math.PI
-  car.setAttribute('transform',`translate(${point.x} ${point.y}) rotate(${angle})`)
- })
+ const resize=new ResizeObserver(update)
+ slides.forEach(slide=>resize.observe(slide))
+ controls.hidden=false
+ update()
 }
 const action=document.querySelector('.pu-action')
-const status=action.querySelector('[role=status]')
+const status=action.querySelector(':scope > [role=status]')
 for(const button of action.querySelectorAll('[data-copy]')){
  button.hidden=false
  button.onclick=async()=>{
@@ -161,15 +70,148 @@ for(const button of action.querySelectorAll('[data-copy]')){
   }
  }
 }
-const links=[...document.querySelectorAll('.pu-nav a')]
-const destinations=links.map(link=>document.querySelector(link.hash))
-function highlight(){
- const index=destinations.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.38)
- links.forEach((link,i)=>{
-  if(i===Math.max(0,index))link.setAttribute('aria-current','location')
-  else link.removeAttribute('aria-current')
- })
+const share=action.querySelector('.pu-share')
+const copyLink=share.querySelector('button')
+copyLink.hidden=false
+copyLink.onclick=async()=>{
+ const url=document.querySelector('link[rel=canonical]').href
+ const result=share.querySelector('[role=status]')
+ try{
+  await navigator.clipboard.writeText(url)
+  result.textContent=t('Link copied','Enlace copiado')
+ }catch{
+  result.textContent=url
+  const range=document.createRange()
+  range.selectNodeContents(result)
+  const selection=getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+ }
 }
+const nav=document.querySelector('.pu-nav')
+const links=[...nav.querySelectorAll('a')]
+const destinations=links.map(link=>document.querySelector(link.hash))
+let selected
+function highlight(){
+ const threshold=Math.max(nav.offsetHeight+8,innerHeight*.35)
+ const index=destinations.findLastIndex(el=>el.getBoundingClientRect().top<=threshold)
+ const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
+ const link=links[atEnd?links.length-1:Math.max(0,index)]
+ if(selected!==link){
+  selected?.removeAttribute('aria-current')
+  selected=link
+  selected.setAttribute('aria-current','location')
+  positionHighlight()
+ }
+}
+function positionHighlight(){
+ nav.parentElement.style.setProperty('--nav-height',nav.offsetHeight+'px')
+ nav.style.setProperty('--active-x',selected.offsetLeft+'px')
+ nav.style.setProperty('--active-width',selected.offsetWidth+'px')
+}
+highlight()
+const observer=new ResizeObserver(()=>{highlight();positionHighlight()})
+observer.observe(nav)
+links.forEach(link=>observer.observe(link))
+observer.observe(document.querySelector('.pu-body'))
 window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)
-highlight()
+window.addEventListener('pageshow',highlight)
+
+// Keep the same content in view when Android keeps the old scroll offset
+// but rotation moves the diagram or paragraph to a different height.
+if(matchMedia('(pointer:coarse)').matches){
+ const blocks=document.querySelectorAll('.pu-chart,.pu-read,.pu-section h2,.pu-explain p,.pu-guide,.pu-lanes,.pu-loop,.pu-score,.pu-pages figure,.pu-case,.pu-data summary,.pu-data tbody,.pu-plan li,.pu-share,.pu-people article')
+ const portrait=()=>innerHeight>=innerWidth
+ let vertical=portrait(),place,turn
+ function rememberPlace(){
+  if(turn||portrait()!==vertical||document.querySelector('dialog[open]'))return
+  place=null
+  if(scrollY<2)return
+  const edge=nav.getBoundingClientRect().top<=1?nav.offsetHeight:0
+  for(const block of blocks){
+   const {top,bottom,height}=block.getBoundingClientRect()
+   if(!height||bottom<edge+20)continue
+   if(top<innerHeight)place={block,fraction:Math.max(0,(edge-top)/height),gap:Math.max(0,top-edge)}
+   break
+  }
+ }
+ window.addEventListener('scroll',rememberPlace,{passive:true})
+ window.addEventListener('pageshow',rememberPlace)
+ window.addEventListener('resize',()=>{
+  if(vertical===portrait())return
+  vertical=portrait()
+  clearTimeout(turn)
+  turn=setTimeout(()=>{
+   turn=null
+   if(!place)return
+   const {block,fraction,gap}=place
+   const {top,height}=block.getBoundingClientRect()
+   const edge=block.matches('.pu-chart')?0:nav.offsetHeight
+   if(height)scrollBy({top:top+fraction*height-edge-Math.min(gap,innerHeight/5),behavior:'instant'})
+   rememberPlace()
+  },120)
+ })
+ rememberPlace()
+}
+
+for(const panel of document.querySelectorAll('.pu-lanes')){
+ const button=panel.querySelector('button')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const cars=[...panel.querySelectorAll('.pu-road')].flatMap(road=>{
+  const routes=[...road.querySelectorAll('[data-route]')]
+  return [...road.querySelectorAll('[data-car]')].map(car=>{
+   const route=routes[+car.dataset.routeIndex]
+   const distance=route.getTotalLength()-Number(car.dataset.stop)
+   const step=Number(car.dataset.step)
+   return {car,route,distance,start:step*800+(step>12?1600:0)}
+  })
+ })
+ // Shared timeline in milliseconds. Hold the completed queues, then clear
+ // them together so both ends of the loop show the same empty entrance.
+ const clearAt=19300,cycle=20000
+ let playing=!reduced.matches,visible=false,frame,last,elapsed=0
+ function draw(ms){
+  for(const {car,route,distance,start} of cars){
+   // Same speed up to the final approach, including cars stopped in the feeder.
+   const travel=Math.max(0,ms-start)*.54
+   const brake=Math.min(94,distance)
+   const coast=distance-brake
+   const remaining=Math.max(0,1-(travel-coast)/(2*brake))
+   const d=travel<=coast?travel:distance-brake*remaining*remaining
+   const point=route.getPointAtLength(d)
+   const next=route.getPointAtLength(d+1)
+   const angle=Math.atan2(next.y-point.y,next.x-point.x)
+   // Fade rather than showing blocked cars driving through the queue.
+   car.style.opacity=1-Math.max(0,(ms-clearAt)/(cycle-clearAt))
+   car.style.transform='translate('+point.x+'px,'+point.y+'px) rotate('+angle+'rad)'
+  }
+ }
+ function tick(now){
+  if(last!=null)elapsed=(elapsed+now-last)%cycle
+  last=now
+  draw(elapsed)
+  frame=requestAnimationFrame(tick)
+ }
+ function sync(){
+  cancelAnimationFrame(frame)
+  last=null
+  if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+  button.textContent=playing?t('Pause animation','Pausar animación'):t('Play animation','Ver animación')
+ }
+ button.hidden=false
+ button.onclick=()=>{playing=!playing;sync()}
+ reduced.onchange=()=>{
+  playing=!reduced.matches
+  elapsed=0
+  draw(playing?0:clearAt)
+  sync()
+ }
+ document.addEventListener('visibilitychange',sync)
+ new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  sync()
+ }).observe(panel.querySelector('.pu-pair'))
+ if(playing)draw(0)
+ sync()
+}

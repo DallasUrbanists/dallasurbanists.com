@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La salida escolar · Maple Avenue · Dallas Urbanists</title>
 <meta name="robots" content="noindex"><meta name="description" content="¿Se puede pasar junto a la fila de las 3:20 p. m. en Maple e Inwood? Simulamos qué pasa al mudarse una escuela y cambiar la calle."><meta property="og:title" content="La salida escolar · Maple Avenue · Dallas Urbanists"><meta property="og:description" content="¿Se puede pasar junto a la fila de las 3:20 p. m. en Maple e Inwood? Simulamos qué pasa al mudarse una escuela y cambiar la calle."><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
-<link rel="canonical" href="https://dallasurbanists.org/maple/es/pickup/"><link rel="alternate" hreflang="en" href="https://dallasurbanists.org/maple/pickup/"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css"><link rel="stylesheet" href="/maple/journey.css"><link rel="stylesheet" href="/maple/pickup.css"><script type="module" src="/maple/pickup.js"></script><script type="module" src="/maple/app.js"></script></head>
+<link rel="canonical" href="https://dallasurbanists.org/maple/es/pickup/"><link rel="alternate" hreflang="en" href="https://dallasurbanists.org/maple/pickup/"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css"><link rel="stylesheet" href="/maple/journey.css"><link rel="stylesheet" href="/maple/pickup.css"><script type="module" src="/maple/pickup.js"></script><link rel="stylesheet" href="/maple/pickup-loop.css"><script type="module" src="/maple/pickup-loop.js"></script><link rel="stylesheet" href="/maple/pickup-chart.css"><script type="module" src="/maple/pickup-chart.js"></script><link rel="stylesheet" href="/maple/chapter-docs.css"><script type="module" src="/maple/chapter-docs.js"></script><script type="module" src="/maple/app.js"></script></head>
 <body data-page="pickup" class="inner"><a class="skip" href="#main">Saltar al contenido</a>
 <header class="mast"><div class="wrap"><a href="/maple/es/" class="brand" aria-label="Inicio de Maple Ave · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
 <nav id="mainnav" aria-label="Principal"><details class="chapter-menu">
@@ -17,24 +17,25 @@
    <p class="pu-kicker">Compara los cuatro escenarios</p>
    <h2 id="pu-question">Otros viajes con más de un minuto de retraso</h2>
    <div class="pu-tabs" role="group" aria-label="Comparar por" hidden>
-    <button data-heading="Otros viajes con más de un minuto de retraso" data-explanation="Contamos los viajes que tardaron más de un minuto extra por la recogida escolar, sin incluir autobuses ni autos de recogida." aria-pressed="true">Más de 1 min</button><button data-heading="Otros viajes con más de cinco minutos de retraso" data-explanation="Los viajes con más de cinco minutos de retraso por la recogida escolar también cuentan en «Más de 1 min»." aria-pressed="false">Más de 5 min</button><button data-heading="Autos lentos en Maple · min:seg" data-explanation="Sumamos el tiempo en que al menos un auto de recogida en Maple estuvo detenido o circuló a unas 3 mph o menos." aria-pressed="false">Maple</button><button data-heading="Autos lentos en Inwood · min:seg" data-explanation="Sumamos el tiempo con al menos un auto de recogida lento o detenido en cualquiera de los dos sentidos de Inwood, incluidas las esperas en el semáforo." aria-pressed="false">Inwood</button>
+    <button data-heading="Otros viajes con más de un minuto de retraso" data-explanation="Contamos los viajes que tardaron más de un minuto extra por la recogida escolar, sin incluir autobuses ni autos de recogida. Las barras más cortas indican menos viajes con más de un minuto de retraso." aria-pressed="true">Más de 1 min</button><button data-heading="Otros viajes con más de cinco minutos de retraso" data-explanation="Los viajes con más de cinco minutos de retraso por la recogida escolar también cuentan en «Más de 1 min». Las barras más cortas indican menos viajes con más de cinco minutos de retraso." aria-pressed="false">Más de 5 min</button><button data-heading="Fila que llega a Maple" data-explanation="Sumamos el tiempo en que al menos un auto de recogida en Maple estuvo detenido o circuló a unas 3 mph o menos. Las barras más cortas indican menos tiempo con autos de recogida lentos o detenidos en Maple." aria-pressed="false">Fila en Maple</button><button data-heading="Fila que llega a Inwood" data-explanation="Sumamos el tiempo con al menos un auto de recogida lento o detenido en cualquiera de los dos sentidos de Inwood, incluidas las esperas en el semáforo. Las barras más cortas indican menos tiempo con autos de recogida lentos o detenidos en Inwood." aria-pressed="false">Fila en Inwood</button>
    </div>
-   <p class="pu-caption" id="pu-explanation" role="status">Contamos los viajes que tardaron más de un minuto extra por la recogida escolar, sin incluir autobuses ni autos de recogida.</p>
-   <nav aria-label="Ir a un escenario"><a class="pu-bar" href="#scenario-a" data-values="[[281,100],[38,100],[&quot;17:28&quot;,100],[&quot;36:20&quot;,100]]">
+   <p class="pu-caption" id="pu-explanation" role="status">Contamos los viajes que tardaron más de un minuto extra por la recogida escolar, sin incluir autobuses ni autos de recogida. Las barras más cortas indican menos viajes con más de un minuto de retraso.</p>
+   <nav aria-label="Ir a un escenario"><a class="pu-bar" href="#scenario-a" data-values="[[281,100],[38,100],[&quot;17m 28s&quot;,100],[&quot;36m 20s&quot;,100]]">
     <span class="pu-letter">A</span><span class="pu-name">Situación actual<span class="pu-track"><i style="width:100%"></i></span></span>
-    <strong>281</strong><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="pu-bar" href="#scenario-b" data-values="[[163,58.00711743772242],[0,0],[&quot;9:52&quot;,56.48854961832061],[&quot;24:12&quot;,66.60550458715596]]">
+    <strong>281</strong></a><a class="pu-bar" href="#scenario-b" data-values="[[163,58.00711743772242],[0,0],[&quot;9m 52s&quot;,56.48854961832061],[&quot;24m 12s&quot;,66.60550458715596]]">
     <span class="pu-letter">B</span><span class="pu-name">Se muda Obadiah Knight<span class="pu-track"><i style="width:58.00711743772242%"></i></span></span>
-    <strong>163</strong><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="pu-bar" href="#scenario-c" data-values="[[199,70.8185053380783],[36,94.73684210526316],[&quot;6:32&quot;,37.404580152671755],[&quot;27:52&quot;,76.69724770642202]]">
+    <strong>163</strong></a><a class="pu-bar" href="#scenario-c" data-values="[[199,70.8185053380783],[36,94.73684210526316],[&quot;6m 32s&quot;,37.404580152671755],[&quot;27m 52s&quot;,76.69724770642202]]">
     <span class="pu-letter">C</span><span class="pu-name">El plan municipal de tres carriles<span class="pu-track"><i style="width:70.8185053380783%"></i></span></span>
-    <strong>199</strong><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="pu-bar" href="#scenario-d" data-values="[[115,40.92526690391459],[0,0],[&quot;9:28&quot;,54.19847328244275],[&quot;24:56&quot;,68.62385321100918]]">
+    <strong>199</strong></a><a class="pu-bar" href="#scenario-d" data-values="[[115,40.92526690391459],[0,0],[&quot;9m 28s&quot;,54.19847328244275],[&quot;24m 56s&quot;,68.62385321100918]]">
     <span class="pu-letter">D</span><span class="pu-name">Nuestra propuesta<span class="pu-track"><i style="width:40.92526690391459%"></i></span></span>
-    <strong>115</strong><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></nav>
+    <strong>115</strong></a></nav>
    <p class="pu-caption">Mediana de cinco simulaciones. Elige una fila para ver qué cambió.</p>
+
   </section><div class="pu-body">
   <nav class="pu-nav course-nav" aria-label="En esta página">
   <a href="#compare">Comparar</a>
   <a href="#scenario-a" aria-label="Escenario A · Situación actual"><b>A</b><span>Hoy</span></a><a href="#scenario-b" aria-label="Escenario B · Se muda Obadiah Knight"><b>B</b><span>Una escuela</span></a><a href="#scenario-c" aria-label="Escenario C · El plan municipal de tres carriles"><b>C</b><span>Plan municipal</span></a><a href="#scenario-d" aria-label="Escenario D · Nuestra propuesta"><b>D</b><span>Propuesta</span></a>
-  <a href="#email">Escribir <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <a href="#email">Compartir esta exposición</a>
  </nav>
   <div class="pu-read" id="schools">
    <p id="delays"><b>¿Quién sufre las demoras?</b> Comparamos cada viaje con el mismo recorrido sin recogida escolar. Estas demoras simuladas excluyen los autos de recogida y los autobuses.</p>
@@ -48,76 +49,297 @@
   <p>En el 5555 de Maple Ave., la Academia Montessori de Onésimo Hernández comparte plantel con la primaria Obadiah Knight. Simulamos 104 autos de Montessori y 38 de Knight. Son 142 autos para una sola entrada.</p>
   <p>Según la guía familiar, la recogida en auto empieza a las <b>3:20 p. m.</b> Las familias llegan por Inwood desde ambos sentidos, giran hacia Maple y entran en una sola fila. Dentro hay dos carriles para Montessori y uno para Knight. Al salir giran a la derecha hacia Maple.</p>
   <p>Si la fila ocupa el carril derecho, otros conductores aún pueden pasar por el segundo carril hacia el sur. Aun con cuatro carriles, el modelo muestra demoras.</p>
-  <a href="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=52">Consulta la guía familiar · págs. 52–53 ↗</a></div>
-    <div class="pu-demo"><figure class="pu-panel pu-stage" data-lanes="[1,2,1,2,1,2,1,2,1]">
-   <h3>¿Cómo se reparten nueve autos de Montessori?</h3>
-   <p>Carril 3 · Solo para Knight</p>
-   <div class="pu-rows" aria-hidden="true"><div class="pu-row">
-    <span>1 · Montessori</span>
-    <div><i data-arrival="1"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="3"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="5"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="7"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="9"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i></div>
-    <b>5</b></div><div class="pu-row">
-    <span>2 · Montessori</span>
-    <div><i data-arrival="2"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="4"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="6"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="8"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i></div>
-    <b>4</b></div><div class="pu-row">
-    <span>3 · Knight</span>
-    <div><em>Reservado</em></div>
-    <b>0</b></div></div>
-   <p class="pu-staging-result" aria-live="polite">Autos por carril · 5 / 4 / 0</p>
-   <div class="pu-step" hidden>
-    <button class="pu-play"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 2.8v18.4L21 12z"/></svg>Repetir</button>
-    <label for="pu-slider-0">Auto <output>9 / 9</output></label>
-    <input id="pu-slider-0" type="range" min="1" max="9" value="9" aria-label="Autos de Montessori asignados">
+  <a href="#parent-guide">Ver la guía familiar abajo ↓</a></div>
+    <div class="pu-demo"><div class="pu-panel pu-guide" role="group" aria-label="De Inwood a los carriles de recogida">
+   <h3>De Inwood a los carriles de recogida</h3>
+   <div class="pu-guide-controls" hidden>
+    <button type="button" aria-label="Imagen anterior">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="Imagen siguiente">→</button>
    </div>
-   <figcaption>Prueba 54 · Los primeros nueve autos llegan antes de la recogida. El primer auto de Knight entra al carril 3 apenas tres segundos después del auto 9.</figcaption>
-  </figure></div>
+   <div class="pu-slides" tabindex="0" aria-label="Detalles de la guía familiar" role="group">
+    <figure>
+     <div class="pu-crop" style="--ratio:1.2763157894736843;aspect-ratio:194/152"><img loading="lazy" alt="" src="/maple/media/pickup/family-52.webp" style="width:231.95876288659792%;left:-90.20618556701031%;top:-30.263157894736842%"></div>
+     <figcaption><b>Guía familiar actual, pág. 52</b> · Los autos giran desde Inwood hacia Maple y llegan a la escuela en el mismo sentido.</figcaption>
+    </figure><figure>
+     <div class="pu-crop" style="--ratio:1.0575539568345325;aspect-ratio:147/139"><img loading="lazy" alt="" src="/maple/media/pickup/family-52.webp" style="width:306.1224489795918%;left:-150.34013605442178%;top:-309.3525179856115%"></div>
+     <figcaption><b>Guía familiar actual, pág. 52</b> · Los autos entran en una sola fila a la izquierda del diagrama. Salen por la derecha y giran a la derecha en Maple.</figcaption>
+    </figure><figure>
+     <div class="pu-crop" style="--ratio:2.108108108108108;aspect-ratio:234/111"><img loading="lazy" alt="" src="/maple/media/pickup/family-53.webp" style="width:192.30769230769232%;left:-44.01709401709402%;top:-189.1891891891892%"></div>
+     <figcaption><b>Guía familiar actual, pág. 53</b> · En el cruce peatonal, el carril azul es para Knight y los dos amarillos son para Montessori.</figcaption>
+    </figure>
+   </div>
+  </div></div>
    </div>
    <div class="pu-score">
-   <h3>Punto de partida <span>Mediana de cinco pruebas</span></h3>
+   <h3>Medidas clave <span>Mediana de cinco pruebas</span></h3>
    <dl>
-    <div><dt>Autos lentos en Maple <span>(min:seg)</span></dt><dd><span class="pu-value"><b>17:28</b></span><small>Máximo de <span class="pu-value"><b>13</b></span> autos</small></dd></div>
-    <div><dt>Autos lentos en Inwood <span>(min:seg)</span></dt><dd><span class="pu-value"><b>36:20</b></span><small>Máximo de <span class="pu-value"><b>31</b></span> autos</small></dd></div>
-    <div><dt>Más de 1 minuto</dt><dd><span class="pu-value"><b>281</b></span><small>Otros viajes con retraso</small></dd></div>
-    <div><dt>Más de 5 minutos</dt><dd><span class="pu-value"><b>38</b></span><small>De esos mismos viajes</small></dd></div>
-   </dl></div>
+    <div><dt>Fila en Maple</dt><dd>
+    <b class="pu-value">17m 28s</b>
+
+    <small>Máximo de <b>13</b> autos</small>
+   </dd></div>
+    <div><dt>Fila en Inwood</dt><dd>
+    <b class="pu-value">36m 20s</b>
+
+    <small>Máximo de <b>31</b> autos</small>
+   </dd></div>
+    <div><dt>Retrasos de más de 1 minuto</dt><dd>
+    <b class="pu-value">281 viajes</b>
+
+
+   </dd></div>
+    <div><dt>Retrasos de más de 5 minutos</dt><dd>
+    <b class="pu-value">38 viajes</b>
+
+
+   </dd></div>
+   </dl>
+   <p>Los retrasos corresponden a otros viajes y excluyen autobuses y autos de recogida. Los viajes con más de cinco minutos de retraso también cuentan en el total de más de un minuto.</p></div>
+   <aside id="parent-guide" class="pu-papers" aria-label="Dallas ISD · Guía familiar, 2026–27">
+   <h3>Dallas ISD · Guía familiar, 2026–27</h3><div class="pu-pages"><figure><a class="pu-thumb" href="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=52" data-chapter-pdf="76" data-page-number="52" data-total="75" data-images="/maple/media/pickup/family" data-document="Dallas ISD · Guía familiar, 2026–27" data-pdf="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf" data-first-page="52" data-last-page="53" aria-label="Ampliar · Dallas ISD · Guía familiar, 2026–27 · Página 52">
+     <img loading="lazy" src="/maple/media/pickup/family-52.webp" alt="Entrada y salida de autos del plantel"><span>⤢ Ampliar</span></a>
+     <figcaption><b>Página 52</b> · Entrada y salida de autos del plantel</figcaption>
+     <a href="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=52" target="_blank" rel="noopener">Abrir PDF ↗</a></figure><figure><a class="pu-thumb" href="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=53" data-chapter-pdf="76" data-page-number="53" data-total="75" data-images="/maple/media/pickup/family" data-document="Dallas ISD · Guía familiar, 2026–27" data-pdf="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf" data-first-page="52" data-last-page="53" aria-label="Ampliar · Dallas ISD · Guía familiar, 2026–27 · Página 53">
+     <img loading="lazy" src="/maple/media/pickup/family-53.webp" alt="Dónde se divide la fila para Montessori y Knight"><span>⤢ Ampliar</span></a>
+     <figcaption><b>Página 53</b> · Dónde se divide la fila para Montessori y Knight</figcaption>
+     <a href="https://resources.finalsite.net/images/v1781227761/dallasisdorg/r2m2xdpegvg0dsvlcfke/26-27MAOHBacktoSchoolGuide.pdf#page=53" target="_blank" rel="noopener">Abrir PDF ↗</a></figure></div></aside>
   </section><section class="pu-section" id="scenario-b" aria-labelledby="scenario-b-title">
    <p class="pu-kicker">Escenario B</p>
    <h2 id="scenario-b-title">Se muda Obadiah Knight</h2>
    <div class="pu-grid">
     <div class="pu-explain"><h3>El tercer carril puede recibir al siguiente auto</h3>
-  <p>Maple conserva sus cuatro carriles. Cuando Knight vuelva a su plantel, retiramos sus 38 autos del modelo y suponemos que Montessori puede usar los tres carriles de espera. Siguen llegando los mismos 104 autos de Montessori.</p>
-  <p>Fíjate en el tercer auto de Montessori en la prueba 54. En A se forma detrás de otro auto aunque el carril de Knight está vacío. En B ocupa el espacio libre. Al llegar el noveno auto, las filas pasan de <b>5, 4 y 0</b> a <b>3, 3 y 3</b>.</p>
-  <p>El máximo en Inwood baja de 31 autos a 8. Como hay menos autos y más flexibilidad a la vez, el modelo no distingue cuánto aporta cada cambio por separado.</p>
+  <p>La primaria Obadiah Knight comparte el plantel de Montessori mientras Dallas ISD reemplaza el edificio centenario de Knight en Anson Road. El distrito prevé abrir la nueva escuela en <b>el otoño de 2030</b>. Esperamos que entonces las familias de Knight dejen de hacer fila en Maple.</p>
+  <p>Con los mismos cuatro carriles en Maple, retirar los 38 autos de Knight y abrir el tercer carril a Montessori reduce el máximo en Inwood de <b>31 autos a 8</b> en nuestro modelo.</p>
+  <p>La animación ilustra las reglas de los carriles con un ejemplo simplificado. Dos autos de Knight dejan tres espacios libres en su carril. <b>El auto 11 de Montessori tiene que esperar</b> porque sus dos carriles están llenos. Otros cuatro autos hacen fila detrás. Cuando Knight se muda, los 15 autos de Montessori caben en los tres carriles y la entrada queda libre.</p>
+  <p>Ambos cambios ocurren a la vez, así que no podemos separar el beneficio de tener menos autos del de compartir los tres carriles.</p>
   <a href="https://bond.dallasisd.org/news-events/bond-news/bond-news-post-page/~board/bond-highlights/post/building-the-future-of-obadiah-knight-elementary-school">Planes de Dallas ISD para Knight ↗</a></div>
-    <div class="pu-demo"><figure class="pu-panel pu-stage" data-lanes="[1,2,3,1,2,3,1,2,3]">
-   <h3>¿Cómo se reparten nueve autos de Montessori?</h3>
-   <p>Carril 3 · Abierto a Montessori</p>
-   <div class="pu-rows" aria-hidden="true"><div class="pu-row">
-    <span>1 · Montessori</span>
-    <div><i data-arrival="1"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="4"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="7"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i></div>
-    <b>3</b></div><div class="pu-row">
-    <span>2 · Montessori</span>
-    <div><i data-arrival="2"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="5"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="8"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i></div>
-    <b>3</b></div><div class="pu-row">
-    <span>3 · Montessori</span>
-    <div><i data-arrival="3"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="6"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i><i data-arrival="9"><svg viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></i></div>
-    <b>3</b></div></div>
-   <p class="pu-staging-result" aria-live="polite">Autos por carril · 3 / 3 / 3</p>
-   <div class="pu-step" hidden>
-    <button class="pu-play"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 2.8v18.4L21 12z"/></svg>Repetir</button>
-    <label for="pu-slider-1">Auto <output>9 / 9</output></label>
-    <input id="pu-slider-1" type="range" min="1" max="9" value="9" aria-label="Autos de Montessori asignados">
-   </div>
-   <figcaption>Prueba 54 · Los primeros nueve autos llegan antes de la recogida. Compara A y B en el auto 3 para ver quién puede usar el carril libre.</figcaption>
+    <div class="pu-demo"><figure class="pu-panel pu-lanes">
+   <h3>Por qué se forma una fila en la entrada</h3>
+   <p>Sigue al auto azul 11. ¿Puede ocupar el espacio libre del tercer carril?</p>
+   <div class="pu-car-key"><span>Montessori</span><span>Knight</span></div>
+   <div class="pu-pair" aria-hidden="true"><div>
+    <strong>A · Dos escuelas</strong>
+    <svg class="pu-road" viewBox="0 0 796 180">
+    <g fill="none" stroke="#394343" stroke-width="60">
+     <path data-route d="M-32 90 H332 C394 90 394 150 462 150 H796"/><path data-route d="M-32 90 H332 C394 90 394 90 462 90 H796"/><path data-route d="M-32 90 H332 C394 90 394 30 462 30 H796"/>
+    </g>
+    <path fill="#532f37" d="M462 0H796V60H412Q436 25 462 0"/>
+    <path fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" d="M462 60H796M462 120H796" opacity=".8"/>
+    <path d="M130 90h56m-14-12 14 12-14 12" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>
+    <text x="558" y="39" fill="white" font-size="27" font-weight="700" text-anchor="middle">Solo Knight</text>
+    <g data-car="1" data-step="0" data-route-index="0" data-stop="34" style="--parked:translate(762px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">1</text>
+      </g><g data-car="2" data-step="1" data-route-index="1" data-stop="34" style="--parked:translate(762px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">2</text>
+      </g><g data-car="3" data-step="2" data-route-index="0" data-stop="100" style="--parked:translate(696px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">3</text>
+      </g><g data-car="4" data-step="3" data-route-index="1" data-stop="100" style="--parked:translate(696px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">4</text>
+      </g><g data-car="5" data-step="4" data-route-index="0" data-stop="166" style="--parked:translate(630px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">5</text>
+      </g><g data-car="6" data-step="5" data-route-index="1" data-stop="166" style="--parked:translate(630px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">6</text>
+      </g><g data-car="7" data-step="6" data-route-index="0" data-stop="232" style="--parked:translate(564px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">7</text>
+      </g><g data-car="8" data-step="7" data-route-index="1" data-stop="232" style="--parked:translate(564px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">8</text>
+      </g><g data-car="9" data-step="8" data-route-index="0" data-stop="298" style="--parked:translate(498px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">9</text>
+      </g><g data-car="K" data-step="9" data-route-index="2" data-stop="34" style="--parked:translate(762px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#fe3236" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">K</text>
+      </g><g data-car="10" data-step="10" data-route-index="1" data-stop="298" style="--parked:translate(498px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">10</text>
+      </g><g data-car="K" data-step="11" data-route-index="2" data-stop="100" style="--parked:translate(696px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#fe3236" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">K</text>
+      </g><g data-car="11" data-step="12" data-route-index="1" data-stop="496" style="--parked:translate(300px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">11</text>
+      </g><g data-car="12" data-step="13" data-route-index="1" data-stop="562" style="--parked:translate(234px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">12</text>
+      </g><g data-car="13" data-step="14" data-route-index="1" data-stop="628" style="--parked:translate(168px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">13</text>
+      </g><g data-car="14" data-step="15" data-route-index="1" data-stop="694" style="--parked:translate(102px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">14</text>
+      </g><g data-car="15" data-step="16" data-route-index="1" data-stop="760" style="--parked:translate(36px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">15</text>
+      </g>
+   </svg>
+    <div class="pu-entrance">Entrada →</div>
+   </div><div>
+    <strong>B · Solo Montessori</strong>
+    <svg class="pu-road" viewBox="0 0 796 180">
+    <g fill="none" stroke="#394343" stroke-width="60">
+     <path data-route d="M-32 90 H332 C394 90 394 150 462 150 H796"/><path data-route d="M-32 90 H332 C394 90 394 90 462 90 H796"/><path data-route d="M-32 90 H332 C394 90 394 30 462 30 H796"/>
+    </g>
+    <path fill="#105345" d="M462 0H796V60H412Q436 25 462 0"/>
+    <path fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" d="M462 60H796M462 120H796" opacity=".8"/>
+    <path d="M130 90h56m-14-12 14 12-14 12" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>
+
+    <g data-car="1" data-step="0" data-route-index="0" data-stop="34" style="--parked:translate(762px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">1</text>
+      </g><g data-car="2" data-step="1" data-route-index="1" data-stop="34" style="--parked:translate(762px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">2</text>
+      </g><g data-car="3" data-step="2" data-route-index="2" data-stop="34" style="--parked:translate(762px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">3</text>
+      </g><g data-car="4" data-step="3" data-route-index="0" data-stop="100" style="--parked:translate(696px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">4</text>
+      </g><g data-car="5" data-step="4" data-route-index="1" data-stop="100" style="--parked:translate(696px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">5</text>
+      </g><g data-car="6" data-step="5" data-route-index="2" data-stop="100" style="--parked:translate(696px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">6</text>
+      </g><g data-car="7" data-step="6" data-route-index="0" data-stop="166" style="--parked:translate(630px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">7</text>
+      </g><g data-car="8" data-step="7" data-route-index="1" data-stop="166" style="--parked:translate(630px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">8</text>
+      </g><g data-car="9" data-step="8" data-route-index="2" data-stop="166" style="--parked:translate(630px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">9</text>
+      </g><g data-car="10" data-step="10" data-route-index="0" data-stop="232" style="--parked:translate(564px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">10</text>
+      </g><g data-car="11" data-step="12" data-route-index="1" data-stop="232" style="--parked:translate(564px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">11</text>
+      </g><g data-car="12" data-step="13" data-route-index="2" data-stop="232" style="--parked:translate(564px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">12</text>
+      </g><g data-car="13" data-step="14" data-route-index="0" data-stop="298" style="--parked:translate(498px,150px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">13</text>
+      </g><g data-car="14" data-step="15" data-route-index="1" data-stop="298" style="--parked:translate(498px,90px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">14</text>
+      </g><g data-car="15" data-step="16" data-route-index="2" data-stop="298" style="--parked:translate(498px,30px);transform:var(--parked)">
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="#1994fb" stroke="#101e26" stroke-width="2"/>
+       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">15</text>
+      </g>
+   </svg>
+    <div class="pu-entrance">Entrada →</div>
+   </div></div>
+   <button type="button" class="pu-play" hidden></button>
+   <figcaption><b>A.</b> Dos autos de Knight dejan tres espacios libres, pero el auto 11 debe esperar. Otros cuatro hacen fila detrás.<br><b>B.</b> Los 15 autos de Montessori caben en tres carriles y la entrada queda libre.
+   <small>Ejemplo con cinco espacios por carril y llegadas simplificadas. Las cifras de abajo provienen del modelo de tráfico.</small></figcaption>
   </figure></div>
    </div>
    <div class="pu-score">
-   <h3>Cambio de A a B <span>Mediana de cinco pruebas</span></h3>
+   <h3>Medidas clave <span>Mediana de cinco pruebas</span></h3>
    <dl>
-    <div><dt>Autos lentos en Maple <span>(min:seg)</span></dt><dd><span class="pu-value"><span>17:28 → </span><b>9:52</b></span><small>Máximo de <span class="pu-value"><span>13 → </span><b>12</b></span> autos</small></dd></div>
-    <div><dt>Autos lentos en Inwood <span>(min:seg)</span></dt><dd><span class="pu-value"><span>36:20 → </span><b>24:12</b></span><small>Máximo de <span class="pu-value"><span>31 → </span><b>8</b></span> autos</small></dd></div>
-    <div><dt>Más de 1 minuto</dt><dd><span class="pu-value"><span>281 → </span><b>163</b></span><small>Otros viajes con retraso</small></dd></div>
-    <div><dt>Más de 5 minutos</dt><dd><span class="pu-value"><span>38 → </span><b>0</b></span><small>De esos mismos viajes</small></dd></div>
-   </dl></div>
+    <div><dt>Fila en Maple</dt><dd>
+    <b class="pu-value">9m 52s</b>
+    <small>7m 36s menos que en el Escenario A</small>
+    <small>Máximo de <b>12</b> autos, antes 13</small>
+   </dd></div>
+    <div><dt>Fila en Inwood</dt><dd>
+    <b class="pu-value">24m 12s</b>
+    <small>12m 8s menos que en el Escenario A</small>
+    <small>Máximo de <b>8</b> autos, antes 31</small>
+   </dd></div>
+    <div><dt>Retrasos de más de 1 minuto</dt><dd>
+    <b class="pu-value">163 viajes</b>
+    <small>118 menos que en el Escenario A</small>
+
+   </dd></div>
+    <div><dt>Retrasos de más de 5 minutos</dt><dd>
+    <b class="pu-value">0 viajes</b>
+    <small>38 menos que en el Escenario A</small>
+
+   </dd></div>
+   </dl>
+   <p>Los retrasos corresponden a otros viajes y excluyen autobuses y autos de recogida. Los viajes con más de cinco minutos de retraso también cuentan en el total de más de un minuto.</p></div>
+   <aside id="knight-faq" class="pu-papers" aria-label="Dallas ISD · Dos escuelas en el 5555 de Maple">
+   <h3>Dallas ISD · Dos escuelas en el 5555 de Maple</h3><div class="pu-pages"><figure><a class="pu-thumb" href="https://resources.finalsite.net/images/v1758903856/dallasisdorg/pthurh2gvd49cxxnjnh6/KnightHernandezFAQSummer2025.pdf#page=1" data-chapter-pdf="knight" data-page-number="1" data-total="6" data-images="/maple/media/pickup/knight" data-document="Dallas ISD · Dos escuelas en el 5555 de Maple" data-pdf="https://resources.finalsite.net/images/v1758903856/dallasisdorg/pthurh2gvd49cxxnjnh6/KnightHernandezFAQSummer2025.pdf" data-first-page="1" data-last-page="1" aria-label="Ampliar · Dallas ISD · Dos escuelas en el 5555 de Maple · Página 1">
+     <img loading="lazy" src="/maple/media/pickup/knight-1.webp" alt="Cómo comparten el plantel las dos escuelas"><span>⤢ Ampliar</span></a>
+     <figcaption><b>Página 1</b> · Cómo comparten el plantel las dos escuelas</figcaption>
+     <a href="https://resources.finalsite.net/images/v1758903856/dallasisdorg/pthurh2gvd49cxxnjnh6/KnightHernandezFAQSummer2025.pdf#page=1" target="_blank" rel="noopener">Abrir PDF ↗</a></figure></div></aside>
   </section><section class="pu-section" id="scenario-c" aria-labelledby="scenario-c-title">
    <p class="pu-kicker">Escenario C</p>
    <h2 id="scenario-c-title">El plan municipal de tres carriles</h2>
@@ -127,43 +349,46 @@
   <p>A la salida, quienes van al sur ya no tienen un carril para pasar. En Maple caben menos autos a la vez. En Inwood, el máximo sube de <b>8 a 15 autos</b>. Los otros viajes con más de cinco minutos de retraso pasan de <b>0 a 36</b>.</p>
   <p>Nuestro modelo también supone que algunos conductores se desvían en C y D. Estimamos el efecto del diseño municipal. La Ciudad no elaboró estas cifras de recogida.</p>
   <a href="https://dallascityhall.com/departments/transportation/Pages/Maple-Avenue-Safety-Project.aspx">Proyecto municipal de seguridad en Maple ↗</a></div>
-    <div class="pu-demo"><figure class="pu-panel pu-road">
-   <h3>Un carril, dos tipos de viaje</h3>
-   <p>Carril central · Solo giros a la izquierda</p>
-   <div class="pu-key"><span>Recogida</span><span>De paso</span></div>
-   <svg class="pu-diagram" viewBox="0 0 620 270" aria-hidden="true">
-    <rect width="620" height="270" fill="#ccdabc"/>
-    <path d="M0 0H620V196H0Z M318 192H386V270H318Z" fill="#465451"/>
-    <path d="M0 6h620M0 192h318q5 0 5 8v70M381 270v-70q0-8 9-8h230" fill="none" stroke="#fbf9ef" stroke-width="3"/>
-    <path d="M0 65h620M0 70h620" stroke="#ffdf4f" stroke-width="2.5"/>
-    <path d="M0 130h620M0 135h620" stroke="#ffdf4f" stroke-width="2.5"/>
-    <path d="M181 112h44q17 0 17-16v-10m-10 10 10-11 10 11M452 89h-44q-17 0-17 16v10m-10-10 10 11 10-11" fill="none" stroke="#fff" stroke-width="5"/>
-    <path d="M180 36h-48l13-12m-13 12 13 12M535 36h-48l13-12m-13 12 13 12M350 208v39l-12-12m12 12 12-12" fill="none" stroke="#fff" stroke-width="4"/>
-    <g  transform="translate(65 36) rotate(180)" color="#f3f1e9"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(334 36) rotate(180)" color="#f3f1e9"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g>
-    <g  transform="translate(169 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(230 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(291 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(352 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g>
-    <path data-route d="M 38 164 H 103" fill="none" stroke="#ffde12" stroke-width="4" stroke-dasharray="9 7"/>
-    <path d="M134 147v34" stroke="#fff" stroke-width="5"/>
-    <g data-through transform="translate(103 164) rotate(0)" color="#ffde12"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g>
-    <g font-size="24" fill="#162f29" font-weight="700">
-     <text x="18" y="239">Maple al sur →</text>
-     <text x="400" y="239">Entrada escolar</text>
-    </g>
-   </svg>
-   <div class="pu-step" hidden>
-    <button class="pu-play"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 2.8v18.4L21 12z"/></svg>Ver</button>
-    <input aria-label="Mover el auto amarillo" type="range" min="0" max="100" value="0">
-   </div>
-   <figcaption>El auto amarillo espera detrás de la fila. Pulsa Ver o arrastra el control para seguirlo.</figcaption>
+    <div class="pu-demo"><figure class="pu-loop">
+   <h3>¿Dónde espera el tráfico de paso?</h3>
+   <canvas width="480" height="121" role="img" aria-label="Los autos blancos esperan detrás de las familias porque el carril central está reservado para girar a la izquierda.">Los autos blancos esperan detrás de las familias porque el carril central está reservado para girar a la izquierda.</canvas>
+   <button class="pu-play" hidden></button>
+   <figcaption>Los autos blancos esperan detrás de las familias porque el carril central está reservado para girar a la izquierda. La ilustración muestra ambas escuelas. Las cifras de abajo solo incluyen a Montessori.</figcaption>
   </figure></div>
    </div>
    <div class="pu-score">
-   <h3>Cambio de B a C <span>Mediana de cinco pruebas</span></h3>
+   <h3>Medidas clave <span>Mediana de cinco pruebas</span></h3>
    <dl>
-    <div><dt>Autos lentos en Maple <span>(min:seg)</span></dt><dd><span class="pu-value"><span>9:52 → </span><b>6:32</b></span><small>Máximo de <span class="pu-value"><span>12 → </span><b>4</b></span> autos</small></dd></div>
-    <div><dt>Autos lentos en Inwood <span>(min:seg)</span></dt><dd><span class="pu-value"><span>24:12 → </span><b>27:52</b></span><small>Máximo de <span class="pu-value"><span>8 → </span><b>15</b></span> autos</small></dd></div>
-    <div><dt>Más de 1 minuto</dt><dd><span class="pu-value"><span>163 → </span><b>199</b></span><small>Otros viajes con retraso</small></dd></div>
-    <div><dt>Más de 5 minutos</dt><dd><span class="pu-value"><span>0 → </span><b>36</b></span><small>De esos mismos viajes</small></dd></div>
-   </dl></div>
+    <div><dt>Fila en Maple</dt><dd>
+    <b class="pu-value">6m 32s</b>
+    <small>3m 20s menos que en el Escenario B</small>
+    <small>Máximo de <b>4</b> autos, antes 12</small>
+   </dd></div>
+    <div><dt>Fila en Inwood</dt><dd>
+    <b class="pu-value">27m 52s</b>
+    <small>3m 40s más que en el Escenario B</small>
+    <small>Máximo de <b>15</b> autos, antes 8</small>
+   </dd></div>
+    <div><dt>Retrasos de más de 1 minuto</dt><dd>
+    <b class="pu-value">199 viajes</b>
+    <small>36 más que en el Escenario B</small>
+
+   </dd></div>
+    <div><dt>Retrasos de más de 5 minutos</dt><dd>
+    <b class="pu-value">36 viajes</b>
+    <small>36 más que en el Escenario B</small>
+
+   </dd></div>
+   </dl>
+   <p>Los retrasos corresponden a otros viajes y excluyen autobuses y autos de recogida. Los viajes con más de cinco minutos de retraso también cuentan en el total de más de un minuto.</p></div>
+   <aside id="city-boards" class="pu-papers" aria-label="Ciudad de Dallas · Planes para Maple Avenue">
+   <h3>Ciudad de Dallas · Planes para Maple Avenue</h3><div class="pu-pages"><figure><a class="pu-thumb" href="/maple/data/maple-meeting-boards-2024-07.pdf#page=8" data-chapter-pdf="26" data-page-number="8" data-total="10" data-images="/maple/media/city/maple-meeting-boards-2024-07" data-document="Ciudad de Dallas · Planes para Maple Avenue" data-pdf="/maple/data/maple-meeting-boards-2024-07.pdf" aria-label="Ampliar · Ciudad de Dallas · Planes para Maple Avenue · Página 8">
+     <img loading="lazy" src="/maple/media/city/maple-meeting-boards-2024-07-8.webp" alt="Carriles actuales y propuestos"><span>⤢ Ampliar</span></a>
+     <figcaption><b>Página 8</b> · Carriles actuales y propuestos</figcaption>
+     <a href="/maple/data/maple-meeting-boards-2024-07.pdf#page=8" target="_blank" rel="noopener">Abrir PDF ↗</a></figure><figure><a class="pu-thumb" href="/maple/data/maple-meeting-boards-2024-07.pdf#page=9" data-chapter-pdf="26" data-page-number="9" data-total="10" data-images="/maple/media/city/maple-meeting-boards-2024-07" data-document="Ciudad de Dallas · Planes para Maple Avenue" data-pdf="/maple/data/maple-meeting-boards-2024-07.pdf" aria-label="Ampliar · Ciudad de Dallas · Planes para Maple Avenue · Página 9">
+     <img loading="lazy" src="/maple/media/city/maple-meeting-boards-2024-07-9.webp" alt="Cuánto tráfico podría desviarse"><span>⤢ Ampliar</span></a>
+     <figcaption><b>Página 9</b> · Cuánto tráfico podría desviarse</figcaption>
+     <a href="/maple/data/maple-meeting-boards-2024-07.pdf#page=9" target="_blank" rel="noopener">Abrir PDF ↗</a></figure></div></aside>
   </section><section class="pu-section" id="scenario-d" aria-labelledby="scenario-d-title">
    <p class="pu-kicker">Escenario D</p>
    <h2 id="scenario-d-title">Nuestra propuesta</h2>
@@ -171,44 +396,40 @@
     <div class="pu-explain"><h3>Habilitar un segundo carril hacia el sur a la salida</h3>
   <p>Proponemos conservar el diseño de tres carriles el resto del día. Durante la recogida, la Ciudad podría habilitar un tramo del carril central para ir al sur por el cruce con Inwood. Las familias esperan junto a la banqueta. Los demás pasan y vuelven al carril derecho después de la entrada y antes de Butler.</p>
   <p>Así habría dos carriles hacia el sur como hoy, justo cuando más se necesitan, conservando las ciclovías y los cruces del proyecto.</p>
-  <p><b>La contrapartida</b> es que los giros a la izquierda en sentido contrario compartirían el único carril disponible. También habría autos lentos por más tiempo en Maple. Dallas tendría que diseñar la señalización, los cambios de carril y la incorporación, y revisar la seguridad antes de probarlo.</p>
-  <a href="/maple/es/pushback/#merge">Explora la incorporación en 3D en el capítulo 4 ↗</a></div>
-    <div class="pu-demo"><figure class="pu-panel pu-road">
-   <h3>Un carril para pasar</h3>
-   <p>Carril central · Hacia el sur a la salida</p>
-   <div class="pu-key"><span>Recogida</span><span>De paso</span></div>
-   <svg class="pu-diagram" viewBox="0 0 620 270" aria-hidden="true">
-    <rect width="620" height="270" fill="#ccdabc"/>
-    <path d="M0 0H620V196H0Z M318 192H386V270H318Z" fill="#465451"/>
-    <path d="M0 6h620M0 192h318q5 0 5 8v70M381 270v-70q0-8 9-8h230" fill="none" stroke="#fbf9ef" stroke-width="3"/>
-    <path d="M0 65h620M0 70h620" stroke="#ffdf4f" stroke-width="2.5"/>
-    <rect y="72" width="620" height="57" fill="#007c64"/><path d="M0 132h620" stroke="#fff" stroke-width="3" stroke-dasharray="25 18"/>
-    <path d="M180 36h-48l13-12m-13 12 13 12M535 36h-48l13-12m-13 12 13 12M350 208v39l-12-12m12 12 12-12" fill="none" stroke="#fff" stroke-width="4"/>
-    <g  transform="translate(65 36) rotate(180)" color="#f3f1e9"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(334 36) rotate(180)" color="#f3f1e9"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g>
-    <g  transform="translate(169 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(230 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(291 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g><g  transform="translate(352 164) rotate(0)" color="#65bcff"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g>
-    <path data-route d="M 38 100 H 364 C 444 100 439 164 522 164 H 578" fill="none" stroke="#ffde12" stroke-width="4" stroke-dasharray="9 7"/>
-
-    <g data-through transform="translate(474 155) rotate(0)" color="#ffde12"><g transform="translate(-27 -13)"><svg width="54" height="26" viewBox="0 0 54 26" aria-hidden="true"><rect x="1" y="1" width="52" height="24" rx="7" fill="currentColor" stroke="#102c32" stroke-width="1.6"/><path fill="#1e3f48" d="M9 4h34l3 9-3 9H9l-2-9Z"/><path fill="currentColor" d="M14 3h21v20H14l2-10z"/><path stroke="#fff" opacity=".45" stroke-width="1.6" d="M17 5h16"/><path stroke="#ffca3b" stroke-width="3" d="M50 5v5m0 6v5"/><path stroke="#bf4636" stroke-width="2.5" d="M4 5v5m0 6v5"/></svg></g></g>
-    <g font-size="24" fill="#162f29" font-weight="700">
-     <text x="18" y="239">Maple al sur →</text>
-     <text x="400" y="239">Entrada escolar</text>
-    </g>
-   </svg>
-   <div class="pu-step" hidden>
-    <button class="pu-play"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 2.8v18.4L21 12z"/></svg>Ver</button>
-    <input aria-label="Mover el auto amarillo" type="range" min="0" max="100" value="0">
-   </div>
-   <figcaption>Sigue al auto amarillo hasta que vuelva al carril derecho después de la entrada. Esquema ilustrativo.</figcaption>
+  <p><b>La contrapartida</b> es que los giros a la izquierda en sentido contrario compartirían el único carril disponible. También habría autos lentos por más tiempo en Maple. Dallas tendría que diseñar la señalización, los cambios de carril y la incorporación, y revisar la seguridad antes de probarlo.</p></div>
+    <div class="pu-demo"><figure class="pu-loop">
+   <h3>¿Qué cambia con un segundo carril?</h3>
+   <canvas width="480" height="270" role="img" aria-label="Arriba, los autos blancos esperan detrás de la fila. Abajo, pueden pasar por el carril central.">Arriba, los autos blancos esperan detrás de la fila. Abajo, pueden pasar por el carril central.</canvas>
+   <button class="pu-play" hidden></button>
+   <figcaption>Arriba, los autos blancos esperan detrás de la fila. Abajo, pueden pasar por el carril central. La ilustración muestra ambas escuelas. Las cifras de abajo solo incluyen a Montessori.</figcaption>
   </figure></div>
    </div>
    <div class="pu-score">
-   <h3>Cambio de C a D <span>Mediana de cinco pruebas</span></h3>
+   <h3>Medidas clave <span>Mediana de cinco pruebas</span></h3>
    <dl>
-    <div><dt>Autos lentos en Maple <span>(min:seg)</span></dt><dd><span class="pu-value"><span>6:32 → </span><b>9:28</b></span><small>Máximo de <span class="pu-value"><span>4 → </span><b>11</b></span> autos</small></dd></div>
-    <div><dt>Autos lentos en Inwood <span>(min:seg)</span></dt><dd><span class="pu-value"><span>27:52 → </span><b>24:56</b></span><small>Máximo de <span class="pu-value"><span>15 → </span><b>8</b></span> autos</small></dd></div>
-    <div><dt>Más de 1 minuto</dt><dd><span class="pu-value"><span>199 → </span><b>115</b></span><small>Otros viajes con retraso</small></dd></div>
-    <div><dt>Más de 5 minutos</dt><dd><span class="pu-value"><span>36 → </span><b>0</b></span><small>De esos mismos viajes</small></dd></div>
-   </dl></div>
+    <div><dt>Fila en Maple</dt><dd>
+    <b class="pu-value">9m 28s</b>
+    <small>2m 56s más que en el Escenario C</small>
+    <small>Máximo de <b>11</b> autos, antes 4</small>
+   </dd></div>
+    <div><dt>Fila en Inwood</dt><dd>
+    <b class="pu-value">24m 56s</b>
+    <small>2m 56s menos que en el Escenario C</small>
+    <small>Máximo de <b>8</b> autos, antes 15</small>
+   </dd></div>
+    <div><dt>Retrasos de más de 1 minuto</dt><dd>
+    <b class="pu-value">115 viajes</b>
+    <small>84 menos que en el Escenario C</small>
+
+   </dd></div>
+    <div><dt>Retrasos de más de 5 minutos</dt><dd>
+    <b class="pu-value">0 viajes</b>
+    <small>36 menos que en el Escenario C</small>
+
+   </dd></div>
+   </dl>
+   <p>Los retrasos corresponden a otros viajes y excluyen autobuses y autos de recogida. Los viajes con más de cinco minutos de retraso también cuentan en el total de más de un minuto.</p></div>
+
   </section><aside class="pu-case">
    <div><b>84</b> viajes menos con más de un minuto de retraso</div>
    <div><h3>Una reducción del 42 % aun con más tiempo de fila en Maple</h3>
@@ -218,9 +439,9 @@
   </aside>
   <section class="pu-data" id="runs" aria-label="Revisa las cifras">
    <details name="maple-content"><summary>Ver las cinco pruebas y comparar con el documental</summary>
-    <p>El ejemplo de 20 minutos del documental viene de la prueba 54 de un modelo anterior del plantel. Sumó 20.1 minutos en Maple con ambas escuelas y 9.7 solo con Montessori. Aquí usamos el modelo actualizado del corredor de 2.42 millas y la mediana de cada medida en cinco pruebas.</p>
-    <table><caption>Tiempo con autos lentos por calle (min:seg) y otros viajes con retraso</caption>
-     <thead><tr><th scope="col">Prueba</th><th scope="col">Maple</th><th scope="col">Inwood</th><th scope="col">&gt;1 min</th><th scope="col">&gt;5 min</th></tr></thead><tbody><tr><th colspan="5">A · Situación actual</th></tr><tr><th scope="row">18</th><td>23:08</td><td>38:08</td><td>290</td><td>75</td></tr><tr><th scope="row">29</th><td>17:28</td><td>39:28</td><td>315</td><td>45</td></tr><tr><th scope="row">41</th><td>15:56</td><td>35:08</td><td>247</td><td>8</td></tr><tr><th scope="row">54</th><td>20:56</td><td>36:20</td><td>281</td><td>38</td></tr><tr><th scope="row">72</th><td>12:12</td><td>34:40</td><td>194</td><td>1</td></tr></tbody><tbody><tr><th colspan="5">B · Se muda Obadiah Knight</th></tr><tr><th scope="row">18</th><td>12:32</td><td>24:28</td><td>171</td><td>1</td></tr><tr><th scope="row">29</th><td>10:04</td><td>29:44</td><td>237</td><td>2</td></tr><tr><th scope="row">41</th><td>7:16</td><td>24:12</td><td>163</td><td>0</td></tr><tr><th scope="row">54</th><td>9:52</td><td>23:24</td><td>142</td><td>0</td></tr><tr><th scope="row">72</th><td>4:00</td><td>23:36</td><td>110</td><td>0</td></tr></tbody><tbody><tr><th colspan="5">C · El plan municipal de tres carriles</th></tr><tr><th scope="row">18</th><td>10:08</td><td>28:20</td><td>199</td><td>55</td></tr><tr><th scope="row">29</th><td>8:48</td><td>32:56</td><td>220</td><td>36</td></tr><tr><th scope="row">41</th><td>6:32</td><td>26:08</td><td>170</td><td>1</td></tr><tr><th scope="row">54</th><td>0:40</td><td>27:52</td><td>214</td><td>49</td></tr><tr><th scope="row">72</th><td>0:00</td><td>26:52</td><td>142</td><td>0</td></tr></tbody><tbody><tr><th colspan="5">D · Nuestra propuesta</th></tr><tr><th scope="row">18</th><td>9:52</td><td>24:52</td><td>124</td><td>1</td></tr><tr><th scope="row">29</th><td>9:28</td><td>29:56</td><td>129</td><td>0</td></tr><tr><th scope="row">41</th><td>7:32</td><td>26:00</td><td>115</td><td>0</td></tr><tr><th scope="row">54</th><td>10:20</td><td>23:24</td><td>104</td><td>0</td></tr><tr><th scope="row">72</th><td>2:28</td><td>24:56</td><td>83</td><td>0</td></tr></tbody></table>
+    <p>El ejemplo de 20 minutos del documental viene de la prueba 54 de un modelo anterior del plantel. Sumó 20m 8s en Maple con ambas escuelas y 9m 44s solo con Montessori. Aquí usamos el modelo actualizado del corredor de 2.42 millas y la mediana de cada medida en cinco pruebas.</p>
+    <table><caption>Tiempo con autos lentos por calle y otros viajes con retraso</caption>
+     <thead><tr><th scope="col">Prueba</th><th scope="col">Maple</th><th scope="col">Inwood</th><th scope="col">&gt;1 min</th><th scope="col">&gt;5 min</th></tr></thead><tbody><tr><th colspan="5">A · Situación actual</th></tr><tr><th scope="row">A · 18</th><td>23m 8s</td><td>38m 8s</td><td>290</td><td>75</td></tr><tr><th scope="row">A · 29</th><td>17m 28s</td><td>39m 28s</td><td>315</td><td>45</td></tr><tr><th scope="row">A · 41</th><td>15m 56s</td><td>35m 8s</td><td>247</td><td>8</td></tr><tr><th scope="row">A · 54</th><td>20m 56s</td><td>36m 20s</td><td>281</td><td>38</td></tr><tr><th scope="row">A · 72</th><td>12m 12s</td><td>34m 40s</td><td>194</td><td>1</td></tr></tbody><tbody><tr><th colspan="5">B · Se muda Obadiah Knight</th></tr><tr><th scope="row">B · 18</th><td>12m 32s</td><td>24m 28s</td><td>171</td><td>1</td></tr><tr><th scope="row">B · 29</th><td>10m 4s</td><td>29m 44s</td><td>237</td><td>2</td></tr><tr><th scope="row">B · 41</th><td>7m 16s</td><td>24m 12s</td><td>163</td><td>0</td></tr><tr><th scope="row">B · 54</th><td>9m 52s</td><td>23m 24s</td><td>142</td><td>0</td></tr><tr><th scope="row">B · 72</th><td>4m 0s</td><td>23m 36s</td><td>110</td><td>0</td></tr></tbody><tbody><tr><th colspan="5">C · El plan municipal de tres carriles</th></tr><tr><th scope="row">C · 18</th><td>10m 8s</td><td>28m 20s</td><td>199</td><td>55</td></tr><tr><th scope="row">C · 29</th><td>8m 48s</td><td>32m 56s</td><td>220</td><td>36</td></tr><tr><th scope="row">C · 41</th><td>6m 32s</td><td>26m 8s</td><td>170</td><td>1</td></tr><tr><th scope="row">C · 54</th><td>0m 40s</td><td>27m 52s</td><td>214</td><td>49</td></tr><tr><th scope="row">C · 72</th><td>0m 0s</td><td>26m 52s</td><td>142</td><td>0</td></tr></tbody><tbody><tr><th colspan="5">D · Nuestra propuesta</th></tr><tr><th scope="row">D · 18</th><td>9m 52s</td><td>24m 52s</td><td>124</td><td>1</td></tr><tr><th scope="row">D · 29</th><td>9m 28s</td><td>29m 56s</td><td>129</td><td>0</td></tr><tr><th scope="row">D · 41</th><td>7m 32s</td><td>26m 0s</td><td>115</td><td>0</td></tr><tr><th scope="row">D · 54</th><td>10m 20s</td><td>23m 24s</td><td>104</td><td>0</td></tr><tr><th scope="row">D · 72</th><td>2m 28s</td><td>24m 56s</td><td>83</td><td>0</td></tr></tbody></table>
     <p>La descarga usa segundos. A, B, C y D en esta página corresponden a A, C, D y X en el estudio completo.</p>
     <div class="pu-links"><a href="/maple/data/pickup-scenarios.csv" download>Las 20 pruebas (CSV)</a><a href="/maple/data/pickup-arrivals.csv" download>Primeros nueve autos (CSV)</a><a href="/maple/data/traffic-replay.csv" download>Ejemplo del documental (CSV)</a></div>
    </details>
@@ -229,7 +450,7 @@
     <p>Cada cuatro segundos contamos autos de recogida a unas 3.1 mph o menos. El máximo cuenta todos esos autos en la misma calle a la vez. Comparamos cada viaje regular programado desde las 2:50 hasta antes de las 4 p. m. con el mismo viaje sin recogida en ese diseño. Excluimos los autobuses y los autos de recogida. El grupo de cinco minutos forma parte del de un minuto.</p>
     <p>A y B mantienen todo el tráfico. En C y D aplicamos el supuesto municipal para 2045 de que el 10 % de los viajes regulares al sureste y el 5 % al noroeste se desvían. No contamos el tiempo en esas rutas. Al mantener a todos en Maple, el conteo de más de un minuto aún bajó de 208 a 122 con el carril temporal.</p>
     <p>Supusimos 43 segundos de luz verde por cada 100 en Maple a la altura de Inwood. En D el carril adicional estuvo abierto toda la simulación. No probamos el cambio de sentido, la longitud exacta de la incorporación ni la seguridad de quienes caminan o van en bici.</p>
-    <div class="pu-links"><a href="/maple/data/traffic-pickup.csv" download>Estudio completo (CSV)</a><a href="/maple/data/maple-meeting-boards-2024-07.pdf#page=9">Supuestos municipales · pág. 9</a><a href="/maple/es/downloads/">Biblioteca de datos</a></div>
+    <div class="pu-links"><a href="/maple/data/traffic-pickup.csv" download>Estudio completo (CSV)</a><a href="/maple/data/maple-meeting-boards-2024-07.pdf#page=9" data-chapter-pdf="26" data-page-number="9" data-total="10" data-images="/maple/media/city/maple-meeting-boards-2024-07" data-document="Láminas de la reunión" data-pdf="/maple/data/maple-meeting-boards-2024-07.pdf">Supuestos municipales · pág. 9</a><a href="/maple/es/downloads/">Biblioteca de datos</a></div>
    </details>
   </section><section class="pu-plan" id="next">
    <p class="pu-kicker">Próximos pasos</p>
@@ -237,7 +458,12 @@
    <ol><li><span aria-hidden="true">01</span><h3>Observar cinco días de clase</h3><p>Pedir a la escuela que confirme sus reglas. Medir llegadas, esperas, semáforos, autobuses y cruces durante cinco tardes en dos semanas. Reservar dos días para comprobar el modelo.</p></li><li><span aria-hidden="true">02</span><h3>Comprobar el modelo</h3><p>Usar tiempos reales de semáforo y abordaje. ¿Reproduce el modelo los dos días reservados? Comparar el carril temporal con cambios dentro del plantel en días de mucha demanda o de abordaje lento.</p></li><li><span aria-hidden="true">03</span><h3>Proteger los cruces</h3><p>Pedir una revisión municipal e independiente de giros, entradas, incorporación, señales de carril, acceso de emergencias y protección peatonal y ciclista. Detener el proceso si quedan riesgos sin resolver.</p></li><li><span aria-hidden="true">04</span><h3>Probar solo con aprobación municipal</h3><p>Si la revisión respalda una prueba, acordar límites de seguridad y cómo volver al diseño anterior. Pedir a la Ciudad que dirija la prueba, mida ambas vías y publique los resultados.</p></li></ol>
   </section>
   <section class="pu-action" id="email">
-   <h2>Pide a Dallas que estudie el carril temporal</h2>
+   <div class="pu-share">
+    <h2>Compartir esta exposición</h2>
+    <button type="button" hidden>Copiar enlace</button>
+    <span role="status"></span>
+   </div>
+   <h3>Pide a Dallas que estudie el carril temporal</h3>
    <p>Escribe al concejal, al personal municipal y a la escuela. Cada botón abre un borrador distinto. Añade lo que has observado a la salida, revisa el texto y envíalo tú.</p>
    <div class="pu-people"><article><h3>Concejal</h3><p><a href="https://dallascityhall.com/government/citycouncil/district2/Pages/resources.aspx">Jesse Moreno ↗</a><br>Distrito 2</p><p>¿Podría reunir a Dallas ISD y al personal municipal de transporte para estudiar la idea y compartir los resultados con las familias?</p>
      <a class="pu-mail" href="mailto:jesse.moreno@dallas.gov?subject=Recogida%20escolar%20en%20el%205555%20de%20Maple%20Ave.&amp;body=Hola%2C%0A%0A%C2%BFPodr%C3%ADa%20Dallas%20estudiar%20un%20segundo%20carril%20temporal%20hacia%20el%20sur%20en%20Maple%20e%20Inwood%20a%20la%20salida%20escolar%3F%20Dallas%20Urbanists%20propone%20usar%20el%20carril%20central%20para%20circular%20durante%20la%20recogida%20y%20luego%20devolverlo%20a%20los%20giros%20a%20la%20izquierda.%0A%0A%C2%BFPodr%C3%ADa%20reunir%20a%20Dallas%20ISD%20y%20al%20personal%20municipal%20de%20transporte%20para%20estudiar%20la%20idea%20y%20compartir%20los%20resultados%20con%20las%20familias%3F%0A%0ALa%20propuesta%0Ahttps%3A%2F%2Fdallasurbanists.org%2Fmaple%2Fes%2Fpickup%2F%23scenario-d%0A%0AGracias%2C">Escribir a Jesse <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
@@ -252,7 +478,7 @@ Hola,
 La propuesta
 https://dallasurbanists.org/maple/es/pickup/#scenario-d
 
-Gracias," hidden>Copiar borrador</button></article><article><h3>Personal municipal</h3><p><a href="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf#page=1">Ghassan Khankarli ↗</a><br>Transporte y Obras Públicas</p><p>¿Podría pedir al equipo de Maple que evalúe semáforos, giros en sentido contrario, accesos, cruces seguros y la incorporación, y explique qué permitiría o impediría una prueba?</p>
+Gracias," hidden>Copiar borrador</button></article><article><h3>Personal municipal</h3><p><a href="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf#page=1" data-chapter-pdf="tpw" data-page-number="1" data-total="36" data-images="/maple/media/pickup/report" data-document="Contacto municipal" data-pdf="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf" data-first-page="1" data-last-page="1">Ghassan Khankarli ↗</a><br>Transporte y Obras Públicas</p><p>¿Podría pedir al equipo de Maple que evalúe semáforos, giros en sentido contrario, accesos, cruces seguros y la incorporación, y explique qué permitiría o impediría una prueba?</p>
      <a class="pu-mail" href="mailto:ghassan.khankarli@dallas.gov?subject=Recogida%20escolar%20en%20el%205555%20de%20Maple%20Ave.&amp;body=Hola%2C%0A%0A%C2%BFPodr%C3%ADa%20Dallas%20estudiar%20un%20segundo%20carril%20temporal%20hacia%20el%20sur%20en%20Maple%20e%20Inwood%20a%20la%20salida%20escolar%3F%20Dallas%20Urbanists%20propone%20usar%20el%20carril%20central%20para%20circular%20durante%20la%20recogida%20y%20luego%20devolverlo%20a%20los%20giros%20a%20la%20izquierda.%0A%0A%C2%BFPodr%C3%ADa%20pedir%20al%20equipo%20de%20Maple%20que%20eval%C3%BAe%20sem%C3%A1foros%2C%20giros%20en%20sentido%20contrario%2C%20accesos%2C%20cruces%20seguros%20y%20la%20incorporaci%C3%B3n%2C%20y%20explique%20qu%C3%A9%20permitir%C3%ADa%20o%20impedir%C3%ADa%20una%20prueba%3F%0A%0ALa%20propuesta%0Ahttps%3A%2F%2Fdallasurbanists.org%2Fmaple%2Fes%2Fpickup%2F%23scenario-d%0A%0AGracias%2C">Escribir a Ghassan <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
      <span>ghassan.khankarli@dallas.gov</span><button data-copy="Recogida escolar en el 5555 de Maple Ave.
 
@@ -279,6 +505,13 @@ La propuesta
 https://dallasurbanists.org/maple/es/pickup/#scenario-d
 
 Gracias," hidden>Copiar borrador</button></article></div><p role="status"></p>
+   <details name="maple-content"><summary>Fuente del contacto municipal · septiembre de 2026</summary>
+    <aside id="contact-memo" class="pu-papers" aria-label="Transporte y Obras Públicas">
+   <h3>Transporte y Obras Públicas</h3><div class="pu-pages"><figure><a class="pu-thumb" href="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf#page=1" data-chapter-pdf="tpw" data-page-number="1" data-total="36" data-images="/maple/media/pickup/report" data-document="Transporte y Obras Públicas" data-pdf="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf" data-first-page="1" data-last-page="1" aria-label="Ampliar · Transporte y Obras Públicas · Página 1">
+     <img loading="lazy" src="/maple/media/pickup/report-1.webp" alt="Datos de contacto del director"><span>⤢ Ampliar</span></a>
+     <figcaption><b>Página 1</b> · Datos de contacto del director</figcaption>
+     <a href="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf#page=1" target="_blank" rel="noopener">Abrir PDF ↗</a></figure></div></aside>
+   </details>
   </section>
  </div></div></main>
 

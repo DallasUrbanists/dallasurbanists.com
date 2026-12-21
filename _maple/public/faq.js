@@ -274,20 +274,33 @@ function enableClips({attachFilm}){
    retry.className='textbtn'
    retry.textContent=t('Retry here','Reintentar aquí')
    retry.onclick=()=>{
+    // A stalled iframe may still be ready for API calls. Start a fresh stream.
+    player.close()
     player.play(seconds)
     host.querySelector('iframe')?.focus({preventScroll:true})
    }
-   message.append(t('The video couldn’t load. ','No se pudo cargar el video. '),retry,' · ',fallback)
+   const status=document.createTextNode('')
+   message.append(status,retry,' · ',fallback)
    host.append(message)
    box.append(host)
    row.after(box)
    button.setAttribute('aria-expanded','true')
    button.setAttribute('aria-controls',box.id)
    const player=attachFilm(host,{
-    onTime(){},onReady(){},onClose(){},
+    onTime(){},onClose(){},
+    onReady(){message.remove()},
+    onPlaying(){message.remove()},
     onError(reason){
-     // When just the API is blocked, the standard iframe can still play.
-     if(reason==='controls')box.append(fallback)
+     // A slow stream or a blocked API can leave the native controls usable.
+     // A hard failure restores this same message in place of the iframe.
+     if(reason==='film'){
+      status.data=t('The video couldn’t load. ','No se pudo cargar el video. ')
+      return
+     }
+     status.data=reason==='buffering'
+      ?t('Still loading? Try pressing Play in the video. ','¿Sigue cargando? Pulsa reproducir en el video. ')
+      :t('If the video doesn’t start, press Play in the video. ','Si el video no empieza, pulsa reproducir en el video. ')
+     box.append(message)
     }
    })
    activeClip={answer,button,box,player}

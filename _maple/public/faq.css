@@ -29,10 +29,44 @@ body[data-page="faq"] .heading{margin-bottom:14px}
 .answer>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:clamp(18px,1.6vw,22px);font-weight:650;line-height:1.32;letter-spacing:-.019em;padding:17px 0;gap:16px}
 .answer>summary::-webkit-details-marker{display:none}
 .answer>summary:after{content:'+';font-size:25px;line-height:1.1;font-weight:500;color:var(--green)}
-.answer[open]>summary:after{content:'−'}
+/* Animate the measured height only while changing questions. Let the open
+   answer grow freely when a map, video, or translated text changes size. */
+.answer[data-folding]{overflow:clip}
+.answer>summary:after{transition:transform .2s ease;transform-origin:center}
+.answer[open]>summary:after{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.answer>summary:after{transition:none}}
+.faq-papers{container-type:inline-size;margin:16px 0 22px;clear:both}
+.faq-papers>p{color:var(--soft);font-size:16px;line-height:1.45;margin-bottom:10px}
+.faq-sheets{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,182px),1fr))}
+.faq-sheet{display:flex;flex-direction:column;position:relative;gap:9px;min-width:0;font-size:15px;line-height:1.35}
+.faq-sheet strong,.faq-sheet span{display:block}
+.faq-sheet strong+span{margin-top:4px;color:var(--soft)}
+.faq-sheet .faq-thumb{display:block;position:relative;cursor:zoom-in;background:#edeadd;border:1px solid var(--rule);border-radius:5px;text-decoration:none;padding:9px 9px 37px}
+.faq-thumb img{width:100%;height:166px;object-fit:contain;filter:drop-shadow(0 1px 2px #17181525)}
+.faq-thumb span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:15px}
+.faq-thumb:is(:focus-visible,:hover){border-color:var(--green);background:#e4eee5}
+.faq-thumb:is(:hover,:focus-visible) span{text-decoration:underline}
+.faq-paper-links{display:flex;flex-wrap:wrap;column-gap:14px}
+.faq-paper-links a{font-size:15px;min-height:38px;display:flex;align-items:center}
+.faq-sheet:only-child{display:grid;grid-template-columns:minmax(110px,44%) 1fr;align-items:center;gap:16px}
+.faq-sheet:only-child img{height:188px}
+.faq-sheet .faq-thumb[data-chapter-pdf="25"]{overflow:hidden}
+.faq-thumb[data-chapter-pdf="25"] img{object-fit:cover;object-position:23% top}
+@container (width < 575px){
+ .faq-sheets{display:flex;flex-direction:column}
+ .faq-sheet,.faq-sheet:only-child{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:center;gap:12px}
+ .faq-sheet .faq-thumb{padding:6px 6px 33px}
+ .faq-sheet .faq-thumb img{height:116px}
+ .faq-paper-links a{min-height:44px}
+}
+@media print{
+ .faq-papers{break-inside:avoid}
+ .faq-thumb span{display:none}
+}
 .answer[open]>summary,.answer>summary:hover{color:var(--green)}
+.answer>summary:focus-visible{outline-offset:1px}
 .answer[open]{background:#fffdf7;box-shadow:0 0 0 10px #fffdf7;position:relative;border-top-color:transparent;margin-bottom:12px}
-.answerbody{padding:0 0 15px;overflow-wrap:anywhere}
+.answerbody{padding:8px 0 15px;overflow-wrap:anywhere}
 .faq-short{font-size:clamp(18px,1.5vw,21px);line-height:1.42;font-weight:600;max-width:64ch;margin-bottom:14px}
 .faq-film{margin:0 0 18px}
 .faq-film,.faq-evidence{scroll-margin-top:14px}

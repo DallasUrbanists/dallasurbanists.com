@@ -76,7 +76,7 @@ for(const lang of ['en','es']){
   for(const section of ['sources','road-diet','worth-the-drive',...(d===cityFAQ?['faq']:[])]){
    const text=get(base+section+'/index.html')
    assert(text.includes('href="'+d.path+'" download'))
-   if(['road-diet','worth-the-drive'].includes(section)){
+   if(['road-diet','worth-the-drive','faq'].includes(section)){
     assert(text.includes('href="'+d.path+'#page=1" data-chapter-pdf="'+d.id+'"'))
    }else assert(text.includes('#'+previewId(d.id)+'"'))
   }

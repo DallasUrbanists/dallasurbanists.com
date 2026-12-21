@@ -62,7 +62,16 @@ function filter(){
   a.hidden=!terms.every(w=>dictionary[i].has(w)||(
    !canonical.has(w)&&w.length>=4&&!/\d/.test(w)&&[...dictionary[i]].some(v=>v.startsWith(w))))
   if(!a.hidden)n++
-  if(a.hidden){closeClip(a);pause(a)}
+  if(a.hidden){
+   if(a===desired||a.open){
+    revision++
+    desired=null
+    transition?.cancel()
+    a.open=false
+   }
+   closeClip(a)
+   pause(a)
+  }
  })
  groups.forEach(group=>group.hidden=!group.querySelector('.answer:not([hidden])'))
  $('#no-answers').hidden=n>0
@@ -95,6 +104,52 @@ input.addEventListener('keydown',e=>{
  first.scrollIntoView({block:'start'})
 })
 $('#search-more').onclick=()=>{$('#lookup').value=input.value;$('#find').click()}
+// Native grouping also keeps the FAQ exclusive before scripts load. Close
+// the previous panel before expanding another, including across topic groups.
+let desired=null,transition,revision=0
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+async function fold(a,opening){
+ const from=a.getBoundingClientRect().height
+ transition?.cancel()
+ const summary=a.querySelector('summary')
+ if(opening)a.open=true
+ else{
+  pause(a)
+  if(activeClip?.answer===a)activeClip.player.pause()
+ }
+ const target=opening?a.getBoundingClientRect().height:summary.offsetHeight+1
+ if(!reduced.matches&&a.animate&&!a.hidden&&Math.abs(target-from)>2){
+  const animation=a.animate([{height:from+'px'},{height:target+'px'}],
+   {duration:opening?245:190,easing:'cubic-bezier(.22,.7,.25,1)'})
+  transition=animation
+  a.setAttribute('data-folding','')
+  try{await animation.finished}catch{return}
+  finally{
+   if(transition===animation){
+    transition=null
+    a.removeAttribute('data-folding')
+   }
+  }
+ }
+ if(!opening)a.open=false
+}
+async function selectAnswer(next,jump=false){
+ const token=++revision
+ desired=next
+ const current=$('details.answer[open]')
+ if(current&&current!==next)await fold(current,false)
+ if(token!==revision||!next||next.hidden)return
+ const summary=next.querySelector('summary')
+ if(jump)summary.focus({preventScroll:true})
+ const moving=fold(next,true)
+ // A preceding answer may be taller than a screen. Keep the new title in view.
+ const top=summary.getBoundingClientRect().top
+ const tools=$('#questions')
+ const edge=matchMedia('(max-width:880px)').matches&&getComputedStyle(tools).position==='sticky'?tools.offsetHeight:0
+ if(jump||top<edge||top>innerHeight*.48)next.scrollIntoView({block:'start',behavior:'instant'})
+ await moving
+}
+
 function show(){
  const target=document.getElementById(location.hash.slice(1))
  if(!target)return
@@ -106,10 +161,7 @@ function show(){
  }
  if(!target.matches('details.answer,.faq-group'))return
  if(target.hidden)reset()
- if(target.matches('.answer')){
-  target.open=true
-  target.querySelector('summary').focus({preventScroll:true})
- }
+ if(target.matches('.answer'))return selectAnswer(target,true)
  target.scrollIntoView({block:'start'})
 }
 // Keep ordinary timestamp links available without JS. The local player helper
@@ -242,6 +294,11 @@ const observer='IntersectionObserver' in window?new IntersectionObserver(entries
 },{rootMargin:'180px 0px'}):null
 for(const a of answers){
  const graphic=a.querySelector('[data-widget]')
+ a.querySelector('summary').addEventListener('click',e=>{
+  if(e.defaultPrevented)return
+  e.preventDefault()
+  selectAnswer(desired===a?null:a)
+ })
  a.addEventListener('toggle',()=>{
   if(a.open){
    if(location.hash!=='#'+a.id)history.replaceState(history.state,'','#'+a.id)
@@ -264,7 +321,7 @@ for(const a of answers){
   // Copy only this answer's selected exhibit settings.
   const speed=a.querySelector('.sg-row[aria-pressed=true]')?.dataset.speed
   if(speed)url.searchParams.set('speed',speed)
-  // Read the visible choices. Another open answer may have changed the URL.
+  // Read settings from this exhibit, independent of earlier questions.
   function setting(control,key,values){
    const i=a.querySelector('[data-controls="'+control+'"] [aria-pressed=true]')?.dataset.i
    if(values[i])url.searchParams.set(key,values[i])
@@ -292,6 +349,11 @@ for(const a of answers){
 document.querySelector('.faqpage').addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]')
  if(link&&!link.classList.contains('answer-share')&&location.hash===link.hash){e.preventDefault();show()}
+})
+document.querySelector('.faqpage').addEventListener('chapter-document-open',()=>{
+ activeClip?.player.pause()
+ const open=$('details.answer[open]')
+ if(open)pause(open)
 })
 filter()
 show()

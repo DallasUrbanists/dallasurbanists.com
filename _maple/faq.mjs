@@ -1,5 +1,6 @@
 import {extras} from './research-library/references.mjs'
-import {cityFAQ,previewId} from './research-library/archive.mjs'
+import {faqDocuments} from './faq-docs.mjs'
+import {cityFAQ} from './research-library/archive.mjs'
 // The City's project page links this November 2024 edition. Page numbers refer to the printed PDF.
 const project=sources[77][2]
 const pdf=sources[27][2].split('#')[0]
@@ -7,6 +8,7 @@ import {sources} from './library.mjs'
 const pages=[0,2,4,7,8,9,9,11,12,12,13]
 
 export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
+ const documents=faqDocuments(t,escape)
  const groups=[]
  function topic(id,en,es){groups.push({id,title:t(en,es),items:[]})}
  // A City citation or film cue belongs only to its own paragraph.
@@ -230,14 +232,15 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   const contextual=['parking','bikes','accessibility','block'].includes(id)
   const cue=film?.cue
   const href=route.startsWith('#')?route:base+route
-  return `<details class="answer" id="${id}" data-tags="${escape(tags)}">
+  return `<details class="answer" name="maple-answers" id="${id}" data-tags="${escape(tags)}">
     <summary>${escape(title)}</summary>
     <div class="answerbody">
      <p class="faq-short">${escape(t(en,es))}</p>
      ${cue!=null?`<div class="faq-film"><a href="${video}?t=${cue}" target="_blank" rel="noopener">${icon('play')} ${contextual?t('Context on YouTube','Contexto en YouTube'):t('Watch on YouTube','Ver en YouTube')} · ${time(cue)}</a>
       <a href="${base}transcript/#t${cue}">${t('Read transcript','Leer transcripción')}</a></div>`:''}
-     ${city?`<div class="cityanswer"><p class="attribution">${t('City of Dallas','Ciudad de Dallas')} <a href="${base}sources/#${previewId(cityFAQ.id,city.page)}">${t('Preview question','Ver pregunta')} ${city.number} · ${t('p.','pág.')} ${city.page}</a> <a href="${pdf}#page=${city.page}">${t('City original','Original municipal')} ↗</a></p><p>${escape(city.copy)}</p></div>`:''}
+     ${city?`<div class="cityanswer"><p class="attribution">${t('City of Dallas','Ciudad de Dallas')} · ${t('Question','Pregunta')} ${city.number}</p><p>${escape(city.copy)}</p></div>`:''}
      ${film?`<div class="filmanswer"><p class="attribution">Dallas Urbanists</p><p>${escape(film.copy)}</p></div>`:''}
+     ${documents.pages(id,city)}
      ${exhibit?`<div class="faq-graphic" data-widget="${exhibit}"></div>`:''}
      <div class="faq-evidence"><b>${t('Check the evidence','Consulta las fuentes')}</b> ${links.split(' ').map(source).join(' ')}</div>
      <div class="answerlinks"><a class="trace" href="${href}">${label} ${icon('arrow')}</a><a class="answer-share" href="#${id}">${t('Copy link','Copiar enlace')}</a></div>
@@ -247,7 +250,7 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
  }
  const body=`<div class="faqpage">
   <div class="faqintro"><p>${t('Explore the City’s 10 answers from November 2024 alongside our film and research.','Explora las 10 respuestas municipales de noviembre de 2024 junto con nuestra película e investigación.')}</p>
-   <a href="${base}sources/#${previewId(cityFAQ.id)}">${t('Preview the city FAQ','Ver preguntas de la Ciudad')}</a>
+   <a ${documents.preview}>${t('Preview the city FAQ','Ver preguntas de la Ciudad')}</a>
    <a href="${cityFAQ.path}" download>${t('Download archived PDF','Descargar PDF archivado en inglés')} ↓</a>
    <a href="${pdf}">${t('City original','Original municipal')} ↗</a> <a href="${project}">${t('Project page','Proyecto municipal')} ↗</a></div>
   <div class="faqtools" id="questions">

@@ -120,10 +120,10 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
   const box=link.getBoundingClientRect()
   if(box.top<50||box.bottom>innerHeight)link.scrollIntoView({block:'center',behavior:'instant'})
  }
- for(const a of links){
-  a.setAttribute('aria-haspopup','dialog')
-  a.addEventListener('click',e=>{
-   if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+ for(const a of links)a.setAttribute('aria-haspopup','dialog')
+ document.addEventListener('click',e=>{
+   const a=e.target.closest?.('a[data-chapter-pdf]')
+   if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
    e.preventDefault()
    link=a
    meta=a.dataset
@@ -134,6 +134,5 @@ if(links.length&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.proto
    cited.textContent=t('Back to p. ','Volver a pág. ')+meta.pageNumber
    dialog.showModal()
    show(Number(meta.pageNumber))
-  })
- }
+ })
 }

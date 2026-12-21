@@ -119,6 +119,21 @@ for(const folder of ['','es/']){
  assert.equal(faq.match(/class="answer"/g)?.length,35)
  assert.equal(faq.match(/class="faq-short"/g)?.length,35)
  assert.equal(faq.match(/class="faq-related"/g)?.length,35)
+ assert.equal(faq.match(/name="maple-answers"/g)?.length,35)
+ assert(faq.includes('/maple/chapter-docs.js')&&faq.includes('/maple/chapter-docs.css'))
+ const cited=new Set()
+ for(const [,body] of faq.matchAll(/<details class="answer"[^>]*>([\s\S]*?)<\/details>/g)){
+  const sheets=[...body.matchAll(/class="faq-thumb" href="([^"]+)" data-chapter-pdf="(\d+)" data-page-number="(\d+)"/g)]
+  assert(sheets.length>=1&&sheets.length<=3)
+  if(body.includes('class="cityanswer"'))assert.equal(sheets[0][2],'27')
+  for(const [,url,id,p] of sheets){
+   const d=archive.get(+id)
+   assert(d&&url===d.path+'#page='+p&&+p>0&&+p<=d.pages)
+   assert(body.includes('src="'+d.preview+(+id===25?'':'-'+p+'.webp')+'"'))
+   if(+id===27)cited.add(+p)
+  }
+ }
+ assert.equal(cited.size,12)
  assert.equal(faq.match(/data-widget="/g)?.length,20)
  assert.equal(faq.match(/https:\/\/youtu\.be\/[\w-]{11}\?t=\d+/g)?.length,32)
  assert(faq.includes(folder?"Redistribución de carriles propuesta":"Proposed road diet"))

@@ -7,7 +7,7 @@ import {greenvilleChange} from './greenville-change.mjs'
 import {worthScenes} from './worth-scenes.mjs'
 import {neighborhoodMaps} from './neighborhood-maps.mjs'
 import {rollPlan} from './roll-plan.mjs'
-import {actionContent} from './extras.mjs'
+import {actionContent,filmShare} from './extras.mjs'
 
 function funding(t,source){
  const streets=[
@@ -42,7 +42,7 @@ function credits(options){
 }
 
 export function worth(options){
- const {t,time,base,id}=options
+ const {t,time}=options
  // Keep the chapter’s original section links in the order of the film.
  const stops=[
   ['s2',1847,'Greenville',t('Two streets with four lanes','Dos avenidas con cuatro carriles')],
@@ -52,14 +52,14 @@ export function worth(options){
   ['s1',2084,t('Maple’s past','Historia'),t('When Maple had 73 retailers','Cuando Maple tenía 73 comercios')],
   ['revival',2118,t('Revival','Revitalización'),t('What has Dallas already tried?','¿Qué ha intentado Dallas hasta ahora?')],
   ['s3',2169,t('The plan','El plan'),t('Can customers reach the door?','¿Pueden los clientes llegar a la puerta?')],
-  ['share',2251,t('Take action','Participa'),t('Start with a trip you make','Piensa en un recorrido que haces')]
+  ['share',2251,t('Share','Compartir'),t('Share the documentary','Comparte el documental')]
  ]
  const {nav,index,source,through,documents}=chapterReader(options,5,stops)
  const {gallery,portraits,person,clock,census,timeline,cleanup,comparison}=worthScenes(options,source,documents)
  const changes=greenvilleChange(options)
  const part=(i,body)=>`<section class="course-part" id="${stops[i][0]}"><h2>${stops[i][3]}</h2>${body}</section>`
  const pair=(left,right)=>`<div class="wd-split"><div>${left}</div>${right}</div>`
- const filmUrl=id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'#film'
+
  const html=`<article class="course worth">${nav}
  <p class="course-guide">${t('Select a photo or a document to enlarge it. Use the page number to jump within a document.','Selecciona una foto o un documento para ampliarlo. Usa el número de página para saltar a otra parte del documento.')}</p>
  ${part(0,`
@@ -139,13 +139,11 @@ export function worth(options){
  ${funding(t,source)}
  ${documents('grant','memo','vote')}
  ${through(2251)}
- <p class="wd-plan-intro">${t('Look for a crossing or driveway you use on the City’s April 2024 proposal. What would you keep or change?','Busca un cruce o una entrada que uses en la propuesta municipal de abril de 2024. ¿Qué conservarías o cambiarías?')} ${source(25,t('Original plan','Plano original'))}</p>
+ <p class="wd-plan-intro">${t('The City’s April 2024 plan shows how crossings, turn lanes and driveways vary along Maple.','El plano municipal de abril de 2024 muestra cómo varían los cruces, carriles de giro y accesos a lo largo de Maple.')} ${source(25,t('Original plan','Plano original'))}</p>
  ${rollPlan(options)}`)}
  ${part(7,`
  ${through(2263)}
- <div class="wd-share"><a href="${filmUrl}">${id?t('Full film on YouTube ↗','Película completa en YouTube ↗'):t('Open the film preview','Ver el avance')}</a>
- <button hidden class="pill gold" data-wd-share>${id?t('Copy film link','Copiar enlace de la película'):t('Copy preview link','Copiar enlace del avance')}</button>
- <span role="status"></span></div>
+ ${filmShare(options)}
  ${through()}
  ${credits(options)}
  ${actionContent(options)}`)}

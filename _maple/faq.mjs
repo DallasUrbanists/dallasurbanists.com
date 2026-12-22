@@ -79,7 +79,7 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
  ask('monitor','What if the changes make traffic worse?','¿Qué pasa si los cambios empeoran el tráfico?',
   [10,'Dallas said it would monitor Maple and nearby streets after implementation to see whether adjustments are needed. Its response on cut-through traffic also calls for before-and-after counts on residential streets.','Dallas indicó que vigilaría Maple y las calles cercanas después de las obras para decidir si hacen falta ajustes. También propuso conteos antes y después en calles residenciales.'],
   [null,'We would ask Dallas to publish travel times by direction, pickup queues, crash trends and residential counts. Reporting a cross street, date and time helps the City check a specific problem. The FAQ gives no automatic trigger for reversing the project.','Pediríamos que Dallas publique tiempos de viaje por sentido, filas escolares, tendencias de choques y conteos residenciales. Indicar la calle, la fecha y la hora ayuda a investigar un problema. El documento municipal no establece un criterio automático para revertir el proyecto.'],
-  'action/','Tell Dallas what to measure','Dile a Dallas qué debe medir')
+  'action/','Share the documentary with your representative','Comparte el documental con tu representante')
  topic('safety','Crossings and neighbors','Cruces y vecindario')
  ask('risk','How serious is the safety problem on Maple?','¿Qué tan grave es el problema de seguridad en Maple?',
   [1,'Dallas counted 16 fatal or serious-injury crashes between Oak Lawn and Inwood from 2020 through its 2024 review.','Dallas contó 16 choques mortales o con lesiones graves entre Oak Lawn e Inwood desde 2020 hasta su revisión de 2024.'],
@@ -151,8 +151,8 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   'pushback/#voices','See the notice and meeting photos','Ver el aviso y las fotos de la reunión')
  ask('participate','How can I weigh in now?','¿Cómo puedo participar ahora?',
   [10,'The 2024 survey closed November 20. Dallas anticipated more public input as planning progressed.','La encuesta de 2024 cerró el 20 de noviembre. Dallas preveía más oportunidades de participación.'],
-  [2251,'Tell your council member which crossing, bus stop or driveway you use, when you use it and what you would change. Talk with a local merchant or join us at a neighborhood meeting.','Dile a tu representante qué cruce, parada o entrada usas, cuándo y qué cambiarías. Habla con un comerciante local o acompáñanos a una reunión vecinal.'],
-  'action/','Find your representative and draft a message','Busca a tu representante y redacta un mensaje')
+  [2251,'Watch Maple Avenue and share the link with your neighbors, local merchants, schools and elected representatives. Ask someone who knows Maple to watch it with you.','Mira Maple Avenue y comparte el enlace con tus vecinos, comerciantes de la zona, escuelas y representantes. Invita a alguien que conozca Maple a verlo contigo.'],
+  'action/','Watch and share the documentary','Mira y comparte el documental')
  // The first sentence answers the question even with no scripts or media.
  // Each related key is also a stable, shareable anchor in both languages.
  const details={
@@ -190,7 +190,7 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   construction:['Dallas estimated a short restriping period. Other work would take longer.','Dallas estimó poco tiempo para el repintado. Las demás obras tomarían más tiempo.','when parking','construction timeline how long will it take cuanto tiempo duran duración closures road work duration disruption businesses obras cierres construcción negocios duración obras','project'],
   money:['Five corridors share a $9.24 million federal award. Maple’s share remains unclear.','Cinco corredores comparten $9.24 millones de fondos federales. No se ha precisado cuánto corresponde a Maple.','when block','grant cost budget how much cuanto dinero funding federal 9.2 9.24 SS4A tax money payment costo presupuesto subvención fondos financiamiento pagar impuestos','award memo'],
   notice:['Dallas documented its outreach. Some merchants say they never received the notice.','Dallas documentó sus avisos. Algunos comerciantes dicen que nunca los recibieron.','participate when','notification merchants letter notices outreach public meeting postcards avisos reunión comerciantes notificación','notice'],
-  participate:['Tell your council member about one specific place you use on Maple.','Habla con tu representante del Concejo sobre un lugar concreto que uses en Maple.','when monitor','advocacy participate comment contact public input survey council vote feedback support oppose district events help reunión encuesta contacto concejo distrito participar opinión apoyar','project']
+  participate:['Share the documentary with people who live, work or go to school along Maple.','Comparte el documental con quienes viven, trabajan o van a la escuela en Maple.','when monitor','share send film neighbors schools merchants representatives compartir enviar documental vecinos escuelas comerciantes representantes advocacy participate comment contact public input survey council vote feedback support oppose district events help reunión encuesta contacto concejo distrito participar opinión apoyar','project']
  }
  const refs={
   plan:[25,'City roll map','Plano municipal'],boards:[26,'City presentation boards','Láminas municipales'],

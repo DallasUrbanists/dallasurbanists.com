@@ -1,7 +1,7 @@
 .worth{--wd-space:clamp(24px,3vw,42px);--wd-pad:clamp(16px,3vw,36px)}
 .worth .course-nav{column-gap:clamp(13px,1.5vw,25px)}
 .worth h3{line-height:1.18;text-wrap:balance}
-.worth :is(.wd-photo,.wd-split,.wd-quote,.wd-plate,.wd-history,.wd-clean,.rd-plan,.wd-share,.wd-credits,.nc-cross){margin-block:var(--wd-space)}
+.worth :is(.wd-photo,.wd-split,.wd-quote,.wd-plate,.wd-history,.wd-clean,.rd-plan,.film-share,.wd-credits,.nc-cross){margin-block:var(--wd-space)}
 .worth .course-part>h2+*{margin-top:0}
 .worth :is(.wd-photo,.wd-quote,.wd-people) figcaption{margin-top:9px}
 .worth :is(.wd-plate,.wd-clean) figcaption{border-top:1px solid var(--rule);margin-top:22px;padding-top:14px}
@@ -73,8 +73,6 @@
 .wd-grant details{border-top:1px solid var(--rule);margin-top:18px}
 .wd-grant summary{padding:16px 0 0;font-weight:650;color:var(--green)}
 .wd-grant details p{margin-bottom:12px}
-.wd-share{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
-.wd-share input{max-width:100%}
 .wd-credits{padding:20px 0 0 62px;border-top:1px solid var(--rule);font-size:16px}
 .wd-credits p:first-of-type{margin:9px 0 14px;color:var(--soft)}
 .wd-credits time{display:inline-block;min-width:55px;font-variant-numeric:tabular-nums;color:var(--green)}
@@ -134,6 +132,6 @@
  .wd-grant ul{padding-left:19px}
 }
 @media print{
- .wd-switch,.wd-share button{display:none}
+ .wd-switch,.film-share button{display:none}
  .wd-pair[hidden]{display:grid!important}
 }

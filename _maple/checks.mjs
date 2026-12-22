@@ -287,7 +287,16 @@ for(const folder of ['','es/']){
  assert.equal(links.length,captions.length)
  if(youtubeID){
   for(const page of [home,watch,transcript])assert(page.includes('data-film="'+youtubeID+'"'))
-  assert(worth.includes('https://youtu.be/'+youtubeID))
+  const action=load(folder+'action/index.html'),filmURL='https://youtu.be/'+youtubeID
+  for(const html of [home,faq,action,worth]){
+   const share=html.match(/<div class="film-share">([\s\S]*?)<\/div>/)?.[1]
+   assert(share?.includes('href="'+filmURL+'"')&&share.includes('<button'),'Film sharing '+base)
+  }
+  for(const html of [home,faq])assert(html.includes('href="'+base+'action/#message"'))
+  for(const html of [action,worth]){
+   assert(html.includes('id="message"')&&html.includes('id="copy"'))
+   assert(html.match(/<textarea id="letter"[^>]*>([\s\S]*?)<\/textarea>/)?.[1].endsWith(filmURL))
+  }
   assert(home.includes('<iframe title=')&&home.includes('https://www.youtube-nocookie.com/embed/'+youtubeID))
   assert(!home.includes('id="cinema"')&&!home.includes('autoplay=1'))
   assert(transcript.includes('id="follow-film"')&&!transcript.includes('<iframe'))

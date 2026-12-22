@@ -44,24 +44,5 @@ function mountPairs(root){
  select(0)
 }
 
-function mountShare(root){
- const button=root.querySelector('button'),link=root.querySelector('a'),status=root.querySelector('[role=status]')
- button.hidden=false
- button.onclick=async()=>{
-  try{
-   await navigator.clipboard.writeText(link.href)
-   status.textContent=t('Link copied.','Enlace copiado.')
-  }catch{
-   const box=document.createElement('input')
-   box.readOnly=true
-   box.value=link.href
-   box.setAttribute('aria-label',link.textContent)
-   status.textContent=t('Copy this link. ','Copia este enlace. ')
-   status.append(box)
-   box.select()
-  }
- }
-}
 mountRetail(chapter.querySelector('.wd-census'))
 mountPairs(chapter.querySelector('.wd-clean'))
-mountShare(chapter.querySelector('.wd-share'))

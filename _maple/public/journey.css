@@ -219,3 +219,36 @@ body:has(dialog[open]){overflow:hidden}
  .feature-film #player,.film-reader.watching #player{width:min(100%,165svh);margin-inline:auto}
 }
 .find-submit{display:none}
+
+/* Common invitation on the homepage, FAQ, Take Action and Chapter 5. */
+.film-share,#message .ctas{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.film-share .pill{min-height:46px;padding:11px 18px;font-size:16px}
+.film-share a.pill.ink{color:white}
+.film-share button{box-shadow:inset 0 0 0 2px currentColor;color:var(--ink)}
+@media(hover:hover){.film-share button:hover{background:var(--ink);color:white}}
+.film-share button,#copy{position:relative;max-width:100%}
+button[data-copied] span{opacity:0}
+button[data-copied]::after{content:attr(data-copied);position:absolute;inset:0;display:grid;place-items:center}
+#copy:disabled{opacity:.55;cursor:default}
+.film-share [role=status]{font-weight:600;font-size:16px;max-width:100%}
+.film-share [role=status]:empty,.film-share [data-copied]+[role=status]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.film-share input{max-width:100%;min-height:44px;padding:6px;background:white;border:1px solid}
+.rally p{max-width:51ch;margin-top:12px;line-height:1.5}
+.rally .wrap>div{min-width:0}
+.rally .wrap>div:last-child{flex:none;max-width:48%}
+.film-invite{display:inline-flex;min-height:44px;align-items:center;gap:8px;margin-top:5px;font-weight:650;text-underline-offset:4px}
+#message{scroll-margin-top:64px}
+[data-page=action] #message{scroll-margin-top:12px}
+#letter{scroll-margin-top:8px;field-sizing:content;min-height:calc(3lh + 22px);max-height:16lh;resize:vertical}
+@supports not (field-sizing:content){
+ @media(max-width:480px){#letter{min-height:calc(10lh + 22px)}}
+}
+#message .ctas{margin:16px 0 10px}
+#message .fine{font-size:16px;color:var(--soft)}
+[data-page=action] .film-share{margin:24px 0 36px}
+@media(max-width:840px){
+ .rally .wrap>div:last-child{max-width:100%}
+}
+@media print{
+ .film-share button,#message button{display:none}
+}

@@ -1,4 +1,4 @@
-export function extra({math,timeline,steps,historyHTML,page,link,related,ref,icon,t,es,url,media,name}){
+export function extra({id,base,math,timeline,steps,historyHTML,page,link,related,ref,icon,t,es,url,media,name}){
  const anchor=a=>{
   const key=['Why are there','What does 19','16:53','27:32','A forecast'].findIndex(pre=>a.startsWith(pre))
   return key<0?'':` id="${['totals','deaths','injuries','distance','forecast'][key]}"`
@@ -62,13 +62,33 @@ export function extra({math,timeline,steps,historyHTML,page,link,related,ref,ico
  'This edition preserves our film’s evidence and the city’s 2024 proposal. Dallas authorized acceptance of a $9.24 million federal grant in June 2026 for five corridors. That total does not specify how much Maple will receive or establish a final design. We will date subsequent changes here.',
  'Conservamos los datos de la película y la propuesta municipal de 2024. En junio de 2026 Dallas autorizó aceptar una subvención federal de $9.24 millones para cinco corredores. El total no precisa cuánto recibirá Maple ni establece el diseño definitivo. Aquí fecharemos las novedades.',[63,64]],
  ['Reading the transcript','Cómo leer la transcripción','Our notes on the injury count at 16:53 and the distance at 27:32 explain differences between the narration and the available figures. The transcript keeps the words spoken in the edit.','Nuestras notas sobre las lesiones en 16:53 y la distancia en 27:32 explican diferencias entre la narración y los datos. Conservamos lo dicho en la edición.']])+`<div class="paper">${link('transcript')}<p>${t('Send a timestamp or page link, a correction and the source to','Envía el minuto o enlace, la corrección y su fuente a')} <a href="mailto:contact@dallasurbanists.org?subject=Maple%20Avenue">contact@dallasurbanists.org</a>.</p></div>`)
- page('action',steps.action+actionContent({t,icon}))
+ page('action',steps.action+filmShare({t,icon,base,id})+actionContent({t,icon,base,id}))
 }
 
-export function actionContent({t,icon}){
- return `<div class="paper prose"><h2>${t('Ask Dallas to move the project forward','Pide a Dallas que avance con el proyecto')}</h2>
- <p>${t('We support a three-lane Maple with safer crossings, continuous sidewalks and room for people on bikes. Tell your council member about a particular trip, turn or crossing. Include the nearest intersection and the time of day.','Apoyamos una Maple de tres carriles con cruces más seguros, banquetas continuas y espacio para bicicletas. Cuéntale a tu representante sobre un recorrido, giro o cruce concreto. Incluye la intersección y la hora.')}</p>
- <label for="letter">${t('Adapt our sample message','Personaliza este mensaje')}</label><textarea id="letter" rows="8">${t('I’m asking Dallas to move forward with a safer Maple Avenue between Oak Lawn and Mockingbird. Please support the three-lane proposal and publish the latest crossing, business access and school pickup plans.\n\nOne place I use on Maple is …\n\nWhat I see there is …\n\nCould you share the next opportunity for public input?','Pido que Dallas avance hacia una Maple Avenue más segura entre Oak Lawn y Mockingbird. Apoye la propuesta de tres carriles y publique los planes actuales de cruces, acceso al comercio y salida escolar.\n\nUn lugar que frecuento en Maple es …\n\nLo que veo allí es …\n\n¿Cuándo podremos comentar la propuesta?')}</textarea>
- <div class="ctas"><button class="pill gold" id="copy">${t('Copy message','Copiar mensaje')}</button><a href="/citycouncil/" target="_blank" rel="noopener" class="trace">${t('Find your representative (new tab)','Buscar representante (otra pestaña)')} ${icon('out')}</a></div><p class="fine" id="copy-info" role="status">${t('Nothing is sent automatically. Copy your text before reloading or switching languages.','No se envía nada automáticamente. Copia tu texto antes de recargar o cambiar de idioma.')}</p>
- <h2>${t('Meet us in the neighborhood','Ven a una reunión vecinal')}</h2><p>${t('Bring the film to your neighbors and local merchants. Join a Hyperlocal Conversation to help us document what needs to change.','Comparte la película con vecinos y comerciantes. Participa en una conversación vecinal para documentar lo que debe cambiar.')}</p><div class="related"><a class="trace" href="/calendar/">${t('Upcoming events','Próximos eventos')} ↗</a><a class="trace" href="/join/">${t('Join Dallas Urbanists','Únete a Dallas Urbanists')} ↗</a></div></div>`
+const filmUrl=({id,base})=>id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'#film'
+
+export function filmShare(options){
+ const {t,id,icon}=options
+ return `<div class="film-share">
+  <a class="pill ink" href="${filmUrl(options)}" target="_blank" rel="noopener">${icon('play')} ${id?t('Watch on YouTube','Ver en YouTube'):t('Watch the preview','Ver el avance')}</a>
+  <button hidden type="button" class="pill"><span>${id?t('Copy film link','Copiar enlace del documental'):t('Copy preview link','Copiar enlace del avance')}</span></button>
+  <span role="status"></span>
+ </div>`
+}
+
+export function actionContent(options){
+ const {t,icon}=options
+ const message=t(
+  'Hi! I’m sharing Maple Avenue, a Dallas Urbanists documentary about street safety, school pickup and local businesses. Would you watch it and pass it along? I’d love to hear what you think.',
+  '¡Hola! Te comparto Maple Avenue, un documental de Dallas Urbanists sobre la seguridad vial, la salida escolar y los negocios del barrio. ¿Podrías verlo y compartirlo? Me encantaría saber qué te parece.')
+ return `<div class="paper prose" id="message">
+ <h2>${t('Invite someone to watch','Invita a alguien a ver el documental')}</h2>
+ <p>${t('Text a neighbor, talk to a merchant you know, send the link to a school group or email your elected representatives.','Escríbele a un vecino, habla con un comerciante que conozcas, comparte el enlace con un grupo escolar o envíalo a tus representantes.')}</p>
+ <label for="letter">${t('Edit this invitation or use it as written.','Puedes adaptar esta invitación o usarla tal como está.')}</label>
+ <textarea id="letter" rows="7">${message}\n\n${filmUrl(options)}</textarea>
+ <div class="ctas"><button class="pill gold" type="button" id="copy" hidden><span>${t('Copy message','Copiar mensaje')}</span></button><a href="/citycouncil/" target="_blank" rel="noopener" class="trace">${t('Find your City Council member','Busca a tu representante en el Concejo')} ${icon('out')}</a></div>
+ <p class="fine" id="copy-info" role="status">${t('Copy the invitation into a text, email or group chat. Nothing is sent automatically.','Pega la invitación en un mensaje de texto, un correo o un chat de grupo. Nada se envía automáticamente.')}</p>
+ <h2>${t('Watch with your neighbors','Mira el documental con tus vecinos')}</h2>
+ <p>${t('Invite a few neighbors to watch together. At our next neighborhood gathering, tell us what stood out to your group.','Invita a tus vecinos a ver el documental en grupo. En nuestra próxima reunión vecinal nos encantaría saber de qué hablaron.')}</p>
+ <div class="related"><a class="trace" href="/calendar/">${t('Upcoming events','Próximos eventos')} ↗</a><a class="trace" href="/join/">${t('Join Dallas Urbanists','Únete a Dallas Urbanists')} ↗</a></div></div>`
 }

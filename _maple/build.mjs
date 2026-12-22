@@ -18,7 +18,7 @@ import {fileURLToPath} from 'node:url'
 import {cues} from './cues.mjs'
 import {chapters} from './chapters.mjs'
 import {videos,sources,files} from './library.mjs'
-import {extra} from './extras.mjs'
+import {extra,filmShare} from './extras.mjs'
 const dir=fileURLToPath(new URL('./public/',import.meta.url))
 const transcript=JSON.parse(fs.readFileSync(dir+'data/transcript.json','utf8'))
 const events=JSON.parse(fs.readFileSync(dir+'data/history.json','utf8'))
@@ -79,7 +79,14 @@ for(const lang of ['en','es']){
  const preview=id?t('Watch the film','Ver la película'):t('Watch preview','Ver avance')
  const player=`<div id="player" data-film="${id}">${id?`<button class="loadfilm"><img src="${media('sky')}" alt=""><b>${icon('play')} ${preview}</b></button>`:`<video controls playsinline preload="none" poster="${media('sky')}" aria-label="${preview}" src="/maple/media/preview.mp4"></video>`}</div>`
  const awaiting=t('Full film coming to YouTube. This silent preview shows Maple from above, an ambulance demonstration and storefronts on Greenville.','Próximamente en YouTube. Este avance sin sonido muestra Maple desde el aire, el paso de una ambulancia y negocios de Greenville.')
- const actionBand=`<aside class="rally"><div class="wrap"><h2>${t('Which crossing would you change?','¿Qué cruce cambiarías?')}</h2>${link('action',t('Speak up for Maple','Alza la voz por Maple'),'pill ink')}</div></aside>`
+ const actionBand=`<aside class="rally"><div class="wrap">
+  <div><h2>${t('Watch and share Maple Avenue','Mira y comparte Maple Avenue')}</h2>
+   <p>${t('Send the documentary to your neighbors, local merchants, schools and elected representatives.','Envía el documental a tus vecinos, a los comerciantes de la zona, a las escuelas y a tus representantes.')}</p>
+  </div>
+  <div>${filmShare(chapterOptions)}
+   <a class="film-invite" href="${url('action')}#message">${t('Get a sample message','Ver un mensaje de ejemplo')} ${icon('arrow')}</a>
+  </div>
+ </div></aside>`
  function page(k,body,opts={}){
   const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':k==='sources'?t('Maple Avenue Research Library','Biblioteca de investigación de Maple Avenue'):k==='downloads'?t('Maple Avenue Data Library','Biblioteca de datos de Maple Avenue'):name(k),desc=opts.desc||t('A Dallas Urbanists documentary about safety, access and the future of Maple Avenue. Explore the film, maps, traffic models and source documents.','Un documental de Dallas Urbanists sobre la seguridad, el acceso y el futuro de Maple Avenue. Explora la película, mapas, modelos de tráfico y documentos.')
   const isChapter=chapters.some(([slug])=>slug===k)
@@ -154,5 +161,5 @@ ${['','faq'].includes(k)?actionBand:''}
   `Explora los ${files.length} conjuntos de datos del documental. Consulta las tablas y sus fuentes o descarga todo en un ZIP que incluye el libro de Excel.`)})
  page('playback',`${steps.playback}<div class="paper course-library"><nav class="jumps"><a href="#crashes">${t('Crash reconstructions','Reconstrucciones')}</a><a href="#ambulance">${t('Ambulance scenarios','Casos de ambulancias')}</a></nav><h2 id="crashes">${t('Crash reconstructions','Reconstrucciones de choques')}</h2>
  ${first.playback}</div>${related(['crash-course','road-diet','sources'])}`)
- extra({math,timeline,steps,historyHTML,page,link,related,ref,icon,t,es,url,media,name})
+ extra({id,base,math,timeline,steps,historyHTML,page,link,related,ref,icon,t,es,url,media,name})
 }

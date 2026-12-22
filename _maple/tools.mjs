@@ -18,7 +18,15 @@ export function tools({t,es,url,ref,link,icon,historyHTML,related,name,page}){
  <div class="paper" id="history">${historyHTML}</div>${related(['worth-the-drive','sources','downloads'])}`
  const steps={
  compare:guide(t([['Choose a street','Select Maple or Greenville to locate it on the map.'],['Compare the lanes','Switch between the layouts. Only Greenville shows a completed change.'],['Check the trend','Below the map, compare beverage receipts in 2019 and 2025.']],[['Elige una calle','Selecciona Maple o Greenville para ubicarla.'],['Compara carriles','Alterna los diseños. Solo Greenville muestra un cambio ya realizado.'],['Mira la tendencia','Bajo el mapa compara los ingresos por bebidas en 2019 y 2025.']])),
- action:guide(t([['Make it personal','Replace the two prompts with your crossing and what you see there.'],['Copy your message','Use the copy button before leaving the page.'],['Send it yourself','Find your council member, then paste the message into an email.']],[['Personaliza el texto','Completa las dos frases con tu cruce y lo que observas.'],['Copia el mensaje','Usa el botón para copiar antes de salir de la página.'],['Envíalo tú','Busca a tu representante y pega el texto en un correo.']])),
+ action:guide(t([
+  ['Watch Maple Avenue','See the full documentary on YouTube.'],
+  ['Copy the link','Use the film link or the invitation below.'],
+  ['Share the film','Send it to neighbors, merchants, schools and elected representatives.']
+ ],[
+  ['Mira Maple Avenue','Ve el documental completo en YouTube.'],
+  ['Copia el enlace','Usa el enlace del documental o la invitación de abajo.'],
+  ['Comparte el documental','Envíalo a vecinos, comerciantes, escuelas y representantes.']
+ ])),
  playback:guide(t([['Pick a scene','Choose a location or an ambulance layout.'],['Press play','The clips are silent. Drag the time bar to revisit a moment.'],['Read the context','See the notes for each clip and the related chapters below.']],[['Elige una escena','Busca un lugar o un caso de ambulancia.'],['Pulsa reproducir','Los videos no tienen sonido. Arrastra la barra para volver a un momento.'],['Consulta el contexto','Lee la nota de cada video y los capítulos relacionados al final.']]))
  }
  return {math,timeline,steps}

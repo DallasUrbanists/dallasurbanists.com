@@ -111,12 +111,56 @@ if(page==='playback'){
  revealScene()
  window.addEventListener('hashchange',revealScene)
 }
-if($('#copy')&&$('#letter')){
- $('#copy').onclick=async()=>{
- const box=$('#letter')
- try{await navigator.clipboard.writeText(box.value);$('#copy-info').textContent=t('Copied. Paste it into a message to your council member.','Texto copiado. Pégalo en un mensaje para tu representante.')}
- catch{box.select();$('#copy-info').textContent=t('Copy the selected text with your device’s Copy command.','Usa la función Copiar de tu dispositivo con el texto seleccionado.')}
+// Give feedback at the tap target even when the instructions are below the fold.
+function copyControl(button,status,read,success,manual){
+ const hint=status.textContent
+ let timer
+ function reset(){
+  clearTimeout(timer)
+  delete button.dataset.copied
+  if(status.textContent!==hint)status.textContent=hint
+  button.disabled=!read().trim()
  }
+ button.hidden=false
+ reset()
+ button.onclick=async()=>{
+  const text=read()
+  reset()
+  if(button.disabled)return
+  try{await navigator.clipboard.writeText(text)}
+  catch{
+   if(read()===text)manual(text)
+   return
+  }
+  if(read()!==text)return
+  button.dataset.copied=t('✓ Copied','✓ Copiado')
+  status.textContent=success
+  timer=setTimeout(reset,2600)
+ }
+ return reset
+}
+for(const root of all('.film-share')){
+ const button=root.querySelector('button'),link=root.querySelector('a'),status=root.querySelector('[role=status]')
+ copyControl(button,status,()=>link.href,t('Link copied.','Enlace copiado.'),text=>{
+  const box=document.createElement('input')
+  box.readOnly=true
+  box.value=text
+  box.setAttribute('aria-label',button.textContent)
+  status.textContent=t('Copy this link. ','Copia este enlace. ')
+  status.append(box)
+  box.select()
+  box.scrollIntoView({block:'nearest'})
+ })
+}
+if($('#copy')&&$('#letter')){
+ const box=$('#letter'),status=$('#copy-info')
+ const reset=copyControl($('#copy'),status,()=>box.value,
+  t('Invitation copied. Paste it into a text, email or group chat.','Invitación copiada. Pégala en un mensaje de texto, un correo o un chat de grupo.'),()=>{
+   status.textContent=t('Copy the selected text with your device’s Copy command.','Usa la función Copiar de tu dispositivo con el texto seleccionado.')
+   box.select()
+   box.scrollIntoView({block:innerHeight<400?'start':'center',behavior:'instant'})
+  })
+ box.addEventListener('input',reset)
 }
 async function ready(){
  const root=$('#exhibit')

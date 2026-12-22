@@ -1,3 +1,4 @@
+import {canShare,openShare} from './sharing.js'
 import './find.js'
 import {contentAccordion} from './library-accordion.js'
 const disclosures=contentAccordion(document.querySelector('main'))
@@ -116,8 +117,7 @@ function shareControls(button,status,kind,read,success,manual){
  const group=button.parentElement,share=group.querySelector('[data-native-share]')
  // A draft already includes the URL. Never reattach a link the writer changed or removed.
  const payload=()=>({[kind]:read()})
- const native=share&&matchMedia('(any-pointer: coarse)').matches&&typeof navigator.share==='function'
-  &&(!navigator.canShare||navigator.canShare(payload()))
+ const native=share&&canShare(payload())
  let timer,sharing=false
  if(native){
   group.classList.add('has-share')
@@ -128,9 +128,8 @@ function shareControls(button,status,kind,read,success,manual){
    if(sharing||!read().trim())return
    reset()
    sharing=true
-   try{await navigator.share(payload())}
-   catch(error){
-    if(error.name!=='AbortError'){
+   try{
+    if(!await openShare(payload())){
      status.textContent=kind==='url'
       ?t('Couldn’t open the share menu. Use Copy link instead.','No se pudo abrir el menú. Usa Copiar enlace.')
       :t('Couldn’t open the share menu. Use Copy message instead.','No se pudo abrir el menú. Usa Copiar mensaje.')

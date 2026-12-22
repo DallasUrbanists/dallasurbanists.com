@@ -95,6 +95,10 @@ for(const folder of ['','es/']){
  assert.equal(pickup.match(/class="pu-mail" href="mailto:/g)?.length,3)
  assert(pickup.includes('pickup-scenarios.csv')&&pickup.includes('pickup-arrivals.csv'))
  assert(pickup.includes('/maple/pickup.js')&&pickup.includes('/maple/pickup.css'))
+ for(const target of ['compare','schools','tradeoffs','results','assumptions','next','email','contact-source',
+  ...['a','b','c','d'].flatMap(s=>['-demo','-measurements'].map(part=>'scenario-'+s+part))]){
+  assert(pickup.includes('id="'+target+'"'),'Missing school pickup link target '+target)
+ }
  const first=load(folder+'crash-course/index.html')
  const library=load(folder+'playback/index.html')
  const chapterLines=rows.filter(row=>row.t>=chapters[0][1]&&row.t<chapters[1][1])
@@ -138,6 +142,9 @@ for(const folder of ['','es/']){
  const faq=load(folder+'faq/index.html')
  assert(faq.includes('id="question-search"'))
  assert.equal(faq.match(/class="answer"/g)?.length,35)
+ for(const [,id,body] of faq.matchAll(/<details class="answer"[^>]* id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)){
+  assert(body.includes('class="answer-share" href="#'+id+'"'),'Share answer '+id)
+ }
  assert.equal(faq.match(/class="faq-short"/g)?.length,35)
  assert.equal(faq.match(/class="faq-related"/g)?.length,35)
  assert.equal(faq.match(/name="maple-answers"/g)?.length,35)

@@ -1,5 +1,5 @@
 import {activePassage} from './film-clock.mjs'
-import {attachFilm,manualReading,copyPassage,playerError,onFilmRotation} from './film-player.js'
+import {attachFilm,manualReading,passageButtons,sharePassage,playerError,onFilmRotation} from './film-player.js'
 
 const view=document.querySelector('.chapter-view')
 const get=selector=>view.querySelector(selector)
@@ -177,11 +177,12 @@ view.addEventListener('click',event=>{
  if(!control)return
  event.preventDefault()
  const row=control.closest('.passage')
- if(control.matches('.share-cue'))return copyPassage(row,t)
+ if(control.matches('.share-cue'))return sharePassage(row,t)
  if(row)history.replaceState(history.state,'','#'+row.id)
  else if(/^#t\d+$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
  play(row,control)
 })
 follow.onchange=()=>{if(follow.checked)reveal(current,true)}
 stop.onclick=()=>film.close()
+passageButtons(rows,t)
 view.classList.add('ready')

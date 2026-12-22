@@ -202,3 +202,7 @@
  .film-passages .speaker{margin:0}
  .spoken{font-size:12pt}
 }
+@media screen and (any-pointer:coarse) and (min-width:601px){
+ .film-passages [data-time]{grid-template-columns:63px minmax(0,1fr) 44px}
+ .film-passages .share-cue{width:44px;height:44px}
+}

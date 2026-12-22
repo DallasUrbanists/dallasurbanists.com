@@ -47,7 +47,7 @@ export function chapterFilm({chapters,id,t,time,icon,base,transcript},index,arti
    <div id="player" data-film="${id}"><a class="loadfilm" href="${youtubeAt(id,start)}"><b>${icon('play')} ${watch}</b></a></div>
    <div class="chapter-controls">
     <div class="screen-label"><strong>${t(en,es)}</strong> <span>${range}</span></div>
-    <p class="chapter-tip">${t('Select a time to play that passage. Use the link icon to share it.','Elige un minuto para ver ese pasaje. Usa el ícono de enlace para compartirlo.')}</p>
+    <p class="chapter-tip">${t('Select a time to play that passage. Use the icon beside a time to share a link to that passage.','Elige un minuto para ver ese pasaje. Usa el ícono junto al minuto para compartir el enlace a ese pasaje.')}</p>
     ${readerActions(t,id,start)}
     <div class="chapter-done" hidden><span role="status">${t('End of chapter','Fin del capítulo')}</span>
      <button class="replay">${t('Replay chapter','Volver a ver el capítulo')}</button>${more}</div>

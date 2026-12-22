@@ -1,3 +1,5 @@
+import {linkButton} from './sharing.js'
+import {pickupURL} from './pickup-chart.js'
 // The story, source links, figures and email drafts also work without JS.
 const t=(en,es)=>document.documentElement.lang==='es'?es:en
 for(const guide of document.querySelectorAll('.pu-guide')){
@@ -16,6 +18,7 @@ for(const guide of document.querySelectorAll('.pu-guide')){
   // for both axes. Measure the full captions even on the shorter slides.
   const position=Math.max(0,Math.min(total-1,track.scrollLeft/width))
   active=Math.round(position)
+  guide.dataset.slide=String(active+1)
   const left=reduced.matches?active:Math.floor(position)
   const right=Math.min(total-1,left+1)
   const start=slides[left].getBoundingClientRect().height
@@ -45,6 +48,10 @@ for(const guide of document.querySelectorAll('.pu-guide')){
  const resize=new ResizeObserver(update)
  slides.forEach(slide=>resize.observe(slide))
  controls.hidden=false
+ const slide=Number(new URLSearchParams(location.search).get('slide'))
+ if(Number.isInteger(slide)&&slide>1&&slide<=total){
+  track.scrollTo({left:(slide-1)*track.getBoundingClientRect().width,behavior:'instant'})
+ }
  update()
 }
 const action=document.querySelector('.pu-action')
@@ -72,9 +79,11 @@ for(const button of action.querySelectorAll('[data-copy]')){
 }
 const share=action.querySelector('.pu-share')
 const copyLink=share.querySelector('button')
+const exhibit=linkButton(t('Share this exhibit','Compartir esta exposición'),()=>pickupURL(''))
+if(exhibit)copyLink.before(exhibit)
 copyLink.hidden=false
 copyLink.onclick=async()=>{
- const url=document.querySelector('link[rel=canonical]').href
+ const url=pickupURL('').href
  const result=share.querySelector('[role=status]')
  try{
   await navigator.clipboard.writeText(url)
@@ -91,6 +100,37 @@ copyLink.onclick=async()=>{
 const nav=document.querySelector('.pu-nav')
 const links=[...nav.querySelectorAll('a')]
 const destinations=links.map(link=>document.querySelector(link.hash))
+// Share the part being read, even if the reader scrolled past the last tapped anchor.
+const parts=[...document.querySelectorAll('.pu-demo,.pu-score,.pu-papers,.pu-case,.pu-data details,.pu-action details,#schools,#next,#email')]
+function sectionURL(){
+ const edge=nav.offsetHeight
+ const line=Math.max(edge+8,innerHeight*.35)
+ const section=destinations.findLast(el=>el.getBoundingClientRect().top<=line)
+ const part=parts.findLast(el=>{
+  const {top,bottom}=el.getBoundingClientRect()
+  return top<=line&&bottom>=line
+ })
+ const heading=section?.matches('.pu-section')&&section.getBoundingClientRect().top>=edge-12
+ const target=heading?section:part||section
+ const url=pickupURL(target?.id)
+ const slide=target?.querySelector('.pu-guide')?.dataset.slide
+ if(slide&&slide!=='1')url.searchParams.set('slide',slide)
+ return url
+}
+const sectionButton=linkButton(t('Share current section','Compartir sección actual'),sectionURL,t('Copy current section link','Copiar enlace a esta sección'))
+nav.querySelector('[href="#email"]').textContent=t('Contact','Contacto')
+nav.append(sectionButton)
+
+function revealSection(){
+ const target=document.getElementById(location.hash.slice(1))
+ const panel=target?.closest('.pu-body details')
+ if(panel&&!panel.open){
+  panel.open=true
+  target.scrollIntoView({block:'start',behavior:'instant'})
+ }
+}
+revealSection()
+window.addEventListener('hashchange',revealSection)
 let selected
 function highlight(){
  const threshold=Math.max(nav.offsetHeight+8,innerHeight*.35)

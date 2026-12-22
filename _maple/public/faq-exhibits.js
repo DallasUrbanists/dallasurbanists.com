@@ -42,12 +42,18 @@ const exhibits={
 function choose(root,key,fn){
  const buttons=[...root.querySelectorAll('[data-'+key+']')]
  root.querySelector('.choices').hidden=false
+ const graphic=root.closest('[data-widget]')
+ const initial=buttons.find(b=>b.getAttribute('aria-pressed')==='true')||buttons[0]
+ // Only serialize a selected option, never a row of traffic counts.
+ const option=b=>key==='buckets'?String(buttons.indexOf(b)+1):b.dataset[key]
+ const requested=location.hash==='#'+root.closest('.answer').id?new URLSearchParams(location.search).get('choice'):null
  function pick(button){
+  graphic.dataset.choice=button===initial?'':option(button)
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
   fn(button.dataset[key],button)
  }
  buttons.forEach(b=>b.onclick=()=>pick(b))
- pick(buttons.find(b=>b.getAttribute('aria-pressed')==='true')||buttons[0])
+ pick(buttons.find(b=>option(b)===requested)||initial)
 }
 function yearMap(root,t){
  const output=root.querySelector('.pb-readout'),all=output.textContent

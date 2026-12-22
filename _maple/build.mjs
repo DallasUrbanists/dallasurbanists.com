@@ -1,3 +1,4 @@
+import {shareShape} from './public/sharing.js'
 import {researchLibrary} from './research-library/page.mjs'
 import {chapterFilm} from './chapter-reader.mjs'
 import {dataLibrary} from './data-library/page.mjs'
@@ -28,7 +29,7 @@ const time=n=>[Math.floor(n/60),Math.floor(n%60)].map(v=>String(v).padStart(2,'0
 const id=process.env.MAPLE_YOUTUBE_ID||fs.readFileSync(new URL('./youtube.txt',import.meta.url),'utf8').trim()
 if(id&&!/^[\w-]{11}$/.test(id))throw Error('Expected the 11-character YouTube ID')
 const icons={
- share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>',
+ share:shareShape,
  play:'<path fill="currentColor" stroke="none" d="M5 2.8v18.4L21 12z"/>',
  arrow:'<path d="M3 12h17m-7-7 7 7-7 7"/>',out:'<path d="M5 19 19 5M6 5h13v13"/>',
  menu:'<path d="M2 6h20M2 12h20M2 18h20"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',

@@ -185,3 +185,6 @@ body[data-page="faq"] .heading{margin-bottom:14px}
  .faqresults{scroll-margin-top:68px}
  .faq-player{max-width:158svh;margin-inline:auto}
 }
+.answer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.answer-actions .direct-share{background:var(--green);color:white;font-size:15px;border-radius:7px;padding:8px 12px}
+.answer-actions .answer-share{display:inline-flex;min-height:44px;align-items:center}

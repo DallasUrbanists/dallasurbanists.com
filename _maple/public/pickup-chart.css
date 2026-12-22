@@ -59,3 +59,7 @@
  .pb #compare .pu-bar{min-height:44px;padding-block:4px}
  .pb #compare .pu-full{display:flex;justify-content:center;padding:3px 8px;margin:4px 0 0;font-size:15px;text-align:center}
 }
+.pu-chart .pu-kicker{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pu-chart .direct-share{margin:-12px -7px -12px 0;border-radius:50%;color:var(--gold)}
+.pu-chart .direct-share:focus-visible{outline-color:white}
+.pu-chart .direct-share:hover{background:#ffffff1c}

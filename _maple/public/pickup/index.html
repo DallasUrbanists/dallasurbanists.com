@@ -58,7 +58,7 @@
   <p>The family guide starts the car line at <b>3:20 p.m.</b> Drivers approach from either direction on Inwood, turn onto Maple and enter in single file. Inside, two lanes serve Montessori and one serves Knight. Cars leave by turning right onto Maple.</p>
   <p>When the line spills into the curb lane, other drivers can still use Maple’s second southbound lane. Even so, the model shows delays on a four-lane street.</p>
   <a href="#parent-guide">See the parent guide below ↓</a></div>
-    <div class="pu-demo"><div class="pu-panel pu-guide" role="group" aria-label="From Inwood to the pickup lanes">
+    <div class="pu-demo" id="scenario-a-demo"><div class="pu-panel pu-guide" role="group" aria-label="From Inwood to the pickup lanes">
    <h3>From Inwood to the pickup lanes</h3>
    <div class="pu-guide-controls" hidden>
     <button type="button" aria-label="Previous image">←</button>
@@ -79,7 +79,7 @@
    </div>
   </div></div>
    </div>
-   <div class="pu-score">
+   <div class="pu-score" id="scenario-a-measurements">
    <h3>Key measurements <span>Median of five runs</span></h3>
    <dl>
     <div><dt>Spillback onto Maple</dt><dd>
@@ -122,7 +122,7 @@
   <p>The animation illustrates the lane rules with a simplified example. Two Knight cars leave three spaces open in their lane. <b>Montessori car 11 has to wait</b> because both Montessori lanes are full. Four more cars line up behind it. Once Knight leaves, all 15 Montessori cars fit across the three lanes, keeping the entrance clear.</p>
   <p>Both changes happen together, so we can’t separate the benefit of fewer cars from the benefit of sharing all three lanes.</p>
   <a href="https://bond.dallasisd.org/news-events/bond-news/bond-news-post-page/~board/bond-highlights/post/building-the-future-of-obadiah-knight-elementary-school">Dallas ISD’s plans for Knight ↗</a></div>
-    <div class="pu-demo"><figure class="pu-panel pu-lanes">
+    <div class="pu-demo" id="scenario-b-demo"><figure class="pu-panel pu-lanes">
    <h3>Why the line backs up at the entrance</h3>
    <p>Follow blue car 11. Can it use the open space in the third lane?</p>
    <div class="pu-car-key"><span>Montessori</span><span>Knight</span></div>
@@ -318,7 +318,7 @@
    <small>Illustration with five spaces per lane and simplified arrivals. The measurements below come from the traffic model.</small></figcaption>
   </figure></div>
    </div>
-   <div class="pu-score">
+   <div class="pu-score" id="scenario-b-measurements">
    <h3>Key measurements <span>Median of five runs</span></h3>
    <dl>
     <div><dt>Spillback onto Maple</dt><dd>
@@ -357,14 +357,14 @@
   <p>At dismissal, drivers headed south lose their passing lane. Fewer pickup cars fit on Maple at once. On Inwood, the peak rises from <b>8 to 15 cars</b>. Other trips delayed over five minutes rise from <b>0 to 36</b>.</p>
   <p>Our model also assumes some drivers take another route in C and D. The figures are our estimates of the City’s layout. Dallas did not produce these pickup results.</p>
   <a href="https://dallascityhall.com/departments/transportation/Pages/Maple-Avenue-Safety-Project.aspx">Dallas’s Maple Avenue Safety Project ↗</a></div>
-    <div class="pu-demo"><figure class="pu-loop">
+    <div class="pu-demo" id="scenario-c-demo"><figure class="pu-loop">
    <h3>Where does through traffic wait?</h3>
    <canvas width="480" height="121" role="img" aria-label="White cars wait behind families picking up students because the center lane is reserved for left turns.">White cars wait behind families picking up students because the center lane is reserved for left turns.</canvas>
    <button class="pu-play" hidden></button>
    <figcaption>White cars wait behind families picking up students because the center lane is reserved for left turns. The illustration shows both schools. The estimates below cover Montessori only.</figcaption>
   </figure></div>
    </div>
-   <div class="pu-score">
+   <div class="pu-score" id="scenario-c-measurements">
    <h3>Key measurements <span>Median of five runs</span></h3>
    <dl>
     <div><dt>Spillback onto Maple</dt><dd>
@@ -405,14 +405,14 @@
   <p>We’d keep the three-lane design for the rest of the day. During the pickup window, the City could designate a short stretch of the center turn lane through Inwood for southbound traffic. Pickup cars stay at the curb. Other drivers pass, then merge back after the school entrance and before Butler.</p>
   <p>That would give drivers the same two southbound lanes they have today when the queue matters most, while keeping the proposed bike lanes and crossings in the plan.</p>
   <p><b>The trade-off</b> is that opposing left turns would share the remaining lane. Maple also sees slow pickups for longer. Dallas would have to design the signals, lane changes and merge and check safety before trying this.</p></div>
-    <div class="pu-demo"><figure class="pu-loop">
+    <div class="pu-demo" id="scenario-d-demo"><figure class="pu-loop">
    <h3>What changes with a second lane?</h3>
    <canvas width="480" height="270" role="img" aria-label="Above, white cars wait behind the pickup line. Below, they can pass in the center lane.">Above, white cars wait behind the pickup line. Below, they can pass in the center lane.</canvas>
    <button class="pu-play" hidden></button>
    <figcaption>Above, white cars wait behind the pickup line. Below, they can pass in the center lane. The illustration shows both schools. The estimates below cover Montessori only.</figcaption>
   </figure></div>
    </div>
-   <div class="pu-score">
+   <div class="pu-score" id="scenario-d-measurements">
    <h3>Key measurements <span>Median of five runs</span></h3>
    <dl>
     <div><dt>Spillback onto Maple</dt><dd>
@@ -438,7 +438,7 @@
    </dl>
    <p>Delays count other trips, excluding buses and pickup cars. Trips delayed over five minutes also count in the one-minute total.</p></div>
 
-  </section><aside class="pu-case">
+  </section><aside class="pu-case" id="tradeoffs">
    <div><b>84</b> fewer trips delayed over a minute</div>
    <div><h3>A 42% drop, even with a longer line on Maple</h3>
     <p>Going from the City’s plan to the temporary lane cuts the median from 199 to 115. All five runs improved on this measure. The median number over five minutes fell from 36 to 0. One run still had one such trip.</p>
@@ -446,14 +446,14 @@
    </div>
   </aside>
   <section class="pu-data" id="runs" aria-label="Check the numbers">
-   <details name="maple-content"><summary>See all five runs and compare with the film</summary>
+   <details id="results" name="maple-content"><summary>See all five runs and compare with the film</summary>
     <p>The film’s 20-minute example came from run 54 of an earlier school-only model. It counted 20m 8s on Maple with both schools and 9m 44s with Montessori alone. This page uses the updated 2.42-mile corridor model and shows the middle value for each measure across five runs.</p>
     <table><caption>Slow pickup time by road and other trips delayed</caption>
      <thead><tr><th scope="col">Run</th><th scope="col">Maple</th><th scope="col">Inwood</th><th scope="col">&gt;1 min</th><th scope="col">&gt;5 min</th></tr></thead><tbody><tr><th colspan="5">A · Status quo</th></tr><tr><th scope="row">A · 18</th><td>23m 8s</td><td>38m 8s</td><td>290</td><td>75</td></tr><tr><th scope="row">A · 29</th><td>17m 28s</td><td>39m 28s</td><td>315</td><td>45</td></tr><tr><th scope="row">A · 41</th><td>15m 56s</td><td>35m 8s</td><td>247</td><td>8</td></tr><tr><th scope="row">A · 54</th><td>20m 56s</td><td>36m 20s</td><td>281</td><td>38</td></tr><tr><th scope="row">A · 72</th><td>12m 12s</td><td>34m 40s</td><td>194</td><td>1</td></tr></tbody><tbody><tr><th colspan="5">B · Obadiah Knight leaves</th></tr><tr><th scope="row">B · 18</th><td>12m 32s</td><td>24m 28s</td><td>171</td><td>1</td></tr><tr><th scope="row">B · 29</th><td>10m 4s</td><td>29m 44s</td><td>237</td><td>2</td></tr><tr><th scope="row">B · 41</th><td>7m 16s</td><td>24m 12s</td><td>163</td><td>0</td></tr><tr><th scope="row">B · 54</th><td>9m 52s</td><td>23m 24s</td><td>142</td><td>0</td></tr><tr><th scope="row">B · 72</th><td>4m 0s</td><td>23m 36s</td><td>110</td><td>0</td></tr></tbody><tbody><tr><th colspan="5">C · The City’s three-lane plan</th></tr><tr><th scope="row">C · 18</th><td>10m 8s</td><td>28m 20s</td><td>199</td><td>55</td></tr><tr><th scope="row">C · 29</th><td>8m 48s</td><td>32m 56s</td><td>220</td><td>36</td></tr><tr><th scope="row">C · 41</th><td>6m 32s</td><td>26m 8s</td><td>170</td><td>1</td></tr><tr><th scope="row">C · 54</th><td>0m 40s</td><td>27m 52s</td><td>214</td><td>49</td></tr><tr><th scope="row">C · 72</th><td>0m 0s</td><td>26m 52s</td><td>142</td><td>0</td></tr></tbody><tbody><tr><th colspan="5">D · Our solution</th></tr><tr><th scope="row">D · 18</th><td>9m 52s</td><td>24m 52s</td><td>124</td><td>1</td></tr><tr><th scope="row">D · 29</th><td>9m 28s</td><td>29m 56s</td><td>129</td><td>0</td></tr><tr><th scope="row">D · 41</th><td>7m 32s</td><td>26m 0s</td><td>115</td><td>0</td></tr><tr><th scope="row">D · 54</th><td>10m 20s</td><td>23m 24s</td><td>104</td><td>0</td></tr><tr><th scope="row">D · 72</th><td>2m 28s</td><td>24m 56s</td><td>83</td><td>0</td></tr></tbody></table>
     <p>The download uses seconds. A, B, C and D here correspond to A, C, D and X in the full study.</p>
     <div class="pu-links"><a href="/maple/data/pickup-scenarios.csv" download>All 20 runs (CSV)</a><a href="/maple/data/pickup-arrivals.csv" download>First nine cars (CSV)</a><a href="/maple/data/traffic-replay.csv" download>Film example (CSV)</a></div>
    </details>
-   <details name="maple-content"><summary>What did we assume? What if no one reroutes?</summary>
+   <details id="assumptions" name="maple-content"><summary>What did we assume? What if no one reroutes?</summary>
     <p>We used SUMO to simulate the corridor from Mockingbird to Oak Lawn. Pickups approach from both sides of Inwood. The car counts, arrival times, lane choices, loading and signals are assumptions. We let drivers choose an eligible lane with room. Staff may direct cars differently.</p>
     <p>Every four seconds we counted pickup cars moving at about 3.1 mph or less. The peak counts all those cars on that road at once. We compared each ordinary trip scheduled from 2:50 to just before 4 p.m. with its counterpart on the same layout without pickup. The delay totals exclude buses and pickup cars. The five-minute group is part of the one-minute group.</p>
     <p>A and B keep full demand. In C and D we applied the City’s 2045 assumption that 10% of regular southeast trips and 5% of northwest trips use other routes. We didn’t count time on those routes. Keeping everyone on Maple instead, the one-minute count still fell from 208 to 122 with the temporary lane.</p>
@@ -513,7 +513,7 @@ The proposal
 https://dallasurbanists.org/maple/pickup/#scenario-d
 
 Thank you," hidden>Copy draft</button></article></div><p role="status"></p>
-   <details name="maple-content"><summary>City staff contact source · September 2026</summary>
+   <details id="contact-source" name="maple-content"><summary>City staff contact source · September 2026</summary>
     <aside id="contact-memo" class="pu-papers" aria-label="Transportation and Public Works">
    <h3>Transportation and Public Works</h3><div class="pu-pages"><figure><a class="pu-thumb" href="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf#page=1" data-chapter-pdf="tpw" data-page-number="1" data-total="36" data-images="/maple/media/pickup/report" data-document="Transportation and Public Works" data-pdf="https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A%20-%20Transportation%20and%20Public%20Works%20Quarterly%20Report%20TRNI%2009142026.pdf" data-first-page="1" data-last-page="1" aria-label="Enlarge · Transportation and Public Works · Page 1">
      <img loading="lazy" src="/maple/media/pickup/report-1.webp" alt="Director’s contact information"><span>⤢ Enlarge</span></a>

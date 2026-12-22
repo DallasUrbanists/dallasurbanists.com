@@ -102,7 +102,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
  const chapterLabel=t('Chapter','Capítulo')
  const speakerLabel=t('Speaker or outlet','Voz o medio')
  const quickNav=`<nav class="jump" aria-label="${t('Jump to a chapter','Ir a un capítulo')}">${groups.map(({start,title})=>`<a href="${readURL(start)}"><time>${time(start)}</time>${title}</a>`).join('')}</nav>`
- const readerDesc=id?t('Select a time to watch that part of the film. Use the link icon to share a passage.','Elige un minuto para ver esa parte de la película. Usa el ícono de enlace para compartir un pasaje.'):t('Search the transcript or select a chapter to start reading.','Busca en la transcripción o elige un capítulo para empezar a leer.')
+ const readerDesc=id?t('Select a time to watch that part of the film. Use the icon beside a time to share a link to that passage.','Elige un minuto para ver esa parte de la película. Usa el ícono junto al minuto para compartir el enlace a ese pasaje.'):t('Search the transcript or select a chapter to start reading.','Busca en la transcripción o elige un capítulo para empezar a leer.')
  const playerTools=id?`<section class="reader-player" aria-label="${t('Film player','Reproductor')}">
     ${player}
     ${readerActions(t,id)}

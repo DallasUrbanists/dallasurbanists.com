@@ -132,7 +132,7 @@ export function pickupPage({t,base,escape:h,icon,sources}){
     ${peakKey?`<small>${peak(peakKey)}</small>`:''}
    </dd></div>`
   }
-  return `<div class="pu-score">
+  return `<div class="pu-score" id="scenario-${cases[i].toLowerCase()}-measurements">
    <h3>${t('Key measurements','Medidas clave')} <span>${t('Median of five runs','Mediana de cinco pruebas')}</span></h3>
    <dl>
     ${stat(t('Spillback onto Maple','Fila en Maple'),'slow_maple_s','peak_maple')}
@@ -219,7 +219,7 @@ export function pickupPage({t,base,escape:h,icon,sources}){
    <h2 id="${label}-title">${titles[i]}</h2>
    <div class="pu-grid">
     <div class="pu-explain"><h3>${claim}</h3>${body}</div>
-    <div class="pu-demo">${i===0?guideSlides():i===1?laneComparison():pickupLoop(t,i===3)}</div>
+    <div class="pu-demo" id="${label}-demo">${i===0?guideSlides():i===1?laneComparison():pickupLoop(t,i===3)}</div>
    </div>
    ${score(i)}
    ${i===0?papers(guide,t('Dallas ISD · Parent guide, 2026–27','Dallas ISD · Guía familiar, 2026–27'),[
@@ -259,7 +259,7 @@ export function pickupPage({t,base,escape:h,icon,sources}){
   const percent=Math.round(diff*100/c.over_60s)
   const noDiversion=['D0','X0'].map(key=>median(archive.filter(r=>r.case===key).map(r=>r.over_60s)))
   const groups=cases.map((key,i)=>`<tbody><tr><th colspan="5">${key} · ${titles[i]}</th></tr>${runs.filter(r=>r.scenario===key).map(row=>`<tr><th scope="row">${key} · ${row.seed}</th>${['slow_maple_s','slow_inwood_s','over_60s','over_300s'].map(k=>`<td>${format(k,row[k])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')
-  return `<aside class="pu-case">
+  return `<aside class="pu-case" id="tradeoffs">
    <div><b>${diff}</b> ${t('fewer trips delayed over a minute','viajes menos con más de un minuto de retraso')}</div>
    <div><h3>${t(`A ${percent}% drop, even with a longer line on Maple`,`Una reducción del ${percent} % aun con más tiempo de fila en Maple`)}</h3>
     <p>${t(`Going from the City’s plan to the temporary lane cuts the median from ${c.over_60s} to ${d.over_60s}. All five runs improved on this measure. The median number over five minutes fell from ${c.over_300s} to ${d.over_300s}. One run still had one such trip.`,`Al pasar del plan municipal al carril temporal, la mediana baja de ${c.over_60s} a ${d.over_60s}. Las cinco pruebas mejoraron en esa medida. La mediana de viajes con más de cinco minutos de retraso bajó de ${c.over_300s} a ${d.over_300s}. En una prueba aún hubo un viaje con esa demora.`)}</p>
@@ -267,14 +267,14 @@ export function pickupPage({t,base,escape:h,icon,sources}){
    </div>
   </aside>
   <section class="pu-data" id="runs" aria-label="${t('Check the numbers','Revisa las cifras')}">
-   <details name="maple-content"><summary>${t('See all five runs and compare with the film','Ver las cinco pruebas y comparar con el documental')}</summary>
+   <details id="results" name="maple-content"><summary>${t('See all five runs and compare with the film','Ver las cinco pruebas y comparar con el documental')}</summary>
     <p>${t('The film’s 20-minute example came from run 54 of an earlier school-only model. It counted 20m 8s on Maple with both schools and 9m 44s with Montessori alone. This page uses the updated 2.42-mile corridor model and shows the middle value for each measure across five runs.','El ejemplo de 20 minutos del documental viene de la prueba 54 de un modelo anterior del plantel. Sumó 20m 8s en Maple con ambas escuelas y 9m 44s solo con Montessori. Aquí usamos el modelo actualizado del corredor de 2.42 millas y la mediana de cada medida en cinco pruebas.')}</p>
     <table><caption>${t('Slow pickup time by road and other trips delayed','Tiempo con autos lentos por calle y otros viajes con retraso')}</caption>
      <thead><tr><th scope="col">${t('Run','Prueba')}</th><th scope="col">Maple</th><th scope="col">Inwood</th><th scope="col">&gt;1 min</th><th scope="col">&gt;5 min</th></tr></thead>${groups}</table>
     <p>${t('The download uses seconds. A, B, C and D here correspond to A, C, D and X in the full study.','La descarga usa segundos. A, B, C y D en esta página corresponden a A, C, D y X en el estudio completo.')}</p>
     <div class="pu-links"><a href="/maple/data/pickup-scenarios.csv" download>${t('All 20 runs','Las 20 pruebas')} (CSV)</a><a href="/maple/data/pickup-arrivals.csv" download>${t('First nine cars','Primeros nueve autos')} (CSV)</a><a href="/maple/data/traffic-replay.csv" download>${t('Film example','Ejemplo del documental')} (CSV)</a></div>
    </details>
-   <details name="maple-content"><summary>${t('What did we assume? What if no one reroutes?','¿Qué supusimos? ¿Y si nadie cambia de ruta?')}</summary>
+   <details id="assumptions" name="maple-content"><summary>${t('What did we assume? What if no one reroutes?','¿Qué supusimos? ¿Y si nadie cambia de ruta?')}</summary>
     <p>${t('We used SUMO to simulate the corridor from Mockingbird to Oak Lawn. Pickups approach from both sides of Inwood. The car counts, arrival times, lane choices, loading and signals are assumptions. We let drivers choose an eligible lane with room. Staff may direct cars differently.','Usamos SUMO para simular el corredor de Mockingbird a Oak Lawn. Las familias llegan por ambos lados de Inwood. La cantidad de autos, los horarios, la elección de carril, el abordaje y los semáforos son supuestos. Permitimos elegir un carril disponible con espacio. El personal puede organizar la fila de otra manera.')}</p>
     <p>${t('Every four seconds we counted pickup cars moving at about 3.1 mph or less. The peak counts all those cars on that road at once. We compared each ordinary trip scheduled from 2:50 to just before 4 p.m. with its counterpart on the same layout without pickup. The delay totals exclude buses and pickup cars. The five-minute group is part of the one-minute group.','Cada cuatro segundos contamos autos de recogida a unas 3.1 mph o menos. El máximo cuenta todos esos autos en la misma calle a la vez. Comparamos cada viaje regular programado desde las 2:50 hasta antes de las 4 p. m. con el mismo viaje sin recogida en ese diseño. Excluimos los autobuses y los autos de recogida. El grupo de cinco minutos forma parte del de un minuto.')}</p>
     <p>${t(`A and B keep full demand. In C and D we applied the City’s 2045 assumption that 10% of regular southeast trips and 5% of northwest trips use other routes. We didn’t count time on those routes. Keeping everyone on Maple instead, the one-minute count still fell from ${noDiversion[0]} to ${noDiversion[1]} with the temporary lane.`,`A y B mantienen todo el tráfico. En C y D aplicamos el supuesto municipal para 2045 de que el 10 % de los viajes regulares al sureste y el 5 % al noroeste se desvían. No contamos el tiempo en esas rutas. Al mantener a todos en Maple, el conteo de más de un minuto aún bajó de ${noDiversion[0]} a ${noDiversion[1]} con el carril temporal.`)}</p>
@@ -320,7 +320,7 @@ export function pickupPage({t,base,escape:h,icon,sources}){
      <a class="pu-mail" href="${h(href)}">${t('Email','Escribir a')} ${name.split(' ')[0]} ${icon('arrow')}</a>
      <span>${email}</span><button data-copy="${h(subject+'\n\n'+body)}" hidden>${t('Copy draft','Copiar borrador')}</button></article>`
    }).join('')}</div><p role="status"></p>
-   <details name="maple-content"><summary>${t('City staff contact source · September 2026','Fuente del contacto municipal · septiembre de 2026')}</summary>
+   <details id="contact-source" name="maple-content"><summary>${t('City staff contact source · September 2026','Fuente del contacto municipal · septiembre de 2026')}</summary>
     ${papers(memo,t('Transportation and Public Works','Transporte y Obras Públicas'),[[1,t('Director’s contact information','Datos de contacto del director')]])}
    </details>
   </section>`

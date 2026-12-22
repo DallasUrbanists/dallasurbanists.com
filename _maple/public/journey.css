@@ -265,3 +265,7 @@ button[data-copied]::after{content:attr(data-copied);position:absolute;inset:0;d
 @media print{
  .film-share button,#message button{display:none}
 }
+.direct-share{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-width:44px;min-height:44px;font-weight:650}
+.direct-share svg{flex:none}
+.link-toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;border-radius:8px;padding:10px 16px;background:var(--ink);color:white;pointer-events:none}
+@media print{.direct-share{display:none!important}}

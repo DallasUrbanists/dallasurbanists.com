@@ -1,3 +1,4 @@
+import {linkButton,pageURL} from './sharing.js'
 const tabs=document.querySelector('.pu-tabs')
 const choices=[...tabs.querySelectorAll('button')]
 const bars=[...document.querySelectorAll('.pu-bar')].map(link=>({link,values:JSON.parse(link.dataset.values)}))
@@ -29,6 +30,18 @@ choices.forEach((button,i)=>button.onclick=()=>{
 // Keep old shared metric links usable without changing which schools each scene serves.
 const metric=keys.indexOf((full&&history.state?.pickupMetric)||new URLSearchParams(location.search).get('metric'))
 if(metric>0)compare(metric)
+
+// Only carry the selected measure, never unrelated search parameters.
+export function pickupURL(anchor='compare'){
+ const url=pageURL(anchor)
+ const selected=choices.findIndex(button=>button.getAttribute('aria-pressed')==='true')
+ if(selected>0)url.searchParams.set('metric',keys[selected])
+ return url
+}
+const es=document.documentElement.lang==='es'
+const comparison=linkButton(es?'Compartir comparación':'Share comparison',()=>pickupURL(),
+ es?'Copiar enlace a la comparación':'Copy comparison link')
+tabs.closest('.pu-chart').querySelector('.pu-kicker').append(comparison)
 // Back from the exhibit should land on the same chart, even when readers
 // originally entered the chapter at a timestamp or another exhibit.
 if(full)for(const link of [full,...bars.map(bar=>bar.link)]){

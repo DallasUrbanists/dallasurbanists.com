@@ -1,3 +1,4 @@
+import {canShare,openShare,pageURL,shareIcon} from './sharing.js'
 // Attach the official IFrame API only after someone asks to play the film.
 // Keep the ordinary embed and YouTube links usable if the API is unavailable.
 let loading
@@ -164,9 +165,24 @@ export function onFilmRotation(pane,align){
  })
 }
 
+export function passageButtons(rows,t){
+ if(!canShare({url:pageURL().href}))return
+ for(const row of rows){
+  const button=row.querySelector('.share-cue')
+  if(!button)continue
+  button.innerHTML=shareIcon()
+  button.title=t('Share passage','Compartir pasaje')+' · '+row.querySelector('time').textContent
+  button.setAttribute('aria-label',button.title)
+  button.dataset.share='native'
+ }
+}
 let copyTimeout
-export async function copyPassage(row,t){
- const url=location.origin+location.pathname+'#'+row.id
+export async function sharePassage(row,t){
+ const url=pageURL(row.id).href
+ if(row.querySelector('.share-cue').dataset.share){
+  if(!await openShare({url}))window.prompt(t('Copy this link','Copia este enlace'),url)
+  return
+ }
  const status=document.querySelector('.copy-status')
  try{
   await navigator.clipboard.writeText(url)

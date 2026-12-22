@@ -97,3 +97,7 @@
  .chapter-view .reader-player,.chapter-view .share-cue,.chapter-view .stamp span{display:none!important}
  .chapter-view.watching{display:block;width:100%;margin:0}
 }
+@media screen and (any-pointer:coarse){
+ .passage-tools .share-cue{width:44px;height:44px}
+ .passage-tools .share-cue svg{width:19px;height:19px}
+}

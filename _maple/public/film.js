@@ -1,5 +1,5 @@
 import {activePassage,passageAt} from './film-clock.mjs'
-import {attachFilm,manualReading,copyPassage,playerError,onFilmRotation} from './film-player.js'
+import {attachFilm,manualReading,passageButtons,sharePassage,playerError,onFilmRotation} from './film-player.js'
 export function init(){
  const $=sel=>document.querySelector(sel)
  const all=sel=>Array.from(document.querySelectorAll(sel))
@@ -244,6 +244,7 @@ export function init(){
  })
  filter()
  showStartingPoint(rows.find(row=>!row.hidden))
+ passageButtons(rows,t)
  reader.classList.add('ready')
  function restore(){
   const row=initial()
@@ -274,6 +275,6 @@ export function init(){
    row.querySelector('.stamp').focus({preventScroll:true})
    return
   }
-  copyPassage(row,t)
+  sharePassage(row,t)
  })
 }

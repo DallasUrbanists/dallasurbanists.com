@@ -1,3 +1,4 @@
+import {linkButton,pageURL} from './sharing.js'
 import {addClose,followHeading,pinned,returnMotion} from './library-accordion.js'
 const $=s=>document.querySelector(s)
 const es=document.documentElement.lang==='es'
@@ -377,14 +378,9 @@ for(const a of answers){
    pause(a)
   }
  })
- const share=a.querySelector('.answer-share')
- share.setAttribute('aria-live','polite')
- const label=share.textContent
- let timer
- share.addEventListener('click',async e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-  e.preventDefault()
-  const url=new URL('#'+a.id,location.origin+location.pathname)
+ function answerURL(){
+  const url=pageURL(a.id)
+  if(graphic?.dataset.choice)url.searchParams.set('choice',graphic.dataset.choice)
   // Copy only this answer's selected exhibit settings.
   const speed=a.querySelector('.sg-row[aria-pressed=true]')?.dataset.speed
   if(speed)url.searchParams.set('speed',speed)
@@ -402,8 +398,24 @@ for(const a of answers){
    setting('speed','mph',[null,18,15,10])
    if(a.querySelector('.tr-bars[aria-pressed=true]'))url.searchParams.set('view','bars')
   }
-  const href=url.href
-  history.replaceState(history.state,'',href)
+  return url
+ }
+ const share=a.querySelector('.answer-share')
+ const native=linkButton(es?'Compartir respuesta':'Share answer',answerURL)
+ if(native){
+  const group=document.createElement('div')
+  group.className='answer-actions'
+  share.before(group)
+  group.append(native,share)
+ }
+ share.setAttribute('aria-live','polite')
+ const label=share.textContent
+ let timer
+ share.addEventListener('click',async e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  const url=answerURL(),href=url.href
+  history.replaceState(history.state,'',url.pathname+url.search+url.hash)
   try{
    await navigator.clipboard.writeText(href)
    share.classList.add('copied')

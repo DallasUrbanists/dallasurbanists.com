@@ -67,11 +67,16 @@ export function extra({id,base,math,timeline,steps,historyHTML,page,link,related
 
 const filmUrl=({id,base})=>id?'https://youtu.be/'+id:'https://dallasurbanists.org'+base+'#film'
 
+function shareButton({t,icon},label){
+ return `<button hidden class="pill" type="button" data-native-share aria-label="${label}">${icon('share')} ${t('Share','Compartir')}</button>`
+}
+
 export function filmShare(options){
  const {t,id,icon}=options
  return `<div class="film-share">
   <a class="pill ink" href="${filmUrl(options)}" target="_blank" rel="noopener">${icon('play')} ${id?t('Watch on YouTube','Ver en YouTube'):t('Watch the preview','Ver el avance')}</a>
-  <button hidden type="button" class="pill"><span>${id?t('Copy film link','Copiar enlace del documental'):t('Copy preview link','Copiar enlace del avance')}</span></button>
+  ${shareButton(options,id?t('Share film link','Compartir enlace del documental'):t('Share preview link','Compartir enlace del avance'))}
+  <button hidden type="button" class="pill" data-copy-link><span>${id?t('Copy film link','Copiar enlace del documental'):t('Copy preview link','Copiar enlace del avance')}</span></button>
   <span role="status"></span>
  </div>`
 }
@@ -86,7 +91,9 @@ export function actionContent(options){
  <p>${t('Text a neighbor, talk to a merchant you know, send the link to a school group or email your elected representatives.','Escríbele a un vecino, habla con un comerciante que conozcas, comparte el enlace con un grupo escolar o envíalo a tus representantes.')}</p>
  <label for="letter">${t('Edit this invitation or use it as written.','Puedes adaptar esta invitación o usarla tal como está.')}</label>
  <textarea id="letter" rows="7">${message}\n\n${filmUrl(options)}</textarea>
- <div class="ctas"><button class="pill gold" type="button" id="copy" hidden><span>${t('Copy message','Copiar mensaje')}</span></button><a href="/citycouncil/" target="_blank" rel="noopener" class="trace">${t('Find your City Council member','Busca a tu representante en el Concejo')} ${icon('out')}</a></div>
+ <div class="ctas">
+  ${shareButton(options,t('Share message','Compartir mensaje'))}
+  <button class="pill gold" type="button" id="copy" hidden><span>${t('Copy message','Copiar mensaje')}</span></button><a href="/citycouncil/" target="_blank" rel="noopener" class="trace">${t('Find your City Council member','Busca a tu representante en el Concejo')} ${icon('out')}</a></div>
  <p class="fine" id="copy-info" role="status">${t('Copy the invitation into a text, email or group chat. Nothing is sent automatically.','Pega la invitación en un mensaje de texto, un correo o un chat de grupo. Nada se envía automáticamente.')}</p>
  <h2>${t('Watch with your neighbors','Mira el documental con tus vecinos')}</h2>
  <p>${t('Invite a few neighbors to watch together. At our next neighborhood gathering, tell us what stood out to your group.','Invita a tus vecinos a ver el documental en grupo. En nuestra próxima reunión vecinal nos encantaría saber de qué hablaron.')}</p>

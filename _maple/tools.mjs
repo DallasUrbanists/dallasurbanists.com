@@ -20,12 +20,12 @@ export function tools({t,es,url,ref,link,icon,historyHTML,related,name,page}){
  compare:guide(t([['Choose a street','Select Maple or Greenville to locate it on the map.'],['Compare the lanes','Switch between the layouts. Only Greenville shows a completed change.'],['Check the trend','Below the map, compare beverage receipts in 2019 and 2025.']],[['Elige una calle','Selecciona Maple o Greenville para ubicarla.'],['Compara carriles','Alterna los diseños. Solo Greenville muestra un cambio ya realizado.'],['Mira la tendencia','Bajo el mapa compara los ingresos por bebidas en 2019 y 2025.']])),
  action:guide(t([
   ['Watch Maple Avenue','See the full documentary on YouTube.'],
-  ['Copy the link','Use the film link or the invitation below.'],
-  ['Share the film','Send it to neighbors, merchants, schools and elected representatives.']
+  ['Choose what to send','Share just the link or personalize the invitation below.'],
+  ['Share the film','Use your phone’s share menu or copy and paste into a text or email.']
  ],[
   ['Mira Maple Avenue','Ve el documental completo en YouTube.'],
-  ['Copia el enlace','Usa el enlace del documental o la invitación de abajo.'],
-  ['Comparte el documental','Envíalo a vecinos, comerciantes, escuelas y representantes.']
+  ['Elige qué enviar','Comparte solo el enlace o personaliza la invitación de abajo.'],
+  ['Comparte el documental','Usa el menú de tu teléfono para compartir o copia y pega el texto en un mensaje o correo.']
  ])),
  playback:guide(t([['Pick a scene','Choose a location or an ambulance layout.'],['Press play','The clips are silent. Drag the time bar to revisit a moment.'],['Read the context','See the notes for each clip and the related chapters below.']],[['Elige una escena','Busca un lugar o un caso de ambulancia.'],['Pulsa reproducir','Los videos no tienen sonido. Arrastra la barra para volver a un momento.'],['Consulta el contexto','Lee la nota de cada video y los capítulos relacionados al final.']]))
  }

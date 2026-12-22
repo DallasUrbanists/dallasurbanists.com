@@ -112,14 +112,40 @@ if(page==='playback'){
  window.addEventListener('hashchange',revealScene)
 }
 // Give feedback at the tap target even when the instructions are below the fold.
-function copyControl(button,status,read,success,manual){
+function shareControls(button,status,kind,read,success,manual){
+ const group=button.parentElement,share=group.querySelector('[data-native-share]')
+ // A draft already includes the URL. Never reattach a link the writer changed or removed.
+ const payload=()=>({[kind]:read()})
+ const native=share&&matchMedia('(any-pointer: coarse)').matches&&typeof navigator.share==='function'
+  &&(!navigator.canShare||navigator.canShare(payload()))
+ let timer,sharing=false
+ if(native){
+  group.classList.add('has-share')
+  share.hidden=false
+  if(kind==='url')button.querySelector('span').textContent=t('Copy link','Copiar enlace')
+  else status.textContent=t('Share opens your phone’s menu with the message above. You choose who receives it.','Compartir abre el menú de tu teléfono con el mensaje de arriba. Tú eliges a quién enviarlo.')
+  share.onclick=async()=>{
+   if(sharing||!read().trim())return
+   reset()
+   sharing=true
+   try{await navigator.share(payload())}
+   catch(error){
+    if(error.name!=='AbortError'){
+     status.textContent=kind==='url'
+      ?t('Couldn’t open the share menu. Use Copy link instead.','No se pudo abrir el menú. Usa Copiar enlace.')
+      :t('Couldn’t open the share menu. Use Copy message instead.','No se pudo abrir el menú. Usa Copiar mensaje.')
+     status.scrollIntoView({block:'nearest'})
+    }
+   }finally{sharing=false}
+  }
+ }
  const hint=status.textContent
- let timer
  function reset(){
   clearTimeout(timer)
   delete button.dataset.copied
   if(status.textContent!==hint)status.textContent=hint
   button.disabled=!read().trim()
+  if(native)share.disabled=button.disabled
  }
  button.hidden=false
  reset()
@@ -140,8 +166,8 @@ function copyControl(button,status,read,success,manual){
  return reset
 }
 for(const root of all('.film-share')){
- const button=root.querySelector('button'),link=root.querySelector('a'),status=root.querySelector('[role=status]')
- copyControl(button,status,()=>link.href,t('Link copied.','Enlace copiado.'),text=>{
+ const button=root.querySelector('[data-copy-link]'),link=root.querySelector('a'),status=root.querySelector('[role=status]')
+ shareControls(button,status,'url',()=>link.href,t('Link copied.','Enlace copiado.'),text=>{
   const box=document.createElement('input')
   box.readOnly=true
   box.value=text
@@ -154,7 +180,7 @@ for(const root of all('.film-share')){
 }
 if($('#copy')&&$('#letter')){
  const box=$('#letter'),status=$('#copy-info')
- const reset=copyControl($('#copy'),status,()=>box.value,
+ const reset=shareControls($('#copy'),status,'text',()=>box.value,
   t('Invitation copied. Paste it into a text, email or group chat.','Invitación copiada. Pégala en un mensaje de texto, un correo o un chat de grupo.'),()=>{
    status.textContent=t('Copy the selected text with your device’s Copy command.','Usa la función Copiar de tu dispositivo con el texto seleccionado.')
    box.select()

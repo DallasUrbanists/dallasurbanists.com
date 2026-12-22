@@ -1,3 +1,4 @@
+import {socialCards,finishSocial} from './social.mjs'
 import {shareShape} from './public/sharing.js'
 import {researchLibrary} from './research-library/page.mjs'
 import {chapterFilm} from './chapter-reader.mjs'
@@ -89,8 +90,9 @@ for(const lang of ['en','es']){
    <a class="film-invite" href="${url('action')}#message">${t('Get a sample message','Ver un mensaje de ejemplo')} ${icon('arrow')}</a>
   </div>
  </div></aside>`
+ const social=socialCards({lang,t,base,questions,transcript,time})
  function page(k,body,opts={}){
-  const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':k==='sources'?t('Maple Avenue Research Library','Biblioteca de investigación de Maple Avenue'):k==='downloads'?t('Maple Avenue Data Library','Biblioteca de datos de Maple Avenue'):name(k),desc=opts.desc||t('A Dallas Urbanists documentary about safety, access and the future of Maple Avenue. Explore the film, maps, traffic models and source documents.','Un documental de Dallas Urbanists sobre la seguridad, el acceso y el futuro de Maple Avenue. Explora la película, mapas, modelos de tráfico y documentos.')
+  const root=!k, alt=(es?'/maple/':'/maple/es/')+(k?k+'/':''),title=root?'Maple Avenue':k==='sources'?t('Maple Avenue Research Library','Biblioteca de investigación de Maple Avenue'):k==='downloads'?t('Maple Avenue Data Library','Biblioteca de datos de Maple Avenue'):name(k)
   const isChapter=chapters.some(([slug])=>slug===k)
   const css=isChapter||k==='playback'?'course':k==='faq'?'faq':['watch','transcript'].includes(k)?'film':k==='compare'?'locator':k==='map'?'map':['drive','capacity'].includes(k)?'traffic':''
   const hidden=isHidden(k)
@@ -102,7 +104,7 @@ for(const lang of ['en','es']){
   fs.mkdirSync(dest,{recursive:true})
   fs.writeFileSync(dest+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${metaTitle}</title>
-${hidden?'<meta name="robots" content="noindex">':''}<meta name="description" content="${escape(desc)}"><meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${escape(desc)}"><meta property="og:image" content="https://dallasurbanists.org/maple/media/sky.webp">
+${hidden?'<meta name="robots" content="noindex">':''}${social(k,body,title)}
 <link rel="canonical" href="https://dallasurbanists.org${url(k)}"><link rel="alternate" hreflang="${es?'en':'es'}" href="https://dallasurbanists.org${alt}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/maple/style.css">${css?`<link rel="stylesheet" href="/maple/${css}.css">`:''}<link rel="stylesheet" href="/maple/journey.css">${k==='crash-course'?'<link rel="stylesheet" href="/maple/chapter-map.css"><script type="module" src="/maple/chapter-map.js"></script>':''}${css==='course'?'<script type="module" src="/maple/course.js"></script>':''}${['street','road-diet','pushback'].includes(k)?'<link rel="stylesheet" href="/maple/street.css">':''}${k==='pushback'?'<link rel="stylesheet" href="/maple/traffic.css">':''}${(k==='pickup'?['pickup','pickup-loop','pickup-chart']:k==='sources'?['research-library']:k==='downloads'?['data-library']:k==='pushback'?['pushback','pickup-loop','pickup-chart']:k==='worth-the-drive'?['neighborhood','roll-plan','drive-locator','greenville-change','worth']:k==='neighborhood'?['neighborhood','transit-map','ride-map']:k==='road-diet'?['road-diet','roll-plan','bus-stop','conflict-scenes','speed-graphic']:[]).map(key=>`<link rel="stylesheet" href="/maple/${key}.css"><script type="module" src="/maple/${key}.js"></script>`).join('')}${isChapter||k==='faq'||k==='pickup'?'<link rel="stylesheet" href="/maple/chapter-docs.css"><script type="module" src="/maple/chapter-docs.js"></script>':''}${isChapter&&id?'<link rel="stylesheet" href="/maple/film.css"><link rel="stylesheet" href="/maple/chapter-film.css"><script type="module" src="/maple/chapter-film.js"></script>':''}<script type="module" src="/maple/app.js"></script></head>
 <body data-page="${k}" class="${root?'home':'inner'}"><a class="skip" href="#main">${t('Skip to content','Saltar al contenido')}</a>
 <header class="mast"><div class="wrap"><a href="${base}" class="brand" aria-label="${t('Maple Ave home','Inicio de Maple Ave')} · Dallas Urbanists"><img src="/assets/branding/brand%20logo%20gold.svg" alt="" width="46" height="46">Maple Ave</a>
@@ -165,3 +167,5 @@ ${['','faq'].includes(k)?actionBand:''}
  ${first.playback}</div>${related(['crash-course','road-diet','sources'])}`)
  extra({id,base,math,timeline,steps,historyHTML,page,link,related,ref,icon,t,es,url,media,name})
 }
+
+await finishSocial()

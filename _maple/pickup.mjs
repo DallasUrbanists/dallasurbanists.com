@@ -1,3 +1,4 @@
+import {sharePath} from './public/sharing.js'
 import {pickupLoop} from './pickup-loop.mjs'
 import {readFileSync} from 'node:fs'
 import {readerAttributes} from './chapter-docs.mjs'
@@ -65,9 +66,9 @@ export function pickupComparison(t,h){
    t('We count time with at least one slow or stopped pickup car in either direction on Inwood, including waits at the light. Shorter bars mean less time with slow or stopped pickup cars on Inwood.','Contamos ambos sentidos de Inwood y las esperas en el semáforo. Las barras más cortas indican menos tiempo con al menos un auto de recogida lento o detenido en Inwood.')]
  ]
  const scenario=t('Scenario','Escenario')
+ const matrix=medians.map(m=>metrics.map(([field])=>[format(field,m[field]),100*m[field]/Math.max(...medians.map(r=>r[field]))]))
  function chart(destination=''){
-  const bars=medians.map((m,i)=>{
-   const values=metrics.map(([field])=>[format(field,m[field]),100*m[field]/Math.max(...medians.map(r=>r[field]))])
+  const bars=matrix.map((values,i)=>{
    return `<a class="pu-bar" href="${destination}#scenario-${cases[i].toLowerCase()}" data-values="${h(JSON.stringify(values))}">
     <span class="pu-letter">${cases[i]}</span><span class="pu-name">${titles[i]}<span class="pu-track"><i style="width:${values[0][1]}%"></i></span></span>
     <strong>${values[0][0]}</strong></a>`
@@ -85,7 +86,7 @@ export function pickupComparison(t,h){
    ${destination?`<a class="pu-full" href="${destination}">${t('Full school pickup exhibit','Ver la recogida escolar en detalle')} →</a></div>`:''}
   </section>`
  }
- return {chart,titles,names,scenario}
+ return {chart,titles,names,scenario,metrics,values:matrix}
 }
 
 export function pickupPage({t,base,escape:h,icon,sources}){
@@ -314,7 +315,7 @@ export function pickupPage({t,base,escape:h,icon,sources}){
    <h3>${t('Ask Dallas to study the pickup lane','Pide a Dallas que estudie el carril temporal')}</h3>
    <p>${t('Email the councilmember, City staff and the school. Each button opens a separate draft. Add what you’ve seen at pickup, then review and send it yourself.','Escribe al concejal, al personal municipal y a la escuela. Cada botón abre un borrador distinto. Añade lo que has observado a la salida, revisa el texto y envíalo tú.')}</p>
    <div class="pu-people">${people.map(([role,name,office,email,url,ask],i)=>{
-    const body=[t('Hello,','Hola,'),opening,ask,t('The proposal','La propuesta')+'\nhttps://dallasurbanists.org'+base+'pickup/#scenario-d',t('Thank you,','Gracias,')].join('\n\n')
+    const body=[t('Hello,','Hola,'),opening,ask,t('The proposal','La propuesta')+'\nhttps://dallasurbanists.org'+sharePath(base+'pickup/','scenario-d'),t('Thank you,','Gracias,')].join('\n\n')
     const href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
     return `<article><h3>${role}</h3><p><a href="${url}"${url.startsWith(memo.path)?' '+readerAttributes(memo,1,t('City staff contact','Contacto municipal'),h)+' data-first-page="1" data-last-page="1"':''}>${name} ↗</a><br>${office}</p><p>${ask}</p>
      <a class="pu-mail" href="${h(href)}">${t('Email','Escribir a')} ${name.split(' ')[0]} ${icon('arrow')}</a>

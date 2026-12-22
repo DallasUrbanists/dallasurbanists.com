@@ -1,0 +1,86 @@
+// Each entry describes the actual destination, including unlisted exhibits.
+// The chapter introductions, FAQ answers and film passages come from their page sources.
+export const pages={
+ '':['','What would make Maple Avenue safer? Watch the Dallas Urbanists documentary, then explore the street, the city’s proposal and the evidence behind the film.',
+ '¿Cómo hacemos más segura Maple Avenue? Mira el documental de Dallas Urbanists y explora la calle, la propuesta de la Ciudad y los datos de la película.'],
+ faq:['crossing','Would an ambulance get through? Would a drive take longer? Compare the City of Dallas’s answers with what Dallas Urbanists found on Maple.',
+ '¿Podría pasar una ambulancia? ¿Tardaría más el viaje? Compara las respuestas de la Ciudad de Dallas con lo que investigamos en Maple.'],
+ transcript:['worth/m089','Search the film by speaker or phrase. Select a timestamp to watch that moment, check a source or share the passage.',
+ 'Busca una frase o un nombre en la película. Selecciona el minuto para ver la escena, revisar una fuente o compartir el pasaje.'],
+ pickup:['street/m067','At 3:20 p.m., can drivers get past the school pickup line? Compare four simulated layouts at Maple and Inwood, including a temporary passing lane.',
+ 'A las 3:20 de la tarde, ¿se puede pasar junto a la fila escolar? Compara cuatro simulaciones en Maple e Inwood, incluida una con un carril temporal para rebasar.'],
+ sources:['pushback/meeting-1','Read the city plans, studies and public records behind the film. Save the sources you need and export your own bibliography.',
+ 'Consulta los planos municipales, los estudios y los documentos públicos del documental. Guarda tus fuentes y exporta tu bibliografía.'],
+ downloads:['vista','Explore the numbers behind the film, from crash reports to school pickup simulations. Sort the tables and download the data for your own analysis.',
+ 'Explora los datos de la película, desde los informes de choques hasta las simulaciones de la fila escolar. Ordena las tablas y descarga los datos para analizarlos.'],
+ action:['course/el-rey','Start a conversation about a safer Maple Avenue. Personalize an invitation to watch the film and share it with your neighbors.',
+ 'Abre la conversación sobre una Maple Avenue más segura. Personaliza una invitación para ver la película y compártela con tus vecinos.'],
+ watch:['sky','Watch the Dallas Urbanists documentary about crossing Maple Avenue and jump straight to the part of the film that interests you.',
+ 'Mira el documental de Dallas Urbanists sobre cómo es cruzar Maple Avenue y ve directamente a la parte que te interesa.'],
+ chapters:['canopy','Follow the story in five chapters, from the human cost of crashes to the streets people go out of their way to visit.',
+ 'Sigue la historia en cinco capítulos, desde el costo humano de los choques hasta las calles que vale la pena visitar.'],
+ experiments:['street/m192-crossing','Try the interactive exhibits behind the documentary. Explore the corridor, compare street designs and test assumptions about traffic.',
+ 'Explora las exhibiciones interactivas del documental. Recorre Maple, compara diseños viales y pon a prueba los supuestos sobre el tráfico.'],
+ map:['vista','Explore Maple Avenue on a map and see where people cross, catch a bus and travel through the neighborhood.',
+ 'Recorre Maple Avenue en el mapa y descubre dónde la gente cruza, toma el autobús y se desplaza por el barrio.'],
+ street:['lanes','Explore Maple Avenue in three dimensions. See how the space between the curbs changes when the lanes are rearranged.',
+ 'Explora Maple Avenue en tres dimensiones y observa cómo cambia el espacio entre las banquetas al redistribuir los carriles.'],
+ capacity:['shops','How much traffic can Maple carry? Compare the number of lanes with the number of vehicles that can get through an intersection.',
+ '¿Cuánto tráfico admite Maple? Compara el número de carriles con la cantidad de vehículos que pueden pasar por una intersección.'],
+ drive:['worth/m019','How much of a trip to lunch takes place on Maple itself? Compare routes and see how a slower stretch changes the whole trip.',
+ '¿Cuánto del viaje al almuerzo transcurre en Maple? Compara rutas y calcula cuánto cambia el viaje si conduces más despacio en ese tramo.'],
+ playback:['ambulance','Replay the crash reconstructions and ambulance scenarios featured in the film. Compare the paths through different street layouts.',
+ 'Vuelve a ver las reconstrucciones de choques y los recorridos de ambulancias de la película. Compara las trayectorias en distintos diseños de calle.'],
+ timeline:['worth/m022','Follow a century of changes along Maple Avenue through the events, decisions and records that shaped the street.',
+ 'Recorre un siglo de cambios en Maple Avenue a través de los sucesos, las decisiones y los documentos que marcaron la calle.'],
+ compare:['worth/g04','Compare Maple Avenue with Lower Greenville and see what makes a commercial street worth the drive.',
+ 'Compara Maple Avenue con Lower Greenville y descubre qué hace que valga la pena visitar una calle comercial.'],
+ math:['road-diet/158','Follow the calculations behind the documentary and see how changing the assumptions changes the results.',
+ 'Sigue los cálculos del documental y observa cómo cambian los resultados al modificar los supuestos.'],
+ methodology:['neighborhood/shelter','Find out how Dallas Urbanists used observations, public records and traffic models to examine safety and access on Maple.',
+ 'Conoce cómo Dallas Urbanists usó observaciones, registros públicos y modelos de tráfico para estudiar la seguridad y el acceso en Maple.'],
+ credits:['lights','Meet the people and organizations behind the Maple Avenue documentary and its companion website.',
+ 'Conoce a las personas y organizaciones detrás del documental sobre Maple Avenue y su sitio web.'],
+ corrections:['street/m193-shops','Check updates to the documentary’s companion site and see how to flag an error or share better evidence.',
+ 'Consulta los cambios en el sitio del documental y averigua cómo señalar un error o aportar más información.'],
+ sitemap:['street/m193-underpass','Browse the complete directory of Maple Avenue chapters, resources and exhibits, including pages under review.',
+ 'Consulta el directorio completo de capítulos, recursos y exhibiciones de Maple Avenue, incluidas las páginas en revisión.']
+}
+
+export const chapterPhotos=['night','neighborhood/shelter','crossing','pushback/meeting-1','worth/g04']
+export const questionPhotos={
+ definition:'lanes',block:'shops',lanes:'lanes',when:'pushback/meeting-1',sidewalks:'neighborhood/shelter',
+ alternatives:'lights',bikes:'street/m192-crossing',accessibility:'road-diet/150',capacity:'canopy',delay:'shops',
+ 'side-streets':'street/m080',ambulances:'ambulance',pickup:'street/m067',simulation:'road-diet/ambulance-three',
+ monitor:'vista',risk:'night',crossings:'crossing','who-crosses':'course/el-rey',housing:'neighborhood/shelter',
+ speeds:'shops',impact:'course/turn',drivers:'crossing',counts:'worth/m089',severity:'lights',reduction:'canopy',
+ injuries:'night',businesses:'street/m199',driveways:'street/m204',lunch:'shops',greenville:'greenville',
+ parking:'street/m193-shops',construction:'road-diet/158',money:'sky',notice:'pushback/meeting-1',participate:'pushback/meeting-1'
+}
+export const scenarios=[
+ ['Four lanes, two schools','Cuatro carriles, dos escuelas',
+ 'Montessori and Obadiah Knight share one entrance. A lane reserved for Knight can sit partly empty while Montessori families wait on Maple.',
+ 'Montessori y Obadiah Knight comparten una entrada. El carril de Knight puede tener espacio mientras las familias de Montessori esperan en Maple.'],
+ ['When Knight moves out','Cuando se mude Knight',
+ 'Keep four lanes on Maple and let Montessori families use all three lanes on campus. See how the simulated queue changes when Knight moves.',
+ 'Maple conserva sus cuatro carriles y Montessori puede usar los tres del plantel. Así cambia la fila simulada cuando se muda Knight.'],
+ ['The city’s three-lane plan','El plan de tres carriles',
+ 'With just Montessori on campus, what happens to pickup traffic if Maple has one through lane each way and a center turn lane?',
+ 'Con solo Montessori en el plantel, ¿qué pasa con la fila si Maple tiene un carril por sentido y un carril central para dar vuelta?'],
+ ['A passing lane at pickup','Un carril para rebasar',
+ 'Could drivers use the center lane to pass the school queue at pickup? Explore our proposal, its tradeoffs and what Dallas would need to test.',
+ '¿Podrían los conductores rebasar la fila escolar por el carril central? Conoce nuestra propuesta, sus desventajas y lo que Dallas tendría que comprobar.']
+]
+export const pickupSections={
+ schools:['How we count delays','Cómo medimos las demoras','Compare each trip with the same trip without school pickup. Pickup cars and buses are excluded from the delay counts.','Comparamos cada viaje con el mismo recorrido sin la fila escolar. Excluimos los autobuses y los autos de la fila del cálculo de demoras.'],
+ 'parent-guide':['The pickup route','La ruta de recogida','See the entrance and staging lanes on pages 52 and 53 of the Dallas ISD parent guide.','Consulta la entrada y los carriles de espera en las páginas 52 y 53 de la guía para familias del Dallas ISD.'],
+ 'knight-faq':['Two schools on one campus','Dos escuelas en un plantel','Read the district’s explanation of why Obadiah Knight shares a campus with Montessori during construction.','Lee la explicación del distrito sobre por qué Obadiah Knight comparte el plantel con Montessori durante la obra.'],
+ 'city-boards':['The city’s drawings','Los planos municipales','See the City of Dallas boards for the proposed changes to Maple Avenue near the school.','Consulta las láminas de la Ciudad de Dallas sobre los cambios propuestos para Maple Avenue cerca de la escuela.'],
+ tradeoffs:['A longer line, fewer delays','Más fila, menos demoras','The temporary lane cut the simulated number of trips delayed over a minute but increased the time the queue reached Maple.','El carril temporal redujo los viajes con más de un minuto de demora en la simulación, pero la fila duró más tiempo en Maple.'],
+ results:['All five simulation runs','Las cinco simulaciones','Compare the individual runs with the example in the film. See how much the results vary from run to run.','Compara las simulaciones con el ejemplo de la película y observa cuánto varían los resultados entre ellas.'],
+ assumptions:['What if no one reroutes?','¿Y si nadie toma otra ruta?','See which assumptions shape our school pickup model and what changes when drivers stay on their usual routes.','Conoce los supuestos del modelo de recogida y qué cambia cuando los conductores mantienen sus rutas habituales.'],
+ next:['How to test the proposal','Cómo probar la propuesta','Start with five school days of traffic counts. See what would need to happen before Dallas tries a temporary lane.','El primer paso es contar el tráfico durante cinco días de clase. Conoce los demás pasos antes de probar un carril temporal.'],
+ email:['Ask Dallas to study the lane','Pide a Dallas que estudie el carril','Share the school pickup exhibit and ask city officials and the school to look into a temporary passing lane.','Comparte la exhibición y pide a la Ciudad y a la escuela que estudien un carril temporal para rebasar.'],
+ 'contact-source':['Who to contact','A quién contactar','Check the source for the city staff contact listed in the school pickup exhibit.','Consulta la fuente del contacto municipal incluido en la exhibición de recogida escolar.'],
+ 'contact-memo':['Transportation staff memo','Memorando de Transporte','Read the Dallas Transportation and Public Works document used to identify a contact for the pickup proposal.','Lee el documento de Transporte y Obras Públicas de Dallas que usamos para identificar a quién enviar la propuesta.']
+}

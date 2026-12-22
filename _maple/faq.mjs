@@ -265,5 +265,6 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
    ${groups.map(g=>`<section class="faq-group" id="${g.id}"><h2>${g.title}</h2>${g.items.map(entry).join('')}</section>`).join('')}
    <a class="faqback" href="#questions">↑ ${t('Find another question','Buscar otra pregunta')}</a>
   </div></div>`
- return {body,index}
+ const previews=rows.map(({id,title})=>({id,title,summary:t(details[id][0],details[id][1])}))
+ return {body,index,previews}
 }

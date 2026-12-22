@@ -2,6 +2,26 @@
 
 The public site lives at [Dallas Urbanists](https://dallasurbanists.org/maple/). Its Spanish edition starts at [/maple/es/](https://dallasurbanists.org/maple/es/). The main site's Eleventy configuration copies only `_maple/public` to the output. The HTML ships prebuilt so a regular deployment needs no extra tools or hosting. Keep the generated HTML in version control.
 
+## Sharing previews
+
+Every page carries its own Open Graph and X card. Share and Copy use static paths under
+`/maple/share/` or `/maple/es/share/` for FAQ answers, film passages and school pickup sections.
+Those pages are excluded from search and navigation. They take readers back to the original
+page with the selected timestamp, section and settings. Old fragment links remain valid.
+
+Update page text and photo choices in `social-copy.mjs`. The film and exhibit cards read their
+text and measurements directly from the same sources as their pages. Both homepages use the
+unaltered 3840 × 2160 YouTube artwork in `public/media/social/maple-youtube.jpg`.
+
+Run `node _maple/build.mjs --cards` from the repository root after changing any card sources.
+This authoring option needs Chrome, Segoe UI and `playwright-core` (tested with 1.62.1,
+resolvable from the project or NODE_PATH). It regenerates only changed JPEGs. The regular build
+and checks need no browser. Run `node _maple/checks.mjs` before release. If a share target is
+retired, check the reported orphan carefully because a previously shared URL may still be in use.
+
+The optional `--review=PATH` argument writes a local catalog for inspecting the artwork.
+Keep that file outside the public site. Include the generated HTML and JPEGs when releasing.
+
 ## When the film is on YouTube
 
 1. Save only the 11-character public video ID in `_maple/youtube.txt`. A blank file displays the silent preview. Confirm the published edit has the same timing as the December 20 dialogue cut.

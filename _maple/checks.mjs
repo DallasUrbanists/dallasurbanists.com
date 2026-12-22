@@ -11,7 +11,8 @@ const root=fileURLToPath(new URL('./public/',import.meta.url))
 const load=p=>fs.readFileSync(path.join(root,p),'utf8')
 const files=fs.readdirSync(root,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>fs.statSync(path.join(root,s)).isFile())
 const youtubeID=process.env.MAPLE_YOUTUBE_ID||fs.readFileSync(new URL('./youtube.txt',import.meta.url),'utf8').trim()
-const pages=files.filter(s=>s.endsWith('.html'))
+import {isShare,checkSocial} from './social-checks.mjs'
+const pages=files.filter(s=>s.endsWith('.html')&&!isShare(s))
 let anchors=0,searchLinks=0
 for (const file of files){
  const stat=fs.statSync(path.join(root,file))
@@ -30,6 +31,7 @@ for (const file of files){
  assert(!/(?:[A-Z]:\\(?:Users|Shared drives)|file:\/\/\/|localhost:|127\.0\.0\.1:)/i.test(txt),file+' contains a local reference')
  if(file.endsWith('.json'))JSON.parse(txt)
  if(!file.endsWith('.html'))continue
+ if(isShare(file))continue
  const spanish=file.startsWith('es/')
  assert(pages.includes(spanish?file.slice(3):'es/'+file))
  assert(txt.includes('<html lang="'+(spanish?'es':'en')+'">'))
@@ -328,4 +330,5 @@ for(const folder of ['','es/']){
   searchLinks++
  }
 }
+checkSocial(root,files,pages,load)
 console.log({pages:pages.length,files:files.length,localReferences:anchors,searchLinks,cues:rows.length})

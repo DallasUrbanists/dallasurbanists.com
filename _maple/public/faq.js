@@ -401,6 +401,9 @@ for(const a of answers){
   return url
  }
  const share=a.querySelector('.answer-share')
+ // Keep long-press and context-menu copies on the same share URL.
+ share.href=answerURL().href
+ share.addEventListener('pointerdown',()=>{share.href=answerURL().href})
  const native=linkButton(es?'Compartir respuesta':'Share answer',answerURL)
  if(native){
   const group=document.createElement('div')
@@ -415,7 +418,7 @@ for(const a of answers){
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
   const url=answerURL(),href=url.href
-  history.replaceState(history.state,'',url.pathname+url.search+url.hash)
+  history.replaceState(history.state,'',location.pathname+url.search+'#'+a.id)
   try{
    await navigator.clipboard.writeText(href)
    share.classList.add('copied')

@@ -1,9 +1,8 @@
-import {linkButton,pageURL} from './sharing.js'
+import {linkButton,pageURL,metricKeys as keys,comparisonId} from './sharing.js'
 const tabs=document.querySelector('.pu-tabs')
 const choices=[...tabs.querySelectorAll('button')]
 const bars=[...document.querySelectorAll('.pu-bar')].map(link=>({link,values:JSON.parse(link.dataset.values)}))
 const full=document.querySelector('.pu-full')
-const keys=['minute','five','line','inwood']
 function compare(index){
  if(full){
   const url=new URL(full.href)
@@ -33,9 +32,9 @@ if(metric>0)compare(metric)
 
 // Only carry the selected measure, never unrelated search parameters.
 export function pickupURL(anchor='compare'){
- const url=pageURL(anchor)
  const selected=choices.findIndex(button=>button.getAttribute('aria-pressed')==='true')
- if(selected>0)url.searchParams.set('metric',keys[selected])
+ const url=pageURL(anchor==='compare'?comparisonId(keys[selected]):anchor)
+ if(selected>0&&anchor!=='compare')url.searchParams.set('metric',keys[selected])
  return url
 }
 const es=document.documentElement.lang==='es'

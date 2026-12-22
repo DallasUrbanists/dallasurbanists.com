@@ -10,9 +10,16 @@ export async function openShare(data){
  try{await navigator.share(data);return true}
  catch(error){return error.name==='AbortError'}
 }
+// A fragment is invisible to a social crawler. The same path builder runs in the
+// static generator and the share controls, so copied links cannot drift apart.
+export function sharePath(path,anchor){
+ return anchor?path.replace(/([^/]+)\/$/,'share/$1/'+encodeURIComponent(anchor)+'/'):path
+}
+export const metricKeys=['minute','five','line','inwood']
+export const comparisonId=key=>key&&key!==metricKeys[0]?'compare-'+key:'compare'
 export function pageURL(anchor=''){
  const url=new URL(document.querySelector('link[rel=canonical]').href)
- url.hash=anchor
+ url.pathname=sharePath(url.pathname,anchor)
  return url
 }
 export function shareIcon(native=true){

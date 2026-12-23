@@ -7,7 +7,7 @@
 .nc-paired>*,.nc-hook>*{min-width:0}
 .neighborhood .tm-help{margin-top:10px}
 .neighborhood :is(.ride-map,.nc-hook,.nc-places,.nc-walkthrough,.nc-district,.nc-cross){scroll-margin-top:90px}
-.nc-cross,.nc-district,.nc-walkthrough,.nc-places,.nc-paired,.nc-scores,.nc-sign,.nc-hook{margin-top:1.8rem}
+.nc-cross,.nc-district,.nc-walkthrough,.nc-places,.nc-paired,.nc-hook{margin-top:1.8rem}
 .nc-places,.nc-hook{margin-bottom:2rem}
 .nc-instruction{font-size:17px;line-height:1.4;color:var(--soft);margin-bottom:.85rem;max-width:80ch}
 .nc-direction{float:right;width:48px;height:48px;text-anchor:middle;fill:var(--ink);font-weight:700;margin:0 0 6px 12px}
@@ -24,7 +24,8 @@
 .nc-map .nc-tag{font-size:20px;fill:var(--panel)}
 .nc-lawn{font-size:30px;font-weight:800;fill:var(--district-orange)}
 .nc-crossing-svg{min-width:930px}
-.nc-haw{min-width:860px}
+.nc-haw{min-width:760px}
+.nc-haw a .nc-tag{text-decoration:underline}
 .nc-map .nc-count,.nc-map [data-pin]{touch-action:manipulation}
 .nc-end{font-size:23px}
 .nc-map .nc-north{pointer-events:none}
@@ -71,47 +72,31 @@
 .nc-selected{font-weight:650;color:var(--green)}
 .nc-places [data-pin][aria-pressed="true"] .nc-halo,.nc-places [data-pin]:is(:hover,:focus-visible) .nc-halo{stroke-width:5px;stroke:var(--gold)}
 .nc-places [data-pin]:focus-visible .nc-halo{fill:var(--ink)}
-.nc-scores{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:25px;align-items:center;padding:1.6rem 0;border-block:1px solid var(--rule)}
-.nc-scores p{font-size:16px;line-height:1.48;margin-top:.55em}
-.nc-scores a{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:16px}
-.nc-scores strong{display:block;text-decoration:underline}
-.nc-scores img{flex:none}
-.nc-sign{display:flex;align-items:center;gap:clamp(30px,6vw,90px)}
-.nc-sign img{width:clamp(95px,13vw,154px);height:auto;flex:none}
 .nc-hook{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);padding-block:1.5rem;border-block:1px solid var(--rule);align-items:center}
 .nc-hook p{margin:1rem 0}
 .nc-hook svg{width:100%;height:auto}
 .neighborhood #street img{display:block;width:100%;height:auto}
 .neighborhood #street .last-line .spoken{font-size:clamp(24px,2.45vw,36px)}
 @media(prefers-reduced-motion:no-preference){
- .nc-sign.revealed img{animation:nc-pop .6s ease both}
  .nc-cross.revealed .nc-count>g>text.nc-number{animation:nc-rise .5s calc(var(--order)*55ms) ease both}
  .nc-cross.revealed .nc-topline strong{animation:nc-rise .6s .55s ease both}
- .nc-map [data-arrive],.nc-map [data-shape],.nc-map [data-pins]{animation:nc-fade .3s ease}
+ .nc-map [data-shape],.nc-map [data-pins]{animation:nc-fade .3s ease}
  .nc-footprint{transition:opacity .4s ease}
 }
-@keyframes nc-pop{0%{opacity:0;transform:scale(.6)}60%{transform:scale(1.095)}}
 @keyframes nc-rise{from{opacity:.3;transform:translateY(10px)}}
 @keyframes nc-fade{from{opacity:.15}}
 @media(max-width:1040px){
  .nc-paired{grid-template-columns:minmax(0,1.35fr) minmax(276px,1fr);gap:20px}
- .nc-scores{grid-template-columns:1fr 1fr;gap:15px}
- .nc-scores>div{grid-column:1/-1}
 }
 @media(max-width:860px){
  .nc-paired,.nc-hook{grid-template-columns:1fr}
  .nc-district .nc-buttons{margin-bottom:.9rem}
  .nc-paired .nc-map{min-width:0}
  .nc-selection b{display:block;margin-right:0}
- .nc-sign{gap:20px}
  .nc-buttons button{padding-inline:10px}
 }
 @media(max-width:620px){
- .nc-sign{display:block}
- .nc-sign img{margin:1.2rem auto 0;width:106px}
  .nc-buttons button{font-size:15px;padding:8px 10px}
- .nc-scores{grid-template-columns:1fr}
- .nc-scores img{width:68px;height:68px}
  .nc-player,.nc-selection{gap:9px;padding:8px}
  .nc-selection button{font-size:20px;padding:6px;min-width:41px}
  .nc-player button{min-width:75px;padding-inline:8px}
@@ -129,4 +114,33 @@
  .nc-scroll{overflow:visible}
  .nc-map{min-width:0!important}
  .nc-selection,.nc-player,.nc-buttons{display:none}
+}
+
+.walk-widget{container-type:inline-size;background:var(--dark);color:var(--on-dark-text);isolation:isolate}
+.walk-widget .compact-toolbar,.walk-widget .ch-tools,.walk-layers,.walk-layers label,.walk-widget button{display:flex;align-items:center;gap:var(--tool-space)}
+.walk-widget .compact-toolbar,.walk-layers{--tool-space:5px;justify-content:space-between;padding:var(--tool-space);flex-wrap:wrap}
+.walk-widget button{min-height:40px;min-width:38px;padding:5px 9px;justify-content:center;background:var(--panel);color:var(--ink);border:1px solid transparent;border-radius:5px;font:650 15px 'Segoe UI',sans-serif}
+.walk-widget button:hover,.walk-widget button[aria-pressed=true]{background:var(--green);color:var(--white);border-color:var(--on-dark-accent)}
+.walk-widget button:focus-visible,.walk-layers input:focus-visible{outline:2px solid var(--gold)}
+.walk-widget .ch-full path:last-child,.walk-widget:is(:fullscreen,.walk-expanded) .ch-full path:first-child{display:none}
+.walk-widget:is(:fullscreen,.walk-expanded) .ch-full path:last-child{display:block}
+.walk-widget:is(:fullscreen,.walk-expanded){position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;max-width:none}
+#walk-map{height:clamp(360px,85cqw,560px);flex:1;isolation:isolate;color:var(--ink);background:var(--paper)}
+#walk-map .walk-aerial{filter:brightness(.67)}
+#walk-map.walk-street .walk-lines{filter:drop-shadow(0 0 1px var(--ink))}
+#walk-map .walk-origin{background:var(--ink);border:0;color:var(--white);font:700 13px 'Segoe UI',sans-serif;padding:3px 7px}
+#walk-map .walk-origin:before{border-bottom-color:var(--ink)}
+#walk-map .leaflet-control-attribution a{font-size:inherit}
+.walk-layers{justify-content:space-evenly}
+.walk-layers label{cursor:pointer;font-size:14px;min-height:36px}
+.walk-layers input{width:17px;height:17px;accent-color:var(--on-dark-accent)}
+.walk-layers i{width:16px;height:14px;background:var(--walk-boundary)}
+.walk-layers label+label i{height:3px;background:var(--walk-highlight)}
+@container(max-width:595px){
+ .walk-widget .ch-tools:first-child{flex-basis:100%}
+ .walk-widget button{padding-inline:5px;font-size:14px;flex:1;white-space:nowrap}
+}
+@container(max-width:385px){
+ .walk-widget .ch-tools{flex-basis:100%}
+ .walk-layers{justify-content:flex-start}
 }

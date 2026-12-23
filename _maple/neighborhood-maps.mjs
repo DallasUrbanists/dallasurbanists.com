@@ -1,3 +1,6 @@
+import {mapToolbar} from './map-toolbar.mjs'
+import {archive} from './research-library/archive.mjs'
+import {readerAttributes} from './chapter-docs.mjs'
 import {sources as resourceLinks} from './library.mjs'
 import fs from 'node:fs'
 // Coordinates are local to Maple and Hawthorne, NAD83 / UTM 14N.
@@ -43,12 +46,11 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
  const site=(n,label)=>`<a href="${escape(sources[n][2])}">${label}</a>`
  const credit=`<small class="nc-credit">${site(33,t('Imagery','Imágenes'))} © Esri, Vantor, Earthstar Geographics &amp; GIS community · ${t('Retrieved Dec. 18, 2026','Consulta del 18 dic 2026')} · © ${site(32,'OpenStreetMap')}</small>`
  const scroll=(svg,name,init=0.5)=>`<div class="nc-scroll" tabindex="0" role="region" aria-label="${name}" data-center="${init}">${svg}</div>`
- const player=(name,max,prefix)=>`<div class="nc-player" hidden>
-  <button type="button" data-play>${t('Play','Reproducir')}</button>
-  <input type="range" min="0" step="1" max="${max}" value="${max}" aria-label="${name}">
-  <output>${prefix}</output>
- </div>`
- function crossings(){
+ function crossings({inlineSource=false}={}){
+  const board=archive.get(26)
+  const credit=inlineSource
+   ? `href="${board.path}#page=2" ${readerAttributes(board,2,t('Dallas · Crossing counts','Dallas · Conteo de cruces'),escape)}`
+   : `href="${escape(sources[26][2].split('#')[0])}#page=2"`
   const cam=camera(1200,410,435,225,.27,134)
   // Clip the city's street network to the crossing map's frame.
   const subset=lines=>cam.lines(lines.filter(row=>row.some(p=>{
@@ -82,64 +84,59 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
     ${scroll(svg,title,.38)}
     <div class="nc-selection" hidden><button type="button" data-shift="-1" aria-label="${t('Previous crossing','Cruce anterior')}">←</button><div aria-live="polite">${details}</div><button type="button" data-shift="1" aria-label="${t('Next crossing','Siguiente cruce')}">→</button></div>
     <figcaption><b>${t('Hawthorne, Clara and Parkland Blvd','Hawthorne, Clara y Parkland Blvd')}</b> ${t('together accounted for','sumaron')} ${fmt(busiest)} ${t('crossings','cruces')} (${(100*busiest/sum).toFixed(1)}%).<br><b>${t('* Clara was counted on a weekend.','* El conteo de Clara fue en fin de semana.')}</b> ${t('Dallas counted the other 11 locations on weekdays. The 1,700 in the film rounds this sum. The 12 counts don’t measure an average day across the whole corridor. One person can cross more than once.','Dallas contó los otros 11 puntos entre semana. La película redondea la suma a 1,700. Los 12 conteos no miden el promedio diario de todo el corredor. Una persona puede cruzar varias veces.')}</figcaption>
-    <small class="nc-credit"><a href="${escape(sources[26][2].split('#')[0])}#page=2">${t('City of Dallas · July 2024, board 1','Ciudad de Dallas · Julio de 2024, panel 1')} ↗</a> · <a href="/maple/data/map-crossings.csv" download>${t('12 counts (CSV)','12 conteos (CSV)')}</a> · © ${site(32,'OpenStreetMap')}</small>
+    <small class="nc-credit"><a ${credit}>${t('City of Dallas · July 2024, board 1','Ciudad de Dallas · Julio de 2024, panel 1')} ↗</a> · <a href="/maple/data/map-crossings.csv" download>${t('12 counts (CSV)','12 conteos (CSV)')}</a> · © ${site(32,'OpenStreetMap')}</small>
   </figure>`
  }
  function hawthorne(){
   const cam=camera(1200,675,582.5,348.75,.76875,48)
   const title=t('Hawthorne Avenue from Production Drive to Cedar Springs Road','Hawthorne Avenue de Production Drive a Cedar Springs Road')
+  // DHA property marker (32.8121152, -96.8222412), projected to the local NAD83 grid.
+  const dha='https://dhantx.com/properties/cedar-springs-place/'
   const points=[
+   [[161.36,-46.50],992,963,'DHA – Cedar Springs Place'],
    [5,256,284,'Cedar Branch'],[15,411,921,t('Medrano Elementary','Primaria Medrano')],
    [0,539,375,t('Single-family homes','Casas unifamiliares')],[1,577,765,t('Homes','Viviendas')],
    [9,844,840,'El Rey Del Grill'],[10,761,286,'Ojeda’s'],[11,1175,300,'Ana’s Restaurant'],[12,1165,825,'Maria Luna Park'],
    [8,1515,937,'2909 Lucas'],[7,1530,270,'Westside Condos'],[6,1738,380,'The Dylan']
   ]
-  const calls=points.map(([id,x,y,label],i)=>{
-   const [a,b]=cam.point(A.pins[id].slice(2)),cx=r(x*.625),cy=r(y*.625),h=Math.max(0,Math.min(Math.abs(cx-a),Math.abs(cy-b)-25)),xx=a+h*Math.sign(cx-a),yy=b+h*Math.sign(cy-b)
+  const calls=points.map(([id,x,y,label])=>{
+   const [a,b]=cam.point(Array.isArray(id)?id:A.pins[id].slice(2)),cx=r(x*.625),cy=r(y*.625),h=Math.max(0,Math.min(Math.abs(cx-a),Math.abs(cy-b)-25)),xx=a+h*Math.sign(cx-a),yy=b+h*Math.sign(cy-b)
    const width=Math.max(96,label.length*10.3+27)
    const leader=`M${a} ${b}L${xx} ${yy}V${cy}H${cx}`
-   return `<g data-arrive="${[4,4,28,28,49,49,49,49,89,95,95][i]}"><path class="nc-leader" d="${leader}"/><path class="nc-thin" d="${leader}"/><circle cx="${a}" cy="${b}" r="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+   const pin=`<g data-hawthorne-poi><path class="nc-leader" d="${leader}"/><path class="nc-thin" d="${leader}"/><circle cx="${a}" cy="${b}" r="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
     <rect x="${cx-width/2}" y="${cy-19}" width="${width}" height="38" rx="4" fill="var(--ink)"/><text x="${cx}" y="${cy+7}" class="nc-tag">${label}</text></g>`
+   return Array.isArray(id)?`<a href="${dha}" target="_blank" rel="noopener">${pin}</a>`:pin
   }).join('')
   const road=cam.lines(A.haw)
   const svg=cam.frame(title,`${cam.aerial('hawthorne')}
    <path d="${road}" stroke="var(--ink)" stroke-width="13" fill="none"/><path d="${road}" stroke="var(--panel)" stroke-width="8" fill="none"/>
    <path d="${cam.lines([[A.haw[0].at(-1),A.haw[1][0]]])}" stroke="var(--white)" stroke-dasharray="5 6" stroke-width="4" fill="none"/>
-   <path data-route d="${cam.lines([A.haw.flat()])}" fill="none"/>
    ${cam.label([-240,-257],'Hawthorne Ave',1)}${cam.label([-161,152],'Maple Ave',-88)}
    ${calls}
-   <g data-walker visibility="hidden"><circle r="22" stroke="var(--ink)" stroke-width="2.5" fill="var(--gold)"/><circle cx="1" cy="-12" r="3.5"/><path d="M0-7 -3 2 -9 13 M-3 2 4 6 6 13 M-9 0 0-6 9 1" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></g>
    <text x="30" y="635" text-anchor="start" class="nc-end">Production Dr</text><text x="1170" y="635" text-anchor="end" class="nc-end">Cedar Springs Rd</text>`,'nc-haw')
-  return `<figure class="nc-walkthrough" data-motion-map="haw">
-    <p class="nc-instruction">${t('Press Play or move the walker along Hawthorne. The labels show places on both sides of Maple.','Pulsa Reproducir o mueve al peatón por Hawthorne. Los rótulos muestran lugares a ambos lados de Maple.')}</p>
+  return `<figure class="nc-walkthrough">
+    <p class="nc-instruction">${t('Explore the places on both sides of Maple along Hawthorne Avenue.','Explora los lugares a ambos lados de Maple a lo largo de Hawthorne Avenue.')}</p>
     ${scroll(svg,title)}
-    ${player(t('Position along Hawthorne','Posición en Hawthorne'),100,'100%')}
     <figcaption>${t('From Production Drive to Cedar Springs Road, we’ve marked examples of housing, the school, restaurants and the park. The film’s three-quarter-mile description is approximate. The dashed line connects the two sections of Hawthorne.','De Production Drive a Cedar Springs Road marcamos ejemplos de viviendas, la escuela, restaurantes y el parque. Los tres cuartos de milla que menciona la película son aproximados. La línea punteada une los dos tramos de Hawthorne.')}</figcaption>
     ${credit}
+    <small class="nc-credit"><a href="${dha}">DHA · Cedar Springs Place, 2533 Lucas Drive ↗</a></small>
   </figure>`
  }
  function rangeMap(){
-  const cam=camera(800,654,400,325,.245)
-  const title=t('A 15-minute walk from Maple and Hawthorne','Una caminata de 15 minutos desde Maple y Hawthorne')
-  const [x,y]=cam.point(A.start)
-  const svg=cam.frame(title,`${cam.aerial()}
-   <path class="nc-footprint" fill="var(--walk-boundary)" fill-opacity=".42" d="${cam.lines(A.w15)}"/>
-   <g transform="translate(400 325) scale(.245)" stroke="var(--walk-highlight)" fill="none" stroke-width="6" stroke-linecap="round">
-    ${Array.from({length:15},(_,i)=>`<use href="${dir}walk.svg#minute${i+1}" data-minute="${i+1}"/>`).join('')}
-   </g>
-   ${cam.roadLabel('Maple Ave',[220,165])}${cam.roadLabel('Hawthorne Ave',[531,196])}
-   ${cam.roadLabel('Inwood Rd',[92,174])}${cam.roadLabel('Cedar Springs Rd',[490,110])}
-   ${cam.roadLabel('Medical District Dr',[170,447])}${cam.roadLabel('Oak Lawn Ave',[666,461])}
-   <g transform="translate(${x} ${y})"><circle r="11" fill="var(--route-maple)" stroke="var(--white)" stroke-width="4"/><path d="M0 12L0 45" stroke="var(--white)" stroke-width="2"/><rect x="-99" y="45" width="198" height="39" rx="5" fill="var(--ink)"/><text y="71" class="nc-tag">Maria Luna Park</text></g>`)
   const horizon=`<a href="${resourceLinks[82][2]}">HorizonMapper ↗</a>`
   const downtown=`<a href="${resourceLinks[83][2]}">Downtown Dallas, Inc. ↗</a>`
   return `<div class="nc-paired">
-   <figure data-motion-map="range">
-    <p class="nc-instruction">${t('Start at the park corner. Move the slider to see how far the paths reach at about 3 mph.','Empieza en la esquina del parque. Mueve el control para ver hasta dónde llegan los caminos a unas 3 mph.')}</p>
-    ${scroll(svg,title)}
-    ${player(t('Minutes on foot','Minutos a pie'),15,'15 min')}
+   <figure class="nc-walk">
+    <p class="nc-instruction">${t('Drag to explore a 15-minute walk from Maria Luna Park at 3 mph. Toggle the area and walking routes below.','Arrastra el mapa para explorar una caminata de 15 minutos desde el parque Maria Luna a 3 mph. Activa o desactiva el área y las rutas.')}</p>
+    <div class="walk-widget" id="walk-widget">
+     ${mapToolbar(t,'walk-widget')}
+     <div id="walk-map" role="region" aria-label="${t('Walking routes from Maria Luna Park','Rutas a pie desde el parque Maria Luna')}"></div>
+     <div class="walk-layers">
+      <label><input type="checkbox" checked value="boundary"><i></i>${t('15-minute walkshed','Área a 15 minutos')}</label>
+      <label><input type="checkbox" checked value="routes"><i></i>${t('Walking routes','Rutas a pie')}</label>
+     </div>
+    </div>
     <figcaption>${t('In 15 minutes you can cover roughly three-quarters of a mile along the connected paths. The green area shows the full 15-minute population estimate. A missing ramp or a long wait to cross can cut a walk short.','En 15 minutos son unos tres cuartos de milla. Las líneas siguen caminos conectados. A los 15 minutos, el área verde muestra dónde contamos a los residentes. La falta de una rampa o una espera larga en un cruce puede acortar la caminata.')}</figcaption>
-    ${credit}
    </figure>
    <aside class="nc-estimates" data-reveal>
     <h3>${t('How many neighbors?','¿Cuántos vecinos?')}</h3>
@@ -191,17 +188,29 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
   ['score','var(--gold)','Walk Score®',t('Both addresses were rated “Very Walkable.” Walk Score says most errands here can be done on foot. These ratings describe individual addresses, not the condition of every crossing.','Las dos direcciones recibieron la calificación «Muy caminable». Según Walk Score, la mayoría de los mandados se pueden hacer a pie. Las calificaciones son por dirección y no evalúan cada cruce.')]
  ]
  function destinations(){
+  const ratings=[
+   ['2502 Hawthorne Ave',82,'2502-hawthorne-ave-dallas-tx-75219'],
+   ['5522 Maple Ave',74,'5522-maple-ave-dallas-tx-75235']
+  ]
   const cam=camera(820,690,452,445,.16,-5)
   const title=t('Destinations in Maple Lawn','Destinos en Maple Lawn')
   const places=groups.map(([key])=>{
-   if(key==='score')return A.score.map(([x,y],i)=>[i?'5522 Maple Ave':'2502 Hawthorne Ave',x,y])
+   if(key==='score')return A.score.map(([x,y],i)=>[ratings[i][0],x,y])
    if(key==='school')return A.schools
    return A.pins.filter(([,kind,,,scene])=>kind===key&&(scene===8||key==='park')).map(([name,,x,y])=>[name==='Kroger'?'Kroger · Maple Ave':name,x,y])
   })
   const pins=places.map((group,i)=>`<g data-pins="${i}" ${i?'style="display:none"':''}>${group.map(([name,x,y],j)=>{
    const [u,v]=cam.point([x,y])
+   if(i===5){
+    const [,rating,slug]=ratings[j]
+    return `<g transform="translate(${u} ${v})" data-pin="${j}" data-score-url="https://www.walkscore.com/score/${slug}" aria-label="${escape(name)} · Walk Score ${rating}/100" role="button" tabindex="0">
+     <title>${escape(name)} · Walk Score ${rating}/100</title>
+     <rect class="nc-halo" x="-53" y="-106" width="106" height="108" rx="10" fill="transparent"/>
+     <image href="${dir}${rating}.svg" x="-50" y="-100" width="100" height="100"/>
+    </g>`
+   }
    return `<g transform="translate(${u} ${v})" data-pin="${j}" aria-label="${escape(name)}" role="button" tabindex="0">
-    <title>${escape(name)}</title>${i===5?`<path d="M0 -16V-44" stroke="var(--white)" stroke-width="3"/><rect x="-30" y="-77" width="60" height="40" rx="5" fill="var(--ink)"/><text y="-47" font-size="30" fill="var(--white)">${j?74:82}</text>`:''}<circle r="19" fill="transparent" class="nc-halo"/><circle r="${i===1?8:12}" fill="${groups[i][1]}" stroke="var(--white)" stroke-width="2.5"/>
+    <title>${escape(name)}</title><circle r="19" fill="transparent" class="nc-halo"/><circle r="${i===1?8:12}" fill="${groups[i][1]}" stroke="var(--white)" stroke-width="2.5"/>
    </g>`
   }).join('')}</g>`).join('')
   const svg=cam.frame(title,`${cam.aerial()}
@@ -223,12 +232,5 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
    ${credit}
   </figure>`
  }
- function scores(){
-  const scores=['2502 Hawthorne Ave','5522 Maple Ave'].map((address,i)=>{
-   const rating=i?74:82,url=i?'5522-maple-ave-dallas-tx-75235':'2502-hawthorne-ave-dallas-tx-75219'
-   return `<a href="https://www.walkscore.com/score/${url}"><img width="83" height="83" src="${dir}${rating}.svg" alt="${rating}/100"><span><strong>${address} ↗</strong> ${t('Very Walkable','Muy caminable')}</span></a>`
-  }).join('')
-  return `<aside class="nc-scores"><div><h3>Walk Score®</h3><p>${t('Both addresses were rated “Very Walkable” in the film. A score describes what’s nearby at that address. It doesn’t measure how often people walk.','Las dos direcciones se calificaron como «Muy caminables» en la película. El puntaje refleja lo que hay cerca de cada dirección. No mide con qué frecuencia camina la gente.')}</p></div>${scores}</aside>`
- }
- return {crossings,hawthorne,rangeMap,boundaries,destinations,scores}
+ return {crossings,hawthorne,rangeMap,boundaries,destinations}
 }

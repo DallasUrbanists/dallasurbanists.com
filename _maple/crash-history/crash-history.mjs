@@ -1,3 +1,4 @@
+import {button,fullscreen,mapToolbar} from '../map-toolbar.mjs'
 import fs from 'node:fs'
 import {sources} from '../library.mjs'
 import {stories,extraNews} from '../public/crash-stories.js'
@@ -22,12 +23,6 @@ export function crashHistory({t,es,escape:h,base}){
    ${options.filter(([key])=>key).map(([key,name])=>`<label><input type="checkbox"${id==='scope'&&key==='outside'?'':' checked'} name="${id}" value="${key}"><span>${id==='severity'?`<i data-sev="${key}"></i>`:''}${name}</span></label>`).join('')}</div>
  </fieldset>`
  }
- const button=(id,label,text=label)=>`<button type="button" data-act="${id}" aria-label="${label}" title="${label}">${text}</button>`
- const fullscreen=(id,label)=>`<button type="button" class="ch-full" aria-controls="${id}" aria-label="${label}" title="${label}">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-   <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
-   <path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>
-  </svg></button>`
  const all=t('All','Todos')
  const severity=[['',t('All severities','Toda gravedad')],['K',t('Fatal','Mortal')],['A',t('Suspected serious injury','Posible lesión grave')],['B',t('Suspected minor injury','Posible lesión leve')],['C',t('Possible injury','Posible lesión')],['N',t('No reported injury','Sin lesiones reportadas')],['99',t('Unknown','Sin determinar')]]
  const legend=severity.slice(1).map(([key,name])=>`<button type="button" aria-pressed="false"><i data-sev="${key}"></i>${name}</button>`).join('')
@@ -100,11 +95,7 @@ export function crashHistory({t,es,escape:h,base}){
   <section class="ch-panel" id="crash-map">
     <div class="ch-top"><div><h2>${t('Where crashes happened','Dónde ocurrieron los choques')}</h2>
     <p>${t('Drag to pan. Use the arrows or twist with two fingers to rotate. Select a dot for a crash or a number for a group. Select a black label to zoom to a place in the film. Yellow diamonds mark approximate locations.','Arrastra para mover el mapa. Usa las flechas o gira con dos dedos para rotarlo. Selecciona un punto para ver un choque o un número para ver un grupo. Selecciona una etiqueta negra para acercarte a un lugar del documental. Los rombos amarillos indican ubicaciones aproximadas.')}</p></div></div>
-    <div class="compact-toolbar ch-map-tools" role="group" aria-label="${t('Map controls','Controles del mapa')}">
-     <div class="ch-tools">${button('street',t('Street','Calles'))}${button('satellite',t('Satellite','Satélite'))}</div>
-     <div class="ch-tools">${button('left',t('Rotate counterclockwise','Girar a la izquierda'),'↶')}${button('north',t('Reset north up','Restablecer el norte arriba'),'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="var(--alert)" d="M10 0 16 11 10 9 4 11Z"/><path fill="currentColor" d="M10 20 16 11 10 9 4 11Z"/></svg><span>0°</span>')}${button('right',t('Rotate clockwise','Girar a la derecha'),'↷')}</div>
-     <div class="ch-tools">${button('out',t('Zoom map out','Alejar mapa'),'−')}${button('in',t('Zoom map in','Acercar mapa'),'+')}${button('fit',t('Fit map','Ajustar mapa'))}${fullscreen('crash-map',t('View map fullscreen','Ver mapa en pantalla completa'))}</div>
-    </div>
+    ${mapToolbar(t,'crash-map')}
     <div id="ch-map"><div id="ch-gl" role="region" aria-label="${t('Maple Avenue crash map','Mapa de choques de Maple Avenue')}"></div><div class="ch-markers"></div>
     <div class="ch-map-overlay"><div class="ch-legend">${legend}
      <button type="button" data-act="film-locations" aria-pressed="true"><i aria-hidden="true"></i>${t('Film locations','Lugares del documental')}</button>

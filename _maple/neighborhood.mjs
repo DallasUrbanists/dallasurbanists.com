@@ -47,8 +47,7 @@ export function neighborhood(options){
  <section class="course-part" id="s3">
   <h2>${t('Where do people cross Maple?','¿Dónde cruza la gente Maple?')}</h2>
   ${through(431)}
-  ${maps.crossings()}
-  ${documents('crossings')}
+  ${maps.crossings({inlineSource:true})}
  </section>
  <section class="course-part" id="hawthorne">
   <h2>${t('A walk along Hawthorne Avenue','Una caminata por Hawthorne Avenue')}</h2>
@@ -71,7 +70,6 @@ export function neighborhood(options){
   ${through(490)}
   ${maps.destinations()}
   ${through(496)}
-  ${maps.scores()}
  </section>
  <div class="course-part" id="s2">
   ${through(508)}
@@ -85,9 +83,7 @@ export function neighborhood(options){
   </div>
   ${through(538)}
   ${rideMap(options)}
-  <div class="nc-sign" data-reveal><div>${through(559)}</div>
-   <img src="/maple/media/neighborhood/sign.webp" width="220" height="275" loading="lazy" alt="${t('Speed limit 30 mph','Límite de velocidad de 30 mph')}">
-  </div>
+  ${through(559)}
   ${rightHook(t)}
   ${through(598)}
  </section>

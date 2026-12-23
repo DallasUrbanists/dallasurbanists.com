@@ -73,7 +73,7 @@
 .diagram-pane.zoomed img{width:auto;height:auto;min-width:150%;cursor:zoom-out}
 .course .wrong-question{margin:1.85rem 0 1.85rem 60px}
 .course .wrong-question span{display:inline-block;position:relative;font-size:inherit;font-weight:inherit;color:var(--ink);white-space:normal}
-.wrong-question span:after{content:'';position:absolute;background:var(--alert);width:106%;height:.14em;left:-3%;top:50%;transform:translateY(-50%)}
+.wrong-question span:after{content:'';position:absolute;background:var(--alert);width:106%;height:.22em;left:-3%;top:50%;transform:translateY(-50%)}
 .cost-share{background:var(--surface-muted);padding:clamp(16px,2vw,32px);border-top:4px solid var(--green)}
 .cost-label{font-size:16px;color:var(--green);font-weight:700}
 .cost-share p{font-weight:600;font-size:clamp(19px,1.7vw,25px);line-height:1.2}

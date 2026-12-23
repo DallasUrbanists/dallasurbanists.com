@@ -61,58 +61,7 @@ mountCounts(chapter.querySelector('.nc-cross'))
 
 if(chapter.matches('.neighborhood')){
 
-// Two views share a small, user-controlled clock. Nothing runs in the background.
-function mountWalk(fig){
- const controls=fig.querySelector('.nc-player'),range=controls.querySelector('input'),play=controls.querySelector('button'),out=controls.querySelector('output')
- const route=fig.querySelector('[data-route]'),walker=fig.querySelector('[data-walker]')
- const labels=all(fig,'[data-arrive]'),branches=all(fig,'[data-minute]')
- const duration=route?12500:9000,max=Number(range.max)
- const length=route?.getTotalLength()
- let current=0,running=false,frame=0,origin=0,initial=true
- function label(){
-  play.textContent=running?t('Pause','Pausa'):current===max&&!initial?t('Replay','Repetir'):t('Play','Reproducir')
- }
- function draw(value){
-  current=Math.max(0,Math.min(max,value))
-  const n=Math.round(current)
-  range.value=n
-  out.textContent=route?n+'%':n+' min'
-  range.setAttribute('aria-valuetext',out.textContent)
-  if(route){
-   const pt=route.getPointAtLength(length*current/max)
-   walker.setAttribute('transform','translate('+pt.x+' '+pt.y+')')
-   walker.setAttribute('visibility','visible')
-   labels.forEach(el=>show(el,initial||n>=Number(el.dataset.arrive)))
-   if(!initial)center(walker)
-  }else{
-   branches.forEach((el,i)=>show(el,i<n))
-   fig.querySelector('.nc-footprint').style.opacity=n===max?'1':'0'
-  }
-  label()
- }
- function pause(){running=false;cancelAnimationFrame(frame);label()}
- function step(now){
-  if(!running)return
-  draw((now-origin)*max/duration)
-  if(current>=max)pause()
-  else frame=requestAnimationFrame(step)
- }
- play.onclick=()=>{
-  if(running){pause();return}
-  initial=false
-  if(current===max)current=0
-  running=true
-  origin=performance.now()-current*duration/max
-  frame=requestAnimationFrame(step)
-  label()
- }
- range.oninput=()=>{initial=false;pause();draw(Number(range.value))}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
- if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&running)pause()}).observe(fig)
- controls.hidden=false
- draw(route?0:max)
-}
-all(chapter,'[data-motion-map]').forEach(mountWalk)
+if(chapter.querySelector('#walk-map'))import('./walk-map.js')
 
 function mountDistrict(root){
  const buttons=all(root,'[data-area]'),shapes=all(root,'[data-shape]'),copy=all(root,'[data-boundary]')
@@ -131,7 +80,14 @@ function mountPlaces(root){
  function select(i,j,follow){
   const pins=all(groups[i],'[data-pin]'),select=cards[i].querySelector('select')
   select.selectedIndex=j
-  cards[i].querySelector('.nc-selected').textContent=select.options[j].text
+  const selected=cards[i].querySelector('.nc-selected')
+  selected.textContent=select.options[j].text
+  if(pins[j].dataset.scoreUrl){
+   const link=document.createElement('a')
+   link.href=pins[j].dataset.scoreUrl
+   link.textContent=selected.textContent+' ↗'
+   selected.replaceChildren(link)
+  }
   pins.forEach((pin,k)=>pin.setAttribute('aria-pressed',String(k===j)))
   if(follow)center(pins[j])
  }

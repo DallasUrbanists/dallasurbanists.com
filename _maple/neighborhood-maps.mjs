@@ -14,7 +14,7 @@ export function camera(w,h,x,y,k,angle=0){
  const point=([u,v])=>[r(x+k*(u*c+v*s)),r(y+k*(u*s-v*c))]
  const lines=all=>path(all.map(a=>a.map(point)))
  const rot=angle+Math.atan2(A.north[0],A.north[1])*180/Math.PI
- const compass=`<g transform="translate(${w-51} 52)" class="nc-north"><circle r="36" fill="#f8f5eb" stroke="#171815" stroke-width="2"/><text y="-17" font-size="15">N</text><path transform="translate(0 6) rotate(${rot.toFixed(2)})" d="M0-20 11 15 0 9 -11 15Z"/></g>`
+ const compass=`<g transform="translate(${w-51} 52)" class="nc-north"><circle r="36" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text y="-17" font-size="15">N</text><path transform="translate(0 6) rotate(${rot.toFixed(2)})" d="M0-20 11 15 0 9 -11 15Z"/></g>`
  const label=(p,text,tilt=0,size=21)=>`<text class="nc-road" font-size="${size}" transform="translate(${point(p).join(' ')}) rotate(${tilt})">${text}</text>`
  function roadLabel(name,target,short=name){
   const rows=name==='Maple Ave'?A.maple:name==='Medical District Dr'?A.med:A.names[name]
@@ -33,8 +33,8 @@ export function camera(w,h,x,y,k,angle=0){
   const side=(photo==='area'?10400:2400)*k
   const road=lines(A.maple)
   return `<image href="${dir}${photo}.webp" transform="translate(${x} ${y}) rotate(${angle})" x="${-side/2}" y="${-side/2}" width="${side}" height="${side}"/>
-   <rect width="${w}" height="${h}" fill="#0d1b26" opacity=".36"/>
-   <path d="${road}" stroke="#171815" stroke-width="11" fill="none"/><path d="${road}" stroke="#e33521" stroke-width="7" fill="none"/>`
+   <rect width="${w}" height="${h}" fill="var(--route-label)" opacity=".36"/>
+   <path d="${road}" stroke="var(--ink)" stroke-width="11" fill="none"/><path d="${road}" stroke="var(--route-maple)" stroke-width="7" fill="none"/>`
  }
  return {point,lines,frame,label,roadLabel,aerial}
 }
@@ -61,8 +61,8 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
    const dx=[-12,-12,-13,0,-4,-12,-14,0,1,3,10,3][i],by=top?106:292
    const text=name.split('–'),accessible=name+', '+n+' '+t('crossings','cruces')
    return `<g class="nc-count" data-idx="${i}" style="--order:${i}" role="button" tabindex="0" aria-pressed="${i===3}" aria-label="${accessible}">
-    <path d="M${px} ${py}L${px+dx} ${by}" stroke-width="2.5" stroke="#171815"/>
-    <circle cx="${px}" cy="${py}" r="6" fill="#ffde12" stroke="#171815" stroke-width="3"/>
+    <path d="M${px} ${py}L${px+dx} ${by}" stroke-width="2.5" stroke="var(--ink)"/>
+    <circle cx="${px}" cy="${py}" r="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="3"/>
     <circle class="nc-ring" cx="${px}" cy="${py}" r="18" stroke-width="5" fill="none"/>
     <g transform="translate(${px+dx} ${by})"><rect x="-45" y="-27" width="90" height="54" rx="4"/>
     <text class="nc-number" y="10">${n}${i===4?'*':''}</text>
@@ -70,8 +70,8 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
    </g>`
   }).join('')
   const title=t('Crossings on Maple from Oak Lawn to Mockingbird','Cruces de Maple desde Oak Lawn hasta Mockingbird')
-  const svg=cam.frame(title,`<path fill="#ccdabc" d="${subset(A.parks)}"/><g fill="none"><path stroke="#d8d3c8" stroke-width="1.7" d="${subset(A.roads)}"/><path stroke="#c6bfb0" stroke-width="3.1" d="${subset(A.major)}"/>
-    <path d="${road}" stroke="#171815" stroke-width="13"/><path d="${road}" stroke="#ffde12" stroke-width="8"/></g>
+  const svg=cam.frame(title,`<path fill="var(--map-park)" d="${subset(A.parks)}"/><g fill="none"><path stroke="var(--map-local)" stroke-width="1.7" d="${subset(A.roads)}"/><path stroke="var(--map-major)" stroke-width="3.1" d="${subset(A.major)}"/>
+    <path d="${road}" stroke="var(--ink)" stroke-width="13"/><path d="${road}" stroke="var(--gold)" stroke-width="8"/></g>
     ${cam.roadLabel('Maple Ave',[311,223])}
     ${cam.roadLabel('Oak Lawn Ave',[85,301])}${cam.roadLabel('Mockingbird Ln',[1139,173])}
     ${group}`,'nc-crossing-svg')
@@ -98,17 +98,17 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
    const [a,b]=cam.point(A.pins[id].slice(2)),cx=r(x*.625),cy=r(y*.625),h=Math.max(0,Math.min(Math.abs(cx-a),Math.abs(cy-b)-25)),xx=a+h*Math.sign(cx-a),yy=b+h*Math.sign(cy-b)
    const width=Math.max(96,label.length*10.3+27)
    const leader=`M${a} ${b}L${xx} ${yy}V${cy}H${cx}`
-   return `<g data-arrive="${[4,4,28,28,49,49,49,49,89,95,95][i]}"><path class="nc-leader" d="${leader}"/><path class="nc-thin" d="${leader}"/><circle cx="${a}" cy="${b}" r="6" fill="#ffde12" stroke="#171815" stroke-width="2"/>
-    <rect x="${cx-width/2}" y="${cy-19}" width="${width}" height="38" rx="4" fill="#171815"/><text x="${cx}" y="${cy+7}" class="nc-tag">${label}</text></g>`
+   return `<g data-arrive="${[4,4,28,28,49,49,49,49,89,95,95][i]}"><path class="nc-leader" d="${leader}"/><path class="nc-thin" d="${leader}"/><circle cx="${a}" cy="${b}" r="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="${cx-width/2}" y="${cy-19}" width="${width}" height="38" rx="4" fill="var(--ink)"/><text x="${cx}" y="${cy+7}" class="nc-tag">${label}</text></g>`
   }).join('')
   const road=cam.lines(A.haw)
   const svg=cam.frame(title,`${cam.aerial('hawthorne')}
-   <path d="${road}" stroke="#171815" stroke-width="13" fill="none"/><path d="${road}" stroke="#fffefa" stroke-width="8" fill="none"/>
-   <path d="${cam.lines([[A.haw[0].at(-1),A.haw[1][0]]])}" stroke="white" stroke-dasharray="5 6" stroke-width="4" fill="none"/>
+   <path d="${road}" stroke="var(--ink)" stroke-width="13" fill="none"/><path d="${road}" stroke="var(--panel)" stroke-width="8" fill="none"/>
+   <path d="${cam.lines([[A.haw[0].at(-1),A.haw[1][0]]])}" stroke="var(--white)" stroke-dasharray="5 6" stroke-width="4" fill="none"/>
    <path data-route d="${cam.lines([A.haw.flat()])}" fill="none"/>
    ${cam.label([-240,-257],'Hawthorne Ave',1)}${cam.label([-161,152],'Maple Ave',-88)}
    ${calls}
-   <g data-walker visibility="hidden"><circle r="22" stroke="#171815" stroke-width="2.5" fill="#ffde12"/><circle cx="1" cy="-12" r="3.5"/><path d="M0-7 -3 2 -9 13 M-3 2 4 6 6 13 M-9 0 0-6 9 1" fill="none" stroke="#171815" stroke-width="3.5" stroke-linecap="round"/></g>
+   <g data-walker visibility="hidden"><circle r="22" stroke="var(--ink)" stroke-width="2.5" fill="var(--gold)"/><circle cx="1" cy="-12" r="3.5"/><path d="M0-7 -3 2 -9 13 M-3 2 4 6 6 13 M-9 0 0-6 9 1" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></g>
    <text x="30" y="635" text-anchor="start" class="nc-end">Production Dr</text><text x="1170" y="635" text-anchor="end" class="nc-end">Cedar Springs Rd</text>`,'nc-haw')
   return `<figure class="nc-walkthrough" data-motion-map="haw">
     <p class="nc-instruction">${t('Press Play or move the walker along Hawthorne. The labels show places on both sides of Maple.','Pulsa Reproducir o mueve al peatón por Hawthorne. Los rótulos muestran lugares a ambos lados de Maple.')}</p>
@@ -123,14 +123,14 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
   const title=t('A 15-minute walk from Maple and Hawthorne','Una caminata de 15 minutos desde Maple y Hawthorne')
   const [x,y]=cam.point(A.start)
   const svg=cam.frame(title,`${cam.aerial()}
-   <path class="nc-footprint" fill="#05af76" fill-opacity=".42" d="${cam.lines(A.w15)}"/>
-   <g transform="translate(400 325) scale(.245)" stroke="#92ffc8" fill="none" stroke-width="6" stroke-linecap="round">
+   <path class="nc-footprint" fill="var(--walk-boundary)" fill-opacity=".42" d="${cam.lines(A.w15)}"/>
+   <g transform="translate(400 325) scale(.245)" stroke="var(--walk-highlight)" fill="none" stroke-width="6" stroke-linecap="round">
     ${Array.from({length:15},(_,i)=>`<use href="${dir}walk.svg#minute${i+1}" data-minute="${i+1}"/>`).join('')}
    </g>
    ${cam.roadLabel('Maple Ave',[220,165])}${cam.roadLabel('Hawthorne Ave',[531,196])}
    ${cam.roadLabel('Inwood Rd',[92,174])}${cam.roadLabel('Cedar Springs Rd',[490,110])}
    ${cam.roadLabel('Medical District Dr',[170,447])}${cam.roadLabel('Oak Lawn Ave',[666,461])}
-   <g transform="translate(${x} ${y})"><circle r="11" fill="#e33521" stroke="white" stroke-width="4"/><path d="M0 12L0 45" stroke="white" stroke-width="2"/><rect x="-99" y="45" width="198" height="39" rx="5" fill="#171815"/><text y="71" class="nc-tag">Maria Luna Park</text></g>`)
+   <g transform="translate(${x} ${y})"><circle r="11" fill="var(--route-maple)" stroke="var(--white)" stroke-width="4"/><path d="M0 12L0 45" stroke="var(--white)" stroke-width="2"/><rect x="-99" y="45" width="198" height="39" rx="5" fill="var(--ink)"/><text y="71" class="nc-tag">Maria Luna Park</text></g>`)
   const horizon=`<a href="${resourceLinks[82][2]}">HorizonMapper ↗</a>`
   const downtown=`<a href="${resourceLinks[83][2]}">Downtown Dallas, Inc. ↗</a>`
   return `<div class="nc-paired">
@@ -152,22 +152,22 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
   </div>`
  }
  const districtInfo=[
-  [t('Oak Lawn','Oak Lawn'),'#9dcbff',t('The blue line follows Dallas zoning district PD 193. The pink line approximates the Oak Lawn outline shown on Google Maps. The intersection of Maple and Hawthorne falls inside the zoning district and outside the pink outline.','La línea azul sigue el distrito de zonificación PD 193 de Dallas. La rosa aproxima el contorno de Oak Lawn en Google Maps. El cruce de Maple y Hawthorne queda dentro del distrito y fuera del contorno rosa.'),resourceLinks[84][2],'Dallas GIS · PD 193'],
-  [t('Medical District','Distrito Médico'),'#fcca43',t('The city uses this boundary to finance improvements in the Southwestern Medical District. It covers part of the neighborhood along Maple.','La ciudad usa este límite para financiar mejoras en el Distrito Médico del Suroeste. Abarca una parte del barrio a lo largo de Maple.'),resourceLinks[85][2],'Dallas GIS · TIF 10'],
-  ['Maple Lawn','#ff9d39',t('Maple Lawn was the name we heard most often. We drew this approximate area from short walks along the corridor, between Harry Hines, W Mockingbird, Lemmon and Oak Lawn. Residents may draw it differently.','Maple Lawn fue el nombre que más escuchamos. Trazamos esta zona aproximada a partir de caminatas cortas por el corredor, entre Harry Hines, W Mockingbird, Lemmon y Oak Lawn. Los vecinos pueden definirla de otra manera.')]
+  [t('Oak Lawn','Oak Lawn'),'var(--district-sky)',t('The blue line follows Dallas zoning district PD 193. The pink line approximates the Oak Lawn outline shown on Google Maps. The intersection of Maple and Hawthorne falls inside the zoning district and outside the pink outline.','La línea azul sigue el distrito de zonificación PD 193 de Dallas. La rosa aproxima el contorno de Oak Lawn en Google Maps. El cruce de Maple y Hawthorne queda dentro del distrito y fuera del contorno rosa.'),resourceLinks[84][2],'Dallas GIS · PD 193'],
+  [t('Medical District','Distrito Médico'),'var(--district-marigold)',t('The city uses this boundary to finance improvements in the Southwestern Medical District. It covers part of the neighborhood along Maple.','La ciudad usa este límite para financiar mejoras en el Distrito Médico del Suroeste. Abarca una parte del barrio a lo largo de Maple.'),resourceLinks[85][2],'Dallas GIS · TIF 10'],
+  ['Maple Lawn','var(--district-orange)',t('Maple Lawn was the name we heard most often. We drew this approximate area from short walks along the corridor, between Harry Hines, W Mockingbird, Lemmon and Oak Lawn. Residents may draw it differently.','Maple Lawn fue el nombre que más escuchamos. Trazamos esta zona aproximada a partir de caminatas cortas por el corredor, entre Harry Hines, W Mockingbird, Lemmon y Oak Lawn. Los vecinos pueden definirla de otra manera.')]
  ]
  function boundaries(){
   const cam=camera(930,660,426,373,.143)
   const title=t('Three ways to draw the neighborhood','Tres formas de delimitar el barrio')
   const area=(lines,color,alpha,thick)=>`<path d="${cam.lines(lines)}Z" fill="${color}" fill-opacity="${alpha}" stroke="${color}" stroke-width="${thick}"/>`
   const svg=cam.frame(title,`${cam.aerial()}
-   <g data-shape="0">${area(A.PD,'#9dcbff',.23,3)}${area([A.google],'#ff69ae',.18,4)}</g>
-   <g data-shape="1" style="display:none">${area(A.TIF,'#fcca43',.41,3)}</g>
-   <g data-shape="2" style="display:none">${area(A.ML,'#ffdb75',.30,2)}<text x="318" y="189" class="nc-lawn">Maple Lawn</text></g>
+   <g data-shape="0">${area(A.PD,'var(--district-sky)',.23,3)}${area([A.google],'var(--district-pink)',.18,4)}</g>
+   <g data-shape="1" style="display:none">${area(A.TIF,'var(--district-marigold)',.41,3)}</g>
+   <g data-shape="2" style="display:none">${area(A.ML,'var(--map-annotation)',.30,2)}<text x="318" y="189" class="nc-lawn">Maple Lawn</text></g>
    ${cam.roadLabel('Maple Ave',[540,466])}${cam.roadLabel('Inwood Rd',[204,236])}
    ${cam.roadLabel('Lemmon Ave',[615,126])}${cam.roadLabel('Harry Hines Blvd',[287,426])}
    ${cam.roadLabel('Oak Lawn Ave',[668,343])}${cam.roadLabel('Mockingbird Ln',[143,143],'W Mockingbird Ln')}
-   <circle cx="426" cy="373" r="8" fill="#ffde12" stroke="#171815" stroke-width="3"/>`)
+   <circle cx="426" cy="373" r="8" fill="var(--gold)" stroke="var(--ink)" stroke-width="3"/>`)
   return `<figure class="nc-district">
    <p class="nc-instruction">${t('Choose an outline. Keep your eye on the yellow dot at Maple and Hawthorne.','Elige un límite. Sigue el punto amarillo en Maple y Hawthorne.')}</p>
    <div class="nc-paired">
@@ -183,12 +183,12 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
   </figure>`
  }
  const groups=[
-  ['school','#1755ae',t('Schools','Escuelas'),t('Four public schools share three campuses. Obadiah Knight and the Montessori Academy at Onésimo Hernández are both at 5555 Maple.','Cuatro escuelas públicas comparten tres planteles. Obadiah Knight y la Academia Montessori en Onésimo Hernández están en 5555 Maple.')],
-  ['food','#ef683a',t('Food & drink','Comida y bebida'),t('These are examples from our inventory of restaurants, cafés and bars. Records span several years. Some places may have changed.','Estos restaurantes, cafés y bares son ejemplos de nuestro inventario. Los datos abarcan varios años. Algunos lugares pueden haber cambiado.')],
-  ['grocery','#9658b2',t('Groceries','Supermercados'),t('Three full-service supermarkets serve the area. Find the two Kroger stores and El Rio Grande.','Hay tres supermercados de servicio completo. Ubica los dos Kroger y El Rio Grande.')],
-  ['park','#007c64',t('Parks','Parques'),t('Maria Luna Park sits at the corner where our 15-minute walk began. Two more parks appear in the film.','En la esquina del parque Maria Luna empezó la caminata de 15 minutos. La película muestra otros dos parques.')],
-  ['other','#427a93',t('Other errands','Otros mandados'),t('A pharmacy, banks and neighborhood markets are among the other everyday destinations.','Una farmacia, bancos y mercados locales son otros destinos cotidianos.')],
-  ['score','#ffde12','Walk Score®',t('Both addresses were rated “Very Walkable.” Walk Score says most errands here can be done on foot. These ratings describe individual addresses, not the condition of every crossing.','Las dos direcciones recibieron la calificación «Muy caminable». Según Walk Score, la mayoría de los mandados se pueden hacer a pie. Las calificaciones son por dirección y no evalúan cada cruce.')]
+  ['school','var(--blue)',t('Schools','Escuelas'),t('Four public schools share three campuses. Obadiah Knight and the Montessori Academy at Onésimo Hernández are both at 5555 Maple.','Cuatro escuelas públicas comparten tres planteles. Obadiah Knight y la Academia Montessori en Onésimo Hernández están en 5555 Maple.')],
+  ['food','var(--errand-food)',t('Food & drink','Comida y bebida'),t('These are examples from our inventory of restaurants, cafés and bars. Records span several years. Some places may have changed.','Estos restaurantes, cafés y bares son ejemplos de nuestro inventario. Los datos abarcan varios años. Algunos lugares pueden haber cambiado.')],
+  ['grocery','var(--errand-grocery)',t('Groceries','Supermercados'),t('Three full-service supermarkets serve the area. Find the two Kroger stores and El Rio Grande.','Hay tres supermercados de servicio completo. Ubica los dos Kroger y El Rio Grande.')],
+  ['park','var(--map-connector)',t('Parks','Parques'),t('Maria Luna Park sits at the corner where our 15-minute walk began. Two more parks appear in the film.','En la esquina del parque Maria Luna empezó la caminata de 15 minutos. La película muestra otros dos parques.')],
+  ['other','var(--errand-other)',t('Other errands','Otros mandados'),t('A pharmacy, banks and neighborhood markets are among the other everyday destinations.','Una farmacia, bancos y mercados locales son otros destinos cotidianos.')],
+  ['score','var(--gold)','Walk Score®',t('Both addresses were rated “Very Walkable.” Walk Score says most errands here can be done on foot. These ratings describe individual addresses, not the condition of every crossing.','Las dos direcciones recibieron la calificación «Muy caminable». Según Walk Score, la mayoría de los mandados se pueden hacer a pie. Las calificaciones son por dirección y no evalúan cada cruce.')]
  ]
  function destinations(){
   const cam=camera(820,690,452,445,.16,-5)
@@ -201,11 +201,11 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
   const pins=places.map((group,i)=>`<g data-pins="${i}" ${i?'style="display:none"':''}>${group.map(([name,x,y],j)=>{
    const [u,v]=cam.point([x,y])
    return `<g transform="translate(${u} ${v})" data-pin="${j}" aria-label="${escape(name)}" role="button" tabindex="0">
-    <title>${escape(name)}</title>${i===5?`<path d="M0 -16V-44" stroke="white" stroke-width="3"/><rect x="-30" y="-77" width="60" height="40" rx="5" fill="#171815"/><text y="-47" font-size="30" fill="white">${j?74:82}</text>`:''}<circle r="19" fill="transparent" class="nc-halo"/><circle r="${i===1?8:12}" fill="${groups[i][1]}" stroke="white" stroke-width="2.5"/>
+    <title>${escape(name)}</title>${i===5?`<path d="M0 -16V-44" stroke="var(--white)" stroke-width="3"/><rect x="-30" y="-77" width="60" height="40" rx="5" fill="var(--ink)"/><text y="-47" font-size="30" fill="var(--white)">${j?74:82}</text>`:''}<circle r="19" fill="transparent" class="nc-halo"/><circle r="${i===1?8:12}" fill="${groups[i][1]}" stroke="var(--white)" stroke-width="2.5"/>
    </g>`
   }).join('')}</g>`).join('')
   const svg=cam.frame(title,`${cam.aerial()}
-   <path d="${cam.lines(A.ML)}Z" fill="#ffdb75" fill-opacity=".30" stroke="#ffdb75" stroke-width="2"/>
+   <path d="${cam.lines(A.ML)}Z" fill="var(--map-annotation)" fill-opacity=".30" stroke="var(--map-annotation)" stroke-width="2"/>
    ${cam.roadLabel('Maple Ave',[244,238])}${cam.roadLabel('Lemmon Ave',[568,148])}${cam.roadLabel('Oak Lawn Ave',[658,398])}
    ${pins}`)
   return `<figure class="nc-places">

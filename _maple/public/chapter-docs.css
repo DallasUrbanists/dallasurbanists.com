@@ -1,9 +1,9 @@
 /* Keep document dimensions stable as the reader jumps between film cues. */
 .chapter-papers{margin:clamp(24px,3vw,38px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 24px;padding:18px 0;border-block:1px solid var(--rule);container-type:inline-size}
 .chapter-sheet{min-width:0;display:flex;flex-direction:column;gap:14px;line-height:1.4}
-.chapter-sheet .sheet-image{position:relative;display:grid;align-items:center;justify-items:center;overflow:hidden;background:#e9e5d9;height:clamp(245px,26vw,325px);padding:10px;cursor:zoom-in}
-.sheet-image img{display:block;height:100%;width:100%;object-fit:contain;position:absolute;inset:0;padding:10px 10px 44px;filter:drop-shadow(0 1px 3px #17181530)}
-.sheet-image>span{position:absolute;right:8px;bottom:8px;padding:6px 11px;color:white;background:var(--green);font-size:15px;font-weight:650;border-radius:3px;line-height:1.35}
+.chapter-sheet .sheet-image{position:relative;display:grid;align-items:center;justify-items:center;overflow:hidden;background:var(--surface-inset);height:clamp(245px,26vw,325px);padding:10px;cursor:zoom-in}
+.sheet-image img{display:block;height:100%;width:100%;object-fit:contain;position:absolute;inset:0;padding:10px 10px 44px;filter:drop-shadow(0 1px 3px var(--shadow-strong))}
+.sheet-image>span{position:absolute;right:8px;bottom:8px;padding:6px 11px;color:var(--on-dark-text);background:var(--green);font-size:15px;font-weight:650;border-radius:3px;line-height:1.35}
 .sheet-image:is(:focus-visible,:hover)>span{background:var(--ink)}
 .chapter-papers>.chapter-sheet:not(:only-child) .sheet-info{flex:1}
 .chapter-papers>.chapter-sheet:not(:only-child) .sheet-links{margin-top:auto}
@@ -32,21 +32,21 @@
 /* Only the active dialog loads neighboring page images. */
 html:has(.sheet-reader[open]){overflow:hidden}
 .sheet-reader{margin:auto;padding:0;border:0;color:var(--ink);background:var(--paper);width:96vw;height:96vh;height:96dvh;max-width:none;max-height:none;line-height:1.25;font-size:16px}
-.sheet-reader::backdrop{background:#171815c9}
+.sheet-reader::backdrop{background:var(--backdrop)}
 .sheet-reader[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 .sheet-reader :is(header,.sheet-toolbar,.sheet-footer,.sheet-toolbar>div){display:flex;align-items:center;gap:6px}
 .sheet-reader :is(header,.sheet-toolbar,.sheet-footer){padding:6px 14px;justify-content:space-between}
-.sheet-reader header{background:var(--ink);color:white}
+.sheet-reader header{background:var(--ink);color:var(--on-dark-text)}
 .sheet-reader header strong{overflow-wrap:anywhere;font-size:18px}
 .sheet-reader header form{margin:0}
 .sheet-reader :is(button,a){font-weight:650;display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:42px;padding:4px 10px;white-space:nowrap;border-radius:3px}
-.sheet-reader button{background:var(--green);color:white}
-.sheet-reader button:disabled{background:#dedbcf;color:#67655c;cursor:default}
+.sheet-reader button{background:var(--green);color:var(--on-dark-text)}
+.sheet-reader button:disabled{background:var(--rule-light);color:var(--text-subtle);cursor:default}
 .sheet-reader button:enabled:hover,.sheet-reader header button{color:var(--ink);background:var(--gold)}
 .sheet-toolbar{flex-wrap:wrap}
 .sheet-toolbar label{font-variant-numeric:tabular-nums;white-space:nowrap}
-.sheet-toolbar input{border:1px solid var(--rule);width:4.6em;text-align:center;height:40px;background:white;border-radius:3px}
-.sheet-canvas{display:flex;min-height:0;min-width:0;overflow:auto;background:#383936;overscroll-behavior:contain;color:white}
+.sheet-toolbar input{border:1px solid var(--rule);width:4.6em;text-align:center;height:40px;background:var(--white);border-radius:3px}
+.sheet-canvas{display:flex;min-height:0;min-width:0;overflow:auto;background:var(--text-strong);overscroll-behavior:contain;color:var(--on-dark-text)}
 .sheet-canvas:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .sheet-canvas.sheet-swipe{touch-action:pan-y pinch-zoom}
 .sheet-canvas img{display:block;flex:none;max-width:none;height:auto;align-self:flex-start;margin:auto}

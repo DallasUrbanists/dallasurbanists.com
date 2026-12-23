@@ -1,6 +1,6 @@
 // Public, browser-only corridor explorer. Coordinates are meters from Maple & Hawthorne.
 // The streets and point data come from the same source files as the film.
-const background = "#f8f5eb", ink = "#171815", alertColor = "#ce3529";
+const background = "var(--paper)", ink = "var(--ink)", alertColor = "var(--alert)";
 const escape = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 const sum = rows => rows.reduce((a,b) => a + b, 0);
@@ -27,7 +27,7 @@ function layersFor(A, t, year) {
   const parkTypes={surface:t('Surface lots','Lotes al aire libre'),garage:t('Garages','Edificios'),covered:t('Carports / sheds','Cocheras'),unknown:t('Unspecified','Sin clasificar')}
   const base={
     crossings:{
-      label:t('Crossings','Cruces'),color:'#726a5a', file:'crossings',
+      label:t('Crossings','Cruces'),color:'var(--map-muted)', file:'crossings',
       description:t('We added the pedestrian and bicycle counts at 12 unprotected locations. The city counted Clara on a weekend and the other 11 on weekdays. The sum of 1,709 mixes count days. The same person may cross more than once. Locations are approximate.','Sumamos los cruces a pie y en bicicleta en 12 puntos sin protección. La ciudad contó los de Clara en fin de semana y los otros 11 entre semana. La suma de 1,709 combina distintos días. Una misma persona puede cruzar varias veces. Las ubicaciones son aproximadas.'),
       source:src(t('City of Dallas, July 2024 open house, board 1','Ciudad de Dallas, reunión de julio de 2024, panel 1'),'https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Maple_Oak-Lawn-to-Mockingbird_Open-House-Boards_073124.pdf#page=2'),
       features:A.cross.map(([n,c,x,y],i)=>({...pin(n,x,y,
@@ -44,41 +44,41 @@ function layersFor(A, t, year) {
       table:[[t('Section','Tramo'),t('Nonfatal crashes','Choques sin víctimas mortales')],...A.crashes.map(([n,,,totals])=>[n,count(totals)]),['Total',sum(A.crashes.map(([,,,v])=>count(v)))]]
     },
     schools:{
-      label:t('Schools','Escuelas'),color:'#1755ae',file:'places',
+      label:t('Schools','Escuelas'),color:'var(--blue)',file:'places',
       description:t('Four schools share three campuses in this view. In the film’s school pickup example, Obadiah Knight and Onésimo Hernández share the 5555 Maple campus. The markers show general locations, not entrances or pickup routes.','Mostramos cuatro escuelas en tres planteles. En el ejemplo de la hora de salida del documental, Obadiah Knight y Onésimo Hernández comparten el plantel de 5555 Maple. Los puntos representan ubicaciones aproximadas y no indican accesos ni rutas de recogida.'),
       source:`Dallas ISD · ${src('Onésimo Hernández','https://hernandez.dallasisd.org/')} · ${src('Obadiah Knight','https://knight.dallasisd.org/')}`,
       features:campuses.map(v=>pin(...v)),
       table:[[t('Campus','Plantel'),t('Schools','Escuelas')],...campuses.map(([n],i)=>[n,i===2?2:1])]
     },
     transit:{
-      label:t('Transit','Transporte'),color:'#112458',file:'places',
+      label:t('Transit','Transporte'),color:'var(--map-transit)',file:'places',
       description:t('Gold lines trace selected outbound bus trips, with routes 1 and 23 highlighted. Green and orange mark DART light rail, and navy marks the Trinity Railway Express. We show portions of routes from the December 3–20, 2026 schedule. Line width carries no information about frequency.','Las líneas doradas trazan recorridos de autobús en un solo sentido y destacan las rutas 1 y 23. El verde y el naranja indican el tren ligero de DART y el azul marino el Trinity Railway Express. Mostramos tramos del horario del 3 al 20 de diciembre de 2026. El grosor de la línea no representa la frecuencia.'),
       source:gtfs+' · V772-218-220-20261203',
       features:A.stations.map(([n,x,y],idx)=>pin(n,x,y,idx===3?'Trinity Railway Express':t('DART · Green and Orange lines','DART · Líneas Verde y Naranja'))),
       table:[[t('Station','Estación'),t('System','Sistema')],...A.stations.map(([n],i)=>[n,i===3?'TRE':'DART']),[t('Bus routes','Rutas de autobús'),Object.keys(A.buses).join(', ')]]
     },
     walk:{
-      label:t('15-min walk','A 15 min a pie'),color:'#007c64',
+      label:t('15-min walk','A 15 min a pie'),color:'var(--map-connector)',
       description:t('We traced a 15-minute walk from the park corner at Maple and Hawthorne. Both estimates place more than 17,000 residents within reach. We used the boundary of the saved December 14 run, which estimated 17,371 using a 2020 grid. The earlier estimate was 17,452. Sidewalk conditions, crossing delays and walking speeds vary.','Trazamos una caminata de 15 minutos desde la esquina del parque en Maple y Hawthorne. Ambas estimaciones sitúan a más de 17,000 residentes dentro de esa zona. Usamos el límite del análisis del 14 de diciembre, que estimó 17,371 residentes con datos de 2020. La estimación anterior fue de 17,452. Varían el estado de las banquetas, las esperas para cruzar y el ritmo de cada persona.'),
       source:src('HorizonMapper','https://horizonmapper.com/app')+' · '+t('Dec 14, 2026','14 dic 2026'),
       features:[pin('Maple Ave × Hawthorne Ave',...A.start,t('15 minutes on foot from the east corner by Maria Luna Park.','15 minutos a pie desde la esquina este junto al parque Maria Luna.'))]
     },
     shops:{
-      label:t('Businesses','Negocios'),color:'#077d95',file:'places',
+      label:t('Businesses','Negocios'),color:'var(--map-business)',file:'places',
       description:t('Our November 18, 2026 inventory marked 87 businesses as verified along the corridor. This snapshot includes offices and businesses with limited public access. Multiple tenants may share a pin. Choose a name to isolate it on the map. Check current hours before visiting.','En nuestro inventario del 18 de noviembre de 2026 marcamos 87 negocios verificados en la avenida. La lista incluye oficinas y negocios con acceso limitado al público. Varios locales pueden compartir un punto. Elige un nombre para ubicarlo. Consulta el horario actual antes de ir.'),
       source:methods+' · '+t('Nov 18, 2026','18 nov 2026'),
       features:A.shops.map(p=>pin(...p)),
       table:[[t('Business','Negocio'),t('Address','Dirección')],...A.shops.map(([n,,,address])=>[n,address])]
     },
     housing:{
-      label:t('Housing','Vivienda'),color:'#78468a',file:'places',
+      label:t('Housing','Vivienda'),color:'var(--map-housing)',file:'places',
       description:t('We selected four examples of housing near Hawthorne, including condominiums and townhouses. Map points show each development’s approximate location. This sample cannot tell us how many homes are occupied.','Elegimos cuatro ejemplos de vivienda cerca de Hawthorne, entre ellos condominios y casas adosadas. Los puntos indican la ubicación aproximada de cada conjunto. Esta muestra no permite saber cuántas viviendas están ocupadas.'),
       source:`${methods} · ${osm}`,
       features:A.housing.map(([n,x,y])=>pin(n,x,y,geographic)),
       table:[[places],...A.housing.map(([n])=>[n])]
     },
     parking:{
-      label:t('Parking','Estacionar'),color:'#895619',file:'parking',
+      label:t('Parking','Estacionar'),color:'var(--map-parking)',file:'parking',
       description:t('We mapped 69 parking features, including surface lots, garages and covered spaces. Each dot marks a feature, regardless of the number of stalls. The inventory is incomplete and does not establish whether the public can park there.','Identificamos 69 elementos de estacionamiento, entre ellos lotes al aire libre, edificios y cocheras. Cada punto indica un elemento sin importar el número de cajones. El inventario es parcial y no indica si hay acceso público.'),
       source:`${methods} · ${osm} · ${t('Nov 2026','nov 2026')}`,
       features:A.parking.map(([k,rings],i)=>{
@@ -360,24 +360,24 @@ function renderMap(svg,A,base,{focus,active,selected,layers,zoom,panX,panY,width
   const dy=h*.5+panY+(mobile?641:-vOrigin)*scale
   const project=([x,y])=>[a*x+b*y+dx,b*x-a*y+dy]
   const path=(d,stroke,width,fill="none",op=1)=>`<path d="${d}" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" vector-effect="non-scaling-stroke" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`
-  const circle=(x,y,r,fill,stroke='white',width=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`
+  const circle=(x,y,r,fill,stroke='var(--white)',width=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`
   const label=(x,y,txt,size,color,extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${color}" dominant-baseline="central" text-anchor="middle" ${extra}>${escape(txt)}</text>`
   const lineScale=Math.min(1.3,Math.max(.72,Math.max(w,h)/1200)*Math.sqrt(zoom))
   const roadSize=lineScale*1.5
   let art=`<g transform="matrix(${a} ${b} ${b} ${-a} ${dx} ${dy})">`
-  art+=path(base.parks,'none',0,'#ccdabc')
-  art+=path(base.roads,'#d8d3c8',roadSize)+path(base.major,'#c6bfb0',roadSize*1.9)
-  if(active.has('walk'))art+=path(base.w15,'#007c64',2,'#007c642b')
-  if(active.has('parking'))art+=path(routePath(A.parking.map(v=>v[1][0])),'#895619',1,'#d5a65195')
+  art+=path(base.parks,'none',0,'var(--map-park)')
+  art+=path(base.roads,'var(--map-local)',roadSize)+path(base.major,'var(--map-major)',roadSize*1.9)
+  if(active.has('walk'))art+=path(base.w15,'var(--map-connector)',2,'var(--map-walk-area)')
+  if(active.has('parking'))art+=path(routePath(A.parking.map(v=>v[1][0])),'var(--map-parking)',1,'var(--map-parking-area)')
   if(active.has('transit')){
     for(const [key,points] of Object.entries(A.buses)){
       if(key==='1'||key==='23')continue
-      art+=path(routePath([points]),'#bb8d12',3.5,'none',.54)
+      art+=path(routePath([points]),'var(--map-path)',3.5,'none',.54)
     }
-    art+=path(base.Green,ink,11)+path(base.Green,'#129353',9)+path(base.Orange,'#fc9816',3.5)+path(base.TRE,'#112458',5)
+    art+=path(base.Green,ink,11)+path(base.Green,'var(--map-transit-green)',9)+path(base.Orange,'var(--map-transit-orange)',3.5)+path(base.TRE,'var(--map-transit)',5)
     for(const k of ['1','23']){
       const d=routePath([A.buses[k]])
-      art+=path(d,'#6b560d',5)+path(d,'#ffcc00',3)
+      art+=path(d,'var(--map-path-edge)',5)+path(d,'var(--map-path-active)',3)
     }
   }
   const chosen=layers[focus].features[selected]
@@ -387,7 +387,7 @@ function renderMap(svg,A,base,{focus,active,selected,layers,zoom,panX,panY,width
       art+=path(routePath([coords]), alertColor, (selectedCrash?30:19)*lineScale,'none',selectedCrash?.50:.24)
     })
   }
-  art+=path(base.maple,ink,13*lineScale)+path(base.maple,'#ffde12',8*lineScale)+'</g>'
+  art+=path(base.maple,ink,13*lineScale)+path(base.maple,'var(--gold)',8*lineScale)+'</g>'
   const cx=w-37,cy=49
   const [nx,ny]=project(A.north)
   const northAngle=Math.atan2(nx-dx,dy-ny)*180/Math.PI
@@ -415,7 +415,7 @@ function renderMap(svg,A,base,{focus,active,selected,layers,zoom,panX,panY,width
     const {key,i,item,x,y,color,selected,rad}=m
     const attrs=`data-feature="${key}:${i}"`
     const title=`<title>${escape(item.title||item.n)} · ${escape(item.detail)}</title>`
-    let dots=selected?circle(x,y,16,'#ffde1270',color,2.2):''
+    let dots=selected?circle(x,y,16,'var(--map-selection)',color,2.2):''
     dots+=circle(x,y,rad,color)+circle(x,y,Math.max(11,rad),'transparent','none',0)
     pins=`<g ${attrs}>${title}${dots}</g>`+pins
     if(key!==focus)continue
@@ -454,7 +454,7 @@ function renderMap(svg,A,base,{focus,active,selected,layers,zoom,panX,panY,width
     const [tx,ty]=target
     const d=`M${x} ${y} L${tx} ${ty}`
     const bg=key==='crossings'||key==='crashes'?color:ink
-    tags+=`<g ${attrs}>${title}${path(d,'#fff',4.8)}${path(d,bg,1.8)}<rect x="${tx-tw/2}" y="${ty-th/2}" width="${tw}" height="${th}" rx="2.5" fill="${bg}"/>${label(tx,ty-1,text,size,'white')}</g>`
+    tags+=`<g ${attrs}>${title}${path(d,'var(--white)',4.8)}${path(d,bg,1.8)}<rect x="${tx-tw/2}" y="${ty-th/2}" width="${tw}" height="${th}" rx="2.5" fill="${bg}"/>${label(tx,ty-1,text,size,'var(--white)')}</g>`
   }
   let streets=''
   // Place names along the actual street, choosing the visible portion closest to Maple.
@@ -490,7 +490,7 @@ function renderMap(svg,A,base,{focus,active,selected,layers,zoom,panX,panY,width
     if(!chosen)return
     const {x,y,angle,box}=chosen
     taken.push(box)
-    streets+=label(0,0,name,font,'white',`transform="translate(${x} ${y}) rotate(${angle*180/Math.PI})" stroke="${ink}" stroke-width="${font*.245}" paint-order="stroke" stroke-linejoin="round"`)
+    streets+=label(0,0,name,font,'var(--white)',`transform="translate(${x} ${y}) rotate(${angle*180/Math.PI})" stroke="${ink}" stroke-width="${font*.245}" paint-order="stroke" stroke-linejoin="round"`)
   }
   Object.entries(A.names).slice(0,zoom>1.5?12:mobile?5:6).forEach(([n,lines],i)=>placeStreet(n,lines,i))
   svg.innerHTML=art+streets+tags+pins+compass

@@ -23,9 +23,9 @@ function timeline({t,es},source){
  const offsets=[[425,113],[360,240],[1103,177],[910,94],[478,240],[501,240],[1097,85],[552,142],[377,113],[390,240],[330,240],[449,113],[93,249],[719,106],[502,113],[414,240],[217,148],[401,113],[478,113]]
  const pins=fatal.map(({point,date,near},i)=>{
   const [x,y]=cam.point(point),[cx,cy]=offsets[i]
-  return `<g data-event="${i}" class="${near?'pb-off':''}"><title>${format(es,date)}</title><path d="M${cx} ${cy}L${x} ${y}" stroke="#171815" stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="10"/></g>`
+  return `<g data-event="${i}" class="${near?'pb-off':''}"><title>${format(es,date)}</title><path d="M${cx} ${cy}L${x} ${y}" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="10"/></g>`
  }).join('')
- const cities=cam.frame(t('Deaths on and near Maple, 2001–2026','Muertes en Maple y sus alrededores, 2001–2026'),`<path fill="#ccdabc" d="${subset(roads.parks)}"/><g fill="none"><path d="${subset(roads.roads)}" stroke="#d8d3c8" stroke-width="2"/><path d="${subset(roads.major)}" stroke="#c6bfb0" stroke-width="6"/><path d="${road}" stroke="#171815" stroke-width="13"/><path d="${road}" stroke="#ffde12" stroke-width="8"/></g>
+ const cities=cam.frame(t('Deaths on and near Maple, 2001–2026','Muertes en Maple y sus alrededores, 2001–2026'),`<path fill="var(--map-park)" d="${subset(roads.parks)}"/><g fill="none"><path d="${subset(roads.roads)}" stroke="var(--map-local)" stroke-width="2"/><path d="${subset(roads.major)}" stroke="var(--map-major)" stroke-width="6"/><path d="${road}" stroke="var(--ink)" stroke-width="13"/><path d="${road}" stroke="var(--gold)" stroke-width="8"/></g>
  ${cam.roadLabel('Maple Ave',[283,199])}
  <g class="nc-name"><text x="93" y="285">Oak Lawn</text><text x="1104" y="219">Mockingbird</text><text x="432" y="79">Hawthorne</text><text x="719" y="75">Hudnall</text><text x="910" y="62">Stutz</text></g>${pins}`)
  const years=Array.from({length:26},(_,n)=>2001+n)
@@ -74,8 +74,8 @@ function driveway({t},source){
  <div class="pb-turn">
  <img width="1600" height="900" loading="lazy" src="${media}city.webp" alt="${t('The median at Knight leaves no separate southbound turn lane for Sunshine Cleaners.','El camellón de Knight no deja un carril de giro al sur para Sunshine Cleaners.')}">
  <img class="pb-revision" loading="lazy" src="${media}lanes.webp" alt="">
- <svg viewBox="0 0 800 450" aria-hidden="true" class="pb-revision"><g stroke="#171815" stroke-width="12"><path id="pb-turn-path" pathLength="1" d="M709 216 L565 223 Q511 226 462 242 T300 259 H247 Q174 259 174 327 V355" fill="none"/></g><use href="#pb-turn-path" stroke="#ffde12" stroke-width="6"/>
- <path d="M160 344L174 370L188 344Z" fill="#ffde12" stroke="#171815" stroke-width="4"/></svg>
+ <svg viewBox="0 0 800 450" aria-hidden="true" class="pb-revision"><g stroke="var(--ink)" stroke-width="12"><path id="pb-turn-path" pathLength="1" d="M709 216 L565 223 Q511 226 462 242 T300 259 H247 Q174 259 174 327 V355" fill="none"/></g><use href="#pb-turn-path" stroke="var(--gold)" stroke-width="6"/>
+ <path d="M160 344L174 370L188 344Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="4"/></svg>
  <b>Knight St</b><b>Sunshine Cleaners</b>
  </div><p class="pb-turn-note" role="status">${t('The raised median serves a northbound turn into Knight. There is no dedicated southbound turn lane for the cleaner’s driveway.','El camellón permite girar a Knight en sentido norte. No hay un carril exclusivo para girar hacia la tintorería en sentido sur.')}</p>
  <figcaption>${t('Our sketch allows 90 feet to enter and 80 feet to wait. The farther driveway is about 251 feet from the crosswalk. The nearer one is only 123 feet away. The bike buffer disappears at the tightest point. This idea would need an engineering review.','Nuestro esquema reserva 90 pies para entrar y 80 para esperar. La entrada más lejana queda a unos 251 pies del cruce. La más cercana está a solo 123 pies. En el punto más estrecho se pierde la separación de la ciclovía. La idea requiere evaluación técnica.')} ${source(25,t('Original Dallas plan','Plano original de Dallas'))}</figcaption></figure>`
@@ -89,25 +89,25 @@ function neighborhoodMap({t},source,jacobView){
  })))
  const road=cam.lines(roads.maple)
  const layer=key=>nearby(jacobView&&uptown[key]?roads[key].concat(uptown[key]):roads[key])
- const streets=`<path fill="#ccdabc" d="${layer('parks')}"/><g fill="none"><path d="${layer('roads')}" stroke="#d8d3c8" stroke-width="2"/><path d="${layer('major')}" stroke="#c6bfb0" stroke-width="${jacobView?3:6}"/></g>`
+ const streets=`<path fill="var(--map-park)" d="${layer('parks')}"/><g fill="none"><path d="${layer('roads')}" stroke="var(--map-local)" stroke-width="2"/><path d="${layer('major')}" stroke="var(--map-major)" stroke-width="${jacobView?3:6}"/></g>`
  const heading=jacobView?t('Two destinations in the same area','Dos destinos en la misma zona'):t('Six approaches to Maple','Seis accesos a Maple')
- const mark=([x,y],a,b,name,color='#171815')=>{
+ const mark=([x,y],a,b,name,color='var(--ink)')=>{
   const width=name.length*11.8+28
-  return `<g class="pb-pin"><path stroke="${color}" stroke-width="2" d="M${x} ${y} L${a} ${b}"/><circle cx="${x}" cy="${y}" fill="${color}" r="6"/><rect x="${a-width/2}" y="${b-22}" width="${width}" height="44" rx="3" fill="${color}"/><text x="${a}" y="${b+7}" fill="white">${name}</text></g>`
+  return `<g class="pb-pin"><path stroke="${color}" stroke-width="2" d="M${x} ${y} L${a} ${b}"/><circle cx="${x}" cy="${y}" fill="${color}" r="6"/><rect x="${a-width/2}" y="${b-22}" width="${width}" height="44" rx="3" fill="${color}"/><text x="${a}" y="${b+7}" fill="var(--white)">${name}</text></g>`
  }
  let highlights='',labels=''
  if(jacobView){
   const [hospital,[x,y]]=jacob.map(cam.point)
-  labels=`<circle class="pb-area" cx="${x}" cy="${y}" r="61" fill="#1755ae26" stroke="#1755ae" stroke-width="3"/>${mark(hospital,150,119,'Parkland Hospital')}${mark([x-43,y-43],508,344,t('State Thomas area','Zona de State Thomas'),'#1755ae')}`
+  labels=`<circle class="pb-area" cx="${x}" cy="${y}" r="61" fill="var(--route-wash)" stroke="var(--blue)" stroke-width="3"/>${mark(hospital,150,119,'Parkland Hospital')}${mark([x-43,y-43],508,344,t('State Thomas area','Zona de State Thomas'),'var(--blue)')}`
  }else{
   const positions=[[1071,343],[841,108],[674,363],[509,124],[309,350],[126,145]]
   crossings.forEach(([name,point],i)=>{
    const geometry=name==='Wycliff Ave'?wycliff:name==='Medical District Dr'?medical:roads.names[name]
-   highlights+=`<path d="${nearby(geometry)}" fill="none" stroke="#007c64" stroke-width="5"/>`
+   highlights+=`<path d="${nearby(geometry)}" fill="none" stroke="var(--map-connector)" stroke-width="5"/>`
    labels+=mark(cam.point(point),...positions[i],name)
   })
  }
- const svg=cam.frame(heading,`${streets}<g class="pb-connect">${highlights}</g><g fill="none"><path d="${road}" stroke="#171815" stroke-width="13"/><path d="${road}" stroke="#ffde12" stroke-width="8"/></g>
+ const svg=cam.frame(heading,`${streets}<g class="pb-connect">${highlights}</g><g fill="none"><path d="${road}" stroke="var(--ink)" stroke-width="13"/><path d="${road}" stroke="var(--gold)" stroke-width="8"/></g>
  ${cam.roadLabel('Maple Ave',jacobView?[324,226]:[412,231])}${labels}`)
  return `<figure class="pb-geography" data-reveal><h3>${heading}</h3>
  <div class="pb-scroll" tabindex="0" role="region" aria-label="${heading}">${svg}</div>
@@ -123,26 +123,26 @@ function eveningMap({t}){
   const [a,b]=names[i],[u,v]=r.points[0][0]
   const path=r.points.flat().map(pt=>pt.join(',')).join(' ')
   return `<g data-line="${i}" class="${i===1?'selected':''}">
-  <polyline points="${path}" fill="none" stroke="#142934" stroke-width="36"/>
-  ${r.points.map((pts,j)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" pathLength="1" stroke="${j?'#e33521':'#fffefa'}" stroke-width="21"/>`).join('')}
-  <path d="M${a} ${b}L${u} ${v}" stroke="#fffefa" stroke-width="5"/>
-  <circle cx="${u}" cy="${v}" r="23" fill="#fce547" stroke="#142934" stroke-width="7"/>
-  <rect x="${a-207}" y="${b-47}" width="414" height="94" fill="#f9f7f0"/>
+  <polyline points="${path}" fill="none" stroke="var(--route-ink)" stroke-width="36"/>
+  ${r.points.map((pts,j)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" pathLength="1" stroke="${j?'var(--route-maple)':'var(--panel)'}" stroke-width="21"/>`).join('')}
+  <path d="M${a} ${b}L${u} ${v}" stroke="var(--panel)" stroke-width="5"/>
+  <circle cx="${u}" cy="${v}" r="23" fill="var(--route-car)" stroke="var(--route-ink)" stroke-width="7"/>
+  <rect x="${a-207}" y="${b-47}" width="414" height="94" fill="var(--route-paper)"/>
   <text x="${a}" y="${b+15}">${r.name}</text>
   <polyline class="pb-trace" fill="none" stroke="none" points="${path}"/>
   </g>`
  }).join('')
  return `<div class="pb-trip-map" data-reveal><svg viewBox="210 12 1510 1050" role="img" aria-label="${title}">
  <image href="/maple/media/neighborhood/area.webp" transform="translate(${x} ${y}) rotate(${angle})" x="${-side/2}" y="${-side/2}" width="${side}" height="${side}"/>
- <defs><radialGradient id="pb-wash"><stop offset="0" stop-color="#0d1b26" stop-opacity=".31"/><stop offset="1" stop-color="#0d1b26" stop-opacity=".76"/></radialGradient></defs>
+ <defs><radialGradient id="pb-wash"><stop offset="0" stop-color="var(--route-label)" stop-opacity=".31"/><stop offset="1" stop-color="var(--route-label)" stop-opacity=".76"/></radialGradient></defs>
  <rect width="1920" height="1080" fill="url(#pb-wash)"/>
- <g transform="translate(1573 162)" fill="white"><text y="-54" fill="white">N</text><path transform="rotate(65)" d="M0-64L26 30L0 14L-26 30Z"/></g>
+ <g transform="translate(1573 162)" fill="var(--white)"><text y="-54" fill="var(--white)">N</text><path transform="rotate(65)" d="M0-64L26 30L0 14L-26 30Z"/></g>
  <g class="pb-lines">${lines}</g>
- <path d="M1005 784L896 512" stroke="white" stroke-width="5"/>
- <rect x="420" y="386" width="512" height="135" fill="#142934"/>
- <text x="676" y="443" fill="white">Sunshine Cleaners</text><text x="676" y="492" fill="white" font-size="37">4114 Maple Ave</text>
- <circle cx="1005" cy="784" r="24" fill="#142934" stroke="#fffefa" stroke-width="9"/>
- <g class="pb-car" visibility="hidden"><rect x="-44" y="-24" rx="12" width="88" height="48" fill="#fce547" stroke="#142934" stroke-width="6"/><path fill="#142934" d="M11-17H24L28 0L24 17H11ZM-21-17H-12V17H-21Z"/></g>
+ <path d="M1005 784L896 512" stroke="var(--white)" stroke-width="5"/>
+ <rect x="420" y="386" width="512" height="135" fill="var(--route-ink)"/>
+ <text x="676" y="443" fill="var(--white)">Sunshine Cleaners</text><text x="676" y="492" fill="var(--white)" font-size="37">4114 Maple Ave</text>
+ <circle cx="1005" cy="784" r="24" fill="var(--route-ink)" stroke="var(--panel)" stroke-width="9"/>
+ <g class="pb-car" visibility="hidden"><rect x="-44" y="-24" rx="12" width="88" height="48" fill="var(--route-car)" stroke="var(--route-ink)" stroke-width="6"/><path fill="var(--route-ink)" d="M11-17H24L28 0L24 17H11ZM-21-17H-12V17H-21Z"/></g>
  </svg></div>
  <div class="pb-key"><span><i class="pb-approach"></i>${t('Other streets','Otras calles')}</span><span><i></i>Maple Ave</span></div>`
 }

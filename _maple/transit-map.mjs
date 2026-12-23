@@ -15,17 +15,17 @@ const tripStops = {
   Orange:stops.slice(0,3).reverse(),
   TRE:stops.slice(3)
 }
-const colors = {Green:'#00934D',Orange:'#F57625',TRE:'#42549E','001':'#FFDE12','023':'#FFDE12'}
+const colors = {Green:'var(--transit-green)',Orange:'var(--transit-orange)',TRE:'var(--transit-tre)','001':'var(--gold)','023':'var(--gold)'}
 const offsets = {Green:-6,Orange:6,TRE:0,'001':-5,'023':5}
 const keys = Object.keys(colors)
 
 function pin(k) {
-  if (k==='TRE') return '<rect x="-58" y="-36" width="116" height="72" rx="9" fill="#42549E" stroke="#fff" stroke-width="5"/><text fill="#fff" y="13" font-size="40">TRE</text>'
-  if (k[0]==='0') return `<path class="tm-leader" stroke="#171815" stroke-width="5"/><circle r="8" fill="#171815"/><g class="tm-flag"><circle r="45" fill="#FFDE12" stroke="#171815" stroke-width="5"/><text fill="#171815" font-size="48" y="16">${Number(k)}</text></g>`
-  return `<path class="tm-leader" stroke="#171815" stroke-width="4"/><g class="tm-flag" stroke="#fff" stroke-width="5">
-    <circle r="43" fill="${colors[k]}"/><rect x="-16" y="-24" width="32" height="36" rx="7" fill="#fff"/>
-    <rect x="-13" y="-20" width="26" height="15" fill="#142934" stroke="none"/>
-    <path d="M-9 12l-7 12M9 12l7 12M-11 20h22"/><path d="M-9 4h1M8 4h1" stroke="#142934" stroke-width="7" stroke-linecap="round"/></g>`
+  if (k==='TRE') return '<rect x="-58" y="-36" width="116" height="72" rx="9" fill="var(--transit-tre)" stroke="var(--white)" stroke-width="5"/><text fill="var(--white)" y="13" font-size="40">TRE</text>'
+  if (k[0]==='0') return `<path class="tm-leader" stroke="var(--ink)" stroke-width="5"/><circle r="8" fill="var(--ink)"/><g class="tm-flag"><circle r="45" fill="var(--gold)" stroke="var(--ink)" stroke-width="5"/><text fill="var(--ink)" font-size="48" y="16">${Number(k)}</text></g>`
+  return `<path class="tm-leader" stroke="var(--ink)" stroke-width="4"/><g class="tm-flag" stroke="var(--white)" stroke-width="5">
+    <circle r="43" fill="${colors[k]}"/><rect x="-16" y="-24" width="32" height="36" rx="7" fill="var(--white)"/>
+    <rect x="-13" y="-20" width="26" height="15" fill="var(--route-ink)" stroke="none"/>
+    <path d="M-9 12l-7 12M9 12l7 12M-11 20h22"/><path d="M-9 4h1M8 4h1" stroke="var(--route-ink)" stroke-width="7" stroke-linecap="round"/></g>`
 }
 
 export function transitMap({t,es,escape}) {
@@ -55,11 +55,11 @@ export function transitMap({t,es,escape}) {
     const [cx,cy,w]=stationLabels[i]
     const name = stops[i]+(i===3?' · TRE':'')
     return `<g class="tm-station" data-station="${i}">
-      <path d="M${x},${y} L${cx},${cy}" stroke="#171815" stroke-width="4"/>
-      <circle cx="${x}" cy="${y}" r="16" fill="white" stroke="#171815" stroke-width="6"/>
+      <path d="M${x},${y} L${cx},${cy}" stroke="var(--ink)" stroke-width="4"/>
+      <circle cx="${x}" cy="${y}" r="16" fill="var(--white)" stroke="var(--ink)" stroke-width="6"/>
       <g transform="translate(${cx},${cy})">
-        <g class="tm-full"><rect x="${-w/2}" y="-31" width="${w}" height="62" rx="7"/><text y="12" font-size="36" fill="white">${name}</text></g>
-        <g class="tm-small"><circle r="55"/><text y="23" font-size="68" fill="white">${'ABCD'[i]}</text></g>
+        <g class="tm-full"><rect x="${-w/2}" y="-31" width="${w}" height="62" rx="7"/><text y="12" font-size="36" fill="var(--white)">${name}</text></g>
+        <g class="tm-small"><circle r="55"/><text y="23" font-size="68" fill="var(--white)">${'ABCD'[i]}</text></g>
       </g></g>`
   }).join('')
   return `<section class="tm" id="transit" data-transit-map lang="${es?'es':'en'}" aria-labelledby="tm-heading">
@@ -73,21 +73,21 @@ export function transitMap({t,es,escape}) {
         <desc id="tm-map-desc">${Object.values(notes).map(s=>escape(s)).join(' ')}</desc>
         <image x="-60" y="40" width="2040" height="1090" href="/maple/media/transit-map/streets.svg"/>
         <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="${maple}" stroke="#171815" stroke-width="23"/>
-          <path d="${maple}" stroke="#FFDE12" stroke-width="14"/>
+          <path d="${maple}" stroke="var(--ink)" stroke-width="23"/>
+          <path d="${maple}" stroke="var(--gold)" stroke-width="14"/>
           ${keys.map(k=>`<g data-trace="${k}" transform="translate(${offsets[k]} 0)">
             <defs><path id="tm-path-${k}" d="${routes[k].track}"/></defs>
-            <use href="#tm-path-${k}" stroke="#171815" stroke-width="19"/>
+            <use href="#tm-path-${k}" stroke="var(--ink)" stroke-width="19"/>
             <path data-motion="${k}" d="${routes[k].d}" stroke="none"/>
             <use href="#tm-path-${k}" stroke="${colors[k]}" stroke-width="13"/>
           </g>`).join('')}
         </g>
-        <g font-weight="700" fill="#171815">
+        <g font-weight="700" fill="var(--ink)">
           <text x="22" y="165" font-size="68">Dallas, TX</text>
-          <text x="635" y="396" text-anchor="middle" transform="rotate(43.5 635 368)" fill="#fff" font-size="40" stroke="#171815" stroke-width="11" stroke-linejoin="round" paint-order="stroke">Maple Ave</text>
-          <g transform="translate(1850 161)"><circle r="75" stroke="#171815" stroke-width="3" fill="#F8F5EB"/><text font-size="34" text-anchor="middle" y="-28">N</text><path d="M0 -34 L21 35 0 21 -21 35Z" transform="translate(0 15) rotate(${north})"/></g>
+          <text x="635" y="396" text-anchor="middle" transform="rotate(43.5 635 368)" fill="var(--white)" font-size="40" stroke="var(--ink)" stroke-width="11" stroke-linejoin="round" paint-order="stroke">Maple Ave</text>
+          <g transform="translate(1850 161)"><circle r="75" stroke="var(--ink)" stroke-width="3" fill="var(--paper)"/><text font-size="34" text-anchor="middle" y="-28">N</text><path d="M0 -34 L21 35 0 21 -21 35Z" transform="translate(0 15) rotate(${north})"/></g>
           <g text-anchor="middle">${railLabels}</g>
-          <circle cx="${board[0]}" cy="${board[1]}" r="14" fill="#FFDE12" stroke="#171815" stroke-width="5"/>
+          <circle cx="${board[0]}" cy="${board[1]}" r="14" fill="var(--gold)" stroke="var(--ink)" stroke-width="5"/>
           <g text-anchor="middle" style="display:none" data-markers>
             ${keys.map(k=>`<g data-marker="${k}"><g class="tm-size">${pin(k)}</g></g>`).join('')}
           </g>

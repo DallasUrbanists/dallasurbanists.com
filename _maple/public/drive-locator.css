@@ -1,19 +1,19 @@
 .drive-locator {
   container-type:inline-size;
   font-family:"Segoe UI",Arial,sans-serif;
-  color:#171815;
+  color:var(--ink);
   margin:1.35rem 0;
 }
 .drive-locator .dl-stage {
-  background:#f8f5eb;
+  background:var(--paper);
   position:relative;
   aspect-ratio:16/9;
   overflow:hidden;
-  border:1px solid #b8af9e;
+  border:1px solid var(--map-highway);
 }
 .dl-map {width:100%;height:100%;display:block}
 .dl-north {
-  fill:#171815;
+  fill:var(--ink);
   position:absolute;
   top:5.8%;
   right:4.4%;
@@ -21,16 +21,16 @@
   pointer-events:none;
 }
 .dl-street,.dl-edge,.dl-bracket {vector-effect:non-scaling-stroke}
-.dl-edge {stroke:#171815;stroke-width:clamp(7px,1.0833cqi,14px)}
+.dl-edge {stroke:var(--ink);stroke-width:clamp(7px,1.0833cqi,14px)}
 .dl-street {stroke-width:clamp(4px,.66667cqi,8.6px)}
 .dl-bracket {stroke-width:clamp(2.5px,.32cqi,4px)}
-.dl-lines circle {stroke:#f8f5eb;stroke-width:clamp(1px,.125cqi,2px);fill:#171815;vector-effect:non-scaling-stroke}
+.dl-lines circle {stroke:var(--paper);stroke-width:clamp(1px,.125cqi,2px);fill:var(--ink);vector-effect:non-scaling-stroke}
 .dl-labels {
   font-family:"Segoe UI",Arial,sans-serif;
   font-size:20px;
   font-weight:700;
-  fill:#fff;
-  stroke:#171815;
+  fill:var(--white);
+  stroke:var(--ink);
   stroke-width:.22em;
   stroke-linejoin:round;
   paint-order:stroke fill;
@@ -40,17 +40,17 @@
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:1px;
-  border:1px solid #171815;
+  border:1px solid var(--ink);
   border-bottom:none;
-  background:#cfcabf;
+  background:var(--rule);
 }
 .dl-switch button {
   display:flex;
   justify-content:center;
   align-items:center;
   gap:.55em;
-  color:#171815;
-  background:#f8f5eb;
+  color:var(--ink);
+  background:var(--paper);
   font:650 clamp(14px,2cqi,17px)/1.15 "Segoe UI",Arial,sans-serif;
   min-height:46px;
   padding:8px 5px;
@@ -61,17 +61,17 @@
   flex-shrink:0;
   height:.72em;
   border-radius:50%;
-  background:linear-gradient(90deg,#ffde12 50%,#007c64 50%);
+  background:linear-gradient(90deg,var(--gold) 50%,var(--map-connector) 50%);
   box-shadow:0 0 0 1px currentColor;
 }
-.dl-switch button:nth-child(2)::before {background:#ffde12}
-.dl-switch button:nth-child(3)::before {background:#007c64}
-.dl-switch button:nth-child(4)::before {background:#1755ae}
-.dl-switch button:hover {background:#e7e3d7}
-.dl-switch button[aria-pressed="true"] {background:#171815;color:#fff}
+.dl-switch button:nth-child(2)::before {background:var(--gold)}
+.dl-switch button:nth-child(3)::before {background:var(--map-connector)}
+.dl-switch button:nth-child(4)::before {background:var(--blue)}
+.dl-switch button:hover {background:var(--surface-inset)}
+.dl-switch button[aria-pressed="true"] {background:var(--ink);color:var(--on-dark-text)}
 .dl-switch button:focus-visible {position:relative;z-index:1;outline-offset:-4px}
 .drive-locator .dl-credit {font-size:.93em;margin-top:.4em}
-.dl-error button {min-height:44px;text-decoration:underline;color:#006951}
+.dl-error button {min-height:44px;text-decoration:underline;color:var(--green)}
 @container (max-width:650px) {
   .dl-compact {display:inline}
   .dl-wide {display:none}
@@ -90,7 +90,7 @@
 
 @media screen and (orientation:landscape) and (max-height:500px) and (min-width:600px){
  .drive-locator:has(.dl-switch:not([hidden])){display:grid;grid-template-columns:175px minmax(0,1fr);align-items:center}
- .drive-locator .dl-switch{grid-template-columns:1fr;border-bottom:1px solid #171815}
+ .drive-locator .dl-switch{grid-template-columns:1fr;border-bottom:1px solid var(--ink)}
  .drive-locator .dl-stage{width:100%;max-width:166svh;margin-inline:auto;aspect-ratio:16/9}
  .drive-locator figcaption{grid-column:1/-1}
 }

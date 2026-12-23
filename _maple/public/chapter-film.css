@@ -5,7 +5,7 @@
 }
 .chapter-view .loadfilm:focus-visible{outline-offset:3px;outline-color:var(--green)}
 .chapter-view .loadfilm b{width:fit-content;white-space:nowrap}
-.chapter-view .loadfilm:hover b{background:#ffe954}
+.chapter-view .loadfilm:hover b{background:var(--gold-hover)}
 .chapter-controls{flex:1 1 320px;min-width:0;font-size:16px;line-height:1.4}
 .screen-label{font-variant-numeric:tabular-nums;font-weight:700}
 .chapter-view:not(.watching) .screen-label strong,.watching .chapter-tip,
@@ -18,7 +18,7 @@
 .passage-tools .share-cue{place-items:center;width:34px;height:30px;border-radius:15px;color:var(--green);line-height:1}
 .passage-tools .share-cue svg{width:16px;height:16px}
 .chapter-view.watching .passage:target{box-shadow:none;background:none}
-.chapter-view.watching .passage.current{background:#fff2b0;box-shadow:0 0 0 7px #fff2b0}
+.chapter-view.watching .passage.current{background:var(--highlight);box-shadow:0 0 0 7px var(--highlight)}
 .current .stamp{font-weight:750}
 .wd-credits .passage{font-size:inherit}
 .wd-credits .passage time{min-width:auto}
@@ -87,7 +87,7 @@
  .chapter-view.watching .chapter-controls{flex:1}
  .chapter-view.watching .screen-label{flex-wrap:wrap;gap:3px}
  .chapter-view .chapter-controls:has(.chapter-excerpt:not([hidden])) .screen-label{display:none}
- .chapter-view .chapter-excerpt:not([hidden]){display:block;max-height:calc(100svh - 56px);overflow:auto;padding:0 10px 8px;background:#fff2b0;font-size:17px;line-height:1.35}
+ .chapter-view .chapter-excerpt:not([hidden]){display:block;max-height:calc(100svh - 56px);overflow:auto;padding:0 10px 8px;background:var(--highlight);font-size:17px;line-height:1.35}
  .chapter-excerpt button{display:block;color:var(--green);font-weight:650;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
  .chapter-view .reader-actions{justify-content:space-between;gap:2px 5px;font-size:14px}
  .chapter-view .reader-actions :is(label,button,a){min-height:44px}

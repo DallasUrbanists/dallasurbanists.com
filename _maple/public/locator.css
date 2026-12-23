@@ -1,36 +1,36 @@
-.lc-compare{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1rem,2.6vw,2.75rem);align-items:center;margin:2rem auto 3rem;border-block:1px solid #c6bfb0;padding:1.65rem 0;color:#171815;font:1rem/1.42 "Segoe UI",Arial,sans-serif}
+.lc-compare{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1rem,2.6vw,2.75rem);align-items:center;margin:2rem auto 3rem;border-block:1px solid var(--map-major);padding:1.65rem 0;color:var(--ink);font:1rem/1.42 "Segoe UI",Arial,sans-serif}
 .lc-compare>*{min-width:0}
-.lc-map svg{display:block;width:100%;height:auto;background:#f8f5eb;border:1px solid #c6bfb0}
-.lc-map .lc-name{font:700 29px "Segoe UI",Arial,sans-serif;paint-order:stroke;stroke:#171815;stroke-linejoin:round;stroke-width:6px;fill:white;text-anchor:middle}
+.lc-map svg{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--map-major)}
+.lc-map .lc-name{font:700 29px "Segoe UI",Arial,sans-serif;paint-order:stroke;stroke:var(--ink);stroke-linejoin:round;stroke-width:6px;fill:var(--white);text-anchor:middle}
 .lc-map .lc-road{cursor:pointer}
 .lc-map .lc-road .lc-name{font-size:35px}
 .lc-map .lc-road:not(.lc-active):not(:hover) path{opacity:.5}
-.lc-map p,.lc-key,.lc-copy p:last-child{margin:.65rem 0 0;color:#58574e;font-size:.89rem}
+.lc-map p,.lc-key,.lc-copy p:last-child{margin:.65rem 0 0;color:var(--soft);font-size:.89rem}
 .lc-copy h2{font:700 clamp(1.4rem,2vw,1.92rem)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.03em;margin:1rem 0 .65rem}
 .lc-copy p{margin:.55rem 0}
 .lc-choose,.lc-switch{display:flex;flex-wrap:wrap;gap:.4rem}
 .lc-switch{margin:1.15rem 0 .6rem}
-.lc-compare button{flex:auto;font-size:.97rem;font-weight:700;line-height:1.18;padding:.5rem .48rem;min-height:44px;border:1px solid #928c7c;border-radius:4px}
+.lc-compare button{flex:auto;font-size:.97rem;font-weight:700;line-height:1.18;padding:.5rem .48rem;min-height:44px;border:1px solid var(--control-border);border-radius:4px}
 .lc-switch button{font-size:.9rem}
-.lc-compare button:hover{border-color:#171815;background:#ede8da}
-.lc-compare button[aria-pressed=true]{color:white;background:#171815;border-color:#171815}
-.lc-choose button:first-child[aria-pressed=true]{background:#ffde12;color:#171815}
-.lc-choose button:last-child[aria-pressed=true]{background:#007c64}
-.lc-key b{color:#171815;font-size:1rem}
-.lc-key a{display:block;color:#006951;font-weight:650;margin-top:.4rem}
-.lc-diagram{position:relative;height:92px;overflow:hidden;border-block:2px solid #171815;background:#d8d3c8}
-.lc-diagram>div{display:grid;place-items:center;position:absolute;height:22px;color:white;background:#333630;font:700 27px/1 "Segoe UI Symbol",sans-serif}
+.lc-compare button:hover{border-color:var(--ink);background:var(--surface-muted)}
+.lc-compare button[aria-pressed=true]{color:var(--on-dark-text);background:var(--ink);border-color:var(--ink)}
+.lc-choose button:first-child[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.lc-choose button:last-child[aria-pressed=true]{background:var(--map-connector)}
+.lc-key b{color:var(--ink);font-size:1rem}
+.lc-key a{display:block;color:var(--green);font-weight:650;margin-top:.4rem}
+.lc-diagram{position:relative;height:92px;overflow:hidden;border-block:2px solid var(--ink);background:var(--map-local)}
+.lc-diagram>div{display:grid;place-items:center;position:absolute;height:22px;color:var(--on-dark-text);background:var(--text-strong);font:700 27px/1 "Segoe UI Symbol",sans-serif}
 .lc-lane{width:100%;left:0}
 .lc-lane:nth-child(1){top:0}
-.lc-lane:nth-child(2){top:25%;border-top:1px dashed #f8f5eb;border-bottom:1px solid #ffde12}
-.lc-lane:nth-child(3){top:50%;border-top:1px solid #ffde12;border-bottom:1px dashed #f8f5eb}
+.lc-lane:nth-child(2){top:25%;border-top:1px dashed var(--paper);border-bottom:1px solid var(--gold)}
+.lc-lane:nth-child(3){top:50%;border-top:1px solid var(--gold);border-bottom:1px dashed var(--paper)}
 .lc-lane:nth-child(4){top:75%}
-.lc-diagram .lc-center{left:0;top:33.33%;height:33.34%;width:100%;background:#ffde12;color:#171815;font-size:22px;transform:scaleY(0)}
+.lc-diagram .lc-center{left:0;top:33.33%;height:33.34%;width:100%;background:var(--gold);color:var(--ink);font-size:22px;transform:scaleY(0)}
 .lc-diagram:not([data-mode=before]) .lc-lane:is(:nth-child(2),:nth-child(3)){opacity:0;transform:scaleY(0)}
 .lc-diagram[data-mode=maple] .lc-lane:first-child,.lc-diagram[data-mode=maple] .lc-lane:nth-child(4){height:33.33%}
 .lc-diagram[data-mode=maple] .lc-lane:nth-child(4){top:66.66%}
 .lc-diagram[data-mode=maple] .lc-center{transform:scaleY(1)}
-.lc-diagram[data-mode=greenville] .lc-lane:first-child{top:16.67%;height:33.33%;border-bottom:1px solid #ffde12}
-.lc-diagram[data-mode=greenville] .lc-lane:nth-child(4){top:50%;height:33.33%;border-top:1px solid #ffde12}
+.lc-diagram[data-mode=greenville] .lc-lane:first-child{top:16.67%;height:33.33%;border-bottom:1px solid var(--gold)}
+.lc-diagram[data-mode=greenville] .lc-lane:nth-child(4){top:50%;height:33.33%;border-top:1px solid var(--gold)}
 @media(prefers-reduced-motion:no-preference){.lc-road path,.lc-diagram>div{transition:opacity .24s ease,transform .26s ease,top .3s ease,height .3s ease}}
 @media(max-width:900px){.lc-compare{grid-template-columns:1fr;gap:1rem}.lc-choose button{font-size:.93rem}.lc-map .lc-name{font-size:31px}.lc-map .lc-road .lc-name{font-size:39px}}

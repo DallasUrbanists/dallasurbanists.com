@@ -1,22 +1,22 @@
 @import url('./city-files.css');
-.rd-plan{--z:1;--line:#d3d0c5;--panel:#fffdf8}
+.rd-plan{--z:1;}
 .rd-plan .roll-guide{margin:9px 0 16px;max-width:76ch}
-.roll-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:16px;line-height:1.35}
+.roll-box{background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden;font-size:16px;line-height:1.35}
 .roll-tools,.roll-filter,.roll-scale,.roll-key ul,.roll-docs{display:flex;align-items:center;flex-wrap:wrap}
 .roll-tools{gap:10px 18px;justify-content:space-between;padding:12px 16px}
 .roll-streets,.roll-zoom{display:flex;align-items:stretch;gap:3px}
 .roll-streets{flex:1;max-width:420px}
 .roll-box button,.roll-box select,.roll-tools label{min-height:42px;font-weight:650}
-.roll-box button:not(.roll-pin),.roll-box select{border:1px solid #b3b1a6;background:white;border-radius:6px;color:var(--green)}
+.roll-box button:not(.roll-pin),.roll-box select{border:1px solid var(--rule-strong);background:var(--white);border-radius:6px;color:var(--green)}
 .roll-box button:not(.roll-pin){width:44px;font-size:23px}
 .roll-box button[data-home]{font-size:16px;width:70px;font-variant-numeric:tabular-nums}
 .roll-box select{padding:5px 8px;min-width:0;max-width:100%;font-size:16px}
 .roll-streets select{flex:1;width:100%}
-.roll-box button:not(.roll-pin):enabled:hover{color:white;background:var(--green)}
+.roll-box button:not(.roll-pin):enabled:hover{color:var(--on-dark-text);background:var(--green)}
 .roll-box button:disabled{opacity:.42;cursor:default}
 .roll-tools label{display:flex;gap:7px;align-items:center;cursor:pointer}
 .roll-tools input{width:19px;height:19px;accent-color:var(--green);margin:0}
-.roll-scroll{position:relative;overflow:auto;max-height:510px;overscroll-behavior-x:contain;border-block:1px solid #bbb8ad;background:repeating-linear-gradient(135deg,#eae7de 0 1px,#f5f2e9 1px 9px);scrollbar-color:#527569 #e9e5da;scrollbar-width:thin}
+.roll-scroll{position:relative;overflow:auto;max-height:510px;overscroll-behavior-x:contain;border-block:1px solid var(--rule-strong);background:repeating-linear-gradient(135deg,var(--surface-muted) 0 1px,var(--paper) 1px 9px);scrollbar-color:var(--plan-muted) var(--surface-muted);scrollbar-width:thin}
 .ready .roll-scroll{height:clamp(330px,50vh,446px);cursor:grab;user-select:none;overflow-y:hidden;overflow-anchor:none}
 .roll-frame{position:relative}
 .roll-north{position:absolute;left:8px;top:8px;width:42px;pointer-events:none}
@@ -25,24 +25,24 @@
  .ready .roll-scroll{overflow-y:auto}
  .roll-box :is(button,select),.roll-tools label,.roll-box .roll-key summary{min-height:44px}
 }
-.roll-scroll:focus-visible{outline:3px solid #1755ae;outline-offset:-3px}
+.roll-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .roll-world{width:calc(var(--length)*var(--z)*1px);height:calc(1043px * var(--z));position:relative}
 .roll-piece,.roll-pin{position:absolute;left:calc(var(--x)*var(--z)*1px);top:calc(var(--y)*var(--z)*1px)}
-.roll-piece{display:flex;width:calc(var(--w)*var(--z)*1px);height:calc(var(--h)*var(--z)*1px);background:#d8d3c8}
+.roll-piece{display:flex;width:calc(var(--w)*var(--z)*1px);height:calc(var(--h)*var(--z)*1px);background:var(--rule-light)}
 .roll-piece img{display:block;flex:none;height:100%;max-width:none;pointer-events:none}
 .roll-piece:nth-child(2){clip-path:polygon(0 0,100% 0,100% 100%,19% 100%,19% 96.34%,0 96.34%)}
-.roll-seam{position:absolute;left:calc(7104px * var(--z));top:calc(695px * var(--z));padding:4px 9px;font-size:14px;line-height:1.3;background:var(--paper);border:1px solid var(--line);color:var(--soft);font-weight:600}
-.rp-maple{--case:#b62e24;--type:white;--edge:#8a271b}
-.rp-nearby{--case:white;--type:#aa281d;--edge:#aa281d}
-.rp-possible{--case:#282821;--type:white;--edge:#282821}
+.roll-seam{position:absolute;left:calc(7104px * var(--z));top:calc(695px * var(--z));padding:4px 9px;font-size:14px;line-height:1.3;background:var(--paper);border:1px solid var(--rule);color:var(--soft);font-weight:600}
+.rp-maple{--case:var(--alert-text);--type:var(--white);--edge:var(--alert-border)}
+.rp-nearby{--case:var(--white);--type:var(--alert-strong);--edge:var(--alert-strong)}
+.rp-possible{--case:var(--location-unconfirmed);--type:var(--white);--edge:var(--location-unconfirmed)}
 .roll-pin{width:46px;height:46px;transform:translate(-50%,calc(-50% + var(--side)*83px));display:grid;place-items:center;isolation:isolate}
 .roll-pin span,.roll-filter i{display:grid;place-items:center;background:var(--case);border:2px solid var(--edge);color:var(--type);font-style:normal;font-weight:700;border-radius:50%;line-height:1}
-.roll-pin span{width:34px;height:34px;font-size:18px;box-shadow:0 0 0 3px white,0 1px 4px 4px #17181563}
+.roll-pin span{width:34px;height:34px;font-size:18px;box-shadow:0 0 0 3px var(--white),0 1px 4px 4px var(--shadow-floating)}
 .roll-pin[aria-pressed=true] span,.roll-pin:is(:hover,:focus-visible) span{box-shadow:0 0 0 4px var(--gold),0 0 0 6px var(--ink)}
-.roll-pin:before,.roll-pin:after{content:'';position:absolute;z-index:-1;pointer-events:none;background:var(--edge);border:1px solid white}
+.roll-pin:before,.roll-pin:after{content:'';position:absolute;z-index:-1;pointer-events:none;background:var(--edge);border:1px solid var(--white)}
 .roll-pin:before{width:2px;height:83px;top:calc(50% - 42px - var(--side)*41.5px);left:calc(50% - 2px)}
 .roll-pin:after{height:8px;width:8px;top:calc(50% - var(--side)*83px - 5px);left:calc(50% - 5px);border-radius:50%}
-.roll-scale{justify-content:space-between;gap:12px;padding:4px 16px;background:#f2efe4;border-bottom:1px solid var(--line);font-size:15px;font-weight:650}
+.roll-scale{justify-content:space-between;gap:12px;padding:4px 16px;background:var(--surface-muted);border-bottom:1px solid var(--rule);font-size:15px;font-weight:650}
 .roll-scale div{flex:1;position:relative;display:grid;align-items:center;min-width:0}
 .roll-scale input{accent-color:var(--green);height:35px;width:100%;margin:0;cursor:ew-resize;min-width:0}
 .roll-crashes{padding:11px 16px}
@@ -52,7 +52,7 @@
 .roll-filter select{margin-left:auto;width:min(340px,100%);font-weight:600}
 .roll-explain{color:var(--soft);font-size:15px;margin:7px 0 0;max-width:94ch}
 #roll-records{position:relative}
-.ready #roll-records{padding:14px 48px 14px 14px;margin:12px 0;border-left:4px solid #b62e24;background:#f6f1e7}
+.ready #roll-records{padding:14px 48px 14px 14px;margin:12px 0;border-left:4px solid var(--alert-text);background:var(--paper)}
 #roll-records h4{margin:0;font-size:18px}
 #roll-records ul{margin:0;padding:0;list-style:none;line-height:1.5}
 #roll-records li{margin-top:8px}
@@ -60,19 +60,19 @@
 #roll-records small{display:block;font-size:15px;color:var(--soft)}
 #roll-records a{display:inline-block;min-height:28px}
 #roll-records button{position:absolute;top:6px;right:6px;width:36px}
-.roll-key{border-top:1px solid var(--line);padding:10px 16px 7px}
+.roll-key{border-top:1px solid var(--rule);padding:10px 16px 7px}
 .roll-key ul{gap:8px 18px;list-style:none;padding:0;margin:0;justify-content:space-between}
 .roll-key li{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;min-height:32px;line-height:1.23}
 .rk-icon{display:block;width:37px;height:30px;flex-shrink:0;background:url('/maple/media/roll/key.png') no-repeat;background-size:37.33px 469px;mix-blend-mode:multiply}
 .rk-removed{position:relative}
-.rk-removed:before,.rk-removed:after{content:'';display:block;position:absolute;top:50%;width:100%;height:2px;background:#d42726;transform:rotate(45deg)}
+.rk-removed:before,.rk-removed:after{content:'';display:block;position:absolute;top:50%;width:100%;height:2px;background:var(--alert);transform:rotate(45deg)}
 .rk-removed:after{transform:rotate(-45deg)}
 .roll-key details ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:10px 0 12px}
 .roll-key summary{color:var(--green);cursor:pointer;font-weight:650;min-height:42px;padding-block:10px}
 .roll-docs{margin-top:16px;gap:6px 24px;border-block:1px solid var(--rule);padding:9px 0;line-height:1.3;font-size:16px}
 .roll-docs a{min-height:36px;display:flex;align-items:center;font-weight:650}
 .rd-plan .roll-docs b{margin-right:auto}
-.sg-traffic{max-width:74ch;margin-top:1.5rem;padding:12px 18px;background:var(--surface);border-left:4px solid var(--green)}
+.sg-traffic{max-width:74ch;margin-top:1.5rem;padding:12px 18px;background:var(--panel);border-left:4px solid var(--green)}
 @media(max-width:1030px){
  .roll-key ul,.roll-key details ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .roll-docs b{width:100%}

@@ -1,17 +1,17 @@
 .street-lab .modelset{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 14px;gap:6px}
  .street-lab .modelset button{border-radius:6px;padding:7px 5px;min-height:44px;font-size:15px}
- .street-lab .question{margin:0;padding:10px 14px;font-size:17px;text-align:center;line-height:1.3;font-weight:650;background:#fffdf7;border-bottom:1px solid var(--rule)}
+ .street-lab .question{margin:0;padding:10px 14px;font-size:17px;text-align:center;line-height:1.3;font-weight:650;background:var(--panel);border-bottom:1px solid var(--rule)}
  .street-lab .camera{margin:0;gap:6px;padding:10px}
  .street-lab .camera button{font-size:15px;min-height:40px;padding:6px 11px}
  .street-lab .transport{padding:9px 12px;gap:10px}
  .street-lab .transport button{min-height:42px}
  .street-lab .transport input{height:30px;cursor:pointer}
  .street-lab .transport output{font-size:15px;min-width:84px;text-align:right}
- .street-lab .play3d{background:var(--green);color:white;min-width:105px;padding:9px 10px;flex:none}
+ .street-lab .play3d{background:var(--green);color:var(--on-dark-text);min-width:105px;padding:9px 10px;flex:none}
  .street-lab .play3d[aria-pressed=true]{background:var(--ink)}
  .street-lab .restart{border:1px solid var(--rule);border-radius:50%;width:42px;flex:none;display:grid;place-items:center}
  .street-lab :is(button,input):disabled{cursor:default;opacity:.5}
- .street-lab .stage canvas:focus-visible{outline:3px solid #1755ae;outline-offset:-4px}
+ .street-lab .stage canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
  /* OrbitControls sets touch-action:none inline. Let a vertical swipe scroll the page. */
  @media(pointer:coarse){
   .street-lab .stage canvas{touch-action:pan-y!important}
@@ -19,7 +19,7 @@
   .street-lab .camera button,.street-lab .transport button,.street-lab .transport input{min-height:44px}
   .street-lab .transport .restart{width:44px}
  }
- .street-lab .stage .swipe-tip{display:none;position:absolute;inset:auto 0 0;margin:0;background:#fffdf7e6;text-align:center;color:var(--ink);font-size:14px;line-height:1.4;padding:3px 0;pointer-events:none}
+ .street-lab .stage .swipe-tip{display:none;position:absolute;inset:auto 0 0;margin:0;background:var(--panel-overlay);text-align:center;color:var(--ink);font-size:14px;line-height:1.4;padding:3px 0;pointer-events:none}
  .street-lab .stage canvas[tabindex="-1"],.street-lab .stage[aria-busy=true] canvas{visibility:hidden}
  .street-lab .stage span{max-width:90%;text-align:center;line-height:1.3;font-size:16px}
  .street-lab .stage span:empty{display:none}

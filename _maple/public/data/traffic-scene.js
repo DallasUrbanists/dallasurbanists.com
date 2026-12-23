@@ -1,3 +1,23 @@
+import {readColors} from '../colors.js'
+// Resolve the CSS palette once for the canvas renderer.
+const palette=readColors({
+  routePaper:'--route-paper',
+  routeInk:'--route-ink',
+  routeMuted:'--route-muted',
+  green:'--green',
+  routeCar:'--route-car',
+  routeMaple:'--route-maple',
+  routeBorder:'--route-border',
+  panel:'--panel',
+  routeSecondary:'--route-secondary',
+  paper:'--paper',
+  ink:'--ink',
+  mapConnector:'--map-connector',
+  gold:'--gold',
+  mapPark:'--map-park',
+  mapLocal:'--map-local',
+  mapMajor:'--map-major',
+})
 // Dallas Urbanists. Avila’s v15 canvas illustration, adapted from Lunch.cjs.
 // Route and street geometry © OpenStreetMap contributors (ODbL).
 export function createScene(out, streets, routes, t) {
@@ -6,7 +26,7 @@ function createCanvas(width,height) {
   return Object.assign(document.createElement('canvas'),{width,height})
 }
 let mph = 22.4
-const bg='#f9f7f0',ink='#142934',sub='#455c5c',green='#006951',yellow='#fce547',mapleRed='#e33521',hair='#bdc9c2',black='#191914',white='#fffefa',blue='#007eae'
+const bg=palette.routePaper,ink=palette.routeInk,sub=palette.routeMuted,green=palette.green,yellow=palette.routeCar,mapleRed=palette.routeMaple,hair=palette.routeBorder,black='#191914',white=palette.panel,blue=palette.routeSecondary
 const clip=x=>Math.max(0,Math.min(1,x)),ez=x=>clip(x)**2*(3-2*clip(x)),ramp=(s,a,b)=>ez((s-a)/(b-a)),mix=(x,y,p)=>x+(y-x)*p
 const draw=(a,fn)=>{if(a<=0)return;c.save();c.globalAlpha*=clip(a);fn();c.restore()}
 const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
@@ -86,17 +106,17 @@ function stroke(path,col,width,bend=0){
 
 
 const mapLayer=createCanvas(1920,1080)
-const paper='#f8f5eb',mapInk='#171815',route='#007c64',main='#ffde12'
+const paper=palette.paper,mapInk=palette.ink,route=palette.mapConnector,main=palette.gold
 function prepareMap(){
  c.save()
  box(0,0,1920,1080,paper)
  for(const path of streets.park){
   c.beginPath()
   for(const [x,y] of path)c.lineTo(x,y)
-  c.fillStyle='#ccdabc'; c.fill()
+  c.fillStyle=palette.mapPark; c.fill()
  }
- for(const path of streets.local) stroke(path,'#d8d3c8',2.1)
- for(const path of streets.major) stroke(path,'#c6bfb0',4.5)
+ for(const path of streets.local) stroke(path,palette.mapLocal,2.1)
+ for(const path of streets.major) stroke(path,palette.mapMajor,4.5)
  for(const path of streets.maple) stroke(path,mapInk,20.8)
  for(const path of streets.maple) stroke(path,main,12.8)
  const shade=c.createLinearGradient(0,0,0,1080)
@@ -218,7 +238,7 @@ function makeCar(){
  rect(-16,-11,23,22,4.5,yellow)
  rect(-14,-10,18,3,1.5,'#fff49d')
  for(let k of [-1,1]){
-  rect(-36,k*10-4.5,5.5,9,2,'#e33521')
+  rect(-36,k*10-4.5,5.5,9,2,palette.routeMaple)
   rect(30,k*10-4.5,5.5,9,2.7,white)
  }
  rect(35,-5.5,2.5,11,1.2,edge)

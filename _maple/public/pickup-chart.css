@@ -1,21 +1,21 @@
 .pu-kicker{text-transform:uppercase;letter-spacing:.1em;font-weight:750;font-size:14px;line-height:1.3;color:var(--green)}
-.pu-chart{padding:clamp(19px,2vw,32px);border-radius:16px;color:#fff;background:var(--dark);min-width:0}
+.pu-chart{padding:clamp(19px,2vw,32px);border-radius:16px;color:var(--on-dark-text);background:var(--dark);min-width:0}
 .pu-chart .pu-kicker{color:var(--gold);font-size:13px}
 .pu-chart h2{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;margin-top:8px;line-height:1.12;text-wrap:balance}
 .pu-tabs{display:flex;align-items:center}
-.pu-tabs{margin:15px 0 7px;padding:3px;gap:2px;border:1px solid #ffffff52;border-radius:10px}
+.pu-tabs{margin:15px 0 7px;padding:3px;gap:2px;border:1px solid var(--glass-raised);border-radius:10px}
 .pu-tabs button{border-radius:7px;font-size:clamp(14px,1.05vw,16px);line-height:1.15;min-height:42px;flex:auto;padding:4px;font-weight:650}
-.pu-tabs button[aria-pressed=true]{background:var(--white);color:var(--dark)}
-.pu-tabs button:hover,.pu-tabs button:focus-visible{outline:2px solid white;outline-offset:-2px}
+.pu-tabs button[aria-pressed=true]{background:var(--panel);color:var(--dark)}
+.pu-tabs button:hover,.pu-tabs button:focus-visible{outline:2px solid var(--white);outline-offset:-2px}
 .pu-bar{display:grid;align-items:center;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;line-height:1.23;padding:13px 0;text-decoration:none;font-size:clamp(16px,1.3vw,20px);font-weight:620}
-.pu-letter{font-weight:750;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid #fff9}
-.pu-track{display:block;height:7px;background:#ffffff25;border-radius:5px;margin-top:8px}
+.pu-letter{font-weight:750;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid var(--glass-bright)}
+.pu-track{display:block;height:7px;background:var(--glass-soft);border-radius:5px;margin-top:8px}
 .pu-track i{height:100%;display:block;background:var(--gold);border-radius:inherit}
 .pu-bar strong{text-align:right;min-width:4.3ch;font-size:clamp(22px,1.9vw,27px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .pu-bar:hover .pu-letter,.pu-bar:focus-visible .pu-letter{background:var(--gold);color:var(--dark);border-color:var(--gold)}
 .pu-bar:focus-visible{outline-color:var(--gold)}
-.pu-bar+.pu-bar{border-top:1px solid #ffffff40}
-.pu-caption{font-size:15px;line-height:1.36;color:#dbebe1;margin-top:8px}
+.pu-bar+.pu-bar{border-top:1px solid var(--glass)}
+.pu-caption{font-size:15px;line-height:1.36;color:var(--on-dark);margin-top:8px}
 @media(max-width:610px){
  .pu-chart{padding:17px 15px}
  .pu-tabs button{font-size:14px;min-height:44px;padding:3px}
@@ -28,12 +28,11 @@
 .pu-chart:has(.pu-tabs button:nth-child(n+3)[aria-pressed=true]) .pu-bar strong{min-width:7.5ch}
 @media(max-width:520px){ .pu-bar strong{font-size:17px}}
 
-.pu-chart{--dark:#123e35;--white:#fffdf7}
 .pu-bar strong{white-space:nowrap}
 .pb .pu-chart{max-width:680px;margin:32px auto;scroll-margin-top:90px}
-.pb .pu-chart #pu-question{color:white;margin:8px 0 0;font-size:clamp(23px,2.2vw,32px);line-height:1.12}
-.pb .pu-chart .pu-bar{color:white;text-decoration:none}
-.pb .pu-chart .pu-caption{font-size:15px;line-height:1.36;margin:8px 0 0;color:#dbebe1}
+.pb .pu-chart #pu-question{color:var(--on-dark-text);margin:8px 0 0;font-size:clamp(23px,2.2vw,32px);line-height:1.12}
+.pb .pu-chart .pu-bar{color:var(--on-dark-text);text-decoration:none}
+.pb .pu-chart .pu-caption{font-size:15px;line-height:1.36;margin:8px 0 0;color:var(--on-dark)}
 .pb .pu-chart .pu-full{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:10px 18px;background:var(--gold);border-radius:24px;color:var(--ink);font-size:16px;line-height:1.3;font-weight:700;text-decoration:none}
 .pb .pu-full:hover{text-decoration:underline}
 /* Keep the controls and their results together on short screens. */
@@ -61,5 +60,5 @@
 }
 .pu-chart .pu-kicker{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pu-chart .direct-share{margin:-12px -7px -12px 0;border-radius:50%;color:var(--gold)}
-.pu-chart .direct-share:focus-visible{outline-color:white}
-.pu-chart .direct-share:hover{background:#ffffff1c}
+.pu-chart .direct-share:focus-visible{outline-color:var(--on-dark-text)}
+.pu-chart .direct-share:hover{background:var(--glass-soft)}

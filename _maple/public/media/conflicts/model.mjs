@@ -133,7 +133,7 @@ sym=(id,v)=>'<g id="'+id+'">'+v+'</g>',
 arrow=(x,y,a,c,z=1)=>move(x,y,path('M0 -.53 .38 .42 0 .23 -.38 .42Z',c),a,z),
 tile=(w,h,c)=>rect(-w/2,-h/2,w,h,c);
 function vehicle(col){
- const [base,lo,hi]=({r:['#f43825','#ad211f','#ff7763'],y:['#ffce0b','#cd870c','#ffef72'],g:['#aebbc3','#768593','#dae1e4'],k:['#93a3ae','#63788a','#b9cbd0']})[col];
+ const [base,lo,hi]=({r:['var(--street-danger)','#ad211f','#ff7763'],y:['var(--street-warning)','#cd870c','#ffef72'],g:['#aebbc3','#768593','#dae1e4'],k:['#93a3ae','#63788a','#b9cbd0']})[col];
  let v=rect(-.80,-2.08,1.96,4.48,'#142735',.34,'opacity=".40"');
  for(let n of [-1,1]){
  v+=rect(n*.86-.105,-1.61,.21,.75,'#1e2a30',.06)+rect(n*.86-.105,.94,.21,.74,'#1e2a30',.06);
@@ -155,7 +155,7 @@ function definitions(){
  for(let y of [-2.04,2.01])b+=dot(-.705,y,.52,'#ffbe00','opacity=".42"')+dot(-.705,y,.25,'#ff9806')+dot(-.705,y,.126,'#fff98c');
  v+=sym('brake',a+line('M-.33 1.49H.33','#ff3929',.104))+sym('signal',b);
  v+=sym('tree',dot(.48,.65,1.62,'#345045','opacity=".15"')+path('M-1.5 -.68L-.76 -1.56 .63 -1.55 1.62 -.52 1.46 .74 .41 1.67 -.64 1.55 -1.54 .63Z','#578965')+path('M-1.5 -.68L-.76 -1.56 .63 -1.55 1.49 -.66 .93 .57 -.01 1.12 -1.26 .7Z',treeGreen)+path('M-1.5 -.68L-.76 -1.56 .63 -1.55 .79 -.54 -.25 .35 -1.05 .02Z','#93b97a')+path('M-1.5 -.68L-.76 -1.56 .63 -1.55 -.35 -.67Z','#aaca8d'));
- v+=sym('shop',rect(12.9,-6.7,12.9,13.4,'#000',.16,'opacity=".14"')+
+ v+=sym('shop',rect(12.9,-6.7,12.9,13.4,'var(--black)',.16,'opacity=".14"')+
   rect(12.5,-6.6,13,13.2,'#fff2d5',.13)+rect(12.94,-6.19,12.2,12.38,'#d9d3c6',.12)+
   rect(11.95,-5.4,.65,10.8,'#41787a',.10)+rect(16,-3.3,2.2,2.1,'#beb8ac',.1)+
   rect(15.85,-3.45,2.2,2.1,'#ebe6da',.1)+dot(16.96,-2.41,.68,'#9da6a5'))
@@ -195,7 +195,7 @@ function view(o){
 function street(p,long){
  const lo=long?-226:-32,hi=long?65:68
  const ranges=long?[[lo,hi]]:[[lo,-3.75],[3.75,hi]]
- let road=rect(-38,lo,76,hi-lo,'#abc886')
+ let road=rect(-38,lo,76,hi-lo,'var(--street-grass)')
  if(long){
   for(const k of [-1,1])road+=tr(
     rect(9.43,lo,.24,hi-lo,'#b8d492')+rect(12.4,lo,1.6,hi-lo,'#dfddca')+
@@ -262,7 +262,7 @@ function paths(o,on){
    const h=point(p?-2.64:ex+(far-ey)*hi,far)
    over+=path('M'+l+'L'+a+'L'+h+'Z',p?'#60e3bd':'#ff6145','none',0,'opacity=".24"')+
     line('M'+l+'L'+a+'L'+h,p?'#9af6d4':'#ff957a',.19,'.64 .47')+
-    dot(ex,-ey,.33,'white')+dot(ex,-ey,.205,p?'#007c64':'#a03525')
+    dot(ex,-ey,.33,'var(--white)')+dot(ex,-ey,.205,p?'var(--map-connector)':'#a03525')
   }
   if(t>2.65&&(p||dt<0)){
    const rad=p?6.35:7.1
@@ -299,7 +299,7 @@ function collision(o){
   const radius=[2.1,.82,2.0,.79,2.46,.84,1.91,.82,2.36,.74,1.93,.8,2.18,.78,1.91,.7,2.19,.75][i]
   return point(Math.cos(i*pi/9+.13)*radius,Math.sin(i*pi/9+.13)*radius)
  })
- return move(x,-y,path('M'+star.join('L')+'Z','#fffef6','#dc412e',.30)+dot(0,0,.39,'#f05738'))
+ return move(x,-y,path('M'+star.join('L')+'Z','var(--panel)','#dc412e',.30)+dot(0,0,.39,'#f05738'))
 }
 function traffic(o,cx,w){
  let html=''

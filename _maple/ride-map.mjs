@@ -16,47 +16,47 @@ export function rideMap({t,es,escape,icon}) {
         <g class="rm-geography">
         <image href="/maple/media/ride-map/streets.svg" x="0" y="-175" width="1200" height="1025"/>
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path class="rm-track" d="${trail}" stroke="#007C64" stroke-width="5" stroke-dasharray="7 10"/>
-          <path class="rm-trace" d="${trail}" stroke="#007C64" stroke-width="7" stroke-dasharray="0 1200" visibility="hidden"/>
+          <path class="rm-track" d="${trail}" stroke="var(--map-connector)" stroke-width="5" stroke-dasharray="7 10"/>
+          <path class="rm-trace" d="${trail}" stroke="var(--map-connector)" stroke-width="7" stroke-dasharray="0 1200" visibility="hidden"/>
         </g>
         <g transform="translate(${uptown})"><g class="rm-anchor">
-          <circle r="10" fill="white" stroke="#007C64" stroke-width="5"/>
+          <circle r="10" fill="var(--white)" stroke="var(--map-connector)" stroke-width="5"/>
           <text class="rm-uptown" y="48" text-anchor="middle">Uptown</text>
         </g></g>
         <g transform="translate(695 394) rotate(43.6)">
           <text class="rm-avenue" text-anchor="middle">Maple Ave</text>
         </g>
         <g transform="translate(${hospital})"><g class="rm-hospital">
-          <rect x="-21" y="-21" width="42" height="42" fill="#1755ae" stroke="white" stroke-width="5" rx="7"/>
-          <path fill="white" d="M-9 -11H-4V-2.5H4V-11H9V11H4V2.5H-4V11H-9Z"/>
+          <rect x="-21" y="-21" width="42" height="42" fill="var(--blue)" stroke="var(--white)" stroke-width="5" rx="7"/>
+          <path fill="var(--white)" d="M-9 -11H-4V-2.5H4V-11H9V11H4V2.5H-4V11H-9Z"/>
         </g></g>
         <g class="rm-area">
-          <path class="rm-lead" d="M159 146V178L249 216" stroke="#171815" stroke-width="2.5" fill="none"/>
-          <circle cx="249" cy="216" r="5" fill="#171815"/>
+          <path class="rm-lead" d="M159 146V178L249 216" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+          <circle cx="249" cy="216" r="5" fill="var(--ink)"/>
           <g class="rm-box" transform="translate(159 113)">
-            <rect x="-112" y="-38" width="224" height="76" fill="#171815" rx="5"/>
-            <text fill="white" text-anchor="middle" font-weight="600" font-size="23">
+            <rect x="-112" y="-38" width="224" height="76" fill="var(--ink)" rx="5"/>
+            <text fill="var(--white)" text-anchor="middle" font-weight="600" font-size="23">
               <tspan x="0" y="-4">Southwestern</tspan><tspan x="0" y="21">Medical District</tspan>
             </text>
           </g>
         </g>
         </g>
         <g class="rm-compass">
-          <circle r="36" fill="#F8F5EB" stroke="#171815" stroke-width="2"/>
-          <path transform="rotate(-1.18)" fill="#171815" d="M0 -27L11 15L0 8L-11 15Z"/>
-          <text text-anchor="middle" y="-46" font-size="21" font-weight="800" stroke="#F8F5EB" stroke-width="6" paint-order="stroke">N</text>
+          <circle r="36" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+          <path transform="rotate(-1.18)" fill="var(--ink)" d="M0 -27L11 15L0 8L-11 15Z"/>
+          <text text-anchor="middle" y="-46" font-size="21" font-weight="800" stroke="var(--paper)" stroke-width="6" paint-order="stroke">N</text>
         </g>
         <g class="rm-geography">
         <g class="rm-bike" transform="translate(${uptown})" aria-hidden="true">
-          <g class="rm-marker" stroke="#007C64" fill="white" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M-12 -23L0 0L12 -23" fill="#007C64" stroke="white" stroke-width="5"/>
-            <circle r="4.5" fill="#007C64" stroke="white" stroke-width="2"/>
+          <g class="rm-marker" stroke="var(--map-connector)" fill="var(--white)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-12 -23L0 0L12 -23" fill="var(--map-connector)" stroke="var(--white)" stroke-width="5"/>
+            <circle r="4.5" fill="var(--map-connector)" stroke="var(--white)" stroke-width="2"/>
             <g transform="translate(0 -49)">
-              <circle r="33" stroke="white" stroke-width="5"/>
+              <circle r="33" stroke="var(--white)" stroke-width="5"/>
               <circle r="32" stroke-width="3.5"/>
               ${spokes(-15)}${spokes(15)}
               <path d="M-15 5L-8 -14H-14M-10 -9L4 5H15L8 -9H-10M4 5L9 -13M5 -14H13" stroke-width="3.25" fill="none"/>
-              <circle cx="4" cy="5" r="2.3" fill="#007C64"/>
+              <circle cx="4" cy="5" r="2.3" fill="var(--map-connector)"/>
             </g>
           </g>
         </g>
@@ -68,7 +68,7 @@ export function rideMap({t,es,escape,icon}) {
           <strong>${t('3.15 miles','3.15 millas')}</strong>
         </div>
         <div class="rm-estimate" hidden>
-          <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="#007C64" stroke-width="4">
+          <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="var(--map-connector)" stroke-width="4">
             <circle cx="40" cy="40" r="34"/><path d="M40 17V40H58" stroke-linecap="round"/>
             <path class="rm-hand" d="M40 6A34 34 0 0 1 74 40" stroke-width="8" stroke-linecap="round"/>
           </svg>

@@ -14,14 +14,14 @@ function rightHook(t){
    <figcaption>${t('An example of the maneuver Jacob describes. The drawing does not depict a specific incident.','Ejemplo de la maniobra que describe Jacob. El dibujo no representa un incidente en particular.')}</figcaption>
   </div>
   <svg viewBox="0 0 570 315" role="img" aria-label="${headline}">
-   <defs>${['#007c64','#1755ae'].map((c,i)=>`<marker id="route-tip${i}" markerWidth="4" markerHeight="4" refX="3.25" refY="2" orient="auto"><path d="M0 0L4 2L0 4L.7 2Z" fill="${c}"/></marker>`).join('')}</defs>
-   <path fill="#dedacf" d="M0 25H570V202H455Q425 202 425 232V315H265V232Q265 202 235 202H0Z"/>
-   <path stroke="white" stroke-dasharray="24 17" stroke-width="4" d="M0 104H570"/>
+   <defs>${['var(--map-connector)','var(--blue)'].map((c,i)=>`<marker id="route-tip${i}" markerWidth="4" markerHeight="4" refX="3.25" refY="2" orient="auto"><path d="M0 0L4 2L0 4L.7 2Z" fill="${c}"/></marker>`).join('')}</defs>
+   <path fill="var(--rule-light)" d="M0 25H570V202H455Q425 202 425 232V315H265V232Q265 202 235 202H0Z"/>
+   <path stroke="var(--white)" stroke-dasharray="24 17" stroke-width="4" d="M0 104H570"/>
    <g font-size="22" font-weight="700">
-    <g class="nc-track" data-path="1" fill="#007c64"><text x="26" y="144">${straight}</text><path d="M30 171H529" pathLength="1" fill="none" stroke="#007c64" stroke-width="9" marker-end="url(#route-tip0)"/></g>
-    <g class="nc-track" data-path="2" fill="#1755ae"><text x="26" y="67">${turn}</text><path d="M30 86H263Q347 86 347 171V289" pathLength="1" fill="none" stroke="#1755ae" stroke-width="9" marker-end="url(#route-tip1)"/></g>
+    <g class="nc-track" data-path="1" fill="var(--map-connector)"><text x="26" y="144">${straight}</text><path d="M30 171H529" pathLength="1" fill="none" stroke="var(--map-connector)" stroke-width="9" marker-end="url(#route-tip0)"/></g>
+    <g class="nc-track" data-path="2" fill="var(--blue)"><text x="26" y="67">${turn}</text><path d="M30 86H263Q347 86 347 171V289" pathLength="1" fill="none" stroke="var(--blue)" stroke-width="9" marker-end="url(#route-tip1)"/></g>
    </g>
-   <circle cx="347" cy="171" r="19" fill="#ffde12" stroke="#171815" stroke-width="3"/><path d="M347 162v10m0 6v2" stroke="#171815" stroke-width="5"/>
+   <circle cx="347" cy="171" r="19" fill="var(--gold)" stroke="var(--ink)" stroke-width="3"/><path d="M347 162v10m0 6v2" stroke="var(--ink)" stroke-width="5"/>
   </svg>
  </figure>`
 }

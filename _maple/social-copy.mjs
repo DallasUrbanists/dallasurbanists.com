@@ -1,6 +1,7 @@
 // Each entry describes the actual destination, including unlisted exhibits.
 // The chapter introductions, FAQ answers and film passages come from their page sources.
 export const pages={
+ 'crash-history':['crossing','Explore the crash history of Maple Avenue through a map, a timeline, police diagrams and memories shared by families.','Explora el historial de choques de Maple Avenue con un mapa, una cronología, diagramas y recuerdos familiares.'],
  '':['','What would make Maple Avenue safer? Watch the Dallas Urbanists documentary, then explore the street, the city’s proposal and the evidence behind the film.',
  '¿Cómo hacemos más segura Maple Avenue? Mira el documental de Dallas Urbanists y explora la calle, la propuesta de la Ciudad y los datos de la película.'],
  faq:['crossing','Would an ambulance get through? Would a drive take longer? Compare the City of Dallas’s answers with what Dallas Urbanists found on Maple.',

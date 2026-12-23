@@ -2,23 +2,23 @@
 function coach(x, y, direction) {
   return `<g data-coach="${direction}" transform="translate(${x} ${y})">
     <g transform="scale(${direction} 1)">
-      <rect x="-44" y="-23" width="76" height="9" rx="4" fill="#dedfd8" stroke="#102336" stroke-width="2"/>
-      <path d="M-59 -18H49Q55 -18 55 -11V13H-64V-5Q-64 -18 -59 -18Z" fill="#ffca30" stroke="#102336" stroke-width="3"/>
-      <path d="M-62 5H54V12H-62Z" fill="#1755ae"/>
-      <path d="M-55 -12H47V0H-59Z" fill="#102e42"/>
-      <path d="M-38 -12V1M-21 -12V1M-4 -12V1M13 -12V1M30 -12V1" stroke="#f5daa0" stroke-width="2"/>
-      <path d="M-62 3H-54" stroke="#fff" stroke-width="4"/>
-      <path d="M51 4H55" stroke="#b4251f" stroke-width="6"/>
-      <path d="M-51 -12H-41V11H-51ZM17 -12H29V11H17Z" fill="#314c60" stroke="#102336" stroke-width="2"/>
-      <circle cx="-30" cy="13" r="7" fill="#dee2df" stroke="#102336" stroke-width="5"/>
-      <circle cx="39" cy="13" r="7" fill="#dee2df" stroke="#102336" stroke-width="5"/>
+      <rect x="-44" y="-23" width="76" height="9" rx="4" fill="var(--bus-roof)" stroke="var(--bus-outline)" stroke-width="2"/>
+      <path d="M-59 -18H49Q55 -18 55 -11V13H-64V-5Q-64 -18 -59 -18Z" fill="var(--bus-body)" stroke="var(--bus-outline)" stroke-width="3"/>
+      <path d="M-62 5H54V12H-62Z" fill="var(--blue)"/>
+      <path d="M-55 -12H47V0H-59Z" fill="var(--bus-window)"/>
+      <path d="M-38 -12V1M-21 -12V1M-4 -12V1M13 -12V1M30 -12V1" stroke="var(--bus-reflection)" stroke-width="2"/>
+      <path d="M-62 3H-54" stroke="var(--white)" stroke-width="4"/>
+      <path d="M51 4H55" stroke="var(--alert-text)" stroke-width="6"/>
+      <path d="M-51 -12H-41V11H-51ZM17 -12H29V11H17Z" fill="var(--bus-door)" stroke="var(--bus-outline)" stroke-width="2"/>
+      <circle cx="-30" cy="13" r="7" fill="var(--bus-wheel)" stroke="var(--bus-outline)" stroke-width="5"/>
+      <circle cx="39" cy="13" r="7" fill="var(--bus-wheel)" stroke="var(--bus-outline)" stroke-width="5"/>
     </g>
   </g>`
 }
 
 function shelter(x, y, color) {
   return `<g transform="translate(${x} ${y})" fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round">
-    <rect x="-31" y="-16" width="62" height="29" fill="#fff" stroke-width="2"/>
+    <rect x="-31" y="-16" width="62" height="29" fill="var(--white)" stroke-width="2"/>
     <path d="M-40 -15L-32 -21H32L40 -15Z" fill="${color}"/>
     <path d="M-31 -14V15M31 -14V15M-19 4H19M-13 4V14M13 4V14"/>
   </g>`
@@ -26,7 +26,7 @@ function shelter(x, y, color) {
 
 function rider(x, y, color) {
   return `<g data-passenger transform="translate(${x} ${y})" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="18" fill="#fff" stroke="${color}" stroke-width="2.5"/>
+    <circle r="18" fill="var(--white)" stroke="${color}" stroke-width="2.5"/>
     <circle cy="-10" r="3.6" fill="${color}"/>
     <path d="M-8 -1L-1 -5L5 -1L9 -2M-1 -5L-2 3L-8 11M-2 3L4 6L6 12" stroke="${color}" stroke-width="4" fill="none"/>
   </g>`
@@ -48,33 +48,33 @@ export function busStop({t,es}) {
     <figcaption><h3>${title}</h3><p>${south}</p></figcaption>
     <div class="cw-panel">
       <svg class="cw-strip" viewBox="0 0 720 290" role="img" aria-label="${t('The proposed stop is just past the crossing. The passenger walks back to the crosswalk, crosses Maple via the island and heads toward Clara Street.','La parada propuesta queda justo después del cruce. La persona regresa al cruce, atraviesa Maple por la isla de refugio y sigue hacia Clara Street.')}">
-        <rect width="720" height="290" fill="#f9f7f0"/>
-        <path d="M0 35H720M0 278H720" stroke="#d8d3c8" stroke-width="2"/>
-        <g stroke="#dedacf">${dots}</g>
-        <rect y="92" width="720" height="128" fill="#44515b"/>
-        <path d="M0 92H720M0 220H720" stroke="#bdb9b2" stroke-width="4"/>
-        <path d="M0 155H211M297 155H720" stroke="#ffce45" stroke-width="6"/>
-        <path d="M0 155H211M297 155H720" stroke="#44515b" stroke-width="2"/>
-        <g fill="#fff">${bars}</g>
-        <g fill="#e6ebeb"><path d="M558 122l22 -11v7h31v8h-31v7Z"/><path d="M157 188l-22 -11v7h-31v8h31v7Z"/></g>
-        <rect x="203" y="142" width="102" height="26" rx="13" fill="#f7d947" stroke="#142934" stroke-width="3"/>
-        <path d="M233 155H275" stroke="#fffaf0" stroke-width="23"/>
-        <rect x="20" y="137" width="151" height="36" rx="6" fill="#142934"/>
-        <text x="95" y="164" fill="#fff" font-size="26">Maple Ave</text>
-        <path d="M506 81H254" fill="none" stroke="#756958" stroke-width="4" stroke-dasharray="9 7"/>
-        <path d="M191 81H254V232H328V269" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
-        <path d="M191 81H254V232H328V269" fill="none" stroke="#006951" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M316 261L328 278L340 261Z" fill="#006951"/>
-        <text x="213" y="268" fill="#142934" font-size="25">Clara St</text>
-        <text x="165" y="26" fill="#006951" font-size="26">${t('Proposed','Propuesta')}</text>
-        <text x="506" y="26" fill="#635949" font-size="26">${t('Original','Original')}</text>
-        <g data-old-stop opacity=".48">${shelter(506,56,'#635949')}</g>
-        <g data-new-stop>${shelter(165,56,'#006951')}</g>
-        <g data-moving-stop opacity="0">${shelter(0,56,'#006951')}</g>
-        ${shelter(530,243,'#243d4a')}
-        <text x="530" y="284" font-size="25" fill="#243d4a">${t('Unchanged','Sin cambio')}</text>
+        <rect width="720" height="290" fill="var(--route-paper)"/>
+        <path d="M0 35H720M0 278H720" stroke="var(--map-local)" stroke-width="2"/>
+        <g stroke="var(--rule-light)">${dots}</g>
+        <rect y="92" width="720" height="128" fill="var(--bus-detail)"/>
+        <path d="M0 92H720M0 220H720" stroke="var(--bus-tire)" stroke-width="4"/>
+        <path d="M0 155H211M297 155H720" stroke="var(--bus-marker)" stroke-width="6"/>
+        <path d="M0 155H211M297 155H720" stroke="var(--bus-detail)" stroke-width="2"/>
+        <g fill="var(--white)">${bars}</g>
+        <g fill="var(--bus-glass)"><path d="M558 122l22 -11v7h31v8h-31v7Z"/><path d="M157 188l-22 -11v7h-31v8h31v7Z"/></g>
+        <rect x="203" y="142" width="102" height="26" rx="13" fill="var(--bus-stripe)" stroke="var(--route-ink)" stroke-width="3"/>
+        <path d="M233 155H275" stroke="var(--bus-light)" stroke-width="23"/>
+        <rect x="20" y="137" width="151" height="36" rx="6" fill="var(--route-ink)"/>
+        <text x="95" y="164" fill="var(--white)" font-size="26">Maple Ave</text>
+        <path d="M506 81H254" fill="none" stroke="var(--bus-curb)" stroke-width="4" stroke-dasharray="9 7"/>
+        <path d="M191 81H254V232H328V269" fill="none" stroke="var(--white)" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M191 81H254V232H328V269" fill="none" stroke="var(--green)" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M316 261L328 278L340 261Z" fill="var(--green)"/>
+        <text x="213" y="268" fill="var(--route-ink)" font-size="25">Clara St</text>
+        <text x="165" y="26" fill="var(--green)" font-size="26">${t('Proposed','Propuesta')}</text>
+        <text x="506" y="26" fill="var(--bus-pavement)" font-size="26">${t('Original','Original')}</text>
+        <g data-old-stop opacity=".48">${shelter(506,56,'var(--bus-pavement)')}</g>
+        <g data-new-stop>${shelter(165,56,'var(--green)')}</g>
+        <g data-moving-stop opacity="0">${shelter(0,56,'var(--green)')}</g>
+        ${shelter(530,243,'var(--bus-text)')}
+        <text x="530" y="284" font-size="25" fill="var(--bus-text)">${t('Unchanged','Sin cambio')}</text>
         ${coach(165,122,1)}${coach(485,188,-1)}
-        ${rider(254,155,'#b43224')}${rider(575,237,'#1755ae')}
+        ${rider(254,155,'var(--alert-text)')}${rider(575,237,'var(--blue)')}
       </svg>
       <div class="cw-tools" hidden>
         <div class="cw-playback">

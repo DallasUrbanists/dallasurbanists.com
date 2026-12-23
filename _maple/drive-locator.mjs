@@ -43,7 +43,7 @@ export function driveLocator({t,es,escape,sources}){
   const words=([,desc,heading,body,link])=>`<b>${heading}</b> ${body}${link?' '+link:''}`
   const text=(name,x,y,angle=0,extra='')=>`<text transform="translate(${x} ${y}) rotate(${angle})" ${extra}>${name}</text>`
   const cross=(name,x,y,side)=>text(name,x,y,0,side==='l'?'text-anchor="end" dx="-.8em"':'text-anchor="start" dx=".8em"')
-  const yellow='#FFDE12',green='#007C64',blue='#1755AE'
+  const yellow='var(--gold)',green='var(--map-connector)',blue='var(--blue)'
   return `<figure class="drive-locator" data-drive-locator lang="${es?'es':'en'}">
     <div class="dl-switch" role="group" aria-label="${t('Choose a map view','Elige una vista del mapa')}" hidden>
       ${views.map(([label],i)=>`<button type="button" aria-pressed="${!i}">${label}</button>`).join('')}
@@ -51,16 +51,16 @@ export function driveLocator({t,es,escape,sources}){
     <div class="dl-stage">
       <svg class="dl-map" viewBox="0 0 1200 675" role="img" aria-label="${views[0][1]}" xmlns="http://www.w3.org/2000/svg">
         <g class="dl-base" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path data-layer="park" fill="#CCDABC"/><path data-layer="water" fill="#D8E2DF"/>
-          <path data-layer="local" stroke="#D8D3C8" stroke-width=".95"/><path data-layer="major" stroke="#C6BFB0" stroke-width="2"/>
-          <path data-layer="highway" stroke="#C6BFB0" stroke-width="3"/><path d="${city}" stroke="#B8AF9E" stroke-width="3.1"/>
+          <path data-layer="park" fill="var(--map-park)"/><path data-layer="water" fill="var(--map-water)"/>
+          <path data-layer="local" stroke="var(--map-local)" stroke-width=".95"/><path data-layer="major" stroke="var(--map-major)" stroke-width="2"/>
+          <path data-layer="highway" stroke="var(--map-major)" stroke-width="3"/><path d="${city}" stroke="var(--map-highway)" stroke-width="3.1"/>
         </g>
         <g class="dl-lines" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <g class="dl-maple">${route(maple,yellow)}${ends(maple)}</g>
           <g class="dl-greenville">${route(greenville,green)}${ends(greenville)}</g>
           <g class="dl-work" opacity="0">
             ${route(work,green)}${ends(work)}
-            <path class="dl-bracket" stroke="#171815" d="M985 291.62h3.5v25.83H985"/>
+            <path class="dl-bracket" stroke="var(--ink)" d="M985 291.62h3.5v25.83H985"/>
           </g>
           <g class="dl-report" opacity="0">
             ${route(area,blue)}${ends(area)}
@@ -93,7 +93,7 @@ export function driveLocator({t,es,escape,sources}){
       </svg>
       <svg class="dl-north" viewBox="0 0 72 98" aria-hidden="true">
         <text x="36" y="17" text-anchor="middle" font-size="21" font-weight="900">N</text>
-        <circle cx="36" cy="62" r="32" fill="#F8F5EB" stroke="#171815" stroke-width="2"/>
+        <circle cx="36" cy="62" r="32" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
         <path d="M36 38L50 79L36 71L22 79Z"/>
       </svg>
     </div>

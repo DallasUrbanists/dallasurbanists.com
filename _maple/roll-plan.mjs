@@ -96,7 +96,7 @@ export function rollPlan(ctx){
     <div class="roll-pins" hidden>${anchors.map(pin).join('')}</div>
    </div>
   </div>
-  <svg class="roll-north" viewBox="0 0 46 46" role="img" aria-label="${t('North points down and right','El norte queda abajo a la derecha')}"><circle cx="23" cy="23" r="22" fill="#fffef9" stroke="#171815"/><path d="M27 27L9 19L16 16L19 9Z" fill="#171815"/><text x="26" y="37" font-size="12" font-weight="bold" fill="#171815">N</text></svg>
+  <svg class="roll-north" viewBox="0 0 46 46" role="img" aria-label="${t('North points down and right','El norte queda abajo a la derecha')}"><circle cx="23" cy="23" r="22" fill="var(--panel)" stroke="var(--ink)"/><path d="M27 27L9 19L16 16L19 9Z" fill="var(--ink)"/><text x="26" y="37" font-size="12" font-weight="bold" fill="var(--ink)">N</text></svg>
   </div>
   <div class="roll-scale" hidden>
    <span>Oak Lawn</span><div><input data-position type="range" min="0" max="10000" value="0" aria-label="${t('Position along Maple Avenue','Posición en Maple Avenue')}"></div><span>Mockingbird</span>

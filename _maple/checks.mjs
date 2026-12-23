@@ -1,3 +1,4 @@
+import './crash-history/check.mjs'
 import {archive} from './research-library/archive.mjs'
 import {creditCues} from './closing-captions.mjs'
 import {listed,isHidden,resources,exhibits,chapterKeys} from './publication.mjs'
@@ -10,6 +11,19 @@ import path from 'node:path'
 const root=fileURLToPath(new URL('./public/',import.meta.url))
 const load=p=>fs.readFileSync(path.join(root,p),'utf8')
 const files=fs.readdirSync(root,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>fs.statSync(path.join(root,s)).isFile())
+// Shared palette checks cover authored styles, not vendor bundles or standalone media.
+const styles=files.filter(file=>!file.includes('/') && file.endsWith('.css'))
+const theme=load('style.css').match(/:root\s*\{([^}]*)\}/)[1]
+const tokens=new Set([...theme.matchAll(/(--[\w-]+)\s*:\s*(?:#|var\()/g)].map(m=>m[1]))
+for(const file of styles){
+ const css=load(file).replace(theme,'').replace(/\/\*[\s\S]*?\*\//g,'')
+ const local=new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(m=>m[1]))
+ for(const name of local){
+  assert(!tokens.has(name),file+' overrides shared '+name)
+ }
+ assert.doesNotMatch(css, /(?:^|[:\s,(])(?:#[a-f\d]{3,8}\b|(?:rgb|hsl)a?\(|(?:white|black)(?![-\w]))/i,file+' should use the shared color palette')
+}
+for(const [,name] of theme.matchAll(/var\((--[\w-]+)\)/g))assert(tokens.has(name),'Unknown palette alias '+name)
 const youtubeID=process.env.MAPLE_YOUTUBE_ID||fs.readFileSync(new URL('./youtube.txt',import.meta.url),'utf8').trim()
 import {isShare,checkSocial} from './social-checks.mjs'
 const pages=files.filter(s=>s.endsWith('.html')&&!isShare(s))
@@ -116,10 +130,10 @@ for(const folder of ['','es/']){
  for(const key of ['lucas-angles','crossing']){
   assert(first.includes('media/course/'+key+'.mp4')&&first.includes('media/course/'+key+'.webp'),key)
  }
- assert.equal(first.match(/<video /g).length,6)
+ assert.equal(first.match(/<video /g).length,5)
  assert(first.includes('class="cost-share"')&&first.includes('class="study-comparison"'))
  assert(first.includes('75¢')&&first.includes('58%')&&first.includes('47%'))
- assert(first.includes('data-chapter-map')&&first.includes('media/chapter-map/crashes.mp4'))
+ assert(first.includes('data-chapter-map')&&first.includes('iframe data-crash-map')&&!first.includes('media/chapter-map/crashes.mp4'))
  assert(!first.includes('media/hudnall.mp4')&&library.includes('media/hudnall.mp4'))
  const paths=Array.from(home.matchAll(/class="path" href="([^"]+)"/g),m=>m[1])
  assert.deepEqual(paths,['faq/','road-diet/#roll-map','sources/','downloads/'].map(k=>base+k))
@@ -261,7 +275,7 @@ for(const folder of ['','es/']){
   const chapter=load(folder+slug+'/index.html')
   // Catalog stills in the final edit, plus labeled frames from M192 and M193.
   const streetAssets=[
-   ['street/m193-shops','worth/m179','worth/m089','street/m067','street/m080'],
+   ['worth/m179','worth/m089','street/m067','street/m080'],
    ['neighborhood/shelter','street/m192-crossing'],
    [],
    ['pushback/window','street/m199','street/m204'],
@@ -269,7 +283,7 @@ for(const folder of ['','es/']){
   ]
   for(const path of streetAssets[i])assert(chapter.includes('src="/maple/media/'+path+'.webp"'),slug+' '+path)
   const crossing=[...chapter.matchAll(/src="\/maple\/media\/road-diet\/(1[56]\d)\.webp"/g)].map(m=>+m[1])
-  assert.deepEqual(crossing,i===0||i===2?[150,152,151,153,156,155,154,158,157,160,159,161,162,164,163,165,166,167,168,169]:[],slug)
+  assert.deepEqual(crossing,i===2?[150,152,151,153,156,155,154,158,157,160,159,161,162,164,163,165,166,167,168,169]:[],slug)
   assert.equal(chapter.split('<dialog class="wd-view"').length,2,slug)
   const next=chapters[i+1]?.[1]
   const end=next&&Math.max(next,Math.ceil(rows.findLast(r=>r.t<next).end))
@@ -279,7 +293,7 @@ for(const folder of ['','es/']){
   if(youtubeID){
    assert.equal(end,[413,619,859,1843,undefined][i])
    assert(chapter.includes('class="chapter-view" data-start="'+start+'"'+(end?' data-end="'+end+'"':'')))
-   assert(chapter.includes('data-film="'+youtubeID+'"')&&!chapter.includes('<iframe'))
+   assert(chapter.includes('data-film="'+youtubeID+'"')&&!chapter.replace(/<iframe data-crash-map [^>]+>/g,'').includes('<iframe'))
    assert(chapter.includes('id="follow-film"')&&chapter.includes('/maple/chapter-film.js'))
    assert.equal(chapter.match(/class="share-cue film-js"/g)?.length,expected.length)
    assert.deepEqual([...chapter.matchAll(/<a class="stamp" href="([^"]+)"/g)].map(m=>m[1]),

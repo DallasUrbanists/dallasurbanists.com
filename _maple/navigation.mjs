@@ -9,6 +9,7 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
   credits:t('Find the people, images, music and software behind the film.','Consulta los nombres, imágenes, música y programas del documental.'),
   map:t('Explore crossings, schools, bus stops and businesses along Maple.','Explora los cruces, escuelas, paradas y negocios de Maple.'),
   street:t('Rotate the street and compare two, three or four lanes.','Gira la calle y compara dos, tres o cuatro carriles.'),
+  'crash-history':t('Explore crash reports, reconstructions and the lives lost around Maple.','Explora informes, reconstrucciones y las vidas perdidas cerca de Maple.'),
   pickup:t('See who gets delayed when school lets out.','Descubre a quién afecta la fila a la salida de clases.'),
   capacity:t('Check the busiest hour and compare evening travel times.','Busca la hora de mayor demanda y compara los tiempos de viaje.'),
   drive:t('Trace three trips to Avila’s and try a slower speed.','Sigue tres rutas a Avila’s y prueba una velocidad menor.'),

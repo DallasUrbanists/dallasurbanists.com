@@ -2,44 +2,44 @@
   container-type:inline-size;
   font-family:"Segoe UI",Arial,sans-serif;
   margin:1.5rem 0 2rem;
-  color:#171815;
+  color:var(--ink);
 }
 .cf [hidden] {display:none!important}
 .cf-instruction,.cf-key,.cf-label,.cf-playback,.cf-play,.cf-jumps button,.cf-playback label {display:flex;align-items:center}
 .cf-instruction {flex-wrap:wrap;gap:6px 1.2rem;line-height:1.32;margin-bottom:1rem}
 .cf-instruction>b {font-size:clamp(19px,2cqw,24px);letter-spacing:-.02em;margin-right:auto}
 .cf-key {font-size:1rem;gap:.45em}
-.cf-key i {display:block;width:14px;height:14px;border:1px solid #17181559;border-radius:3px;flex:none}
-.cf-red {background:#f43825}
-.cf-yellow {background:#ffce0b}
+.cf-key i {display:block;width:14px;height:14px;border:1px solid var(--shadow-floating);border-radius:3px;flex:none}
+.cf-red {background:var(--street-danger)}
+.cf-yellow {background:var(--street-warning)}
 .cf-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4cqw,20px)}
-.cf-label {justify-content:space-between;gap:.3rem;border-top:3px solid #171815;line-height:1.24;padding:.65rem 0}
+.cf-label {justify-content:space-between;gap:.3rem;border-top:3px solid var(--ink);line-height:1.24;padding:.65rem 0}
 .cf-label strong {font-size:clamp(18px,2.3cqw,24px);letter-spacing:-.035em}
 .cf-label span {font-weight:600}
-.cf-side+.cf-side .cf-label {color:#006951;border-color:currentColor}
-.cf .cf-scene {width:100%;height:auto;display:block;aspect-ratio:1.46;background:#abc886;overflow:hidden}
-.cf .cf-text p {margin:0;font-size:clamp(16px,1.6cqw,18px);line-height:1.4;letter-spacing:normal;color:#171815}
+.cf-side+.cf-side .cf-label {color:var(--green);border-color:currentColor}
+.cf .cf-scene {width:100%;height:auto;display:block;aspect-ratio:1.46;background:var(--street-grass);overflow:hidden}
+.cf .cf-text p {margin:0;font-size:clamp(16px,1.6cqw,18px);line-height:1.4;letter-spacing:normal;color:var(--ink)}
 .cf-text {display:grid;margin:.65rem 0 1rem}
 /* Leave room for the longest caption, keeping the controls steady during playback. */
 .cf-text p {grid-area:1/1}
 .cf .cf-text p[hidden] {display:block!important;visibility:hidden;pointer-events:none}
-.cf-tools {border-block:1px solid #cfcabf;padding:.6rem 0 .35rem}
+.cf-tools {border-block:1px solid var(--rule);padding:.6rem 0 .35rem}
 .cf-playback {gap:1.25rem}
-.cf .cf-play {border:0;justify-content:center;min-height:44px;min-width:144px;border-radius:99px;gap:8px;background:#006951;color:white;padding:0 .95rem;font-size:1rem;font-weight:700}
-.cf .cf-play:hover {background:#034a3b}
+.cf .cf-play {border:0;justify-content:center;min-height:44px;min-width:144px;border-radius:99px;gap:8px;background:var(--green);color:var(--on-dark-text);padding:0 .95rem;font-size:1rem;font-weight:700}
+.cf .cf-play:hover {background:var(--dark)}
 .cf-play svg {width:18px;height:18px}
-.cf-playback input {margin:0;accent-color:#006951;cursor:pointer}
+.cf-playback input {margin:0;accent-color:var(--green);cursor:pointer}
 .cf-playback input[type=range] {width:100%;min-width:0;min-height:44px}
 .cf-playback input[type=checkbox] {width:19px;height:19px}
 .cf-playback label {min-height:44px;gap:.45rem;font-size:1rem;font-weight:600;cursor:pointer}
 .cf-jumps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;margin-top:.35rem}
 .cf .cf-jumps button {min-height:44px;justify-content:center;font-size:1rem;font-weight:650;line-height:1.24;gap:.48em;text-align:center}
-.cf-jumps b {font-size:.84em;display:grid;place-content:center;border:1px solid #726a5a;border-radius:50%;width:1.7em;height:1.7em;flex:none;font-variant-numeric:tabular-nums}
-.cf .cf-jumps [aria-pressed=true] {color:#006951}
-.cf-jumps [aria-pressed=true] b {background:#006951;color:white;border-color:#006951}
+.cf-jumps b {font-size:.84em;display:grid;place-content:center;border:1px solid var(--text-subtle);border-radius:50%;width:1.7em;height:1.7em;flex:none;font-variant-numeric:tabular-nums}
+.cf .cf-jumps [aria-pressed=true] {color:var(--green)}
+.cf-jumps [aria-pressed=true] b {background:var(--green);color:var(--on-dark-text);border-color:var(--green)}
 .cf .cf-jumps button:hover {text-decoration:underline;text-underline-offset:4px}
 .cf-status {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.cf figcaption {margin-top:.65rem;font-size:.94rem;line-height:1.45;color:#58574e}
+.cf figcaption {margin-top:.65rem;font-size:.94rem;line-height:1.45;color:var(--soft)}
 @container (max-width:900px) {
   .cf-instruction>b {width:100%;margin-bottom:.25rem}
   .cf .cf-scene {aspect-ratio:1.16}

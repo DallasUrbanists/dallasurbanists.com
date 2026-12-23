@@ -1,9 +1,6 @@
 .maple-atlas {
-  --ma-ink:#171815;
-  --ma-paper:#f8f5eb;
-  --ma-rule:#c8c4b6;
   font:400 16px/1.45 "Segoe UI",Arial,sans-serif;
-  color:var(--ma-ink);
+  color:var(--ink);
   position:relative;
   min-width:0;
   text-align:left;
@@ -14,63 +11,63 @@
 .maple-atlas :is(p,h2,h3,figure,button,select,summary,fieldset,legend,a,table,td,th) {font:inherit;line-height:inherit;color:inherit;letter-spacing:normal;text-transform:none;margin:0;padding:0}
 .maple-atlas :is(button,select,summary) {cursor:pointer}
 .maple-atlas a {text-decoration:underline;text-underline-offset:.18em}
-.maple-atlas button, .maple-atlas select {background:var(--ma-paper);min-height:40px;border:1px solid var(--ma-rule);border-radius:6px;box-shadow:none}
+.maple-atlas button, .maple-atlas select {background:var(--paper);min-height:40px;border:1px solid var(--rule);border-radius:6px;box-shadow:none}
 .maple-atlas button {display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;padding:7px 12px;white-space:normal}
-.maple-atlas button:hover, .maple-atlas select:hover {border-color:var(--ma-ink);transform:none}
-.maple-atlas :focus-visible {outline:3px solid #1755ae;outline-offset:2px;z-index:1}
+.maple-atlas button:hover, .maple-atlas select:hover {border-color:var(--ink);transform:none}
+.maple-atlas :focus-visible {outline:3px solid var(--blue);outline-offset:2px;z-index:1}
 .maple-atlas button:disabled {opacity:.42;cursor:default}
 .maple-atlas svg {display:block;max-width:none;height:auto;overflow:hidden}
 .maple-atlas .ma-menu {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .maple-atlas .ma-menu button {padding:6px}
-.maple-atlas .ma-menu button[aria-pressed=true] {background:var(--ma-ink);border-color:var(--ma-ink);color:white}
+.maple-atlas .ma-menu button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:var(--on-dark-text)}
 .maple-atlas .ma-dot {display:inline-block;flex:none;width:12px;height:12px;background:var(--accent);outline:1px solid currentColor;outline-offset:1px;border-radius:50%}
 .maple-atlas .ma-menu [aria-pressed=false] .ma-dot {outline-color:transparent}
-.maple-atlas .ma-menu button[aria-pressed=true] .ma-dot::before {display:block;content:'';margin:1px auto;width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.maple-atlas .ma-card {border:1px solid var(--ma-rule);border-radius:10px;overflow:hidden;background:var(--ma-paper)}
-.maple-atlas .ma-overview {display:flex;gap:8px 16px;align-items:center;justify-content:space-between;background:#fffdf7;border-bottom:1px solid var(--ma-rule);padding:8px 12px;line-height:1.25;font-size:15px}
+.maple-atlas .ma-menu button[aria-pressed=true] .ma-dot::before {display:block;content:'';margin:1px auto;width:5px;height:9px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.maple-atlas .ma-card {border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+.maple-atlas .ma-overview {display:flex;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--rule);padding:8px 12px;line-height:1.25;font-size:15px}
 .maple-atlas .ma-overview b {font-weight:650;flex:1}
 .maple-atlas .ma-overview button {white-space:nowrap;min-height:38px}
 .maple-atlas .ma-overview select {padding:4px;font-size:15px;font-weight:600}
 .maple-atlas .ma-overview label[hidden] {display:none}
 .maple-atlas .ma-overview label {display:flex;align-items:center;gap:6px}
 .maple-atlas .ma-overview label,.maple-atlas .ma-overview button {flex:none}
-.maple-atlas .ma-viewport {position:relative;isolation:isolate;background:var(--ma-paper);height:clamp(365px,47cqw,620px);overflow:hidden}
+.maple-atlas .ma-viewport {position:relative;isolation:isolate;background:var(--paper);height:clamp(365px,47cqw,620px);overflow:hidden}
 .maple-atlas .ma-drawing {width:100%;height:100%;cursor:grab;user-select:none;touch-action:pan-y pinch-zoom}
 .maple-atlas .ma-drawing:focus-visible {outline-offset:-3px}
 .maple-atlas .ma-drawing:active {cursor:grabbing}
 .maple-atlas .ma-drawing [data-feature] {cursor:pointer}
-.maple-atlas .ma-drawing [data-feature]:hover {filter:drop-shadow(0 1px 4px #17181577)}
+.maple-atlas .ma-drawing [data-feature]:hover {filter:drop-shadow(0 1px 4px var(--shadow-label))}
 .maple-atlas .ma-drawing text {font-family:"Segoe UI",Arial,sans-serif}
-.maple-atlas .ma-zooms {display:flex;gap:3px;position:absolute;top:12px;left:12px;padding:3px;background:var(--ma-paper);border-radius:9px;box-shadow:0 1px 7px #17181526}
+.maple-atlas .ma-zooms {display:flex;gap:3px;position:absolute;top:12px;left:12px;padding:3px;background:var(--paper);border-radius:9px;box-shadow:0 1px 7px var(--shadow)}
 .maple-atlas .ma-zooms button {min-width:40px;font-weight:700;border-color:transparent}
-.maple-atlas .ma-zooms button:hover {background:#ffde12}
-.maple-atlas .ma-locator {position:absolute;left:15px;bottom:14px;display:flex;align-items:center;gap:13px;background:#f8f5ebf2;padding:5px 10px;border-radius:3px;font-size:13px;font-weight:650}
+.maple-atlas .ma-zooms button:hover {background:var(--gold)}
+.maple-atlas .ma-locator {position:absolute;left:15px;bottom:14px;display:flex;align-items:center;gap:13px;background:var(--paper-overlay);padding:5px 10px;border-radius:3px;font-size:13px;font-weight:650}
 .maple-atlas .ma-locator span {display:flex;align-items:center;gap:6px}
-.maple-atlas .ma-sample {display:inline-block;width:24px;height:8px;background:#ffde12;border:2px solid #171815;border-radius:8px}
-.maple-atlas .ma-scale {font-size:12px;display:inline-block;flex:none;white-space:nowrap;border:solid #171815;border-width:0 1px 2px;text-align:center;line-height:1.1}
-.maple-atlas .ma-caption {display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr);align-items:center;gap:16px;padding:18px 22px;border-top:1px solid var(--ma-rule);background:#fffdf7}
+.maple-atlas .ma-sample {display:inline-block;width:24px;height:8px;background:var(--gold);border:2px solid var(--ink);border-radius:8px}
+.maple-atlas .ma-scale {font-size:12px;display:inline-block;flex:none;white-space:nowrap;border:solid var(--ink);border-width:0 1px 2px;text-align:center;line-height:1.1}
+.maple-atlas .ma-caption {display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr);align-items:center;gap:16px;padding:18px 22px;border-top:1px solid var(--rule);background:var(--panel)}
 .maple-atlas .ma-caption h3 {font-size:clamp(19px,2.4cqw,25px);font-weight:750;line-height:1.15;letter-spacing:-.025em}
-.maple-atlas .ma-caption p {margin-top:5px;font-size:15px;color:#4c483f}
+.maple-atlas .ma-caption p {margin-top:5px;font-size:15px;color:var(--soft)}
 .maple-atlas .ma-select {display:flex;align-items:center;justify-content:flex-end;gap:5px}
 .maple-atlas .ma-select button {flex:none;min-width:40px;padding:0}
 .maple-atlas .ma-select select {min-width:0;width:100%;padding:6px 28px 6px 10px;font-size:15px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-.maple-atlas .ma-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 20px;font-size:14px;color:#504d44;margin:8px 0 20px}
-.maple-atlas .ma-tools button {background:transparent;color:#005e4b;border:none;font-size:14px;padding:2px;text-decoration:underline;text-underline-offset:3px}
-.maple-atlas .ma-layer {display:grid;grid-template-columns: minmax(150px,1fr) minmax(270px,3fr);gap:18px;padding:20px 0;border-top:1px solid var(--ma-rule)}
+.maple-atlas .ma-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 20px;font-size:14px;color:var(--soft);margin:8px 0 20px}
+.maple-atlas .ma-tools button {background:transparent;color:var(--green-hover);border:none;font-size:14px;padding:2px;text-decoration:underline;text-underline-offset:3px}
+.maple-atlas .ma-layer {display:grid;grid-template-columns: minmax(150px,1fr) minmax(270px,3fr);gap:18px;padding:20px 0;border-top:1px solid var(--rule)}
 .maple-atlas .ma-layer h3 {display:flex;gap:9px;font-weight:700;font-size:18px;align-items:baseline}
 .maple-atlas .ma-layer p {font-size:16px;max-width:75ch}
-.maple-atlas .ma-layer small {display:block;margin:8px 0 0;font-size:14px;color:#544f45}
-.maple-atlas .ma-layer summary {padding:12px 0;color:#005e4b;font-size:15px;font-weight:650}
+.maple-atlas .ma-layer small {display:block;margin:8px 0 0;font-size:14px;color:var(--soft)}
+.maple-atlas .ma-layer summary {padding:12px 0;color:var(--green-hover);font-size:15px;font-weight:650}
 .maple-atlas .ma-layer table {width:100%;font-size:14px;border-collapse:collapse;text-align:left}
-.maple-atlas .ma-layer th,.maple-atlas .ma-layer td {padding:7px 12px;border-bottom:1px solid #d8d3c8;text-align:left}
-.maple-atlas .ma-layer th {font-weight:700;background:#eae6d9}
+.maple-atlas .ma-layer th,.maple-atlas .ma-layer td {padding:7px 12px;border-bottom:1px solid var(--rule-light);text-align:left}
+.maple-atlas .ma-layer th {font-weight:700;background:var(--surface-muted)}
 .maple-atlas .ma-layer td:last-child {font-weight:600}
 .maple-atlas .ma-scroll {max-height:320px;overflow:auto}
 .maple-atlas .ma-layer label {display:block;font-size:14px;margin-top:10px}
 .maple-atlas .ma-layer select {padding:5px;max-width:100%}
 .maple-atlas .ma-layer .ma-dot {outline:0}
-.maple-atlas .ma-download {display:inline-block;font-size:14px;color:#005e4b;padding:7px 0;font-weight:650}
-.maple-atlas .ma-attribution {font-size:13px;color:#534e43;padding-top:12px;border-top:1px solid var(--ma-rule)}
+.maple-atlas .ma-download {display:inline-block;font-size:14px;color:var(--green-hover);padding:7px 0;font-weight:650}
+.maple-atlas .ma-attribution {font-size:13px;color:var(--soft);padding-top:12px;border-top:1px solid var(--rule)}
 @container (min-width:1000px) {
   .maple-atlas .ma-menu {grid-template-columns:repeat(8,auto)}
 }

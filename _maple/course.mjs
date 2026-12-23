@@ -1,4 +1,6 @@
-import {streetPhotos,crossingPhotos} from './street-photos.mjs'
+import {archive} from './research-library/archive.mjs'
+import {readerAttributes} from './chapter-docs.mjs'
+import {streetPhotos} from './street-photos.mjs'
 import {chapterReader} from './chapter-reader.mjs'
 import {chapterMap} from './chapter-map.mjs'
 import {reconstructions} from './reconstructions.mjs'
@@ -32,7 +34,12 @@ export function course(options){
    [0,t('Sight line','Visibilidad'),'course/hazards.mp4'],[0,t('Continuous view','Toma continua'),'lucas.mp4']
   ]
  }
- const documentLink=(num,image,name)=>`<a class="study-source" href="${escape(sources[num][2])}"><img width="68" height="88" loading="lazy" src="${path}${image}.webp" alt=""><span>${name} ↗</span></a>`
+ const documentLink=(num,image,name)=>{
+  const doc=num===36?archive.get(num):null
+  const link=doc?`href="${doc.path}#page=9" ${readerAttributes(doc,9,name,escape)}`:`href="${escape(sources[num][2])}"`
+  const thumbnail=doc?doc.preview+'-9.webp':path+image+'.webp'
+  return `<a class="study-source" ${link}><img width="68" height="88" loading="lazy" src="${thumbnail}" alt=""><span>${name} ↗</span></a>`
+ }
  const speeds=[
   [24,t('Waymo before slowing','Waymo antes de frenar')],
   [30,t('Posted speed limit','Límite de velocidad')],
@@ -82,8 +89,6 @@ export function course(options){
   <h2>${t('Beyond these intersections','Más allá de estos cruces')}</h2>
   ${through(289)}
   ${chapterMap({t,es})}
-  <aside class="field-note"><b>${t('Why the dates matter','Por qué importan las fechas')}</b> ${t('The 19 deaths on this map include Fermín. We closed that count in August, before the November crash at Kings Road.','Las 19 muertes del mapa incluyen la de Fermín. Cerramos el conteo en agosto, antes del choque de noviembre en Kings Road.')} ${source(18,'NHTSA FARS')}</aside>
-  ${documents('search')}
  </section>
  <section class="course-part" id="cost">
   <h2>${t('Who pays for a crash?','¿Quién paga por un choque?')}</h2>
@@ -107,7 +112,6 @@ export function course(options){
   </div>
   ${interview('jorge-garza',t('Jorge Garza speaking to FOX 4','Jorge Garza habla con FOX 4'),329,t('Neighborhood resident','Vecino de la zona')+' · '+source(7,'FOX 4'))}
   ${interview('jacob-marek',t('Jacob Marek in the documentary','Jacob Marek en el documental'),341,t('Bikes to work on Maple Avenue','Va al trabajo en bici por Maple Avenue'))}
-  ${streetPhotos(options,'shops')}
   ${through(361)}
   ${streetPhotos(options,179,89)}
   <figure class="study-comparison" data-reveal>
@@ -117,7 +121,6 @@ export function course(options){
    </div>
    <figcaption>${t('The two studies measured vacancies differently. Both cities made several changes at once, so we can’t isolate the effect of a single change or predict how many customers a business on Maple would gain.','Los estudios midieron la desocupación de distintas maneras. Ambas ciudades hicieron varios cambios a la vez. No podemos aislar el efecto de uno solo ni predecir cuántos clientes ganaría un negocio en Maple.')}</figcaption>
   </figure>
-  ${documents('vacancies')}
  </section>
  <section class="course-part" id="fermin">
   <h2>Fermín Torres Durán <span>1979–2026</span></h2>
@@ -136,7 +139,6 @@ export function course(options){
   </aside>
   ${through(396)}
   ${streetPhotos(options,67,80)}
-  ${crossingPhotos(options)}
   <div class="course-split closing"><div>${through(408)}</div>
     <figure class="cut">
      <video controls muted playsinline preload="none" width="960" height="540" aria-label="${t('Back at Lucas Drive','De vuelta en Lucas Drive')}" poster="${path}crossing.webp" src="${path}crossing.mp4"></video>

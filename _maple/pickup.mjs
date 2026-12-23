@@ -176,13 +176,13 @@ export function pickupPage({t,base,escape:h,icon,sources}){
    const paths=[1,2,3].map(n=>`M-32 90 H332 C394 90 394 ${90+(2-n)*60} 462 ${90+(2-n)*60} H796`)
    const counts=[0,0,0,0]
    return `<svg class="pu-road" viewBox="0 0 796 180">
-    <g fill="none" stroke="#394343" stroke-width="60">
+    <g fill="none" stroke="var(--pickup-queue)" stroke-width="60">
      ${paths.map(d=>`<path data-route d="${d}"/>`).join('')}
     </g>
-    <path fill="${i?'#105345':'#532f37'}" d="M462 0H796V60H412Q436 25 462 0"/>
-    <path fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" d="M462 60H796M462 120H796" opacity=".8"/>
-    <path d="M130 90h56m-14-12 14 12-14 12" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>
-    ${i?'':`<text x="558" y="39" fill="white" font-size="27" font-weight="700" text-anchor="middle">${t('Knight only','Solo Knight')}</text>`}
+    <path fill="${i?'var(--pickup-staging)':'var(--pickup-reserved)'}" d="M462 0H796V60H412Q436 25 462 0"/>
+    <path fill="none" stroke="var(--white)" stroke-width="2" stroke-dasharray="10 8" d="M462 60H796M462 120H796" opacity=".8"/>
+    <path d="M130 90h56m-14-12 14 12-14 12" fill="none" stroke="var(--white)" stroke-width="4" opacity=".55"/>
+    ${i?'':`<text x="558" y="39" fill="var(--white)" font-size="27" font-weight="700" text-anchor="middle">${t('Knight only','Solo Knight')}</text>`}
     ${sequence.map((id,step)=>{
       const knight=id==='K'
       if(knight&&i)return ''
@@ -190,10 +190,10 @@ export function pickupPage({t,base,escape:h,icon,sources}){
       const slot=counts[lane]++
       const x=(lane?762:300)-slot*66,y=lane?90+(2-lane)*60:90
       return `<g data-car="${id}" data-step="${step}" data-route-index="${lane?lane-1:1}" data-stop="${796-x}" style="--parked:translate(${x}px,${y}px);transform:var(--parked)">
-       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="${knight?'#fe3236':'#1994fb'}" stroke="#101e26" stroke-width="2"/>
-       <path fill="#142733" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
-       <path stroke="#fff" stroke-width="3" d="M27-12v8m0 8v8"/>
-       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="#08151e">${id}</text>
+       <rect x="-30" y="-20" width="60" height="40" rx="9" fill="${knight?'var(--pickup-knight)':'var(--pickup-montessori)'}" stroke="var(--pickup-lane)" stroke-width="2"/>
+       <path fill="var(--pickup-lane-alt)" d="M-25-12h6v24h-6q-5-12 0-24M17-13l6 3q5 10 0 20l-6 3Z"/>
+       <path stroke="var(--white)" stroke-width="3" d="M27-12v8m0 8v8"/>
+       <text x="-1" y="10" font-size="28" font-weight="800" text-anchor="middle" fill="var(--pickup-number)">${id}</text>
       </g>`
     }).join('')}
    </svg>`

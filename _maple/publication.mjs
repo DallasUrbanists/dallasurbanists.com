@@ -3,7 +3,7 @@
 import {chapters} from './chapters.mjs'
 
 export const chapterKeys=chapters.map(([slug])=>slug)
-export const exhibits=['pickup']
+export const exhibits=['pickup','crash-history']
 export const resources=['transcript','sources','downloads']
 const topLevel=['faq','action']
 export const listed=new Set(['',...chapterKeys,...exhibits,...resources,...topLevel])

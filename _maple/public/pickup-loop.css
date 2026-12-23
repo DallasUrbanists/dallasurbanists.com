@@ -4,7 +4,7 @@
 
 #merge{scroll-margin-top:85px}
 #merge .pu-loop{max-width:680px;margin:32px auto}
-#merge .pu-play{background:var(--green);color:white;border-radius:28px;font-size:16px;min-height:44px;font-weight:650;padding:6px 15px}
+#merge .pu-play{background:var(--green);color:var(--on-dark-text);border-radius:28px;font-size:16px;min-height:44px;font-weight:650;padding:6px 15px}
 #merge .pu-play:hover{background:var(--ink)}
 @media screen and (min-width:600px) and (max-height:510px){
  .pu-loop{display:grid;grid-template-columns:min(55%,(100svh - 72px)*16/9) 1fr;gap:8px 18px;align-items:center}

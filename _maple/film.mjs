@@ -9,8 +9,8 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
  const yt=sec=>youtubeAt(id,sec)
  const watchAt=sec=>t('Play from','Reproducir desde')+' '+time(sec)
  const readAt=sec=>t('Read from','Leer desde')+' '+time(sec)
- const lines=[...transcript,...captions]
- const readURL=sec=>url('transcript')+'#t'+Math.floor(lines.find(r=>r.t>=sec).t)
+ const lines=transcript
+ const readURL=sec=>sec>=creditsStart?yt(sec):url('transcript')+'#t'+Math.floor(lines.find(r=>r.t>=sec).t)
  const chapterList=[
   {slug:'opening',title:t('Opening','Introducción'),start:0},
   ...chapters.map(([slug,sec,photo,en,span,summary,resumen],i)=>({
@@ -48,11 +48,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
   [1013,t('We searched TxDOT data independently of the city and found seven crashes classified as suspected serious. The news report cited eight serious injuries. Slight differences in search criteria, such as how intersection crashes are filed, may explain the gap.','Consultamos los datos de TxDOT de forma independiente de la ciudad y encontramos siete choques con lesiones presuntamente graves. El reportaje citó ocho lesiones graves. Pequeñas diferencias de búsqueda, como la calle bajo la que se registra un choque en una intersección, podrían explicar la diferencia.')],
   [1652,t('With the rounded downtown distances, 84.4% of that drive is on other streets.','Con las distancias redondeadas de la ruta desde el centro, el 84.4% del trayecto se hace por otras calles.')]
  ])
- // Keep every existing spoken passage URL, including the sign-off. The subtitle
- // postscript is shared with Chapter 5 and has no assigned speakers.
- const credits=t('During the credits','Durante los créditos')
  const groups=chapterList.filter(c=>!['conclusion','credits'].includes(c.slug))
- groups.push({slug:'credits',title:credits,start:captions[0].t})
  const context=t('Read in context','Leer en contexto')
  const clear=t('Clear filters','Quitar filtros')
  const find=t('Find a passage','Buscar un pasaje')
@@ -64,9 +60,9 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
   const pieces=lines.filter(r=>r.t>=start&&r.t<next)
   let previous={}
   text.push('',(number?number+' · ':'')+title,'')
-  const body=pieces.map(({en,es:span,t:stamp,speaker,credit,end})=>{
+  const body=pieces.map(({en,es:span,t:stamp,speaker,end})=>{
    const sec=Math.floor(stamp)
-   const [,route,src]=credit?[stamp,'worth-the-drive/#credits',null]:cues.findLast(([from])=>stamp>=from)
+   const [,route,src]=cues.findLast(([from])=>stamp>=from)
    const [chapter,anchor]=route.split('/#')
    const target=url(chapter)+(anchor?'#'+anchor:'')
    const topic=passageTopic(route,t)
@@ -79,7 +75,7 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    previous={speaker,target,src}
    const chapterLink=stamp===0?'':`<a class="cue-topic${sameTopic?' repeated':''}" href="${target}">${escape(topic)} →</a>`
    const cite=src===null?'':`<a class="cue-source${sameSource?' repeated':''}" href="${escape(sources[src][2])}" title="${escape(sources[src][Number(es)])}" aria-label="${t('Related source','Fuente relacionada')} · ${escape(sources[src][Number(es)])}">${t('Source','Fuente')} · ${escape(sources[src][Number(es)].split(' · ')[0])} ↗</a>`
-   return `<article class="${credit?'credit-cue':'cue'}" id="t${sec}" data-time="${stamp}" data-until="${end}" data-speaker="${escape(speaker)}" data-chapter="${slug}">
+   return `<article class="cue" id="t${sec}" data-time="${stamp}" data-until="${end}" data-speaker="${escape(speaker)}" data-chapter="${slug}">
     ${timeLink({id,t,time},stamp)}
     <div class="cue-body">
      ${speaker?`<strong class="speaker${repeat?' repeated':''}">${escape(speaker)}</strong>`:''}
@@ -97,6 +93,9 @@ export function film({page,t,es,url,name,link,escape,time,player,id,awaiting,lab
    </div>${body}
    </section>`
  }).join('')
+ // Keep the full caption archive in the existing Data Library download.
+ text.push('',t('During the credits','Durante los créditos'),'')
+ for(const row of captions)text.push(time(Math.floor(row.t))+'\n'+t(row.en,row.es)+'\n')
  writeText(download,text.join('\n').trimEnd()+'\n')
  const speakers=[...new Set(transcript.map(row=>row.speaker).filter(Boolean))].sort((a,b)=>a.localeCompare(b))
  const chapterLabel=t('Chapter','Capítulo')

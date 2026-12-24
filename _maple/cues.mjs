@@ -49,7 +49,7 @@ export const cues = [
   // The Road Diet
   [620.09, 'road-diet/#proposal', 25],
   [630.94, 'road-diet/#model-4', 25],
-  [640.32, 'road-diet/#model-clara', 26],
+  [640.32, 'road-diet/#paper-clara', 26],
   [652.44, 'road-diet/#s3', 28],
   [659.94, 'road-diet/#s2', 29],
   [675.86, 'road-diet/#model-island', 29],
@@ -114,7 +114,7 @@ export const cues = [
   [2185.56, 'worth-the-drive/#t2185', 7],
   [2199.06, 'worth-the-drive/#funding', 63],
   [2210.68, 'worth-the-drive/#funding', 64],
-  [2221.44, 'worth-the-drive/#roll-map', 25],
+  [2221.44, 'road-diet/#roll-map', 25],
   [2251.48, 'worth-the-drive/#share', null],
   [2263.26, 'worth-the-drive/#t2263', null],
   [2284.52, 'worth-the-drive/#t2284', null]

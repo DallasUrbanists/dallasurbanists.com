@@ -41,7 +41,7 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   'worth-the-drive/#funding','Check the funding records','Consulta los documentos de financiación')
  ask('sidewalks','What would change for people walking or taking the bus?','¿Qué cambiaría para quienes caminan o toman el autobús?',
   null,[640,'The 2024 proposal included crossing beacons at four locations, sidewalk repairs, moving two bus stops and consolidating two others. At Clara and Denton, the distance from the stop to the crosswalk helps explain why placement matters.','La propuesta de 2024 incluía señales luminosas en cuatro cruces, reparaciones de banquetas, el traslado de dos paradas y la consolidación de otras dos. En Clara y Denton se ve por qué importa la distancia entre la parada y el cruce.'],
-  'road-diet/#model-clara','See the bus stop at Clara','Mira la parada en Clara')
+  'road-diet/#paper-clara','See the bus stop at Clara','Mira la parada en Clara')
  ask('alternatives','Why not just add lights, speed humps or enforcement?','¿Por qué no basta con semáforos, topes o vigilancia?',
   [3,'Dallas favors combining crossings and lighting with lane changes. Signals need justification. It rules out speed humps here and cites limits on police coverage.','Dallas prefiere combinar cruces e iluminación con cambios de carriles. Los semáforos requieren justificación. Descarta los topes aquí y señala los límites de la vigilancia policial.'],
   [2118,'We looked back at decades of lighting, sidewalk work and enforcement on Maple. A driver who stops at a crossing can still hide a pedestrian from a driver in the next lane. Changing the layout addresses that specific hazard.','Repasamos décadas de mejoras de iluminación y banquetas y de vigilancia en Maple. Un auto detenido puede ocultar a un peatón para quien conduce en el carril de al lado. El cambio de diseño aborda ese riesgo.'],
@@ -52,7 +52,7 @@ export function faq({t,base,time,icon,escape,videoId='7TEzV22Auws'}){
   'neighborhood/#right-hook','See how a turning car crosses a bike’s path','Ver cómo un auto que gira cruza la trayectoria de una bicicleta')
  ask('accessibility','What changes would help wheelchair users?','¿Qué cambios ayudarían a quienes usan silla de ruedas?',
   null,[640,'A raised seam can catch a wheelchair’s small front wheels. Sidewalk repairs, accessible ramps and shorter routes between bus stops and crossings all matter. The 2024 concept includes sidewalk work. We would still check the final curb ramps and the clear path along each block.','Un desnivel puede trabar las ruedas delanteras de una silla de ruedas. Importan las reparaciones, las rampas accesibles y la distancia entre la parada y el cruce. El proyecto de 2024 incluye obras en las aceras. Aún habría que revisar las rampas y el paso libre en cada cuadra.'],
-  'road-diet/#model-lip','Explore the sidewalk comparison','Comparar las aceras')
+  'road-diet/#paper-sidewalks','See the sidewalk plans','Ver los planes para las banquetas')
  topic('traffic','Traffic and emergency access','Tráfico y emergencias')
  ask('capacity','Would removing a lane cut traffic capacity in half?','¿Se reduciría a la mitad la capacidad de la calle?',
   [4,'No. Left turns already block through traffic. A turn lane separates those movements.','No. Los giros a la izquierda ya bloquean el paso. Un carril de giro separa esos movimientos.'],

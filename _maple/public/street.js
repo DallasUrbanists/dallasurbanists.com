@@ -39,7 +39,7 @@ export async function mount(root,es,options={}){
   </div>
   <div class="choices camera" role="group" aria-label="${t('View controls','Controles de cámara')}">${camera.map(([id,a,b])=>`<button data-view="${id}" disabled>${t(a,b)}</button>`).join('')}</div>
  </div>
- ${inline?`<div class="choices moments" role="group" aria-label="${t('Jump to a moment','Ir a un momento')}">${options.moments.map(([sec,name])=>`<button data-moment="${sec}" disabled>${name}</button>`).join('')}</div>`:''}
+ ${inline&&options.moments.length?`<div class="choices moments" role="group" aria-label="${t('Jump to a moment','Ir a un momento')}">${options.moments.map(([sec,name])=>`<button data-moment="${sec}" disabled>${name}</button>`).join('')}</div>`:''}
  <div class="lab-tools">
   ${inline?'':`
   <a href="#lanes-video">${t('Compare the three layouts on video','Comparar los tres diseños en video')}</a>
@@ -61,6 +61,7 @@ export async function mount(root,es,options={}){
  const initial=inline?{sec:options.start||0,...options.camera}:Object.fromEntries(['sec','az','polar','z'].filter(k=>params.has(k)&&Number.isFinite(+params.get(k))).map(k=>[k,+params.get(k)]))
  let active,ready=false,token=0,saveTask,copyTask,init
  const state={
+  range:root.dataset.range?.split(',').map(Number),
   timer,
   changed(){
    clearTimeout(saveTask)
@@ -103,7 +104,7 @@ export async function mount(root,es,options={}){
   active=id
   const data=find(id)
   root.querySelectorAll('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===id))
-  q('.question').textContent=options.question||labels[id]
+  q('.question').textContent=options.question||(state.range?root.getAttribute('aria-label'):labels[id])
   if(!inline)q('.modelnote').textContent=t(data[3],data[4])
   video?.pause()
   controls(false)

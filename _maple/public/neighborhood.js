@@ -57,7 +57,7 @@ function mountCounts(root){
  })
  for(const b of all(root,'[data-shift]'))b.onclick=()=>choose(active+Number(b.dataset.shift))
 }
-mountCounts(chapter.querySelector('.nc-cross'))
+chapter.querySelectorAll('.nc-cross').forEach(mountCounts)
 
 if(chapter.matches('.neighborhood')){
 

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {crossingLoop} from './crossing-loops.js'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 export async function start(stage,slider,play,t,state) {
@@ -25,7 +26,7 @@ export async function start(stage,slider,play,t,state) {
  controls.maxPolarAngle=Math.PI*.483;controls.enablePan=false
  controls.minZoom=.68;controls.maxZoom=3.7;controls.zoomSpeed=.8
  const loader=new GLTFLoader()
- let mixer,actor,clip,clock=0,running=false,token=0,span=48,limit=17.2,model,previous=0,raf
+ let mixer,actor,clip,duration,clock=0,running=false,token=0,span=48,limit=17.2,model,previous=0,raf
  const family=id=>['2','3','4'].includes(id)?'lanes':['flat','lip'].includes(id)?'walk':id
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
  canvas.setAttribute('aria-label',t('Street model. Arrow keys rotate, plus and minus zoom, Space plays or pauses, Home resets.','Modelo de calle. Gira con las flechas, usa más y menos para el zoom, la barra espaciadora para reproducir o pausar e Inicio para restablecer.'))
@@ -33,21 +34,34 @@ export async function start(stage,slider,play,t,state) {
  canvas.tabIndex=0
  stage.prepend(canvas)
  const render=()=>renderer.render(scene,camera)
+ let crossing
+ let firstView
+ function watchCrossing(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  firstView=new IntersectionObserver(entries=>{
+   if(entries.at(-1).intersectionRatio>=.25&&!document.hidden&&firstView)toggle(true)
+  },{threshold:.25})
+  firstView.observe(stage)
+ }
  function update(){
   if(!mixer)return
-  mixer.setTime(clock)
+  if(crossing)crossing.seek(clock)
+  else mixer.setTime((state.range?.[0]??0)+clock)
   slider.value=clock
-  state.timer.textContent=clock.toFixed(1)+' / '+Number(clip.duration.toFixed(1))+' s'
-  slider.setAttribute('aria-valuetext',clock.toFixed(1)+t(' seconds of ',' segundos de ')+Number(clip.duration.toFixed(1)))
+  state.timer.textContent=clock.toFixed(1)+' / '+Number(duration.toFixed(1))+' s'
+  slider.setAttribute('aria-valuetext',clock.toFixed(1)+t(' seconds of ',' segundos de ')+Number(duration.toFixed(1)))
   render()
  }
  function draw(ms){
   if(!running)return
   if(!previous)previous=ms
-  if(ms-previous>=32){clock=(clock+Math.min(ms-previous,130)*.001)%clip.duration;previous=ms;update()}
+  if(ms-previous>=32){clock=(clock+Math.min(ms-previous,130)*.001)%duration;previous=ms;update()}
   raf=requestAnimationFrame(draw)
  }
  function toggle(on){
+  // Playing, pausing or scrubbing manually takes precedence over autoplay.
+  firstView?.disconnect()
+  firstView=null
   running=on
   play.textContent=running?t('Pause','Pausar'):t('Play','Reproducir')
   play.setAttribute('aria-pressed',on)
@@ -56,10 +70,11 @@ export async function start(stage,slider,play,t,state) {
   if(running)raf=requestAnimationFrame(draw)
   else if(clip)state.changed()
  }
+ const viewWidth=aspect=>Math.max(span,span*.72*aspect)
  function size(){
   const w=stage.clientWidth,h=stage.clientHeight
   if(!w||!h)return
-  const aspect=w/h,width=Math.max(span,span*.72*aspect)
+  const aspect=w/h,width=viewWidth(aspect)
   renderer.setSize(w,h,false)
   Object.assign(camera,{left:-width/2,right:width/2,top:width/(2*aspect),bottom:-width/(2*aspect)})
   camera.updateProjectionMatrix()
@@ -69,8 +84,11 @@ export async function start(stage,slider,play,t,state) {
  controls.addEventListener('change',()=>{render();if(clip)state.changed()})
  slider.oninput=()=>{clock=+slider.value;toggle(false);update()}
  play.onclick=()=>toggle(!running)
- document.addEventListener('visibilitychange',()=>{if(document.hidden)toggle(false)})
- state.pause=()=>toggle(false)
+ state.pause=()=>{if(running)toggle(false)}
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)state.pause()
+  else if(firstView){firstView.disconnect();watchCrossing()}
+ })
  state.snapshot=()=>({
   sec:Math.round(clock*100)/100,
   az:Math.round(controls.getAzimuthalAngle()*1000)/1000,
@@ -97,6 +115,16 @@ export async function start(stage,slider,play,t,state) {
    controls.target.set(0,model==='flat'||model==='lip'?1:.3,0)
    if(which==='top')camera.position.set(0,80,.02)
    else if(which==='side')camera.position.set(-17,12,72)
+   else if(crossing&&state.range[0]===0){
+    // Look along the four lanes from behind the stopped cars.
+    camera.position.set(-78,13.9,-8.6)
+    camera.zoom=Math.min(3.52,viewWidth(stage.clientWidth/(stage.clientHeight||1))/23.25)
+   }
+   else if(crossing&&state.range[0]===26){
+    // Face the refuge diagonally so both crosswalks and waiting lanes stay visible.
+    camera.position.set(-39,38,59)
+    camera.zoom=Math.min(controls.maxZoom,viewWidth(stage.clientWidth/(stage.clientHeight||1))/28)
+   }
    else camera.position.set(23,56,53)
   }
   controls.update();camera.updateProjectionMatrix();render()
@@ -133,9 +161,13 @@ export async function start(stage,slider,play,t,state) {
   const material=new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true,side:T.DoubleSide,clippingPlanes:[new T.Plane(new T.Vector3(1,0,0),limit+.05),new T.Plane(new T.Vector3(-1,0,0),limit+.05)],clipShadows:true})
   actor.traverse(o=>{if(o.isMesh){o.material=material;o.castShadow=true;o.receiveShadow=true}})
   scene.add(actor);mixer=new T.AnimationMixer(actor)
-  clip=gltf.animations[0];mixer.clipAction(clip).play()
-  slider.max=Math.max(.1,clip.duration-.025)
-  clock=clamp(initial?.sec??(retain?clock:0),0,clip.duration-.025)
+  clip=gltf.animations[0]
+  crossing=id==='island'&&state.range?crossingLoop(actor,clip,state.range[0]===26):null
+  if(!crossing)mixer.clipAction(clip).play()
+  const [from=0,to=clip.duration]=state.range||[]
+  duration=crossing?.duration??(to-from)
+  slider.max=Math.max(.1,duration-.025)
+  clock=clamp(initial?.sec??(retain?clock:0),0,duration-.025)
   slider.disabled=play.disabled=false
   if(!retain)state.view('reset')
   if(initial?.az!=null&&initial?.polar!=null){
@@ -144,5 +176,6 @@ export async function start(stage,slider,play,t,state) {
    controls.update()
   }
   size();update()
+  if(crossing)watchCrossing()
  }
 }

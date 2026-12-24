@@ -18,7 +18,7 @@ export const chapters=[
 'Los comerciantes preguntaron cómo llegarían sus clientes. Las familias preguntaron dónde se formaría la fila de la escuela. Un tiempo promedio de viaje no basta para responderles.',
 [],['pickup','capacity','drive','math'],[]],
 ['worth-the-drive',chapterStarts[4],'greenville','Worth the Drive','Vale la pena el viaje',
-'One car took more than ten minutes to travel a tenth of a mile on Lower Greenville. What makes people keep coming back? And what would bring them to Maple?',
-'Un auto tardó más de diez minutos en recorrer una décima de milla en Lower Greenville. ¿Qué hace que la gente vuelva? ¿Y qué la atraería a Maple?',
+'One car took more than ten minutes to travel one block on Lower Greenville. What makes people keep coming back? And what would bring them to Maple?',
+'Un auto tardó más de diez minutos en recorrer una cuadra en Lower Greenville. ¿Qué hace que la gente vuelva? ¿Y qué la atraería a Maple?',
 [],['compare','timeline','action'],[]]
 ]

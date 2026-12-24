@@ -15,41 +15,17 @@ const at=y=>{
   return [+(x0+(x1-x0)*(y-y0)/(y1-y0)).toFixed(2),y]
 }
 const ross=at(345.77), belmont=at(267.21)
-const work=[ross,...greenville.filter(([,y])=>y<ross[1]&&y>belmont[1]),belmont]
 const area=[ross,...greenville.filter(([,y])=>y<ross[1])]
 
 export function driveLocator({t,es,escape,sources}){
   const source=(i,name)=>`<a href="${escape(sources[i][2])}">${name}</a>`
-  const views=[
-    [t('Both streets','Ambas calles'),
-      t('Maple Avenue is west of Greenville Avenue. Both highlights start at Mockingbird Lane and run south.','Maple Avenue está al oeste de Greenville Avenue. Los dos tramos parten de Mockingbird Lane hacia el sur.'),
-      t('Two shopping streets in Dallas.','Dos calles comerciales de Dallas.'),
-      t('Before 2010, both had four lanes of traffic. Choose a street to see where the projects differ.','Antes de 2010, ambas tenían cuatro carriles. Elige una calle para ver en qué se diferencian los proyectos.')],
-    [t('Maple plan','Plan de Maple'),
-      t('Maple Avenue runs southeast from Mockingbird Lane to Oak Lawn Avenue, crossing Inwood Road and Wycliff Avenue.','Maple Avenue va al sureste desde Mockingbird Lane hasta Oak Lawn Avenue y cruza Inwood Road y Wycliff Avenue.'),
-      t('Mockingbird to Oak Lawn.','De Mockingbird a Oak Lawn.'),
-      t('Dallas proposed one through lane each way on Maple, with a center lane for left turns.','Dallas propuso un carril por sentido en Maple, con un carril central para dar vuelta a la izquierda.'),
-      source(25,t('2024 plan','Plano de 2024'))],
-    [t('Greenville work','Obras en Greenville'),
-      t('The rebuilt section of Greenville runs between Belmont and Ross. The first work was between Bell and Alta.','El tramo renovado de Greenville va de Belmont a Ross. Las obras empezaron entre Bell y Alta.'),
-      t('Belmont to Ross.','De Belmont a Ross.'),
-      t('Dallas rebuilt this shorter stretch of Greenville with two lanes and wider sidewalks. Work began between Bell and Alta in 2011.','Dallas renovó este tramo más corto de Greenville con dos carriles y banquetas más anchas. Las obras empezaron entre Bell y Alta en 2011.'),
-      source(49,t('Street sections','Cortes de la calle'))],
-    [t('2007 reports','Cifras de 2007'),
-      t('The blue line from Mockingbird to Ross shows the extent of the crime figures. The green bracket from Belmont to Ross marks the shorter street project.','La línea azul de Mockingbird a Ross indica el alcance de las cifras de delitos. La llave verde de Belmont a Ross señala el tramo más corto de las obras.'),
-      t('Mockingbird to Ross.','De Mockingbird a Ross.'),
-      t('The 2007 crime figures cover the broader area along the blue line. The green bracket marks the blocks Dallas later rebuilt.','Las cifras de delitos de 2007 abarcan toda la zona a lo largo de la línea azul. La llave verde señala las cuadras que Dallas renovó después.'),
-      source(48,'Advocate')]]
-  const words=([,desc,heading,body,link])=>`<b>${heading}</b> ${body}${link?' '+link:''}`
+  const description=t('Maple runs from Mockingbird to Oak Lawn. On Greenville, the 2007 reports cover Mockingbird to Ross. Dallas rebuilt only the stretch from Belmont to Ross.','Maple va de Mockingbird a Oak Lawn. En Greenville, las cifras de 2007 abarcan de Mockingbird a Ross. Dallas renovó solo el tramo de Belmont a Ross.')
   const text=(name,x,y,angle=0,extra='')=>`<text transform="translate(${x} ${y}) rotate(${angle})" ${extra}>${name}</text>`
   const cross=(name,x,y,side)=>text(name,x,y,0,side==='l'?'text-anchor="end" dx="-.8em"':'text-anchor="start" dx=".8em"')
   const yellow='var(--gold)',green='var(--map-connector)',blue='var(--blue)'
   return `<figure class="drive-locator" data-drive-locator lang="${es?'es':'en'}">
-    <div class="dl-switch" role="group" aria-label="${t('Choose a map view','Elige una vista del mapa')}" hidden>
-      ${views.map(([label],i)=>`<button type="button" aria-pressed="${!i}">${label}</button>`).join('')}
-    </div>
     <div class="dl-stage">
-      <svg class="dl-map" viewBox="0 0 1200 675" role="img" aria-label="${views[0][1]}" xmlns="http://www.w3.org/2000/svg">
+      <svg class="dl-map" viewBox="0 0 1200 675" role="img" aria-label="${description}" xmlns="http://www.w3.org/2000/svg">
         <g class="dl-base" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <path data-layer="park" fill="var(--map-park)"/><path data-layer="water" fill="var(--map-water)"/>
           <path data-layer="local" stroke="var(--map-local)" stroke-width=".95"/><path data-layer="major" stroke="var(--map-major)" stroke-width="2"/>
@@ -57,38 +33,21 @@ export function driveLocator({t,es,escape,sources}){
         </g>
         <g class="dl-lines" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <g class="dl-maple">${route(maple,yellow)}${ends(maple)}</g>
-          <g class="dl-greenville">${route(greenville,green)}${ends(greenville)}</g>
-          <g class="dl-work" opacity="0">
-            ${route(work,green)}${ends(work)}
-            <path class="dl-bracket" stroke="var(--ink)" d="M985 291.62h3.5v25.83H985"/>
-          </g>
-          <g class="dl-report" opacity="0">
-            ${route(area,blue)}${ends(area)}
-            <path class="dl-bracket" stroke="${green}" d="M990 267.21h10v78.56h-10"/>
+          <g class="dl-greenville">${route(greenville,'var(--map-major)')}${ends(greenville)}</g>
+          <g class="dl-report">${route(area,blue)}${ends(area)}</g>
+          <g class="dl-work">
+            <path class="dl-bracket" stroke="${green}" d="M997 ${belmont[1]}h22V${ross[1]}h-22"/>
           </g>
         </g>
         <g class="dl-labels" text-anchor="middle" dominant-baseline="central" aria-hidden="true">
-          <g>
-            ${text('Mockingbird Ln',616,25)}${text('Maple Ave',346,278,43,'class="dl-inline"')}
-            ${text('Oak Lawn Ave',448,530,-59,'class="dl-wide"')}${text('Oak Lawn Ave',509.3,433.5,-45,'class="dl-compact" text-anchor="start" dx=".9em"')}
-            ${text('Greenville Ave',978,220,-90,'class="dl-inline"')}
-          </g>
-          <g opacity="0">
-            ${text('Mockingbird Ln',189.2,132.6,-44,'text-anchor="end" dx="-.8em"')}${text('Maple Ave',347,279,43)}
-            ${text('Inwood Rd',275,217.9,-45,'text-anchor="start" dx=".85em"')}${text('Wycliff Ave',447,367,-45,'text-anchor="end" dx="-.85em"')}
-            ${text('Oak Lawn Ave',509.3,433.5,-45,'text-anchor="start" dx=".8em"')}
-          </g>
-          <g opacity="0">
-            ${cross('Belmont Ave',978.5,267.21,'l')}${cross('Ross Ave',978.2,345.77,'l')}
-            ${cross('Bell Ave',978.3,291.62,'l')}${cross('Alta Ave',978.2,317.45,'l')}
-            ${text('Greenville Ave',978.25,305,-90)}
-            ${cross('2011',988.5,304.54,'r')}
-          </g>
-          <g opacity="0">
-            ${cross('Mockingbird Ln',979.2,24.7,'l')}${cross('Belmont Ave',978.5,267.21,'l')}
-            ${cross('Ross Ave',978.2,345.77,'l')}${text('Greenville Ave',978.5,151,-90,'class="dl-aside"')}
-            ${cross(t('Rebuilt','Obras'),1000,306,'r')}
-          </g>
+          ${text('Mockingbird Ln',616,36)}
+          ${text('Maple Ave',346,278,43,'class="dl-inline"')}
+          ${text('Inwood Rd',275,217.9,-45,'class="dl-wide" text-anchor="start" dx=".85em"')}
+          ${text('Wycliff Ave',447,367,-45,'class="dl-wide" text-anchor="end" dx="-.85em"')}
+          ${text('Oak Lawn Ave',448,530,-59,'class="dl-wide"')}${text('Oak Lawn Ave',509.3,433.5,-38,'class="dl-compact" text-anchor="end" dx="-.85em"')}
+          ${text('Greenville Ave',978,145,-90,'class="dl-wide"')}
+          ${text('Greenville Ave',1060,485,0,'class="dl-compact" text-anchor="end"')}
+          ${cross('Belmont Ave',978.5,267.21,'l')}${cross('Ross Ave',978.2,345.77,'l')}
         </g>
       </svg>
       <svg class="dl-north" viewBox="0 0 72 98" aria-hidden="true">
@@ -98,13 +57,17 @@ export function driveLocator({t,es,escape,sources}){
       </svg>
     </div>
     <figcaption>
-      <div class="dl-copy" aria-live="polite" aria-atomic="true"><b>${views[0][2]}</b> ${views[0][1]}</div>
+      <b>${t('Two shopping streets in Dallas.','Dos calles comerciales de Dallas.')}</b> ${t('Before 2010, both had four lanes of traffic.','Antes de 2010, ambas tenían cuatro carriles.')}
+      <ul class="dl-layers">
+        <li style="--key:${yellow}"><b>${t('Maple plan','Plan de Maple')}</b> · ${t('Mockingbird to Oak Lawn. Dallas proposed one through lane each way and a center turn lane.','De Mockingbird a Oak Lawn. Dallas propuso un carril por sentido y uno central para dar vuelta.')} ${source(25,t('2024 plan','Plano de 2024'))}</li>
+        <li style="--key:${green}"><b>${t('Greenville work','Obras en Greenville')}</b> · ${t('The bracket marks Belmont to Ross, where Dallas rebuilt the street with two lanes and wider sidewalks. Work started between Bell and Alta in 2011.','La llave marca el tramo de Belmont a Ross, donde Dallas dejó dos carriles y amplió las banquetas. Las obras empezaron entre Bell y Alta en 2011.')} ${source(49,t('Street sections','Cortes de la calle'))}</li>
+        <li style="--key:${blue}"><b>${t('2007 reports','Cifras de 2007')}</b> · ${t('The crime figures cover a longer stretch of Greenville, from Mockingbird to Ross.','Las cifras de delitos abarcan un tramo más largo de Greenville, de Mockingbird a Ross.')} ${source(48,'Advocate')}</li>
+      </ul>
       <div class="dl-credit">
         ${t('Street centerlines','Ejes viales')} · <a href="${resourceLinks[88][2]}">${t('City of Dallas','Ciudad de Dallas')}</a>
         · ${source(32,t('© OpenStreetMap contributors','© Colaboradores de OpenStreetMap'))}
       </div>
       <div class="dl-error" role="status" hidden>${t('Only the main streets loaded.','Solo se cargaron las calles principales.')} <button type="button">${t('Retry','Reintentar')}</button></div>
     </figcaption>
-    ${views.map(v=>`<template data-alt="${v[1]}">${words(v)}</template>`).join('')}
   </figure>`
 }

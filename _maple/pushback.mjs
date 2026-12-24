@@ -1,6 +1,6 @@
 import {pickupComparison} from './pickup.mjs'
 import {pickupLoop} from './pickup-loop.mjs'
-import {streetPhotos,photoLink} from './street-photos.mjs'
+import {photoLink} from './street-photos.mjs'
 import {readFileSync} from 'node:fs'
 import {chapterReader} from './chapter-reader.mjs'
 import {camera} from './neighborhood-maps.mjs'
@@ -45,17 +45,57 @@ function timeline({t,es},source){
  <ol class="pb-dates">${fatal.map(p=>`<li>${format(es,p.date)} · ${p.near?t('Nearby','Cerca'):t('Maple','Maple')}</li>`).join('')}</ol></details>
  <figcaption>${source(18,'NHTSA FARS')} · TxDOT CRIS · ${source(32,t('Street data © OpenStreetMap contributors','Calles © colaboradores de OpenStreetMap'))}</figcaption></figure>`
 }
+function injuryComparison({t},source){
+ const total=265, lower=106
+ // Each row holds 53 patients so the two groups share a common scale.
+ function group(n,label){
+  const rows=n/53
+  const grid=Array.from({length:n},(_,i)=>`<circle cx="${i%53*10+5}" cy="${Math.floor(i/53)*10+5}" r="3.85"/>`).join('')
+  return `<div class="pb-coding">
+   <div><strong>${100*n/total}%</strong><span><b>${label}</b>${n} ${t('patients','pacientes')}</span></div>
+   <svg aria-hidden="true" viewBox="0 0 530 ${rows*10}" fill="currentColor">${grid}</svg>
+  </div>`
+ }
+ return `<figure class="pb-panel pb-harris" id="trauma">
+  <h3>${t('How did police classify 265 serious injuries?','¿Cómo clasificó la policía 265 lesiones graves?')}</h3>
+  <p>${t('Each dot represents one Harris County patient whose hospital record showed a serious injury. The colors show how police classified each injury.','Cada punto representa a un paciente del condado de Harris cuyo expediente médico indicó una lesión grave. Los colores muestran cómo clasificó la policía cada lesión.')}</p>
+  ${group(lower,t('Minor or possible injury','Lesión leve o posible'))}
+  ${group(total-lower,t('Suspected serious injury','Posible lesión grave'))}
+  <figcaption>${t('Researchers matched hospital records (MAIS 3 or higher) to police reports (codes A, B or C). The 40% figure cannot tell us how many injuries on Maple were serious.','Los investigadores vincularon expedientes médicos (MAIS de 3 o más) con informes policiales (códigos A, B o C). El 40% no permite calcular cuántas lesiones fueron graves en Maple.')}
+  ${source(20,t('Texas A&M Transportation Institute · p. 16','Instituto de Transporte de Texas A&M · pág. 16'))}</figcaption>
+ </figure>`
+}
 function meeting({es,t,escape}){
- const last=photos.findIndex(p=>p[1]==='Maple Lawn')
+ const gallery=photos.map(([date,name],id)=>({date,name,id}))
+  .filter(({name})=>name==='Uptown / Oak Lawn'||name==='Maple Lawn')
+ const first=gallery.find(({name})=>name==='Maple Lawn')
+ const count=gallery.length
  return `<figure id="meetings" class="pb-photos">
- <div class="pb-photo"><img loading="lazy" width="840" height="472" src="${media}meeting-${last}.webp" alt="${t('Neighbors gathering at Celestial Beerworks for the Maple Lawn conversation','Vecinos en la conversación de Maple Lawn en Celestial Beerworks')}"></div>
- <figcaption><h3>${t('A conversation at a neighborhood table','Una conversación entre vecinos')}</h3><p>${t('On November 18, neighbors met at Celestial Beerworks for our Maple Lawn conversation. Browse the 40 photographs from the 19 meetings shown in the film.','El 18 de noviembre nos reunimos en Celestial Beerworks para conversar sobre Maple Lawn. Explora las 40 fotos de las 19 reuniones de la película.')}</p>
- <div class="pb-gallery" hidden><label>${t('Choose a photograph','Elige una foto')}<select>${photos.map(([date,name],i)=>`<option value="${i}" data-photo="${i}" ${i===last?'selected':''}>${i+1} · ${escape(name)} · ${format(es,date)}</option>`).join('')}</select></label>
+ <div class="pb-photo"><img loading="lazy" width="840" height="472" src="${media}meeting-${first.id}.webp" alt="${t('Neighbors gathering at Celestial Beerworks for the Maple Lawn conversation','Vecinos en la conversación de Maple Lawn en Celestial Beerworks')}"></div>
+ <figcaption><h3>${t('A conversation at a neighborhood table','Una conversación entre vecinos')}</h3><p>${t(`On November 18, neighbors met at Celestial Beerworks for our Maple Lawn conversation. Browse ${count} photos from our Uptown / Oak Lawn and Maple Lawn meetings.`,`El 18 de noviembre nos reunimos en Celestial Beerworks para conversar sobre Maple Lawn. Explora ${count} fotos de nuestras reuniones de Uptown / Oak Lawn y Maple Lawn.`)}</p>
+ <div class="pb-gallery" hidden><label>${t('Choose a photograph','Elige una foto')}<select>${gallery.map(({date,name,id},i)=>`<option value="${id}" data-photo="${id}" ${id===first.id?'selected':''}>${i+1} · ${escape(name)} · ${format(es,date)}</option>`).join('')}</select></label>
  <div class="choices"><button data-step="-1">← ${t('Previous','Anterior')}</button><button data-step="1">${t('Next','Siguiente')} →</button></div></div></figcaption></figure>`
 }
-function model({t,escape},ids,topic,hint,moments,caption,question=''){
- return `<figure class="pb-model"><h3>${topic}</h3><p>${hint}</p>
- <div data-scenes="${ids}" data-points="${escape(JSON.stringify(moments))}" data-question="${escape(question)}" role="group" aria-label="${escape(topic)}"><noscript><p>${t('Enable JavaScript to rotate this model.','Activa JavaScript para girar este modelo.')}</p></noscript></div><figcaption>${caption}</figcaption></figure>`
+// Film seconds identify the source frames. The cue boundaries keep each
+// still next to the narration, and one album lets readers compare all five.
+function trafficWaves(options,through){
+ const {t}=options
+ const frames=[
+  [1432,1420,'Maple at Hawthorne, looking northwest toward Kings Road on Thursday, November 19, 2026, just after 5 p.m.','Maple y Hawthorne, mirando al noroeste hacia Kings Road el jueves 19 de noviembre de 2026, poco después de las 5 p. m.'],
+  [1451,1445,'The inset shows two lanes of cars waiting at Kings Road. The stretch of Maple in front of them is nearly empty.','El recuadro muestra dos filas de autos que esperan en Kings Road. El tramo de Maple que tienen por delante está casi vacío.'],
+  [1462,1461,'After the light changes, the first cars reach Hawthorne while others are still leaving Kings Road.','Cuando cambia la luz, los primeros autos llegan a Hawthorne mientras otros siguen saliendo de Kings Road.'],
+  [1472,1469,'We timed 85 southbound vehicles over about 94 feet at Hawthorne. Their estimated median speed was 26 mph. We excluded time spent waiting at Kings Road.','Medimos cuánto tardaron 85 vehículos en recorrer unos 94 pies hacia el sur en Hawthorne. La velocidad mediana estimada fue de 26 mph. Excluimos el tiempo de espera en Kings Road.'],
+  [1480,1475,'The blue outline marks the gap in southbound traffic after the wave passes Hawthorne.','El contorno azul marca el espacio que queda en los carriles hacia el sur después de que pasa el grupo de autos por Hawthorne.']
+ ]
+ return `<div id="wave" data-album>
+ ${frames.map(([next,sec,en,es])=>{
+  const caption=t(en,es)
+  return `${through(next)}
+   <figure class="pb-frame">${photoLink(options,'pushback/wave-'+sec,caption,1600,900)}
+    <figcaption><b>${clock(sec)}</b> · ${caption}</figcaption>
+   </figure>`
+ }).join('')}
+ </div>`
 }
 function countLanes({t}){
  return `<figure class="pb-panel pb-count">
@@ -193,7 +233,7 @@ export function pushback(options){
  const refs=items=>`<p class="pb-links">${items.map(([i,name])=>source(i,name)).join(' · ')}</p>`
  const trio=()=>`<ol class="pb-questions">${[['s1',t('How busy is Maple now?','¿Cuánto tráfico hay ahora?')],['forecast',t('How much time would three lanes add?','¿Cuánto tiempo añadirían tres carriles?')],['choice',t('When would customers go elsewhere?','¿Cuándo irían los clientes a otro lugar?')]].map(([id,name])=>`<li><a href="#${id}">${name} ↓</a></li>`).join('')}</ol>`
  const html=`<article class="course pb">${nav}
- <p class="course-guide">${t('Choose a topic or read in order. Drag a 3D view to rotate it, or choose a moment below it.','Elige un tema o lee en orden. Arrastra una vista 3D para girarla o elige un momento debajo.')}</p>
+ <p class="course-guide">${t('Choose a topic or read in order. Select a film still to enlarge it and compare frames.','Elige un tema o lee en orden. Selecciona un fotograma para ampliarlo y compararlo con los demás.')}</p>
  ${part('voices')}
  <div class="course-split"><div>${through(905)}${refs([[1,'NBC 5'],[2,'WFAA'],[4,'The Shipp Channel']])}</div>
  <figure class="pb-flyer" data-album>${photoLink(options,'pushback/window',t('A flyer for a Maple Avenue walkability conversation taped inside a storefront window.','Una invitación a conversar sobre caminar por Maple Avenue pegada en el escaparate de una tienda.'),840,473)}<figcaption>${t('Our walkability flyer on Maple, photographed November 15, 2026. A notice in a window tells us where we posted it. It can’t tell us who saw it.','Nuestro volante sobre la caminabilidad de Maple, fotografiado el 15 de noviembre de 2026. Sabemos dónde lo colocamos. No podemos saber quién lo vio.')}</figcaption></figure></div>
@@ -206,24 +246,15 @@ export function pushback(options){
  <div>${Array.from({length:5},(_,year)=>`<div><b>${2019+year}</b><span>${Array.from({length:12},(_,month)=>`<i class="${year===4&&month>=10?'open':''}" style="--i:${year*12+month}"></i>`).join('')}</span></div>`).join('')}</div>
  <figcaption>${t('Each square represents one month. We used this 58-month window to compare injury crashes. The timeline below uses full five-year periods to count deaths.','Cada cuadro representa un mes. Usamos estos 58 meses para comparar choques con lesiones. La gráfica siguiente usa períodos completos de cinco años para contar las muertes.')} ${source(5,'The Shipp Channel')}</figcaption></figure>
  ${through(1013)}${timeline(options,source)}
- ${through(1036)}
- <figure id="injuries" class="pb-panel">
- <h3>${t('Why the report says eight and we found seven','Por qué el reportaje cita ocho y encontramos siete')}</h3>
- <p>${t('We searched TxDOT’s records independently of the City of Dallas. We counted each nonfatal injury crash once, with Maple as the primary street, over those 58 months.','Consultamos los registros de TxDOT de forma independiente de la Ciudad de Dallas. En esos 58 meses contamos una sola vez cada choque con lesiones sin muertes en el que Maple figuraba como calle principal.')}</p>
- <div class="pb-injury" aria-hidden="true">${Array.from({length:109},(_,i)=>`<i class="${i<7?'serious':i<57?'minor':'possible'}"></i>`).join('')}</div>
- <div class="pb-key"><span><i class="serious"></i> 7 ${t('suspected serious','posibles lesiones graves')}</span><span><i class="minor"></i> 50 ${t('suspected minor','probables lesiones leves')}</span><span><i class="possible"></i> 52 ${t('possible injury','posibles lesiones')}</span></div>
- <figcaption>${t('The news report cited eight serious injuries. Of the 109 nonfatal injury crashes we found, seven were classified as suspected serious. A small difference in search criteria, such as how a cross street was recorded, could explain the discrepancy. We don’t have the reporter’s case list to confirm it.','El reportaje citó ocho lesiones graves. De los 109 choques con lesiones no mortales que encontramos, siete se clasificaron como de presunta gravedad. Una pequeña diferencia en la búsqueda, como la forma de registrar una calle transversal, podría explicar la diferencia. No tenemos la lista de casos del reportero para confirmarlo.')} ${source(5,t('News report','Reportaje'))}</figcaption></figure>
- ${documents('search')}
+ <span id="injuries" aria-hidden="true"></span>${through(1036)}
+ 
+
  ${through(1056)}
- <aside class="pb-note" id="trauma"><strong>106 / 265 · 40%</strong><p>${t('The Harris County researchers started with patients who had clinically serious injuries. Police had recorded 106 of them as having minor or possible injuries. That percentage cannot tell us how many injuries on Maple were serious.','El estudio del condado de Harris partió de pacientes con lesiones graves diagnosticadas. La policía había clasificado 106 casos como lesiones leves o posibles. Ese porcentaje no permite calcular cuántas lesiones fueron graves en Maple.')}</p>${source(20,t('Texas A&M Transportation Institute · p. 16','Instituto de Transporte de Texas A&M · pág. 16'))}</aside>
+ ${injuryComparison(options,source)}
  ${documents('injury')}
  </section>
  ${part('lanes')}${through(1085)}${countLanes(options)}
  ${documents('lanes','center')}
- ${model(options,'4,3,2',t('Where does a driver wait to turn?','¿Dónde espera quien va a girar?'),
- t('Choose three lanes and “Wait to turn.” Switch to two and look behind the red car. Switch to four to compare today’s street.','Elige tres carriles y «Esperar para girar». Cambia a dos carriles y mira detrás del auto rojo. Elige cuatro para comparar con la calle actual.'),
- [[4,t('Approach','Acercarse')],[6.45,t('Wait to turn','Esperar para girar')],[7.1,t('Follow the next car','Ver el siguiente auto')]],
- t('The three-lane plan gives turning drivers a place to wait. We included a hypothetical two-lane street so you can see what changes when the center lane disappears.','El plan de tres carriles da un espacio para esperar al girar. Incluimos una calle hipotética de dos carriles para mostrar qué cambia cuando se quita el carril central.')+' '+source(25,t('Dallas roadway plan','Plano vial de Dallas')))}
  <h3 class="pb-sub" id="coverage">${t('How the news described the proposal','Cómo se describió el plan en las noticias')}</h3>
  ${through(1136)}
  <figure class="pb-panel pb-copy" data-reveal><h3>${t('Words in the coverage we reviewed','Expresiones en la cobertura que revisamos')}</h3>
@@ -231,7 +262,7 @@ export function pushback(options){
  <figcaption>${t('We tallied mentions across the longer selection of 23 news and YouTube excerpts. A clip can use more than one phrase. These counts describe the language in those clips, not the number of outlets or merchants.','Contamos las menciones en la selección ampliada de 23 fragmentos de noticias y YouTube. Un fragmento puede usar varias expresiones. Las cifras describen el lenguaje utilizado, no el número de medios ni de comerciantes.')}</figcaption>
  ${refs([[1,'NBC 5'],[2,'WFAA'],[7,'FOX 4'],[4,'The Shipp Channel']])}</figure>
  ${through(1165)}</section>
- ${part('s3')}${through(1193)}${driveway(options,source)}${documents('driveway')}${through(1215)}</section>
+ ${part('s3')}${through(1193)}${driveway(options,source)}${through(1215)}</section>
  ${part('school')}${through(1247)}
  <div class="pb-split"><div><b>230</b> Obadiah Knight Elementary ${source(43,t('students','estudiantes'))}</div><div><b>366</b> Montessori Academy at Onésimo Hernández ${source(45,t('students','estudiantes'))}</div></div>
  <p class="pb-foot">${t('Dallas ISD enrollment on December 18, 2026. We modeled 38 Knight pickup cars and 104 Montessori cars. The student counts alone don’t tell us how many cars arrive.','Matrícula de Dallas ISD al 18 de diciembre de 2026. Simulamos 38 autos de Knight y 104 de Montessori. La matrícula por sí sola no indica cuántos autos llegan.')}</p>
@@ -250,15 +281,10 @@ export function pushback(options){
  <p class="pb-help">${t('Select an approach, then compare Noon with Peak. The graph shows demand as a share of modeled capacity.','Elige un acceso y compara el mediodía con la hora de máxima demanda. La gráfica muestra la demanda como porcentaje de la capacidad simulada.')}</p>
  ${traffic('capacity',t('Explore the 24-hour capacity chart.','Explora la gráfica de capacidad de 24 horas.'))}
  ${refs([[38,t('Tuesday traffic counts · Old Parkland East study, p. 37','Conteos del martes · Estudio de Old Parkland East, pág. 37')]])}
- ${through(1451)}
- <div id="wave">${model(options,'wave',t('Watch a queue become a wave','Cómo se mueve una fila al cambiar la luz'),
- t('Start with the red light. Press Play and watch the space behind the last car as the line moves through.','Empieza con la luz roja. Pulsa Reproducir y observa el espacio que queda detrás del último auto cuando la fila avanza.'),
- [[1,t('Red light','Luz roja')],[4,t('First cars move','La fila avanza')],[8,t('Cars spread out','Se separan')],[11.7,t('Gap behind','Espacio detrás')]],
- t('We illustrated the release at a signal. The timing and car positions are illustrative. In the November 19, 2026 recording near Hawthorne, the median speed of 85 moving vehicles over about 94 feet was an estimated 26 mph. Stopped drivers were outside that moving sample.','Ilustramos la salida en un semáforo. Los tiempos y las posiciones son ilustrativos. En la grabación del 19 de noviembre de 2026 cerca de Hawthorne, estimamos una mediana de 26 mph para 85 vehículos en movimiento a lo largo de unos 94 pies. La muestra no incluye a quienes estaban detenidos.'),
- t('Illustration · Watch both lanes after the light turns green','Ilustración · Observa ambos carriles cuando cambia a verde'))}</div>
+ ${trafficWaves(options,through)}
  ${through(1513)}</section>
  ${part('times')}${through(1540)}
- <div class="pb-split"><div><b>6:34</b>${t('Midday · 587 trips','Mediodía · 587 viajes')}</div><div><b>6:47</b>${t('Evening · 876 trips','Tarde · 876 viajes')}</div></div>
+ <div class="pb-split pb-equation"><div><b>6:47</b>${t('Evening · 876 trips','Tarde · 876 viajes')}</div><span>−</span><div><b>6:34</b>${t('Midday · 587 trips','Mediodía · 587 viajes')}</div><div class="pb-difference"><span>=</span><div><b>+13</b>${t('seconds','segundos')}</div></div></div>
  ${through(1570)}
  <div data-slot="rush"><p>${t('On four lanes, 5 of 587 midday trips and 23 of 876 evening trips reached eight minutes.','Con cuatro carriles, 5 de 587 viajes al mediodía y 23 de 876 por la tarde duraron al menos ocho minutos.')}</p></div>
  ${through(1601)}
@@ -270,9 +296,9 @@ export function pushback(options){
  <figcaption>${t('His trips to Parkland both began at 5:40 a.m. Monday took 12:20 and Tuesday took 11:40. Times are minutes and seconds.','Salió hacia Parkland a las 5:40 a. m. ambos días. Tardó 12:20 el lunes y 11:40 el martes. Tiempos en minutos y segundos.')}</figcaption></figure>
  ${through(1646)}</section>
  ${part('lunch')}${through(1652)}
- ${streetPhotos(options,199,204)}
+ 
  ${through(1667)}
- <p class="pb-help">${t('Press Play routes, then compare the red sections in Bars. With the rounded downtown distances, 2.7 of 3.2 miles are off Maple, or 84.4%. The film’s “more than 85%” is too precise for all three trips.','Pulsa Ver rutas y compara los tramos rojos en Barras. Con las distancias redondeadas del centro, 2.7 de 3.2 millas se recorren fuera de Maple, el 84.4 %. La frase «más del 85 %» es demasiado precisa para los tres viajes.')}</p>
+ <p class="pb-help">${t('Choose Map to see each route or Bars to compare the distances traveled on Maple in red. With the rounded downtown distances, 2.7 of 3.2 miles are off Maple, or 84.4%. The film’s “more than 85%” is too precise for all three trips.','Elige Mapa para ver las rutas o Barras para comparar en rojo las distancias recorridas en Maple. Con las distancias redondeadas del centro, 2.7 de 3.2 millas se recorren fuera de Maple, el 84.4 %. La frase «más del 85 %» es demasiado precisa para los tres viajes.')}</p>
  ${traffic('drive',t('Compare the three approaches to Avila’s.','Compara las tres rutas a Avila’s.'))}
  ${through(1690)}${sunRoutes(options,source)}${through(1701)}${neighborhoodMap(options,source,false)}</section>
  ${part('forecast')}${through(1733)}
@@ -281,20 +307,14 @@ export function pushback(options){
  <a href="${escape(options.sources[27][2].split('#')[0])}#page=9">${t('City FAQ · Question 4','Preguntas municipales · Pregunta 4')} ↗</a></aside>
  ${documents('delay','rerouting')}
  ${through(1751)}
- <div id="delay" class="pb-split"><div><b>6:46</b>${t('Four lanes · average','Cuatro carriles · promedio')}</div><div><b>7:44</b>${t('Three lanes · average','Tres carriles · promedio')}</div></div>
- <p class="pb-foot">${t('We held traffic demand fixed from 5:15 to 6:15 p.m. for the full 2.42 miles toward Oak Lawn. The difference between averages was 58 seconds.','Mantuvimos fija la demanda de 5:15 a 6:15 p. m. en las 2.42 millas hacia Oak Lawn. Los promedios difieren en 58 segundos.')}</p>
+ <div id="delay" class="pb-split pb-equation"><div><b>7:44</b>${t('Three lanes · average','Tres carriles · promedio')}</div><span>−</span><div><b>6:46</b>${t('Four lanes · average','Cuatro carriles · promedio')}</div><div class="pb-difference"><span>=</span><div><b>+58</b>${t('seconds','segundos')}</div></div></div>
+ <p class="pb-foot">${t('We held traffic demand fixed from 5:15 to 6:15 p.m. for the full 2.42 miles toward Oak Lawn.','Mantuvimos fija la demanda de 5:15 a 6:15 p. m. en las 2.42 millas hacia Oak Lawn.')}</p>
  ${through(1761)}${paired(options)}${through(1784)}
  <div data-slot="layouts"></div>
  <h3 class="pb-sub" id="choice">${t('How much time is left for lunch?','¿Cuánto tiempo queda para almorzar?')}</h3>
  ${through(1812)}
- <figure class="pb-panel pb-budget"><h3>${t('Downtown to Avila’s and back','Del centro a Avila’s y de regreso')}</h3>
- <p>${t('Choose a round-trip time within the range we checked. See how much of an hour remains to park, order and eat.','Elige un tiempo de ida y vuelta dentro del intervalo que consultamos. Comprueba cuánto queda de una hora para estacionarte, pedir y comer.')}</p>
- <div class="pb-budget-track"><span>30 min</span><span>30 min</span></div>
- <label hidden>${t('Minutes driving','Minutos al volante')}<input type="range" min="17" max="36" value="30"><output>30 min</output></label>
- <p role="status">${t('30 minutes driving leaves 30 minutes for lunch.','Con 30 minutos al volante quedan 30 minutos para almorzar.')}</p>
- <figcaption>${t('Bank of America Plaza · December 17, 2026. Outbound at noon, 9–18 minutes. Return at 12:40 p.m., 8–18 minutes. Adding the endpoints gives 17–36 minutes. These are sample Google Maps estimates.','Bank of America Plaza · 17 de diciembre de 2026. Ida al mediodía, 9–18 minutos. Regreso a las 12:40 p. m., 8–18 minutos. La suma de los extremos da 17–36 minutos. Son ejemplos de Google Maps.')} <a href="/maple/data/traffic-lunch.csv" download>${t('Route estimates','Estimaciones de rutas')} (CSV)</a></figcaption>
- </figure>
+ <a class="pb-avila" href="/maple/media/avila-downtown-restaurants.webp"><img loading="lazy" width="1920" height="1080" src="/maple/media/avila-downtown-restaurants.webp" alt="${t('Downtown Dallas to Avila’s via Maple Avenue. The estimated round trip takes 17–36 minutes. Restaurant icons along the route are illustrative.','Del centro de Dallas a Avila’s por Maple Avenue. El viaje de ida y vuelta se estima en 17–36 minutos. Los íconos de restaurantes en la ruta son ilustrativos.')}"></a>
  ${through()}</section></article>`
- for(const [id,time,en,sp] of [['merge',1282,'School pickup lane comparison','Comparación de carriles a la salida escolar'],['wave',1451,'Traffic waves in 3D','Oleadas de tráfico en 3D'],['s2',1601,'Jacob’s weekday commute','Viajes de Jacob'],['cleaners',1667,'Drive to Sunshine Cleaners','Viaje a Sunshine Cleaners'],['choice',1804,'Lunch in one hour','Almuerzo en una hora']])index.push(['page',t(en,sp),base+slug+'/#'+id,options.time(time)])
+ for(const [id,time,en,sp] of [['merge',1282,'School pickup lane comparison','Comparación de carriles a la salida escolar'],['wave',1423,'Traffic waves at Kings Road and Hawthorne','Oleadas de tráfico en Kings Road y Hawthorne'],['s2',1601,'Jacob’s weekday commute','Viajes de Jacob'],['cleaners',1667,'Drive to Sunshine Cleaners','Viaje a Sunshine Cleaners'],['choice',1804,'Lunch in one hour','Almuerzo en una hora']])index.push(['page',t(en,sp),base+slug+'/#'+id,options.time(time)])
  return {html,index}
 }

@@ -77,7 +77,18 @@
 .cost-share{background:var(--surface-muted);padding:clamp(16px,2vw,32px);border-top:4px solid var(--green)}
 .cost-label{font-size:16px;color:var(--green);font-weight:700}
 .cost-share p{font-weight:600;font-size:clamp(19px,1.7vw,25px);line-height:1.2}
-.cost-share strong{font-size:clamp(54px,5.6vw,82px);display:inline-block;letter-spacing:-.045em;margin-right:.08em}
+.cost-share>p strong{font-size:clamp(54px,5.6vw,82px);display:inline-block;letter-spacing:-.045em;margin-right:.08em}
+.cost-share .chapter-papers{margin:1rem 0 0;padding:1rem 0 0;border-bottom:0}
+.cost-share .chapter-sheet:only-child{display:grid;grid-template-columns:clamp(100px,32cqi,152px) minmax(0,1fr);gap:clamp(12px,4cqi,22px);align-items:center;color:var(--ink)}
+.cost-share .chapter-sheet .sheet-image{height:auto;aspect-ratio:3/4.8}
+.cost-share .sheet-image img{padding:6px 6px 40px}
+.cost-share .sheet-image>span{right:50%;transform:translateX(50%);white-space:nowrap;padding:4px 7px}
+.cost-share .sheet-info strong{font-size:18px}
+.cost-share .sheet-links{gap:0 12px}
+@container (max-width:310px){
+ .cost-share .chapter-sheet:only-child{grid-template-columns:1fr}
+ .cost-share .chapter-sheet .sheet-image{height:180px;aspect-ratio:auto}
+}
 .cost-bar{height:32px;background:var(--chart-track);margin:12px 0 8px;position:relative}
 .cost-bar i{width:75%;height:100%;background:var(--green);display:block;transform-origin:left}
 .cost-bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),var(--surface-muted) calc(25% - 2px) 25%)}

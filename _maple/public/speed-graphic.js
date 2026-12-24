@@ -172,8 +172,6 @@ function mountImpact(root) {
   }
   function show(i,instant){
     const row=rows[i]
-    // Keep earlier results available for comparison, with just one row moving.
-    players.forEach((player,j)=>{if(j!==i)player.settle()})
     players[i].run(instant)
     reset.disabled=false
     row.setAttribute('aria-label',row.dataset.replay)

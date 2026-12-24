@@ -7,8 +7,8 @@ const pages={
   'See how the search boundary determines which crashes are included. This guide shows the 2019 interface.',
   'El límite de la zona de búsqueda determina qué choques se incluyen. Esta guía muestra la interfaz de 2019.'],
  costs:[19,16,'NHTSA · 2019 crash costs','NHTSA · Costos de los choques de 2019',
-  'Find “three-quarters” on printed page 2. The estimate includes insurance premiums, taxes and delays borne by people outside the crash.',
-  'Busca «three-quarters» en la página impresa 2. El cálculo incluye primas, impuestos y demoras que afectan a quienes no estuvieron en el choque.'],
+  'Find “three-quarters” on printed page 2.',
+  'Busca «three-quarters» en la página impresa 2.'],
  vacancies:[36,9,'NYC DOT · Measuring the Street','NYC DOT · Measuring the Street',
   'Find the 47% drop in vacant storefronts on First and Second Avenues. The comparison is with Manhattan as a whole.',
   'Busca la reducción del 47 % en locales vacíos de la Primera y la Segunda Avenida. La comparación es con todo Manhattan.'],
@@ -163,7 +163,7 @@ export function chapterDocuments({t,sources,escape:h}){
  }
  const documents=(...keys)=>`<aside class="chapter-papers" aria-label="${t('Source pages','Páginas de las fuentes')}">${keys.map(card).join('')}</aside>`
  // Preserve the existing year switcher and the side-by-side photo comparisons.
- documents.table=()=>card('retail')
+ documents.table=()=>card('retail')+card('catalog')
  documents.comparison=(page,label)=>`<div class="chapter-sheet">${sheet(58,page,label,'')}</div>`
  return documents
 }

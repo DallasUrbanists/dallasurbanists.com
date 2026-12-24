@@ -60,10 +60,9 @@ function mount(figure) {
     button()
   }
   function advance(now){
-    const n=Math.max(0,Math.min(last,Math.floor((now-start)*.03)))
+    const n=Math.max(0,Math.floor((now-start)*.03))%(last+1)
     if(tick!==n)draw(n)
-    if(n===last){pause();announce()}
-    else raf=requestAnimationFrame(advance)
+    raf=requestAnimationFrame(advance)
   }
   function seek(n){
     atPoster=false

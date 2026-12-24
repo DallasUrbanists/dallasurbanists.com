@@ -30,7 +30,7 @@ const topics = {
 
   'road-diet/#proposal': ['City proposal for Maple', 'Propuesta municipal para Maple'],
   'road-diet/#model-4': ['Lane layouts in 3D', 'Carriles en 3D'],
-  'road-diet/#model-clara': ['Bus stops near Clara', 'Paradas cerca de Clara'],
+  'road-diet/#paper-clara': ['Bus stops near Clara', 'Paradas cerca de Clara'],
   'road-diet/#s3': ['Where 47% comes from', 'Origen del 47 %'],
   'road-diet/#s2': ['Crossing in two stages', 'Cruce en dos etapas'],
   'road-diet/#model-island': ['Pedestrian refuge in 3D', 'Refugio peatonal en 3D'],
@@ -88,7 +88,7 @@ const topics = {
   'worth-the-drive/#s3': ['Crossings near local businesses', 'Cruces cerca de los negocios'],
   'worth-the-drive/#t2185': ['Crossing toward El Rey', 'Cruce hacia El Rey'],
   'worth-the-drive/#funding': ['Federal street safety grant', 'Fondos federales para seguridad vial'],
-  'worth-the-drive/#roll-map': ['April 2024 street plan', 'Plano vial de 2024'],
+  'road-diet/#roll-map': ['April 2024 street plan', 'Plano vial de 2024'],
   'worth-the-drive/#share': ['Share the film', 'Comparte la película'],
   'worth-the-drive/#t2263': ['Dallas Urbanists gatherings', 'Reuniones de Dallas Urbanists'],
   'worth-the-drive/#t2284': ['Closing remarks', 'Despedida'],

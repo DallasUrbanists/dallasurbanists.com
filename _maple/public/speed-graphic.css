@@ -39,14 +39,13 @@
 .sg-chart {display:grid;grid-template-columns:22.043% 1fr;color:var(--on-dark-text);line-height:1.15;font-weight:700;font-size:clamp(.92rem,2.13cqi,1.42rem)}
 .sg-speed {display:flex;justify-content:center;align-items:baseline;gap:.25em;background:var(--text-subtle);white-space:nowrap;font-size:1.24em;line-height:1.38}
 .sg-speed small {font-size:.67em;letter-spacing:.035em}
-.sg-track {display:flex;position:relative;overflow:hidden;background:var(--speed-track);min-height:34px}
-.sg-hit .sg-track {background:var(--speed-survive)}
+.sg-track {display:flex;position:relative;overflow:hidden;background:var(--speed-survive);min-height:34px}
 .sg-row:not(.sg-hit) .sg-speed {background:var(--speed-detail)}
 .sg-speed {align-items:center}
 .sg-track>span,.sg-amount {display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.25em}
 .sg-lost {width:var(--loss,0%);background:var(--speed-fatal);overflow:hidden}
 .sg-alive {flex:1;min-width:0}
-.sg-track .sg-start {position:absolute;inset:0;color:var(--speed-ink);font-size:max(.94rem,.92em)}
+.sg-track .sg-start {position:absolute;inset:0;font-size:max(.94rem,.92em)}
 .sg-running .sg-start {visibility:hidden}
 .sg-row:not(.sg-hit) .sg-alive,.sg-row:not(.sg-hit) .sg-lost,.sg-hit .sg-start {display:none}
 @container speed (width >= 710px) {

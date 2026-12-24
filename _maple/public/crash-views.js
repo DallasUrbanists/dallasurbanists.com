@@ -215,11 +215,13 @@ const gl=window.maplibregl,container=one('#ch-gl'),markers=one('.ch-markers')
   ['Sunshine Cleaners',[-96.816963,32.807185],-1],
   ['Maria Luna Park',[-96.823175,32.812365],-1],
   ['El Rey Del Grill',[-96.824018,32.812176],1],
+  ['Avila’s Mexican Restaurant',[-96.825434,32.814251],-1],
   [t('School campus','Campus escolar'),[-96.834749,32.819832],1]
  ].map(([name,point,side])=>{
   const label=document.createElement('button'),line=document.createElement('i')
   label.type='button'
   label.className='ch-place'
+  label.style.width='max-content'
   label.textContent=name
   label.title=t('Zoom to ','Acercar a ')+name
   label.onclick=()=>{
@@ -254,10 +256,10 @@ const gl=window.maplibregl,container=one('#ch-gl'),markers=one('.ch-markers')
    const w=label.offsetWidth,h=label.offsetHeight
    let best
    for(const dir of [side,-side]){
-    for(let dy=height<200?48:64;dy<height;dy+=22){
+    for(let dy=height<200||width<480?44:64;dy<height;dy+=width<480?10:22){
      const cy=y+dy*dir
      if(cy<h/2+4||cy>height-h/2-4)continue
-     for(const dx of [0,-40,40,-80,80,-120,120,-160,160]){
+     for(const dx of [0,-20,20,-40,40,-60,60,-80,80,-100,100,-120,120,-140,140,-160,160]){
       const cx=clamp(x+dx,w/2+4,width-w/2-4)
       if(occupied.some(p=>Math.abs(p.x-cx)<(p.w+w)/2+4&&Math.abs(p.y-cy)<(p.h+h)/2+4))continue
       const score=dy+Math.abs(cx-x)*.7+(dir===side?0:20)+(Math.abs(cx-x)<30&&occupied.some(p=>p.h>=30&&p.w>60&&Math.abs(p.x-x)<40)?120:0)

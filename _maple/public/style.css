@@ -154,11 +154,10 @@
   --speed-danger-text:#c23c29;
   --speed-even:#7b44ad;
   --speed-rule:#cdd3d3;
-  --speed-track:#e3e9ea;
   --speed-row:#f0f4f4;
   --speed-car:#a1988c;
   --speed-motion:#c8c1b8;
-  --speed-neutral:#b6c3c9;
+  --speed-neutral:var(--speed-survive);
   /* Bus stop illustration */
   --bus-outline:#102336;
   --bus-window:#102e42;

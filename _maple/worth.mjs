@@ -1,15 +1,14 @@
-import {streetPhotos} from './street-photos.mjs'
+
 import {sources as resourceLinks} from './library.mjs'
-import {creditCues} from './closing-captions.mjs'
-import {chapterReader,chapterPassage} from './chapter-reader.mjs'
+import {chapterReader} from './chapter-reader.mjs'
 import {driveLocator} from './drive-locator.mjs'
 import {greenvilleChange} from './greenville-change.mjs'
 import {worthScenes} from './worth-scenes.mjs'
-import {neighborhoodMaps} from './neighborhood-maps.mjs'
-import {rollPlan} from './roll-plan.mjs'
+
+
 import {actionContent,filmShare} from './extras.mjs'
 
-function funding(t,source){
+function funding(t,source,documents){
  const streets=[
   ['Maple Avenue','Mockingbird Lane','Dallas North Tollway'],
   ['Ferguson Road','I-30','I-635'],
@@ -27,18 +26,12 @@ function funding(t,source){
  ${t('Dallas City Council authorized the City to accept it. This is the vote we refer to in the film.','El Concejo de Dallas autorizó a la Ciudad a aceptar los fondos. A esta votación nos referimos en la película.')} ${source(64,t('Resolution 26-1064','Resolución 26-1064'))}</li></ol>
  </div>
  <p>${t('The award leaves three questions open. How much goes to Maple? What will the final street look like? When will construction start?','Quedan tres preguntas abiertas. ¿Cuánto le toca a Maple? ¿Cómo será el diseño final? ¿Cuándo comenzarán las obras?')}</p>
+ ${documents('grant','memo','vote')}
  <details name="maple-content"><summary>${t('Which five corridors?','¿Cuáles son los cinco corredores?')}</summary>
  <ul>${streets.map(([name,a,b])=>`<li><b>${name}</b> · ${a} – ${b}</li>`).join('')}</ul>
- <p>${t('The City’s grant memo lists the tollway as one end of the Maple project. The April 2024 street plan below goes farther, to Oak Lawn.','El memorando de la Ciudad sobre la subvención fija un extremo del proyecto de Maple en la autopista de peaje. El plano de abril de 2024 que aparece abajo llega más lejos, hasta Oak Lawn.')}</p>
+ <p>${t('The City’s grant memo lists the tollway as one end of the Maple project. The April 2024 street plan goes farther, to Oak Lawn.','El memorando de la Ciudad sobre la subvención fija un extremo del proyecto de Maple en la autopista de peaje. El plano de abril de 2024 llega más lejos, hasta Oak Lawn.')}</p>
  ${source(62,t('City memo · September 13, 2024, p. 75','Memorando municipal · 13 de septiembre de 2024, pág. 75'))}</details>
  </figure>`
-}
-
-function credits(options){
- const {t}=options
- return `<aside class="wd-credits" id="credits"><h3>${t('During the credits','Durante los créditos')}</h3>
- <p>${t('A sidewalk conversation during our interview with Jacob Marek.','Una conversación en la banqueta durante nuestra entrevista con Jacob Marek.')}</p>
- ${creditCues.map(([t,en,es,end])=>chapterPassage(options,{t,en,es,end,credit:true})).join('')}</aside>`
 }
 
 export function worth(options){
@@ -65,13 +58,13 @@ export function worth(options){
  ${part(0,`
  ${through(1860)}
  ${driveLocator(options)}
- ${documents('center')}
+ 
  ${through(1872)}
  ${changes.before}
  ${pair(through(1882),portraits)}
- ${documents('hunt','medrano')}
+ 
  ${through(1891)}
- ${gallery(['g04','g07'],t('Lower Greenville on Sunday, May 22, 2022. Look at the space between the parked cars and storefronts.','Lower Greenville el domingo 22 de mayo de 2022. Fíjate en el espacio entre los autos estacionados y los negocios.'))}
+
  ${through(1907)}
  ${changes.after}
  ${through(1914)}
@@ -90,7 +83,8 @@ export function worth(options){
  <figcaption>${t('Greenville before the redesign.','Greenville antes del rediseño.')} ${source(49,'Congress for the New Urbanism')}</figcaption></figure>
  ${through(2002)}
  ${clock}
- ${through(2007)}`)}
+ ${through(2007)}
+ ${gallery(['g04','g07'],t('Lower Greenville on Sunday, May 22, 2022. Look at the space between the parked cars and storefronts.','Lower Greenville el domingo 22 de mayo de 2022. Fíjate en el espacio entre los autos estacionados y los negocios.'))}`)}
  ${part(2,`
  ${through(2013)}
  ${gallery(['g05','g06'],t('Outdoor tables and a crossing on Lower Greenville, Sunday afternoon, May 22, 2022.','Mesas al aire libre y un cruce en Lower Greenville, el domingo 22 de mayo de 2022 por la tarde.'))}
@@ -99,7 +93,7 @@ export function worth(options){
  ${through(2045)}
  ${gallery(['m201','m208'],t('We filmed Maple on Sunday morning, November 22, 2026. We photographed these two storefronts the following Monday. A closed door on Sunday tells us little about vacancies along the whole street.','Filmamos Maple el domingo 22 de noviembre de 2026 por la mañana. Fotografiamos estos dos locales al día siguiente. Una puerta cerrada el domingo dice poco sobre la cantidad de locales vacíos en toda la calle.'))}`)}
  ${part(3,`
- ${streetPhotos(options,'underpass')}
+ 
  ${pair(through(2055),gallery(['m025'],`4535 Maple Avenue · ${source(47,t('El Rey’s story','La historia de El Rey'))}`))}
  ${pair(through(2064),gallery(['m179'],t('The sign on November 16, 2026 read “10:30 am – 5 pm,” Monday through Saturday, closed Sunday. It records the hours we saw that day.','El 16 de noviembre de 2026 el letrero indicaba de 10:30 a. m. a 5 p. m., de lunes a sábado, cerrado el domingo. Era el horario que vimos ese día.')))}
  ${through(2084)}
@@ -107,10 +101,10 @@ export function worth(options){
  ${part(4,`
  ${through(2099)}
  ${census}
- ${documents('catalog')}
+ 
  ${through(2118)}
  ${timeline}
- ${documents('action','outreach')}`)}
+ `)}
  ${part(5,`
  ${through(2133)}
  ${cleanup}
@@ -129,23 +123,16 @@ export function worth(options){
  ${documents('medrano','outreach','greenville')}
  ${through(2169)}
  ${comparison}
- ${documents('hawthornePlan')}`)}
+ `)}
  ${part(6,`
- ${through(2185)}
- ${neighborhoodMaps(options).crossings()}
- ${documents('crossings','pedestrians')}
- ${pair(through(2199),gallery(['m089'],`${t('The bus stop across Maple from El Rey. In a separate interview, Jorge Garza describes what it takes to cross here.','La parada de autobús frente a El Rey, al otro lado de Maple. En otra entrevista, Jorge Garza describe lo que implica cruzar aquí.')} ${source(7,'FOX 4 · 2024')}`))}
  ${through(2221)}
- ${funding(t,source)}
- ${documents('grant','memo','vote')}
+ ${funding(t,source,documents)}
  ${through(2251)}
- <p class="wd-plan-intro">${t('The City’s April 2024 plan shows how crossings, turn lanes and driveways vary along Maple.','El plano municipal de abril de 2024 muestra cómo varían los cruces, carriles de giro y accesos a lo largo de Maple.')} ${source(25,t('Original plan','Plano original'))}</p>
- ${rollPlan(options)}`)}
+ `)}
  ${part(7,`
  ${through(2263)}
  ${filmShare(options)}
  ${through()}
- ${credits(options)}
  ${actionContent(options)}`)}
  </article>`
  return {html,index}

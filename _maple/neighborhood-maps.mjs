@@ -96,15 +96,17 @@ export function neighborhoodMaps({t,es,escape,icon,sources}){
    [[161.36,-46.50],992,963,'DHA – Cedar Springs Place'],
    [5,256,284,'Cedar Branch'],[15,411,921,t('Medrano Elementary','Primaria Medrano')],
    [0,539,375,t('Single-family homes','Casas unifamiliares')],[1,577,765,t('Homes','Viviendas')],
+   [43,1130,120,A.pins[43][0]],
    [9,844,840,'El Rey Del Grill'],[10,761,286,'Ojeda’s'],[11,1175,300,'Ana’s Restaurant'],[12,1165,825,'Maria Luna Park'],
    [8,1515,937,'2909 Lucas'],[7,1530,270,'Westside Condos'],[6,1738,380,'The Dylan']
   ]
   const calls=points.map(([id,x,y,label])=>{
    const [a,b]=cam.point(Array.isArray(id)?id:A.pins[id].slice(2)),cx=r(x*.625),cy=r(y*.625),h=Math.max(0,Math.min(Math.abs(cx-a),Math.abs(cy-b)-25)),xx=a+h*Math.sign(cx-a),yy=b+h*Math.sign(cy-b)
-   const width=Math.max(96,label.length*10.3+27)
+   const lines=label.length>23?label.replace(/ (\S+)$/,'\n$1').split('\n'):[label]
+   const width=Math.max(96,...lines.map(s=>s.length*10.3+27)),half=19+(lines.length-1)*12
    const leader=`M${a} ${b}L${xx} ${yy}V${cy}H${cx}`
    const pin=`<g data-hawthorne-poi><path class="nc-leader" d="${leader}"/><path class="nc-thin" d="${leader}"/><circle cx="${a}" cy="${b}" r="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
-    <rect x="${cx-width/2}" y="${cy-19}" width="${width}" height="38" rx="4" fill="var(--ink)"/><text x="${cx}" y="${cy+7}" class="nc-tag">${label}</text></g>`
+    <rect x="${cx-width/2}" y="${cy-half}" width="${width}" height="${2*half}" rx="4" fill="var(--ink)"/><text x="${cx}" y="${cy-half+26}" class="nc-tag" aria-label="${label}">${lines.map((s,i)=>`<tspan x="${cx}" dy="${i?24:0}">${s}</tspan>`).join(' ')}</text></g>`
    return Array.isArray(id)?`<a href="${dha}" target="_blank" rel="noopener">${pin}</a>`:pin
   }).join('')
   const road=cam.lines(A.haw)

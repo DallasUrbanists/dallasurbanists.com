@@ -53,7 +53,7 @@ const motion = () => window.matchMedia('(prefers-reduced-motion: reduce)').match
 const guide = steps => `<ol class="guide">${steps.map(([target,action,hint])=>
   `<li><strong><a href="#${target}">${action}</a></strong>${hint}</li>`).join('')}</ol>`
 const reset = (t,id)=>{
-  const name={pickup:t('Reset pickup','Restablecer recogida'),day:t('Reset chart','Restablecer gráfica'),trips:t('Reset trips','Restablecer viajes'),drive:t('Reset routes','Restablecer rutas')}[id]
+  const name={pickup:t('Reset pickup','Restablecer recogida'),day:t('Reset chart','Restablecer gráfica'),trips:t('Reset trips','Restablecer viajes')}[id]
   return `<button type="button" class="tr-reset" data-reset="${id}">${name} <span aria-hidden="true">↺</span></button>`
 }
 // Retain scenario choices when changing languages or sharing a link.
@@ -195,20 +195,20 @@ async function pickup(el,t) {
 }
 
 async function capacity(el,t) {
-  const [hour,quarter,[,...pairs],[,...noon]]=await Promise.all([csv('capacity-60'),csv('capacity-15'),csv('evening'),csv('noon')])
-  const approaches=hour[0].slice(1)
+  const [quarter,[,...pairs],[,...noon]]=await Promise.all([csv('capacity-15'),csv('evening'),csv('noon')])
+  const approaches=quarter[0].slice(1)
   const approach=i=>approaches[i].slice(0,-3)+' · '+(approaches[i].endsWith(' SE')?t('southeast','sureste'):t('northwest','noroeste'))
-  const profiles=[hour,quarter].map(table=>table.slice(1).map(row=>row.slice(1).map(Number)))
+  const profile=quarter.slice(1).map(row=>row.slice(1).map(Number))
   const pct=n=>(100*n).toFixed(1)+'%'
   const lanes=[t('Four lanes','Cuatro carriles'),t('Three lanes','Tres carriles')]
   const bins=['< 5:30','5:30–6:00','6:00–6:30','6:30–7:00','7:00–7:30','7:30–8:00','≥ 8:00']
   const bucket=v=>Math.max(0,Math.min(6,Math.floor((v-300)/30)))
   const counts=lanes.map((_,i)=>bins.map((_,b)=>pairs.filter(p=>bucket(Number(p[2+i]))===b).length))
   const state=choices(['window','approach','time','period','units','bin'])
-  let win=state.index('window',['60','15']),col=approaches.indexOf(state.params.get('approach')),series
-  let period=state.index('period',['noon','peak']),units=state.index('units',['trips','100']),selected=13
+  let col=approaches.indexOf(state.params.get('approach')),series
+  let period=state.index('period',['noon','peak']),selected=13
   // Preserve the source table's local HH:mm keys in shared links.
-  const timeKeys=hour.slice(1).map(row=>row[0])
+  const timeKeys=quarter.slice(1).map(row=>row[0])
   const clock=value=>{
     const m=(value+1440)%1440
     const h=Math.floor(m/60)%12||12
@@ -217,20 +217,19 @@ async function capacity(el,t) {
   }
   let minute=timeKeys.indexOf(state.params.get('time'))
   if(minute<0)minute=1065
-  const save=()=>state.save([win?'15':null,approaches[col],minute===1065?null:timeKeys[minute],period?'peak':null,units?'100':null,selected===13?null:String(selected)])
-  el.innerHTML=`<p class="tr-intro">${t('In our four-lane model, even the busiest hour reached only <strong>58.8% of capacity</strong>. Drivers could still wait at a light.','En el modelo de cuatro carriles, la hora de mayor demanda alcanzó el <strong>58.8 % de la capacidad</strong>. Aun así, los conductores podían esperar en un semáforo.')}</p>
+  const save=()=>state.save([null,approaches[col],minute===1065?null:timeKeys[minute],period?'peak':null,null,selected===13?null:String(selected)])
+  el.innerHTML=`<p class="tr-intro">${t('The chart compares arrivals over 15 minutes with the number of vehicles the signal can serve in that time.','La gráfica compara las llegadas en 15 minutos con la cantidad de vehículos que pueden pasar por el semáforo en ese tiempo.')}</p>
     ${guide([
       ['day',t('Find the peak','Busca el máximo'),t('Choose an intersection and compare noon with its peak.','Elige una intersección y compara el mediodía con su hora pico.')],
       ['rush',t('Follow 100 trips','Sigue 100 viajes'),t('Switch to rush hour and watch the eight-minute group.','Cambia a la hora pico y mira el grupo de ocho minutos.')],
       ['layouts',t('Compare layouts','Compara diseños'),t('Pick a bar to follow the same trips on a different street design.','Elige una barra para seguir los mismos viajes con otro diseño.')]
     ])}
-    <div class="tr-toolbar" id="day" tabindex="-1"><h2>${t('Capacity used on four lanes','Capacidad utilizada con cuatro carriles')}</h2>${reset(t,'day')}</div>
+    <div class="tr-toolbar" id="day" tabindex="-1"><h2>${t('Capacity used on four lanes · 15 min','Capacidad utilizada con cuatro carriles · 15 min')}</h2>${reset(t,'day')}</div>
     <div class="tr-controls">
-      ${group('window',t('Count arrivals over','Intervalo para contar llegadas'),['60 min','15 min'],win)}
       <label>${t('Intersection and direction','Intersección y sentido')}
       <select class="tr-road"><option value="-1">${t('Highest share each minute','Mayor porcentaje por minuto')}</option>${approaches.map((_,i)=>`<option value="${i}" ${i===col?'selected':''}>${approach(i)}</option>`).join('')}</select></label>
     </div>
-    <section class="tr-figure">
+    <section class="tr-figure tr-day-chart">
       <div class="tr-stat" aria-live="polite" aria-atomic="true"></div>
       <div class="tr-plot" aria-hidden="true">
         <span class="tr-y">100%</span><span class="tr-y">50%</span><span class="tr-y">0%</span>
@@ -240,8 +239,13 @@ async function capacity(el,t) {
         <span class="tr-guide"></span>
       </div>
       <div class="tr-ticks" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-      <input type="range" min="0" max="1439" value="${minute}" step="1" class="tr-time" aria-label="${t('Center of time window in Dallas','Centro del intervalo en Dallas')}" aria-describedby="tr-time-help">
-      <div class="tr-actions"><button type="button" class="tr-noon">${t('Noon','Mediodía')}</button><button type="button" class="tr-peak"></button></div>
+      <div class="tr-day-scale">
+        <input type="range" min="0" max="1439" value="${minute}" step="1" class="tr-time" aria-label="${t('Center of time window in Dallas','Centro del intervalo en Dallas')}" aria-describedby="tr-time-help">
+        <div class="tr-day-ticks">
+          <button type="button" class="tr-noon">${t('Noon','Mediodía')}<span> - </span><time>${clock(720)}</time></button>
+          <button type="button" class="tr-peak">${t('Peak','Máximo')}<span> - </span><time></time></button>
+        </div>
+      </div>
       <p class="tr-note" id="tr-time-help">${t('Dallas time, midnight to midnight. Tap the graph or drag the slider to center the interval. Arrow keys move one minute.','Hora de Dallas, de medianoche a medianoche. Toca la gráfica o mueve el control para centrar el intervalo. Las flechas avanzan un minuto.')}</p>
       <p class="tr-note">${t('100% means arrivals equal the number of vehicles the signal can serve if the road ahead is clear. Short queues are still possible below that line.','El 100 % significa que llegan tantos vehículos como el semáforo permite pasar si hay espacio del otro lado. Puede haber filas breves aun por debajo de esa línea.')}</p>
     </section>
@@ -262,8 +266,8 @@ async function capacity(el,t) {
       <h2>${t('What changes with three lanes?','¿Qué cambia con tres carriles?')}</h2>
       <p>${t('In a separate study, we matched 949 simulated evening trips across both layouts. We kept the same route and 5:15 to 6:15 p.m. window. Switching from four lanes to three added 58 seconds on average across five runs. Choose a time range to follow those trips across designs.','En otro estudio emparejamos 949 viajes simulados de la tarde en ambos diseños. Mantuvimos la misma ruta y el horario de 5:15 a 6:15 p. m. Pasar de cuatro a tres carriles sumó 58 segundos en promedio en cinco simulaciones. Elige un intervalo para seguir esos viajes en ambos diseños.')}</p>
       <div class="tr-figure">
-        <div class="tr-toolbar">${group('units',t('Show trip counts','Mostrar viajes'),[t('All 949 trips','Los 949 viajes'),t('Per 100 trips','De cada 100 viajes')],units)}${reset(t,'trips')}</div>
-        <p class="tr-note">${t('Select any bar to compare the same trips below. Times are total minutes and seconds.','Selecciona una barra para comparar esos viajes abajo. Los tiempos son minutos y segundos totales.')}</p>
+        <div class="tr-toolbar"><strong>${t('All 949 trips','Los 949 viajes')}</strong>${reset(t,'trips')}</div>
+        <p class="tr-note">${t('Select any bar to compare the same trips. Times are total minutes and seconds.','Selecciona una barra para comparar esos viajes. Los tiempos son minutos y segundos totales.')}</p>
         <div class="tr-bins"><b>${t('min:sec','min:seg')}</b><b>${lanes[0]}</b><b>${lanes[1]}</b>
         ${bins.map((b,j)=>`<strong>${b}</strong>${lanes.map((name,i)=>`<button type="button" aria-pressed="false" aria-label="${name}, ${b.replace('<','&lt;')}, ${counts[i][j]} ${t('trips','viajes')}" data-bin="${j}" data-lane="${i}">
         <span class="tr-track"><i style="width:${100*counts[i][j]/321}%"></i></span><span>${counts[i][j]}</span></button>`).join('')}`).join('')}</div>
@@ -294,28 +298,40 @@ async function capacity(el,t) {
   function time(value){
     minute=value
     range.value=minute
+    el.querySelector('.tr-noon').setAttribute('aria-pressed',String(minute===720))
+    peak.setAttribute('aria-pressed',String(minute===Number(peak.dataset.minute)))
     const [a,r]=series[minute]
-    const window=win?`15 min · ${t("centered at","centro")} ${clock(minute)}`:`${clock(minute-30)}–${clock(minute+30)} · ${t('center','centro')} ${clock(minute)}`
-    el.querySelector('.tr-stat').innerHTML=`<strong>${pct(r)}</strong><div><b>${approach(a)}</b><br>${window}</div>`
+    const interval=`15 min · ${t("centered at","centro")} ${clock(minute)}`
+    el.querySelector('.tr-stat').innerHTML=`<strong>${pct(r)}</strong><div><b>${approach(a)}</b><br>${interval}</div>`
     range.setAttribute('aria-valuetext',clock(minute)+' · '+approach(a)+' · '+pct(r))
     el.querySelector('.tr-guide').style.cssText=`left:${100*minute/1439}%;top:${100-100*r}%`
   }
   function update(){
-    series=profiles[win].map(row=>{const a=col<0?row.indexOf(Math.max(...row)):col; return [a,row[a]]})
+    series=profile.map(row=>{const a=col<0?row.indexOf(Math.max(...row)):col; return [a,row[a]]})
     const top=series.reduce((best,p,i)=>p[1]>series[best][1]?i:best,0)
     const d='M'+series.map(([,r],i)=>i+','+(100-100*r).toFixed(3)).join('L')
     plot.querySelector('.tr-line').setAttribute('d',d)
     plot.querySelector('.tr-fill').setAttribute('d',d+'L1439,100H0Z')
-    peak.textContent=t('Peak','Máximo')+' · '+clock(top)+' · '+pct(series[top][1])
-    peak.onclick=()=>{time(top);save()}
+    peak.querySelector('time').textContent=clock(top)
+    peak.style.left=100*top/1439+'%'
+    peak.dataset.minute=top
+    peak.onclick=()=>jumpToTime(top)
     time(+range.value)
   }
   const road=el.querySelector('.tr-road')
   road.onchange=e=>{col=+e.target.value;update();save()}
-  el.querySelector('.tr-noon').onclick=()=>{time(720);save()}
-  const chooseWindow=control(el,'window',i=>{win=i;update();save()})
+  function jumpToTime(value){
+    time(value)
+    save()
+    const readout=el.querySelector('.tr-stat')
+    const chartTop=Math.min(readout.getBoundingClientRect().top,plot.getBoundingClientRect().top-14)
+    const chartBottom=peak.getBoundingClientRect().bottom
+    if(chartTop<0&&chartBottom-chartTop<innerHeight){
+      window.scrollBy({top:chartTop-4,behavior:motion()?'instant':'smooth'})
+    }
+  }
+  el.querySelector('.tr-noon').onclick=()=>jumpToTime(720)
   el.querySelector('[data-reset=day]').onclick=()=>{
-    chooseWindow(win=0)
     road.value=col=-1
     range.value=1065
     update()
@@ -349,17 +365,6 @@ async function capacity(el,t) {
   plot.onlostpointercapture=e=>{if(gesture?.id===e.pointerId)gesture=null}
   update()
   const buttons=[...el.querySelectorAll('[data-bin]')]
-  function displayUnits(unit){
-    for(const b of buttons){
-      const i=+b.dataset.lane,j=+b.dataset.bin
-      const count=counts[i][j]
-      const value=unit?(Math.round(count*100/pairs.length)||(count?'<1':0)):count
-      b.lastElementChild.textContent=value
-      b.setAttribute('aria-label',[lanes[i],bins[j],value,unit?t('per 100','de cada 100'):t('trips','viajes')].join(' '))
-    }
-  }
-  const chooseUnits=control(el,'units',i=>{units=i;displayUnits(i);save()})
-  displayUnits(units)
   function inspect(button){
     selected=buttons.indexOf(button)
     buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
@@ -375,11 +380,16 @@ async function capacity(el,t) {
     pairPanel.querySelector('.tr-pair').innerHTML=`<b>${lanes[i]} · ${bins[j]} · ${sample.length} ${t('trips','viajes')}</b>
       <p>${t(`On ${lanes[1-i].toLowerCase()}, these same trips averaged ${duration}. Of those, ${above} took at least eight minutes.`,`Con ${lanes[1-i].toLowerCase()}, estos mismos viajes duraron en promedio ${duration}. De ellos, ${above} tardaron al menos ocho minutos.`)}</p>`
   }
-  buttons.forEach(b=>b.onclick=()=>{inspect(b);save()})
+  buttons.forEach(b=>b.onclick=()=>{
+    inspect(b)
+    save()
+    const result=pairPanel.querySelector('.tr-pair')
+    if(result.getBoundingClientRect().bottom>innerHeight&&b.getBoundingClientRect().bottom<=result.getBoundingClientRect().top){
+      result.scrollIntoView({block:'nearest',behavior:motion()?'instant':'smooth'})
+    }
+  })
   inspect(buttons[state.index('bin',buttons.map((_,i)=>String(i)),13)])
   el.querySelector('[data-reset=trips]').onclick=()=>{
-    chooseUnits(units=0)
-    displayUnits(0)
     inspect(buttons.at(-1))
     save()
   }
@@ -399,12 +409,13 @@ async function drive(el,t) {
     ['Oak Lawn Heights','Hudnall St & Maple Springs Blvd','0.8 mi','3 min',t('453 ft','453 pies'),453/5280]
   ]
   const state=choices(['mph','view'])
-  const initialSpeed=state.index('mph',speeds.map(String))
-  let speed=speeds[initialSpeed],frame,time=state.params.get('view')==='bars'?11:5.3,playing=false,paused=false,goal=11
-  const save=()=>state.save([speed===speeds[0]?null:speed,time>=8.5?'bars':null])
+  const showSpeed=!el.dataset.inline
+  const initialSpeed=showSpeed?state.index('mph',speeds.map(String)):0
+  let speed=speeds[initialSpeed],showBars=state.params.get('view')==='bars'
+  const save=()=>state.save([speed===speeds[0]?null:speed,showBars?'bars':null])
   el.innerHTML=`<p class="tr-intro">${t('Only <strong>about 11% to 16%</strong> of the miles in these three lunch drives are on Maple. All three end at Avila’s, 4714 Maple Ave.','Solo <strong>entre el 11 % y el 16 %</strong> de la distancia de estos tres viajes para almorzar corresponde a Maple. Los tres terminan en Avila’s, en el 4714 de Maple Ave.')}</p>
     ${guide([
-      ['routes',t('Trace the routes','Sigue las rutas'),t('Press Play or drag the slider to follow the three drives.','Pulsa Ver rutas o mueve el control para seguir los tres viajes.')],
+      ['routes',t('Trace the routes','Sigue las rutas'),t('Choose Map to see the three routes to Avila’s.','Elige Mapa para ver las tres rutas a Avila’s.')],
       ['distance',t('Compare distances','Compara distancias'),t('Choose Bars to see the Maple portion in red.','Elige Barras para ver en rojo el tramo de Maple.')],
       ['speed',t('Try a slower speed','Reduce la velocidad'),t('Compare the extra seconds for each starting point.','Compara los segundos adicionales desde cada origen.')]
     ])}
@@ -413,17 +424,12 @@ async function drive(el,t) {
         <div class="tr-actions" role="group" aria-label="${t('Compare routes','Comparar rutas')}">
           <button type="button" class="tr-map">${t('Map','Mapa')}</button><button type="button" class="tr-bars">${t('Bars','Barras')}</button><button type="button" class="tr-zoom" aria-pressed="false">${t('Zoom in','Ampliar')}</button>
         </div>
-        ${reset(t,'drive')}
       </div>
       <div class="tr-viewport" role="region" aria-label="${t('Route graphic','Gráfica de rutas')}"><canvas width="1920" height="1080" role="img" aria-label="${t('Three routes to Avila’s. The distances and travel estimates appear below.','Tres rutas a Avila’s. Las distancias y las duraciones estimadas aparecen debajo.')}"></canvas></div>
-      <div class="tr-transport"><button type="button"></button>
-        <input type="range" min="0" max="110" value="53" step="1" aria-label="${t('Route animation, in seconds','Animación de rutas, en segundos')}">
-        <span class="tr-position" aria-hidden="true"></span>
-      </div>
       <p class="tr-zoom-help" hidden>${t('Swipe sideways or focus the graphic and use the arrow keys. Choose Fit to see the full view.','Desliza de lado o selecciona la gráfica y usa las flechas. Elige Ajustar para verla completa.')}</p>
     </div>
-    <p class="tr-note">${t('Noon, December 17, 2026 · Google Maps. Street data © OpenStreetMap contributors. The cars trace the routes at illustrative speeds. Bar length shows distance.','Mediodía del 17 de diciembre de 2026 · Google Maps. Datos viales © colaboradores de OpenStreetMap. La velocidad de los autos es ilustrativa. Las barras muestran distancias.')}</p>
-    <h2 id="speed" tabindex="-1">${t('What if traffic on Maple slowed down?','¿Y si el tráfico por Maple fuera más lento?')}</h2>
+    <p class="tr-note">${t('Noon, December 17, 2026 · Google Maps. Street data © OpenStreetMap contributors. Bar length shows distance.','Mediodía del 17 de diciembre de 2026 · Google Maps. Datos viales © colaboradores de OpenStreetMap. Las barras muestran distancias.')}</p>
+    ${showSpeed?`<h2 id="speed" tabindex="-1">${t('What if traffic on Maple slowed down?','¿Y si el tráfico por Maple fuera más lento?')}</h2>
     <p>${t('Keep other streets unchanged. Compare the midday reference speed with three hypothetical speeds. The full-trip estimates stay fixed for context.','Mantén las demás calles sin cambios. Compara la velocidad de referencia del mediodía con tres velocidades hipotéticas. Los tiempos del viaje completo se mantienen como referencia.')}</p>
     ${group('speed',t('Average speed on Maple · miles per hour','Velocidad media en Maple · millas por hora'),[t('22.4 reference','22.4 de referencia'),'18','15','10'],initialSpeed)}
     <p class="tr-result" role="status"></p>
@@ -431,7 +437,7 @@ async function drive(el,t) {
     <a class="tr-back" href="#distance">${t('Back to the distance comparison','Volver a la comparación de distancias')} ↑</a>
     <details name="maple-content"><summary>${t('How we estimated the seconds','Cómo estimamos los segundos')}</summary>
     <p>${t('We multiplied miles on Maple by 3,600 and divided by speed in mph, rounding at the end. We used 453 feet divided by 5,280 for the short stretch from Clara. The reference speed of 22.4 mph comes from TxDOT’s 2024 weekday midday data between Hudnall and Wycliff, record 247248. It combines both directions and covers a broader period than noon.','Multiplicamos las millas en Maple por 3,600 y dividimos por la velocidad en millas por hora. Redondeamos al final. Para el tramo desde Clara dividimos 453 pies entre 5,280. La referencia de 22.4 mph proviene de los datos de TxDOT de 2024 entre Hudnall y Wycliff, registro 247248. Combina ambos sentidos y abarca varias horas al mediodía en días hábiles.')}</p>
-    <p>${t('We checked six origins for two weekdays. The film uses three of those examples. Return routes can differ. We held all other streets fixed and added no separate wait for signals, turns or parking. This calculation cannot predict what changing the street would do to travel times or sales.','Revisamos seis puntos de partida para dos días hábiles. El video usa tres ejemplos. Las rutas de regreso pueden variar. Mantuvimos constantes las demás calles y no sumamos esperas por semáforos, giros o estacionamiento. Este cálculo no predice cómo afectaría un rediseño a la duración de los viajes o a las ventas.')}</p></details>
+    <p>${t('We checked six origins for two weekdays. The film uses three of those examples. Return routes can differ. We held all other streets fixed and added no separate wait for signals, turns or parking. This calculation cannot predict what changing the street would do to travel times or sales.','Revisamos seis puntos de partida para dos días hábiles. El video usa tres ejemplos. Las rutas de regreso pueden variar. Mantuvimos constantes las demás calles y no sumamos esperas por semáforos, giros o estacionamiento. Este cálculo no predice cómo afectaría un rediseño a la duración de los viajes o a las ventas.')}</p></details>`:''}
     ${sources(t,[file('lunch',t('All 24 route estimates','Las 24 estimaciones de ruta')),file('speed',t('Speed scenarios','Escenarios de velocidad')),
       link('https://www.arcgis.com/home/item.html?id=4a6ba8cd17494cee988953ffe433bd0f',t('TxDOT 2024 speeds','Velocidades de TxDOT, 2024')),
       link('https://www.fox4news.com/news/maple-avenue-lane-changes.amp',t('FOX 4 interview','Entrevista de FOX 4')),
@@ -439,7 +445,6 @@ async function drive(el,t) {
       link('https://opendatacommons.org/licenses/odbl/1-0/',t('Street and route license · ODbL','Licencia de calles y rutas · ODbL')),
       file('traces',t('Route geometry','Geometría de las rutas'),'json'),file('streets',t('Street geometry','Geometría de las calles'),'json')])}`
   const draw=createScene(el.querySelector('canvas'),streets,traces,t)
-  const play=el.querySelector('.tr-transport button')
   const [map,bars,zoom]=el.querySelectorAll('.tr-view .tr-actions button')
   const viewport=el.querySelector('.tr-viewport')
   function magnify(magnified){
@@ -448,55 +453,28 @@ async function drive(el,t) {
     zoom.textContent=magnified?t('Fit','Ajustar'):t('Zoom in','Ampliar')
     zoom.setAttribute('aria-pressed',magnified)
     viewport.tabIndex=magnified?0:-1
-    viewport.scrollLeft=magnified&&time<8.5?Math.max(0,viewport.scrollWidth*.375-viewport.clientWidth/2):0
+    viewport.scrollLeft=magnified&&!showBars?Math.max(0,viewport.scrollWidth*.375-viewport.clientWidth/2):0
   }
   zoom.onclick=()=>magnify(!viewport.classList.contains('tr-magnified'))
-  const range=el.querySelector('input')
-  const position=el.querySelector('.tr-position')
-  const paint=x=>{
-    time=x
-    range.value=Math.round(time*10)
-    const phase=time>=10.3?t('Distance comparison','Comparación de distancias'):time>=8.5?t('Routes becoming bars','Transición a barras'):t('Routes','Rutas')
-    position.textContent=time.toFixed(1)+' / 11 s'
-    range.setAttribute('aria-valuetext',time.toFixed(1)+t(' of 11 seconds',' de 11 segundos')+' · '+phase)
-    map.setAttribute('aria-pressed',time<8.5)
-    bars.setAttribute('aria-pressed',time>=10.3)
-    draw(time,speed)
+  function renderView(){
+    map.setAttribute('aria-pressed',!showBars)
+    bars.setAttribute('aria-pressed',showBars)
+    viewport.querySelector('canvas').setAttribute('aria-label',showBars
+      ?t('Distance on Maple and other streets for each trip.','Distancia en Maple y otras calles para cada viaje.')
+      :t('Map of the three routes to Avila’s.','Mapa de las tres rutas a Avila’s.'))
+    // Use the completed map and bar layouts from the film artwork.
+    draw(showBars?11:8.25,speed)
   }
-  const stop=(resume=false)=>{
-    cancelAnimationFrame(frame)
-    playing=false
-    paused=resume
-    play.textContent=resume?t('▶ Resume','▶ Continuar'):t('▶ Play routes','▶ Ver rutas')
+  function switchView(next){
+    showBars=next
+    magnify(false)
+    renderView()
+    save()
   }
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting&&playing)stop(true)
-  }).observe(viewport)
-  function run(from,to,manual=false){
-    stop()
-    goal=to
-    if(from===to||(!manual&&motion())){paint(to);save();return}
-    const start=performance.now()
-    playing=true
-    play.textContent=t('Ⅱ Pause','Ⅱ Pausa')
-    const tick=now=>{
-      if(!el.isConnected){stop();return}
-      const delta=Math.max(0,(now-start)/1000)
-      if(delta>=Math.abs(to-from)){paint(to);stop();save();return}
-      paint(from+Math.sign(to-from)*delta)
-      frame=requestAnimationFrame(tick)
-    }
-    frame=requestAnimationFrame(tick)
-  }
-  play.onclick=()=>{
-    if(playing){stop(true);save()}
-    else run(paused?time:0,paused?goal:11,true)
-  }
-  map.onclick=()=>{magnify(false);run(Math.max(time,8.25),8.25)}
-  bars.onclick=()=>{magnify(false);run(Math.max(8.4,time),11)}
-  range.oninput=()=>{goal=11;stop(+range.value<110);paint(+range.value/10)}
-  range.onchange=save
+  map.onclick=()=>switchView(false)
+  bars.onclick=()=>switchView(true)
   function update(){
+    if(!showSpeed)return
     const deltas=routes.map(r=>Math.round(r[5]*3600*(1/speed-1/speeds[0])))
     el.querySelector('.tr-result').textContent=speed===speeds[0]?
       t('At 22.4 mph, the Maple segments take about 14 to 80 seconds. Choose a slower speed to see the added time.','A 22.4 mph, los tramos en Maple duran de 14 a 80 segundos. Elige una velocidad menor para ver el tiempo adicional.'):
@@ -510,17 +488,12 @@ async function drive(el,t) {
       <div>${part} ${t('on Maple','en Maple')} · ${extra?'+'+extra+' s':t('reference','referencia')}</div></article>`
     }).join('')
   }
-  const chooseSpeed=control(el,'speed',i=>{speed=speeds[i];update();magnify(false);stop();paint(11);save()})
-  el.querySelector('[data-reset=drive]').onclick=()=>{
-    stop()
-    speed=speeds[0]
-    chooseSpeed(0)
-    magnify(false)
-    paint(5.3)
+  if(showSpeed)control(el,'speed',i=>{
+    speed=speeds[i]
     update()
+    if(showBars)renderView()
     save()
-  }
-  stop()
+  })
   update()
-  paint(time)
+  renderView()
 }

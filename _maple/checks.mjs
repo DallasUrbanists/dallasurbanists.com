@@ -188,10 +188,15 @@ for(const folder of ['','es/']){
  assert.deepEqual([...fourth.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
   script4.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
  assert(!/<video\b|\.mp4\b/i.test(fourth))
- for(const marker of ['data-number="4"','data-traffic="capacity"','class="pu-chart"','data-traffic="drive"','data-scenes="4,3,2"','data-scenes="wave"','id="merge"','class="pu-loop"','84.4','109','106','265'])assert(fourth.includes(marker),marker)
- for(const model of ['4','3','2','wave'])assert(files.includes('media/street-'+model+'.glb'))
+ for(const marker of ['data-number="4"','data-traffic="capacity"','class="pu-chart"','data-traffic="drive"','id="t1078"','id="wave" data-album','id="merge"','class="pu-loop"','84.4','109','106','265'])assert(fourth.includes(marker),marker)
+ assert(!fourth.includes('data-scenes="wave"'))
+ for(const sec of [1420,1445,1461,1469,1475]){
+  const still='media/pushback/wave-'+sec+'.webp'
+  assert(files.includes(still)&&fourth.includes('src="/maple/'+still+'"'),still)
+ }
+ for(const model of ['4','3','2'])assert(files.includes('media/street-'+model+'.glb'))
  assert.equal(fourth.match(/data-person="/g).length,19)
- assert.equal(fourth.match(/data-photo="/g).length,40)
+ assert.deepEqual([...fourth.matchAll(/data-photo="(\d+)"/g)].map(m=>Number(m[1])),[2,3,10,11,20,21,26,27,34,35,36,37,38,39])
  assert.equal(fourth.match(/class="course-part"/g)?.length,9)
  for(const asset of ['pushback.css','pushback.js','traffic.css','street.css'])assert(fourth.includes('/maple/'+asset))
  for(let n=0;n<40;n++)assert(files.includes('media/pushback/meeting-'+n+'.webp'))
@@ -201,20 +206,24 @@ for(const folder of ['','es/']){
  }
  const worth=load(folder+'worth-the-drive/index.html')
  const closing=rows.filter(row=>row.t>=chapters[4][1])
+ assert(!worth.includes('id="roll-map"'))
  assert.deepEqual([...worth.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
   closing.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
  assert(!/<video\b|\.mp4\b/i.test(worth))
- for(const marker of ['data-number="5"','data-drive-locator','data-gc-change','data-gc-crime','data-more-retail','wd-clock','id="funding"','id="roll-map"','id="letter"','id="copy"','wd-credits'])assert(worth.includes(marker),marker)
+ for(const marker of ['data-number="5"','data-drive-locator','data-gc-change','data-gc-crime','data-more-retail','wd-clock','id="funding"','id="t2244"','id="letter"','id="copy"'])assert(worth.includes(marker),marker)
  assert.equal(worth.match(/data-pair-view="/g).length,5)
- assert.equal(worth.match(/data-idx="/g).length,12)
+ assert(!worth.includes('class="nc-cross"') && !worth.includes('worth/m089.webp'))
  const neighborhood=load(folder+'neighborhood/index.html')
  const diet=load(folder+'road-diet/index.html')
  const seen=new Set()
- for(const [chapter,slug] of chapters.entries()){
-  const html=load(folder+slug[0]+'/index.html')
+ assert(!fourth.includes('data-chapter-pdf="114" data-page-number="6"'))
+ assert(faq.includes('data-chapter-pdf="114" data-page-number="6"'))
+ for(const [slug] of [...chapters,['faq']]){
+  const html=load(folder+slug+'/index.html')
   assert(html.includes('/maple/chapter-docs.js')&&html.includes('/maple/chapter-docs.css'))
   const sheets=[...html.matchAll(/data-chapter-pdf="(\d+)" data-page-number="(\d+)" data-total="(\d+)" data-images="([^"]+)"/g)]
-  assert(sheets.length>0,'No inline sources in chapter '+(chapter+1))
+  if(slug==='neighborhood')assert(!html.includes('id="paper-hawthorne"'))
+  else assert(sheets.length>0,'No inline sources in '+slug)
   for(const [,id,num,total,images] of sheets){
    const d=archive.get(Number(id))
    assert(d&&Number(total)===d.pages&&d.preview===images&&Number(num)>0&&Number(num)<=d.pages)
@@ -222,12 +231,17 @@ for(const folder of ['','es/']){
    if(html.includes('src="'+images+'-'+num+'.webp"')||html.includes('src="'+images+'"'))seen.add(d.id)
   }
  }
- assert.deepEqual(seen,new Set(archive.keys()),'Every archived source is shown in the chapters')
+ // The 1996 council page is displayed directly in the Chapter 5 timeline.
+ const councilEntry=worth.split('class="wd-history"')[1].split('<span>1996</span>')[1].split('</li>')[0]
+ assert(councilEntry.includes('src="/maple/media/worth/approval.webp"') && councilEntry.includes('cc121196.pdf#page=78"'))
+ assert(!worth.includes('id="paper-action"'))
+ seen.add(56)
+ assert.deepEqual(seen,new Set(archive.keys()),'Every archived source is shown in the chapters or FAQ')
  const passages=rows.filter(row=>row.t>=chapters[2][1]&&row.t<chapters[3][1])
  assert.deepEqual([...diet.matchAll(/class="spoken">([^<]+)<\/span>/g)].map(m=>m[1]),
   passages.map(row=>(folder?row.es:row.en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')))
  for(const row of passages)assert(diet.includes('id="t'+Math.floor(row.t)+'"'))
- for(const marker of ['data-number="3"','data-roll','sg-traffic','data-speed-impact','data-clara-walk','379','463','29%','47%','pdf#page=11','pdf#page=4'])
+ for(const marker of ['data-number="3"','data-roll','sg-traffic','data-speed-impact','id="paper-clara"','379','463','29%','47%','pdf#page=11','pdf#page=4'])
   assert(diet.includes(marker),marker)
  assert(!/data-speed-dials|Run the dials|Ver los diales|sg-needle|data-point=|media\/road-diet\/plan\.webp/.test(diet))
  const plan=diet.split('id="roll-map"')[1].split('</figure>')[0]
@@ -245,7 +259,7 @@ for(const folder of ['','es/']){
  }
  assert.equal(docs.match(/href="https:\/\/dallascityhall\.com\//g).length,4)
  const models=[...diet.matchAll(/data-models="([^"]+)"/g)].flatMap(m=>m[1].split(','))
- assert.deepEqual(models,['4','3','lip','flat','clara','island'])
+ assert.deepEqual(models,['4','3','island','island'])
  for(const id of models)assert(files.includes('media/street-'+id+'.glb'))
  assert.deepEqual([...diet.matchAll(/data-conflict="([^"]+)"/g)].map(m=>m[1]),['visibility','braking','weaving'])
  assert.equal(diet.match(/<video /g).length,2)
@@ -258,7 +272,8 @@ for(const folder of ['','es/']){
  for(const marker of ['data-transit-map','data-ride-map','data-path="2"','data-number="2"','17,000+','16,000+'])assert(neighborhood.includes(marker),marker)
  assert.equal(neighborhood.match(/data-idx="/g).length,12)
  assert(!neighborhood.includes('data-walker'))
- assert.equal(neighborhood.match(/data-hawthorne-poi/g).length,12)
+ assert.equal(neighborhood.match(/data-hawthorne-poi/g).length,13)
+ assert(neighborhood.includes('Avila’s Mexican Restaurant'))
  assert.equal(neighborhood.match(/data-pins="/g).length,6)
  const walk=JSON.parse(load('data/walk-map.json'))
  assert(neighborhood.includes('id="walk-map"')&&walk.routes.length>0&&walk.boundary.length>0)
@@ -269,20 +284,20 @@ for(const folder of ['','es/']){
  assert.equal(transcript.match(/class="cue"/g).length,rows.length)
  assert(transcript.includes(folder?'de forma independiente':'independently'))
  assert.equal(load(folder+'timeline/index.html').match(/data-topic="/g).length,86)
- const captions=rows.concat(creditCues.map(([t,en,es])=>({t,en,es})))
+ const captions=rows
  for(const [i,[slug,start]] of chapters.entries()){
   const chapter=load(folder+slug+'/index.html')
   // Catalog stills in the final edit, plus labeled frames from M192 and M193.
   const streetAssets=[
-   ['worth/m179','worth/m089','street/m067','street/m080'],
+   ['street/m067','street/m080'],
    ['neighborhood/shelter','street/m192-crossing'],
    [],
-   ['pushback/window','street/m199','street/m204'],
-   ['street/m193-underpass',...[19,22,23,24,25,89,101,148,179,201,208].map(id=>'worth/m'+String(id).padStart(3,'0'))]
+   ['pushback/window'],
+   [...[19,22,23,24,25,101,148,179,201,208].map(id=>'worth/m'+String(id).padStart(3,'0'))]
   ]
   for(const path of streetAssets[i])assert(chapter.includes('src="/maple/media/'+path+'.webp"'),slug+' '+path)
   const crossing=[...chapter.matchAll(/src="\/maple\/media\/road-diet\/(1[56]\d)\.webp"/g)].map(m=>+m[1])
-  assert.deepEqual(crossing,i===2?[150,152,151,153,156,155,154,158,157,160,159,161,162,164,163,165,166,167,168,169]:[],slug)
+  assert.deepEqual(crossing,[],slug)
   assert.equal(chapter.split('<dialog class="wd-view"').length,2,slug)
   const next=chapters[i+1]?.[1]
   const end=next&&Math.max(next,Math.ceil(rows.findLast(r=>r.t<next).end))
@@ -302,9 +317,12 @@ for(const folder of ['','es/']){
  const textFile='data/maple-avenue-'+(folder?'es':'en')+'.txt'
  const plain=load(textFile)
  assert(transcript.includes('/maple/'+textFile))
- assert.equal(transcript.match(/class="credit-cue"/g)?.length,creditCues.length)
+ for(const [stamp] of creditCues){
+  const marker='id="t'+Math.floor(stamp)+'"'
+  assert(!transcript.includes(marker)&&!worth.includes(marker))
+ }
  assert.equal(transcript.match(/class="share-cue film-js"/g)?.length,captions.length)
- assert.equal(transcript.match(/class="group-title"/g)?.length,7)
+ assert.equal(transcript.match(/class="group-title"/g)?.length,6)
  const links=[...transcript.matchAll(/<a class="stamp" href="([^"]+)"/g)].map(m=>m[1])
  assert.equal(links.length,captions.length)
  if(youtubeID){

@@ -1,5 +1,4 @@
 import {records,claims,stamp} from './research-library/catalog.mjs'
-import {creditCues} from './closing-captions.mjs'
 import {chapterKeys,listed,isHidden} from './publication.mjs'
 // Labels describe what the visitor can actually do on each destination page.
 export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape,sections,transcript,sources,files,base}) {
@@ -86,6 +85,5 @@ export function navigation({inline,t,name,url,icon,chapters,media,time,es,escape
  records.forEach(r=>add('doc',t(...r.title),url('sources')+'#source-'+r.i,r.keywords))
  files.forEach(row=>add('doc',t(...row.title)+' · CSV',url('downloads')+'#'+row.id,t(...row.description)+' '+row.files.join(' ')))
  transcript.forEach(({speaker,t:s,en,es:sp})=>add('line',time(s)+' · '+(speaker||t('Opening','Introducción')),url('transcript')+'#t'+Math.floor(s),t(en,sp)))
- creditCues.forEach(([s,en,sp])=>add('line',time(s)+' · '+t('Credits','Créditos'),url('transcript')+'#t'+Math.floor(s),t(en,sp)))
  return {chapterList,aims,detail,starts,explore,breadcrumb,mainSearch,searchDialog,index}
 }

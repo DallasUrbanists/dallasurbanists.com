@@ -1,11 +1,10 @@
-import {crossingPhotos} from './street-photos.mjs'
 import {rollPlan} from './roll-plan.mjs'
 import {readFileSync} from 'node:fs'
 import {chapterReader} from './chapter-reader.mjs'
 import {reconstructions} from './reconstructions.mjs'
 import {speedGraphic} from './speed-graphic.mjs'
 import {conflictScene} from './conflict-scenes.mjs'
-import {busStop} from './bus-stop.mjs'
+
 
 const media='/maple/media/road-diet/'
 // The ten published board rows have one text column followed by five integer fields.
@@ -47,11 +46,11 @@ function lanes(t){
   <div data-layout="3"><b>${t('Three lanes','Tres carriles')}</b><div class="rd-strip" role="img" aria-label="${t('Bike lanes at both curbs, one lane each way and a shared center turn lane','Ciclovías a ambos lados, un carril por sentido y un carril central para girar')}"><span>${bike}</span>${through('down')}<span>${turn}</span>${through('up')}<span>${bike}</span></div></div>
  </div>`
 }
-function model({t,escape},ids,title,instruction,moments,caption,start=0){
- return `<figure class="rd-demo" id="model-${ids[0]}">
+function model({t,escape},ids,title,instruction,moments,caption,start=0,segment={}){
+ return `<figure class="rd-demo" id="model-${segment.id||ids[0]}">
   <h3>${title}</h3><p>${instruction}</p>
   ${ids.includes('4')?lanes(t):''}
-  <div class="rd-embed" data-models="${ids.join(',')}" data-start="${start}" data-times="${escape(JSON.stringify(moments))}" role="group" aria-label="${escape(title)}"><noscript><p>${t('Enable JavaScript to rotate the 3D illustration.','Activa JavaScript para girar la ilustración 3D.')}</p></noscript></div>
+  <div class="rd-embed" data-models="${ids.join(',')}" data-start="${start}"${segment.range?` data-range="${segment.range}"`:''} data-times="${escape(JSON.stringify(moments))}" role="group" aria-label="${escape(title)}"><noscript><p>${t('Enable JavaScript to rotate the 3D illustration.','Activa JavaScript para girar la ilustración 3D.')}</p></noscript></div>
   <figcaption>${caption}</figcaption>
  </figure>`
 }
@@ -59,8 +58,8 @@ function changes({t}){
  const list=[
   ['model-4',t('Restripe Maple','Redistribuir carriles'),t('Three car lanes and two bike lanes','Tres carriles para autos y dos ciclovías')],
   ['model-island',t('Mark crossings','Señalizar cruces'),t('Pedestrian beacons at four locations','Semáforos peatonales en cuatro puntos')],
-  ['model-lip',t('Fix sidewalks','Mejorar banquetas'),t('Fill gaps and repair uneven pavement','Completar tramos y nivelar el pavimento')],
-  ['model-clara',t('Move bus stops','Mover paradas'),t('Relocate two stops and combine two others','Reubicar dos paradas y combinar otras dos')]
+  ['paper-sidewalks',t('Fix sidewalks','Mejorar banquetas'),t('Fill gaps and repair uneven pavement','Completar tramos y nivelar el pavimento')],
+  ['paper-clara',t('Move bus stops','Mover paradas'),t('Relocate two stops and combine two others','Reubicar dos paradas y combinar otras dos')]
  ]
  return `<ol class="rd-four" data-reveal>${list.map(([anchor,title,desc],i)=>`<li style="--order:${i}"><a href="#${anchor}"><b>${title} ↓</b><span>${desc}</span></a></li>`).join('')}</ol>`
 }
@@ -102,40 +101,34 @@ export function roadDiet(options){
  t('Press Play and follow the red car. Choose “Wait to turn,” then switch between four lanes and three. The clock and camera stay in place.','Pulsa Reproducir y sigue el auto rojo. Elige «Espera para girar» y cambia entre cuatro y tres carriles. Se conservan el tiempo y la vista.'),
  [[4,t('Approach','Acercamiento')],[5.2,t('Move left','A la izquierda')],[6.45,t('Wait to turn','Espera para girar')],[7.1,t('Through traffic','Tráfico de paso')]],
  t('Today, four lanes take up about 11 feet each. In the proposal, a center lane serves left turns from both directions. Each bike lane takes about six feet along the curb. We adapted our film models for the browser. Movements and dimensions are illustrative.','Hoy hay cuatro carriles de unos 11 pies cada uno. La propuesta reserva el carril central para giros a la izquierda desde ambos sentidos. Cada ciclovía ocupa unos seis pies junto a la banqueta. Adaptamos los modelos de la película al navegador. Las medidas y los movimientos son ilustrativos.'))}
- ${model(options,['lip','flat'],t('What a raised joint means for a wheelchair','Una junta levantada en el camino'),
- t('Choose “Front wheels” and switch sidewalks. Watch the small wheels as they reach the edge of the next slab.','Elige «Ruedas delanteras» y cambia de banqueta. Observa las ruedas pequeñas al llegar al borde de la siguiente losa.'),
- [[0,t('Approach','Inicio')],[2.1,t('Front wheels','Ruedas delanteras')],[4,t('Second attempt','Segundo intento')],[5.7,t('Where the chair ends up','Posición final')]],
- t('On the uneven sidewalk the wheels catch and the rider backs up. On the repaired sidewalk the rider continues past the same spot.','En la banqueta desnivelada las ruedas se atoran y la persona retrocede. En la banqueta reparada pasa por el mismo punto sin detenerse.'))}
  ${documents('sidewalks','treatment')}
- ${model(options,['clara'],t('A shorter walk from the bus stop','Una caminata más corta desde la parada'),
- t('Choose Overhead. Find the shelter at Clara and Denton, then compare its two positions relative to the striped crossing.','Elige Desde arriba. Busca la marquesina en Clara y Denton y compara sus dos ubicaciones con respecto al cruce marcado.'),
- [[1,t('Original stop','Parada original')],[2.5,t('Moving the shelter','Traslado')],[3.1,t('Proposed stop','Parada propuesta')]],
- t('Moving the stop brings riders closer to the marked crossing.','Al reubicar la parada, los pasajeros quedan más cerca del cruce marcado.'))}
  ${documents('clara')}
- ${busStop(options)}
+ 
  </section>
- ${part('s3')}${through(659)}${evidence(options,source)}${documents('study')}</section>
+ ${part('s3')}${through(659)}${evidence(options,source)}</section>
  ${part('s2')}
- <div class="course-split"><div>${through(675)}</div>${crossingPhotos(options)}</div>
+ ${through(675)}
+ ${model(options,['island'],t('Crossing four lanes','Cruzar cuatro carriles'),
+ t('Use Low angle to see what the stopped car blocks from view.','Elige Ángulo bajo para ver qué oculta el auto detenido.'),[],
+ t('A stopped car can hide a person crossing Maple from a driver in the next lane.','Un auto detenido puede ocultar a quien cruza Maple del conductor del carril contiguo.'),0,{id:'four-lane-crossing',range:'0,22'})}
  ${through(696)}
+ ${model(options,['island'],t('Crossing with a refuge island','Cruzar con una isla de refugio'),
+ t('Choose Overhead to see where the pedestrian can pause between directions.','Elige Desde arriba para ver dónde puede detenerse el peatón entre los dos sentidos.'),[],
+ t('The proposed layout removes the second through lane in each direction. Signal timing is illustrative.','El diseño propuesto elimina el segundo carril de circulación en cada sentido. Los tiempos del semáforo son ilustrativos.')+' '+source(29,t('Federal design guide','Guía federal de diseño')),0,{range:'26'})}
  ${documents('hidden')}
- ${model(options,['island'],t('What can the second driver see?','¿Qué puede ver el segundo conductor?'),
- t('At the first stop, rotate down behind the cars. Then jump to the proposed crossing and look from above. Where can someone wait?','En la primera parada, gira la vista para situarte detrás de los autos. Luego ve al cruce propuesto y míralo desde arriba. ¿Dónde se puede esperar?'),
- [[10,t('Step off the curb','Bajar de la banqueta')],[12.4,t('First car moves','Avanza el primer auto')],[22,t('Change the street','Cambiar la calle')],[27.5,t('Walk signal','Señal de cruce')],[30.9,t('Reach the island','Llegar a la isla')]],
- t('Between Bomar and Stutz, a stopped vehicle can hide a person from a driver in the next lane. The new layout removes that second lane. A refuge island gives people a place to pause between directions. Signal timing is illustrative.','Entre Bomar y Stutz, un vehículo detenido puede ocultar a una persona del conductor del carril contiguo. El nuevo diseño elimina ese segundo carril. Una isla de refugio permite hacer una pausa entre los dos sentidos. Los tiempos del semáforo son ilustrativos.')+' '+source(29,t('Federal design guide','Guía federal de diseño')),10)}
  </section>
  ${part('traffic')}${through(711)}${traffic}${documents('speeds')}</section>
- ${part('speed')}${through(735)}${impact}${documents('risk')}</section>
- ${part('crashes')}${through(752)}${crashChart(options)}${documents('crashes')}</section>
+ ${part('speed')}${through(735)}${impact}</section>
+ ${part('crashes')}${through(752)}${crashChart(options)}</section>
  ${part('s1')}
  ${through(777)}${conflictScene(options,'visibility')}
- ${documents('sight','conflicts')}
+ 
  ${through(797)}${conflictScene(options,'braking')}
  ${through(816)}${conflictScene(options,'weaving')}
  </section>
  ${part('emergency')}${through(836)}
  <div class="rd-ambulances">${['four','three'].map((id,i)=>`<div class="cut"><h3>${i?t('Three lanes · Proposed','Tres carriles · Propuesta'):t('Four lanes · Today','Cuatro carriles · Hoy')}</h3>${scene(id)}</div>`).join('')}</div>
- ${documents('path')}
+ 
  ${through(843)}
  <aside class="rd-result"><h3>${t('What researchers measured in Cedar Rapids, Iowa','Qué se midió en Cedar Rapids, Iowa')}</h3>
  <p>${t('Researchers compared more than 3,800 emergency trips on four streets before and after the change. After accounting for distance, they found no statistically significant change in the time from alarm to arrival. The study had no comparison group of unchanged streets, so it can’t tell us exactly what would happen on Maple.','Se compararon más de 3,800 recorridos de emergencia en cuatro calles antes y después del cambio. Al ajustar por distancia, no hubo un cambio estadísticamente significativo en el tiempo entre la alarma y la llegada. El estudio no incluyó calles sin cambios como grupo de comparación, así que no permite saber con exactitud qué pasaría en Maple.')}</p>${source(30,t('Corcoran and colleagues · 2024','Corcoran y colaboradores · 2024'))}</aside>

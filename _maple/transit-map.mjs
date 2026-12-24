@@ -63,7 +63,7 @@ export function transitMap({t,es,escape}) {
       </g></g>`
   }).join('')
   return `<section class="tm" id="transit" data-transit-map lang="${es?'es':'en'}" aria-labelledby="tm-heading">
-    <h2 id="tm-heading">${t('Where do Maple’s buses meet the trains?','¿Dónde conectan los autobuses de Maple con el tren?')}</h2>
+    <h2 id="tm-heading">${t('Public transit on Maple Ave','Transporte público en Maple Ave')}</h2>
     <p>${t('Routes 1 and 23 connect Maple Avenue to DART Rail at SW Medical District/Parkland. The map shows three DART stations and one separate Trinity Railway Express (TRE) station.','Las rutas 1 y 23 conectan Maple Avenue con los trenes de DART en SW Medical District/Parkland. El mapa muestra tres estaciones de DART y una estación aparte del Trinity Railway Express (TRE).')}</p>
     <p class="tm-help" hidden>${t('Pick a route, then play or drag the slider. Choose a stop to pause there.','Elige una ruta y pulsa Reproducir o mueve el control. Selecciona una parada para detenerte ahí.')}</p>
     <div class="tm-modes" role="group" aria-label="${t('Highlight a route','Resaltar una ruta')}" hidden>${choice}</div>

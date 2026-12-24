@@ -4,7 +4,7 @@
 // Supports the static chapter build and the interactive SVGs on the page.
 
 'use strict';
-const fps=30,st=[1,271,616,901,1222,1635,1816],hit=[243,873,1547],
+const fps=30,st=[1,271,616,901,1222,1635,2048],hit=[243,873,1547],
   H=hit.map((f,i)=>(f-st[i*2])/fps),
   mph=.44704,pi=Math.PI,L=4.4,B=1.84,I=1.65,O=4.95,T=3.30,
   clamp=(n,l=0,h=1)=>Math.max(l,Math.min(n,h)),mix=(x,y,q)=>x+(y-x)*q,
@@ -87,8 +87,13 @@ function run(t){const x=t*stride,i=Math.floor(x);return mix(travel[i],travel[i+1
 function side(t,p){
  let h=H[2],dt=t-h,post=clamp(dt,0,.10),u=Math.min(t,h+.10),cy=0,span=0,cars=[],spot=[];
  if(p){
- const y=t*groupSpeed,approach=4*mph*(t-gain(t,.38,2.75)),sy=y-21.3+approach;
- cars.push(car('yel','y',T,y,0,groupSpeed),car('red','r',T,sy,0,groupSpeed+4*mph*(1-ramp(t,.38,2.75)),t>.38&&t<3.13),car('lead','g',T,y+17.6,0,groupSpeed),car('slow','g',T,sy-20,0,groupSpeed));
+ // Approach at 30 mph at the original cue and match the yellow car
+ // when the four-lane collision happens. Integrate both speed ramps.
+ const local=t-231/fps,extra=4*mph,accel=1.5
+ const approach=extra*(gain(local,-accel,accel)-accel/2-gain(local,.38,2.75))
+ const y=t*groupSpeed,sy=y-21.3+approach
+ const speed=groupSpeed+extra*(ramp(local,-accel,accel)-ramp(local,.38,2.75))
+ cars.push(car('yel','y',T,y,0,groupSpeed),car('red','r',T,sy,0,speed,local>.38&&local<3.13),car('lead','g',T,y+17.6,0,groupSpeed),car('slow','g',T,sy-20,0,speed))
  cy=y-1.3;span=49-4.1*ease(t,0,3.5);u=t;
  }else{
  const base=run(h)-lead,yy=base+(u-h)*groupSpeed,[x,vx]=weaveX(Math.min(h,u)),v=passSpeed(u),
@@ -166,9 +171,7 @@ function definitions(){
  return '<defs>'+v+'</defs>'
 }
 
-// Reuse all six shots. The turn and braking sequences line up in real time.
-// For the shorter single-file shot the storyboard matches pace at frame 1729
-// to the sideswipe at 1547. Both panels hold their end poses where needed.
+// Each pair shares a 30 fps clock through the outcome.
 export const pairs={
  visibility:{index:0,last:344,preview:209,stages:[80,209,236,323]},
  braking:{index:1,last:320,preview:241,stages:[40,160,241,257]},
@@ -176,8 +179,7 @@ export const pairs={
 }
 export function sample(key,tick,proposed){
  const n=pairs[key].index*2 + Number(proposed)
- const shift=n===5?231:0
- return frame(clamp(st[n]+tick-shift,st[n],st[n+1]-1))
+ return frame(clamp(st[n]+tick,st[n],st[n+1]-1))
 }
 
 const pitch=Math.sin(57*pi/180), goldLine='#ffca39'

@@ -57,10 +57,6 @@ export function course(options){
   <p><strong>${amount}%</strong> ${meaning}</p>
   ${cite}
  </div>`
- const news=[
-  [t('Lucas Drive · August 2026','Lucas Drive · Agosto de 2026'),[8,13,12,9,11]],
-  [t('Other coverage on Maple','Otras noticias de Maple'),[14,16,17,15]]
- ]
  const html=`<article class="course">
  ${nav}
  <p class="course-guide">${t('The silent clips include reconstructions of fatal crashes.','Los videos sin sonido incluyen reconstrucciones de choques mortales y rótulos en inglés.')}</p>
@@ -99,10 +95,11 @@ export function course(options){
     <p><strong>75¢</strong> ${t('of every dollar','de cada dólar')}</p>
     <div class="cost-bar" aria-hidden="true"><i></i></div>
     <div class="cost-legend"><span>${t('75% paid by people outside the crash','75% a cargo de otras personas')}</span><span>${t('25% by those involved','25% a cargo de los involucrados')}</span></div>
-    <figcaption>${t('Insurance premiums, taxes for emergency response and time lost in traffic spread costs beyond the crash. The national average can’t tell us the split for a particular crash on Maple.','Las primas de seguro, los impuestos para cubrir emergencias y el tiempo perdido en el tráfico reparten el costo entre muchas personas. El promedio nacional no indica cómo se distribuyó el costo de un choque en Maple.')}</figcaption>
+    <figcaption>${t('Insurance premiums, taxes for emergency response and time lost in traffic spread costs beyond the crash. The national average can’t tell us the split for a particular crash on Maple.','Las primas de seguro, los impuestos para cubrir emergencias y el tiempo perdido en el tráfico reparten el costo entre muchas personas. El promedio nacional no indica cómo se distribuyó el costo de un choque en Maple.')}
+     ${documents('costs')}
+    </figcaption>
    </figure>
   </div>
-  ${documents('costs')}
  </section>
  <section class="course-part" id="shops">
   <h2>${t('Six blocks to get tacos','Seis cuadras para ir por tacos')}</h2>
@@ -113,7 +110,7 @@ export function course(options){
   ${interview('jorge-garza',t('Jorge Garza speaking to FOX 4','Jorge Garza habla con FOX 4'),329,t('Neighborhood resident','Vecino de la zona')+' · '+source(7,'FOX 4'))}
   ${interview('jacob-marek',t('Jacob Marek in the documentary','Jacob Marek en el documental'),341,t('Bikes to work on Maple Avenue','Va al trabajo en bici por Maple Avenue'))}
   ${through(361)}
-  ${streetPhotos(options,179,89)}
+  
   <figure class="study-comparison" data-reveal>
    <div class="studies">
     ${vacancy(t('London','Londres'),58,t('drop in the retail vacancy rate in areas that received street improvements.','de reducción en la tasa de locales comerciales vacíos en las zonas donde se mejoraron las calles.'),documentLink(35,'london','Carmona et al. · Street Appeal, 2018'))}
@@ -132,11 +129,7 @@ export function course(options){
     ${source(24,t('Read Karla’s message','Lee el mensaje de Karla'))} ${source(23,t('Fermín’s obituary','Obituario de Fermín'))}</aside>
   </div>
   ${through(387)}
-  <aside class="press">
-    <h3>${t('Maple in the news','Maple en las noticias')}</h3>
-    <p>${t('Five of the nine stories shown in the film cover the same crash at Lucas Drive.','Cinco de las nueve notas de la película cubren el mismo choque en Lucas Drive.')}</p>
-    <div class="press-columns">${news.map(([name,ids])=>`<div><h4>${name}</h4><ul>${ids.map(id=>`<li>${source(id)}</li>`).join('')}</ul></div>`).join('')}</div>
-  </aside>
+  
   ${through(396)}
   ${streetPhotos(options,67,80)}
   <div class="course-split closing"><div>${through(408)}</div>

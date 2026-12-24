@@ -64,7 +64,7 @@ export function conflictScene({t,es},key){
          t('The red car cuts back left and clips the front corner of the yellow car.','El auto rojo vuelve demasiado pronto a la izquierda y roza la esquina delantera del amarillo.'),
          t('Both cars continue in line at 26 mph.','Los dos autos siguen uno detrás del otro a 26 mph.')]
       ],
-      note:t('The three-lane animation is shorter. It starts later so you can compare how the drivers react to the yellow car.',
+      note:t('Watch the red car in both layouts. With one through lane, it slows to match the yellow car’s speed.',
         'La animación de tres carriles es más corta. Empieza más tarde para que puedas comparar cómo reaccionan los conductores ante el auto amarillo.')
     }
   }[key]

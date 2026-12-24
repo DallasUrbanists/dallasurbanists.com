@@ -1,4 +1,3 @@
-import {mount as street} from './street.js'
 import {mount as traffic,placeDots} from './traffic.js'
 
 const article=document.querySelector('.pb')
@@ -22,6 +21,13 @@ photos.hidden=false
 choice.onchange=()=>{
  photo.src='/maple/media/pushback/meeting-'+choice.value+'.webp'
  photo.alt=choice.selectedOptions[0].textContent
+ const top=Math.max(0,get('.course-nav')?.getBoundingClientRect().bottom||0)
+ const bounds=photo.getBoundingClientRect()
+ if(bounds.top<top||bounds.bottom>innerHeight){
+  const end=Math.max(bounds.bottom,photos.getBoundingClientRect().bottom)
+  const room=Math.max(0,innerHeight-top-(end-bounds.top))
+  window.scrollBy({top:bounds.top-top-room/2,behavior:reduce.matches?'instant':'smooth'})
+ }
 }
 all('[data-step]',photos).forEach(b=>b.onclick=()=>{
  choice.selectedIndex=(choice.selectedIndex+Number(b.dataset.step)+choice.length)%choice.length
@@ -117,41 +123,6 @@ choose(matched,'buckets',value=>{
  }))
  placeDots(dots,bins)
 })
-const budget=get('.pb-budget'),slider=get('input',budget)
-get('label',budget).hidden=false
-slider.oninput=()=>{
- const travel=Number(slider.value),remain=60-travel
- get('output',budget).textContent=travel+' min'
- slider.setAttribute('aria-valuetext',travel+' min')
- all('.pb-budget-track span',budget).forEach((bar,i)=>{
-  const minutes=i?remain:travel
-  bar.style.flex=minutes
-  bar.textContent=minutes+' min'
- })
- get('[role=status]',budget).textContent=t(`${travel} minutes driving leaves ${remain} minutes for lunch.`,`Con ${travel} minutos al volante quedan ${remain} minutos para almorzar.`)
-}
-slider.oninput()
-
-// Only mount the street viewers a reader reaches. Stop motion outside the viewport.
-const models=new WeakMap()
-function load(el){
- if(!models.has(el))models.set(el,street(el,es,{
-  camera:el.dataset.scenes.includes(',')?null:{az:.25,polar:.69,z:el.clientWidth>760?1.29:1.07},
-  models:el.dataset.scenes.split(','),moments:JSON.parse(el.dataset.points),question:el.dataset.question
- }))
-}
-if('IntersectionObserver' in window){
- const near=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(isIntersecting){load(target);near.unobserve(target)}
-  }
- },{rootMargin:'180px 0px'})
- const visible=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries)if(!isIntersecting)models.get(target)?.then(c=>c?.pause())
- })
- all('[data-scenes]').forEach(el=>{near.observe(el);visible.observe(el)})
-}else all('[data-scenes]').forEach(load)
-
 const updateHints=()=>all('.pb-scroll').forEach(panel=>{
  const clips=panel.scrollWidth>panel.clientWidth+1
  panel.classList.toggle('pb-clipped',clips)

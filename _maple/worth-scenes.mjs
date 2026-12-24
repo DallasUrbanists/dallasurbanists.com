@@ -53,8 +53,8 @@ export function worthScenes({t,es,escape,sources},source,documents){
   <figcaption>${t('Dallas City Council at the time of the Greenville project. Portraits from','Concejo de Dallas en tiempos del proyecto de Greenville. Retratos de')} ${source(57,t('Dallas Delivers · Winter/Spring 2009, pp. 5 and 17','Dallas Delivers · invierno y primavera de 2009, págs. 5 y 17'))}</figcaption>
  </figure>`
  const clock=`<figure class="wd-plate wd-clock" data-reveal>
-  <h3>${t('How long does it take to go one tenth of a mile?','¿Cuánto toma recorrer una décima de milla?')}</h3>
-  <p>${t('That’s 528 feet. The first two rows show how long the same distance takes at a steady speed. The last row is the trip Hexel timed.','Son 528 pies. Las primeras dos filas muestran cuánto se tarda a una velocidad constante. La última muestra el recorrido que cronometró Hexel.')}</p>
+  <h3>${t('How long does it take to go one block?','¿Cuánto toma recorrer una cuadra?')}</h3>
+  <p>${t('This block is about 528 feet long. The first two rows show how long the same distance takes at a steady speed. The last row is the trip Hexel timed.','Esta cuadra mide unos 528 pies. Las primeras dos filas muestran cuánto se tarda a una velocidad constante. La última muestra el recorrido que cronometró Hexel.')}</p>
   ${[
    [t('Typical estimate','Velocidad típica estimada'),'20–25 mph',t('14–18 seconds','14–18 segundos'),3],
    [t('Slow traffic','Tráfico lento'),'3 mph',t('2 minutes','2 minutos'),20],
@@ -70,7 +70,7 @@ export function worthScenes({t,es,escape,sources},source,documents){
     <label><input type="checkbox" data-more-retail> ${t('Add two larger districts','Añadir dos zonas más grandes')}</label></div>
    <div class="wd-bars">${areas.map(([name,old,n],i)=>`<div class="wd-retailer" style="--i:${i};--n:${n/80*100}%" data-retail="${old},${n}" ${i>3?'hidden':''}><b>${name}</b><div class="wd-track"><i></i></div><strong>${n}</strong></div>`).join('')}</div>
    <p class="wd-retail-note" aria-live="polite">${t('Maple had five more retailers than Snider Plaza and Knox–McKinney each.','Maple tenía cinco comercios más que Snider Plaza y cinco más que Knox–McKinney.')}</p>
-  </div>${documents.table()}</div>
+  </div><div class="wd-census-sources">${documents.table()}</div></div>
   <figcaption>${t('We selected these districts for comparison. Their sizes differ, and the count measures establishments, not revenue. Select the page to enlarge it.','Elegimos estas zonas para comparar. Tienen diferentes tamaños y las cifras cuentan establecimientos, no ingresos. Selecciona la página para ampliarla.')} ${source(53,t('U.S. Census Bureau · Table 4','Oficina del Censo · Tabla 4'))}</figcaption>
  </figure>`
  const timeline=`<figure class="wd-history" data-album data-reveal>

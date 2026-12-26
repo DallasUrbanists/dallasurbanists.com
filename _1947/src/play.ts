@@ -91,12 +91,12 @@ function action(){
     return ''
    }
    if(dist(player,{x:694.8,z:26})<5.1||dist(player,{x:680,z:9})<5.1)return 'Read about the Adolphus'
-   if(dist(player,{x:733,z:9})<5.8)return 'Read about Magnolia'
+   if(dist(player,{x:728.4,z:9})<5.8)return 'Read about Magnolia'
    if(player.z>=76&&player.z<81.53&&player.x>852.38&&player.x<868.42)return 'Browse the windows'
-   if((player.x>831&&player.x<852.38&&player.z>=76&&player.z<81.53)||
+   if((player.x>841&&player.x<852.38&&player.z>=76&&player.z<81.53)||
       (player.x>=868&&player.x<873&&player.z>12&&player.z<76)||
-      (player.x>832&&player.x<868&&Math.abs(player.z-9.6)<2.6))return 'About Neiman Marcus'
-   if((player.x>891&&player.x<929&&(Math.abs(player.z-78.52)<2.94||Math.abs(player.z-9.48)<2.94))||
+      (player.x>841&&player.x<868&&Math.abs(player.z-9.6)<2.6))return 'About Neiman Marcus'
+   if((player.x>891&&player.x<910&&(Math.abs(player.z-78.52)<2.94||Math.abs(player.z-9.48)<2.94))||
       (player.x>886.9&&player.x<892&&player.z>12&&player.z<76))return 'See the Mercantile clock'
    if(storeAction())return storeAction()
    if(canBoard())return 'Board streetcar'
@@ -147,7 +147,7 @@ function interact(){
 function openPoint(p){
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
- if(curb(p)>11.51)return storeWalk(p)
+ if(curb(p)>11.51)return surveyWalk(p)||storeWalk(p)
  if(p.z>11.31&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
  if(benches.some(b=>{let q=local(b,p);return Math.abs(q.z)<.614&&Math.abs(q.x)<1.32}))return false
  let q=local(train,p)
@@ -306,7 +306,7 @@ function show(which){
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
- out.innerHTML=kicker+'<h2>Following the Seventh</h2><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. The game does not portray segregation and its effects on access and travel.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a 1.30 km reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134</div><small>Phase 6 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML=kicker+'<h2>Following the Seventh</h2><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. The game does not portray segregation and its effects on access and travel.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a 1.30 km reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Phase 7 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  $('close').focus()
 }

@@ -4,9 +4,9 @@ const blocks=[],cells=[]
 for(let a=-1;a<=13;a++)for(let b=-4;b<=3;b++){
  const x=a*88+44,z=b*88+44
  cells.push({x,z})
- if(b===0&&a>=7&&a<=10||b===1&&(a===9||a===5))continue
- const joined=b===1&&a===4
- blocks.push({a,b,x:joined?440:x,z,joined})
+ if(b===0&&a===9||b===1&&a===5)continue
+ const joined=b===1&&a===4||b===0&&a===8
+ blocks.push({a,b,x:joined?x+44:x,z,joined})
 }
 function blockDistance(b,c){return Math.hypot(Math.max(0,Math.abs(b.x-c.x)-(b.joined?76:32)),Math.max(0,Math.abs(b.z-c.z)-32))}
 const lampSites=[]
@@ -100,6 +100,8 @@ function districtBlock(b,close){
 function* blockParts(b,close){
  let g=new Batch(),{a,x,z}=b,d=b.b
  seed=1947+113*(a+2)+2039*(d+5)
+ const zones=byCell.get(a+'/'+d)
+ if(zones)return yield* districtSurvey(g,zones,close)
  if(yield* heritage(g,a,d,close)){g.set();return g}
  if(a>=0&&d===0&&[1,3].includes(a)||a===2&&d===1)highRise(g,b)
  else{

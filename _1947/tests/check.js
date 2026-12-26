@@ -1,36 +1,22 @@
-// Check the actual baked surfaces. Windows alone must not pass for a wall.
+// Require real, enclosed backing walls across the Wilson street facade and both lower courts.
 function checkWilson(){
- const g=new Batch()
- wilson(g)
- const walls=[]
- for(let i=0;i<g.p.length;i+=18){
-   const q=g.p.slice(i,i+18)
-   const bounds=[0,1,2].map(d=>{
-     const v=q.filter((_,j)=>j%3===d)
-     return [Math.min(...v),Math.max(...v)]
-   })
-   const [[x,X],[y,Y],[z,Z]]=bounds
-   // The projecting cornice on the faceted bend reaches 1.01 m past the walls.
-   assert(x>=817 && X<=869.1 && z>=98.9 && Z<=165 && y>=0 && Y<36,'Wilson geometry outside the Main and Ervay site')
-   if(Y-y>20)walls.push({x,X,z,Z,y,Y})
- }
- function checkWall(x,z){
-   for(let row=0;row<7;row++){
-     const h=7.81+3.66*row
-     assert(walls.some(w=>w.x<=x && w.X>=x && w.z<=z && w.Z>=z && w.y<h && w.Y>h),
-       'Missing Wilson wall at '+x+', '+z+', floor '+(row+2))
+ const r=SECTIONS.B8E.filter(t=>t.f==='wilson')
+ const batch=districtBlock(blocks.find(b=>b.a===9&&b.b===1),true)
+ for(const i of ['P08','P09','P10','R05','R06']){
+  const part=r.find(t=>t.id==='B8E-'+i)
+  assert(part&&part.h>10)
+  for(const [a,b,x,z,y,h] of part.edges){
+   if(x<867.99||a<867.99||h<7)continue
+   let solid=false
+   for(let k=0;k<batch.p.length;k+=9){
+    if(Math.abs(batch.p[k]-a)>.001||Math.abs(batch.p[k+2]-b)>.001||Math.abs(batch.p[k+1]-y)>.001)continue
+    if(Math.abs(batch.p[k+3]-x)<.001&&Math.abs(batch.p[k+5]-z)<.001&&Math.abs(batch.p[k+7]-h)<.001){solid=true;break}
    }
+   assert(solid,'Missing backing wall '+part.id)
+  }
  }
- for(let z=109.5;z<164;z++){
-   const recess=(z>121&&z<129)||(z>141&&z<149)
-   checkWall(recess?859:868,z)
- }
- for(let z of [121,129,141,149])for(let x=859.5;x<868;x++)checkWall(x,z)
- for(let x=818.5;x<859;x++)checkWall(x,100)
- assert.equal(g.origin.yaw,0)
- assert.equal(g.origin.x,0)
- assert.equal(g.origin.z,0)
- console.log('Wilson Building: Main, three Ervay wings, two light courts and four return walls checked on seven upper floors')
+ for(let z=104;z<160;z+=.25)assert(!surveyWalk({x:867.9,z}))
+ console.log('Wilson three wings and both lower court returns checked')
 }
 function run(){
  checkWilson()
@@ -92,7 +78,10 @@ function run(){
   for(let [j,car] of cars.entries()){
     let q=local(tr,car)
     min=Math.min(min,Math.hypot(Math.max(0,Math.abs(q.x)-1.27),Math.max(0,Math.abs(q.z)-7.163)))
-    for(let k=0;k<j;k++)minCar=Math.min(minCar,dist(car,cars[k]))
+    for(let k=0;k<j;k++){
+     const dx=car.x-cars[k].x,dz=car.z-cars[k].z
+     if(dx*dx+dz*dz<minCar*minCar)minCar=Math.sqrt(dx*dx+dz*dz)
+    }
   }
  }
  console.log('Minimum sedan center clearances, car 620 and other sedans',min,minCar)
@@ -129,7 +118,7 @@ function run(){
  for(let i=0;i<14;i++)for(let j=-2;j<5;j++)assert(visited.has(cell(i*88,88*(1-j))))
  for(let p of [...platforms,threshold,berth,{x:695,z:26},{x:733,z:10},{x:864,z:79},{x:910,z:79},{x:889,z:44}])assert(visited.has(cell(Math.round(p.x),Math.round(p.z))))
  assert(visited.has(cell(18,18)))
- assert.equal(visits.length,28)
+ assert.equal(visits.length,38)
  for(let i=0;i<visits.length;i++){
    visitSite(i)
    const {x,z}=player
@@ -137,21 +126,56 @@ function run(){
    assert(curb(player)>=7.7&&openPoint(player)&&visited.has(cell(Math.round(x),Math.round(z))),visits[i][1])
  }
  const parts=Object.values(SECTIONS).flat()
- assert.equal(parts.filter(r=>r.id.includes('-P')).length,98)
- assert.equal(parts.length,179)
- for(const r of parts){
-   const roof=new Batch()
-   roofOutline(roof,r.p,r.h)
-   const area=r.p.reduce((s,[x,z],i)=>{let [a,b]=r.p[(i+1)%r.p.length];return s+x*b-z*a},0)
-   let total=0
-   for(let i=0;i<roof.p.length;i+=9){
-    let [x,y,z,a,b,c,d,e,f]=roof.p.slice(i,i+9)
-    total+=Math.abs((a-x)*(f-z)-(c-z)*(d-x))
-   }
-   assert(area>0&&Math.abs(area-total)<.001,r.id)
+ const manifest=JSON.parse(io.readFileSync('tests/survey.json','utf8'))
+ assert.equal(Object.keys(SECTIONS).length,manifest.count.traced_blocks)
+ assert.equal(manifest.features.length,manifest.count.feature_rows)
+ for(const f of manifest.features){
+  if(f.disposition==='excluded'||f.disposition==='withheld')assert(!parts.some(p=>p.id===f.id))
+  else if('PR'.includes(f.role))assert(parts.some(p=>p.id===f.id),f.id)
  }
- console.log('28 guide views on walkable sidewalks, 179 traced roof areas checked')
- assert(!openPoint({x:440,z:122}));assert.equal(locationName({x:440,z:97}),'Main Street')
+ for(const r of parts){
+  const area=p=>p.reduce((s,[x,z],i)=>{let [a,b]=p[(i+1)%p.length];return s+x*b-z*a},0)
+  const target=area(r.p)+(r.holes||[]).reduce((a,p)=>a+area(p),0)
+  let total=0
+  for(let i=0;i<r.t.length;i+=6){
+   let [x,z,a,c,d,f]=r.t.slice(i,i+6)
+   total+=Math.abs((a-x)*(f-z)-(c-z)*(d-x))
+  }
+  assert(target>0&&Math.abs(target-total)<.001,r.id)
+ }
+ for(let z=96;z<168;z++)assert(visited.has(cell(660,z)))
+ const check={}
+ for(const b in PARCELS.frames){
+  const [left,low,right,high]=PARCELS.frames[b]
+  let samples=0,hits=0
+  const inspect=(x,z)=>{
+   const ok=openPoint({x,z})
+   // Guide probes one metre outside plot lines. The two ends of Exchange
+   // remain pedestrians' access. Lamps are at a different offset.
+   assert(ok,b+' blocked perimeter '+x+','+z)
+   samples++
+  }
+  for(let x=left;x<right;x+=.5){inspect(x,low-1);inspect(x,high+1)}
+  for(let z=low;z<high;z+=.5){inspect(left-1,z);inspect(right+1,z)}
+  const r=SECTIONS[b]
+  for(let part of r)if(part.n&&!part.y){
+    for(let i=0;i<part.t.length;i+=6){
+     const [x,y,u,v,w,h]=part.t.slice(i,i+6)
+     if(Math.abs((x-u)*(y-h)-(x-w)*(y-v))<.007)continue
+     assert(!openPoint({x:(x+u+w)/3,z:(y+v+h)/3}),part.id+' penetrable solid')
+     hits++
+    }
+  }
+  const [a,d]=PARCELS.cells[b]
+  assert(blocks.filter(x=>x.a===a&&x.b===d).length===1)
+  assert(byCell.get(a+'/'+d).filter(k=>k===b).length===1)
+  check[b]={sidewalk:samples,interior:hits,meshes:r.length}
+ }
+ for(let x=1098;x<=1133;x++)assert(visited.has(cell(x,43)),'Pearl alley '+x)
+ if(io.existsSync('reports'))io.writeFileSync('reports/collision.json',JSON.stringify(check))
+ console.log('Exchange Place connected, all guide views on reachable sidewalks, all roof meshes checked')
+ assert(openPoint({x:440,z:122})&&visited.has(cell(440,122))) // B5-O01 parking
+ assert.equal(locationName({x:440,z:97}),'Main Street')
  player={x:981,z:98.12,yaw:0,pitch:.17};interact();assert.equal(panel,'titche');resume()
  console.log('Connected walkable grid at 1 m resolution:',visited.size,'samples, 98 junctions, 14 car stops, Union Terminal, both pairs of landmarks and the counter')
  start()
@@ -176,7 +200,7 @@ function run(){
    const man=actor(j,0)
    for(let clip of Object.keys(cast[j].clips))assert(man.pose(clip,17).p.every(Number.isFinite))
  }
- akardStart();assert(openPoint(player));toggleView();assert.equal(camera().y,103);toggleView()
+ akardStart();assert(openPoint(player));toggleView();assert.equal(camera().y,114);toggleView()
  meetTrain();assert(openPoint(player));interact();assert.equal(mode,'coach')
  let gap=0
  for(let k=0;k<1200;k++){
@@ -190,7 +214,7 @@ function run(){
  console.log('Six animated characters, 24 outfits, Union Terminal ride and return. Max coupler separation',gap)
  start()
  for(let b of blocks)districtBlock(b,false)
- const atlasSize=signs.size;assert(atlasSize<=336)
+ const atlasSize=signs.size;assert(atlasSize<=448)
  for(let b of blocks){
   let near=districtBlock(b,true)
   assert(near.p.every(Number.isFinite)&&near.c.every(Number.isFinite))
@@ -198,11 +222,11 @@ function run(){
   assert.equal(near.p.length*2,near.uv.length*3)
   assert.equal(signs.size,atlasSize)
  }
- console.log('All 114 streamed blocks plus the Akard and Ervay landmarks use the preloaded sign atlas')
+ console.log('All '+blocks.length+' streamed blocks plus the Akard and Ervay landmarks use the preloaded sign atlas')
  console.log(g.p.length/9,'city triangles',t.p.length/9,'tram triangles',signs.size,'signs')
  for(let b of [g,t,towers,horse,station,engine,coach,east,...hands]){assert.equal(b.p.length,b.c.length);assert.equal(b.uv.length*3,b.p.length*2);assert(b.p.every(Number.isFinite));assert(b.c.every(Number.isFinite))}
  if(process.argv.includes('--frames')){
- const dir='.renders/'
+ const dir='./.renders/'
  io.mkdirSync(dir,{recursive:true})
  function capture(name){
   const data=[]

@@ -64,17 +64,17 @@ function routeMap(chosen){
  html+='<div class="routeGrid"><div><svg id="map" viewBox="-194 -282 1364 630" aria-label="Downtown Dallas. North up. Select a stop." role="group">'
  html+='<defs><pattern id="blocks" x="0" y="0" width="88" height="88" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="70" height="70" rx="4" fill="#dbc8a2" stroke="#c2ac82"/><rect x="13" y="13" width="62" height="62" rx="2" fill="none" stroke="#cfb88e"/></pattern></defs><rect x="-90" y="-273" width="1242" height="611" fill="url(#blocks)"/><rect x="772" y="-79" width="40" height="70" fill="#dbc8a2"/>'
  html+='<rect x="427" y="-167" width="26" height="70" fill="#dbc8a2"/>'
- for(const area of Object.values(SECTIONS) as any[])for(const r of area)html+='<polygon points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'" fill="'+(r.id.includes('-P')?'#709f8b':'#b9c5a7')+'" stroke="#f4e4c6" stroke-width="1.6"/>'
- html+='<rect x="980" y="-164" width="36" height="64" fill="#932f37"/><text x="998" y="-127" text-anchor="middle" fill="#fff6dd" font-size="23" font-weight="bold">T</text>'
+ for(const area of Object.values(SECTIONS) as any[])for(const r of area)if(r.n)html+='<polygon points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'" fill="'+(r.id.includes('-P')?'#709f8b':'#b9c5a7')+'" stroke="#f4e4c6" stroke-width=".53"/>'
+ html+='<text x="988" y="-127" text-anchor="middle" fill="#173539" font-size="20" font-weight="bold">T</text>'
  const label=(x,y,s,rot=0)=>'<text transform="translate('+x+' '+y+') rotate('+rot+')" font-size="17" fill="#4c463a" text-anchor="middle" font-weight="600">'+s+'</text>'
  for(let k=-2;k<5;k++){
   html+=label(k===0?240:395,88*(k-1)+4.7,avenues[k])
  }
  for(let k=0;k<14;k++)html+=label(88*k+5,143,streets[k],-90)
  html+=label(792,-135,'Stone')
- html+='<rect x="832" y="-76" width="36" height="64" fill="#872f37"/><rect x="892" y="-76" width="36" height="64" fill="#224943"/><g text-anchor="middle" fill="#fff6dd" font-size="22" font-weight="bold"><text x="850" y="-36">N</text><text x="910" y="-36">B</text></g>'
+ html+=label(660,-132,'Exchange Pl.',-90)+label(855,-39,'N')+label(902,-40,'B')
  html+='<path d="M-178 48 Q-151 158 -151 200L-151 306" fill="none" stroke="#2f4b48" stroke-width="5"/><rect x="-140" y="191" width="37" height="65" fill="#366558"/>'+label(-119,285,'Union')+label(-119,305,'Terminal')
- html+='<rect x="640" y="-67" width="51" height="53" fill="#99432b"/><rect x="718" y="-50" width="37" height="36" fill="#1b5857"/><g fill="#fff2d0" font-size="22" font-weight="bold"><text x="658" y="-33">A</text><text x="726" y="-24">M</text></g>'
+ html+=label(679,-29,'A')+label(729,-26,'M')
  for(let [i,car] of consist(sec).entries())html+='<rect x="-4" y="-9" width="8" height="18" fill="'+(i?'#396360':'#992f1c')+'" transform="translate('+car.x+' '+(-car.z)+') rotate('+(car.yaw*180/PI)+')"/>'
  html+='<polyline points="'+line+'" fill="none" stroke="#fdf3d6" stroke-width="12"/><polyline points="'+line+'" fill="none" stroke="#ac402b" stroke-linejoin="round" stroke-width="7"/>'
  html+='<path d="M-58 -126l8 -27 9 27-9 -6z" fill="#192d2c"/>'+label(-50,-106,'N')
@@ -100,7 +100,7 @@ function routeMap(chosen){
  $('showGuide').onclick=()=>show('guide')
  $('gotoTitche').onclick=()=>visitSite(0)
  $('gotoErvay').onclick=()=>{visitNeiman();resume()}
- $('gotoBank').onclick=()=>{ervayStart();player={x:910,z:79.162,pitch:.335,yaw:PI};resume();toggleView('bank')}
+ $('gotoBank').onclick=()=>{ervayStart();player={x:901,z:79.162,pitch:.335,yaw:PI};resume();toggleView('bank')}
  $('gotoStore').onclick=()=>{viewing=false;shopStart();resume()}
  $('gotoRail').onclick=meetTrain
  $('gotoAkard').onclick=()=>{viewing=false;akardStart();player={x:708.7,z:5.8,yaw:-.979,pitch:.416};resume();notify('Adolphus Hotel  ·  Walk north to the Akard entrance')}

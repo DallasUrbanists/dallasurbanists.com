@@ -5,7 +5,7 @@ import os,sys,json,re
 from pathlib import Path
 src=Path('src/render.ts').read_text(encoding='utf-8')
 vs,fs=re.findall(r'const [vf]s=`([^`]+)`',src)
-os.chdir('.renders')
+os.chdir('./.renders')
 app=QGuiApplication([])
 s=QOffscreenSurface()
 s.create()
@@ -31,7 +31,7 @@ for file in sys.argv[1:] or ['titche','display','courthouse','hall','republic','
  pen=QPainter(img)
  for k,line in enumerate(meta['signs']):
     txt,fg,bg,font=line.split('|')
-    r=QRect(k%8*256,k//8*96,256,96)
+    r=QRect(k%8*256,k//8*72,256,72)
     pen.fillRect(r,QColor('#'+bg))
     pen.setPen(QColor('#'+fg))
     pen.setFont(QFont('Georgia',min(56,292//len(txt)),QFont.Bold))

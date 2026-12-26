@@ -106,13 +106,8 @@ function windowSet(g,x,w,theme,full){
   g.sign(x,.497,-.033,1.6,.164,'Neiman-Marcus',brass,ebony,'italic 78px Georgia')
  }
 }
-function neiman(g){
- // The store runs from Main to Commerce. Four floors before the westward enlargement.
- g.block(850,11.37,44,36,13.98,64,'e4d1ad')
- g.block(850,2.21,44,33.5,4.42,61.5,'1e3133')
- for(let [y,f,d,c] of [[.23,.21,.4,'513732'],[4.08,.19,.91,ebony],[4.64,.32,.23,brass],[5.01,.43,.48,china],[13.66,.31,.26,biscuit],[17.427,.42,.4,biscuit],[18.02,.94,.36,china],[18.36,1.45,.253,'d1b685'],[18.57,1.77,.175,china],[19.012,.29,.73,'ccb696'],[19.426,.47,.145,china]] as any)g.block(850,y,44,36+f,d,64+f,c)
- g.block(848,19.95,42,12,1.33,24,'ad9776')
- elevations(g,850,44,36,64,(span,j)=>{
+function neimanFace(g,j){
+ const span=j===3?64:36
    if(j===1)return
    let n=j===3?13:7,dw=span/n
    for(let i=0;i<n;i++){
@@ -171,26 +166,17 @@ function neiman(g){
     g.block(a,13.376,-.135,.69,.286,.316,china)
     g.block(a,5.458,-.122,.82,.511,.371,biscuit)
    }
- })
 }
-
-
 // D72, D134. A four-story stone podium with three-story portals, then the
 // setback brick office floors. Attic dials belong below the later 1958 position.
-const dialX=913,dialY=113.65,dialZ=44,dialR=4.81
+const dialX=902.5,dialY=113.65,dialZ=44,dialR=4.81
 function dialSide(j){
  const a=j*PI/2
  return {x:dialX-sin(a)*6.88,z:dialZ-cos(a)*6.88,yaw:a}
 }
-function mercantile(g){
+function bankFace(g,j){
+ const a=j===1?64:36
  const pink='ba806f',pink2='965e55',light='decca9',metal='a77d48',sash='404e53',trim='d2bc95'
- // Four lower floors
- g.block(910,2.84,44,36,5.68,64,pink)
- g.block(910,16.45,44,36,21.62,64,light)
- for(let y of [.29,4.69,5.14,5.71,20.85,21.46,26.36,27.27]){
-  g.block(910,y,44,36.52,y===.29?.41:.21,64.52,y<5?pink2:y<6?ebony:'b29a7b')
- }
- elevations(g,910,44,36,64,(a,j)=>{
   const n=j%2?16:9,k=a/n
   for(let i=0;i<n;i++){
    let x=(i-(n-1)/2)*k
@@ -247,38 +233,15 @@ function mercantile(g){
     g.front(0,5.315,-.334,30,.936,pink2)
     g.sign(0,5.261,-.367,24,.942,'M E R C A N T I L E     N A T I O N A L     B A N K',china,pink2,'bold 67px Georgia')
    }
- })
- function tier(x,z,w,d,y,levels,shade,hidden=-1){
-  const h=levels*3.39
-  g.block(x,y+h*.5,z,w,h,d,shade)
-  elevations(g,x,z,w,d,(a,j)=>{
-    if(j===hidden)return
-    let n=Math.max(2,Math.round(a/2.52))
-    for(let i=0;i<n;i++){
-     let k=(i-(n-1)*.5)*a/n
-     g.front(k,y+.5*h,-.045,1.693,h-.36,'88745e')
-     g.front(k+.662,y+.5*h,-.067,.21,h-.58,'b69f77')
-     g.front(k-.882,y+.5*h,-.057,.14,h-.257,'ead4ae')
-     for(let f=0;f<levels;f++){
-       let yy=y+1.79+f*3.39
-       g.front(k,yy,-.082,1.355,2.172,mod(i*11+f*17,9)>1?'394958':'66797b')
-       g.front(k,yy+.31,-.098,1.401,.085,sash)
-       g.front(k,yy-1.209,-.126,1.674,.168,'c2ab84')
-     }
-    }
-  })
-  g.block(x,y+h,z,w+.417,.242,d+.417,trim)
-  g.block(x,y+h+.18,z,w+.17,.163,d+.17,'f0dcb3')
+
+}
+function eastEnd(){
+ const g=new Batch(),light='decca9'
+ // Start at the surveyed main shaft. This crown retains the Phase 6 wooden dial and lattice mast.
+ for(const [w,d,y,h] of [[11.7,15.1,97.83,4.38],[10.5,12.7,102.21,3.3],[12.72,13.1,105.51,3.1]]){
+  g.block(dialX,y+h*.5,dialZ,w,h,d,'cdab89')
+  g.block(dialX,y+h-.15,dialZ,w+.41,.32,d+.4,light)
  }
- // Each attached mass meets the next with a small overlap at its concealed edge.
- tier(910,44,35.6,39.54,27.31,4,'c7ac81')
- for(let s of [-1,1]){
-   tier(914,44+s*23.065,22,17.79,27.31,8,'c9b089',s<0?2:0)
-   tier(902,44+s*19.08,6,10.34,27.31,6,'ceb388',3)
- }
- tier(914,44,25.621,29.38,40.87,19,'d3bd98')
- // Attic, clock block and stepped cap, deliberately without weather rings.
- tier(913,44,18.7,20.86,105.28,1,'cab389')
  g.block(dialX,114.39,44,13.68,11.652,13.68,'d8c399')
  for(let j=0;j<4;j++){
   let p=dialSide(j)
@@ -297,20 +260,21 @@ function mercantile(g){
  }
  g.set()
  for(let [y,w,h] of [[120.48,14.243,.63],[121.73,11.232,2.13],[124.567,8.27,3.584],[127.38,5.223,2.38],[129.68,3.3,2.28]]){
-   g.block(913,y,44,w,h,w,'d0b895')
-   g.block(913,y+h*.5,44,w+.49,.32,w+.49,light)
+   g.block(dialX,y,44,w,h,w,'d0b895')
+   g.block(dialX,y+h*.5,44,w+.49,.32,w+.49,light)
  }
  // Open lattice mast, circa 1943 silhouette
  for(let j=0;j<4;j++){
-   g.set(913,44,j*PI/2)
+   g.set(dialX,44,j*PI/2)
    const truss=(k,s)=>[s*(1.49-.14*k),130.73+1.858*k,-1.49+.14*k]
    for(let s of [-1,1]){
     g.cable(truss(0,s),truss(9,s),.147,ebony)
     for(let k=0;k<9;k++)g.cable(truss(k,s),truss(k+1,-s),.078,ebony)
    }
  }
- g.set();g.pole(913,147.08,44,.122,3.7,ebony,6,.052)
- g.pole(913,150.69,44,.129,.183,'ffe4b5',6)
+ g.set();g.pole(dialX,147.08,44,.122,3.7,ebony,6,.052)
+ g.pole(dialX,150.69,44,.129,.183,'ffe4b5',6)
+ return g
 }
 function clockHand(hour){
  const g=new Batch()
@@ -347,18 +311,8 @@ function setHands(hands,t){
    b.dirty=true
  }
 }
-function wilson(g){
- // D132, D133. Three wings over a continuous retail floor. The two open
- // light courts start above the shop cornice, nine metres back from Ervay.
- const face='c9ab82',pale='e4ccaa'
- const wings=[[109,121],[129,141],[149,164]],courts=[[121,129],[141,149]]
- // Finish all solids in world space before rotating any façade coordinates.
- g.set()
- g.block(838.5,16.63,132,41,33.26,64,face)
- g.block(863.5,3.07,136.5,9,6.14,55,face)
- for(const [lo,hi] of wings)g.block(863.5,19.7,(lo+hi)/2,9,27.12,hi-lo,face)
- g.block(842,34.17,138,21,2.52,25,'937b65')
-
+function wilsonFace(g,w,n,low){
+ const pale='e4ccaa'
  // Use the same occupancy for every pane and the arch of one window.
  // The second texture coordinate overrides the city lighting grid on glass.
  function lightWindow(start,lit){
@@ -417,58 +371,8 @@ function wilson(g){
      g.block((right-left)*run/2,y,-.115,w+(left+right)*run,y>32?.55:.262,depth,pale)
    }
  }
- const bend=Math.tan(PI/20)
- for(const [lo,hi] of wings){
-   const w=hi-lo
-   g.set(868,(lo+hi)/2,-PI/2)
-   shops(w,w/3);offices(w,w/3,lo===109?bend:1,hi===164?0:1)
- }
- for(const [lo,hi] of courts){
-   const z=(lo+hi)/2,w=hi-lo
-   g.set(868,z,-PI/2);shops(w,3,true)
-   const first=g.p.length
-   g.set(859,z,-PI/2);offices(w,3)
-   // Return the windows and cornices along both sides of each light court.
-   g.set(863.5,lo,PI);offices(9,3)
-   g.set(863.5,hi);offices(9,3)
-   // Less skylight reaches the lower, deeper windows of each court.
-   for(let i=first;i<g.p.length;i+=3){
-     const shade=1-clamp((868-g.p[i])/9,0,1)*(.35-.008*g.p[i+1])
-     for(let j=i;j<i+3;j++)g.c[j]*=shade
-   }
- }
- g.set(838.5,100);shops(41,12);offices(41,12,0,bend)
- g.set(838,100);g.sign(0,4.919,-.283,16.3,.82,'F I V E   &   T E N',china,'1f534c')
- const arcWidth=18*bend
- for(let k=0;k<5;k++){
-   const a=-(k+.5)*PI/10
-   g.set(859-9*sin(a),109-9*cos(a),a)
-   g.block(0,16.63,4.565,arcWidth+.01,33.26,9.13,face)
-   shops(arcWidth,1);offices(arcWidth,1,bend,bend)
- }
- g.set()
-}
-function eastEnd(){
- const g=new Batch()
- seed=1618
- // A continuous block runs from Akard to Ervay. Stone and Browder stop on opposite sides.
- for(let f of [0,1]){
-  g.set(806,f?76:12,f?PI:0)
-  for(let i=0;i<4;i++)shop(g,(i-1.5)*13,12.974,[17.831,14.59,24.19,11.32][i],3+i,true,namesByRow[f?0:1][i+5])
- }
- g.set(809,44);g.block(0,7.84,0,46,15.68,40,'ad8069')
- for(let f of [0,1]){
-   g.set(942,f?76:12,f?PI:0)
-   for(let i=0;i<2;i++)shop(g,(i-.5)*14,13.967,11.3+3.24*i,3+i,true,namesByRow[1][i+1])
- }
- g.set(957,44,-PI/2)
- for(let i=-1;i<=1;i++)shop(g,i*13,12.95,14.61,4,true,namesByRow[2][i+4])
- g.set(811,100);shop(g,0,13.96,15.19,3,true,'BOOKS')
- g.set(804,132,PI/2)
- for(let i=-2;i<=2;i++)shop(g,i*12.8,12.75,11.3,3,true,namesByRow[0][i+3])
- g.set()
- neiman(g);mercantile(g);wilson(g)
- return g
+ shops(w,n,low)
+ if(!low)offices(w,n)
 }
 function ervayStart(){
  viewing=false;mode='foot';walking=false;bench=null;crossing=null
@@ -476,12 +380,12 @@ function ervayStart(){
  notify('Ervay Street  ·  Walk south to Main')
 }
 function bankView(){
- return {x:843,y:110,z:127,yaw:Math.atan2(70,-83),pitch:.065,zoom:Math.min(4.1,4.5*innerWidth/innerHeight)}
+ return {x:843,y:110,z:127,yaw:Math.atan2(dialX-843,-83),pitch:.065,zoom:Math.min(4.1,4.5*innerWidth/innerHeight)}
 }
 function windowView(k){
- return {x:850+(3-k)*36/7,z:79.57,y:1.865,yaw:PI,pitch:-.04,zoom:Math.min(1.81,1.265*innerWidth/innerHeight)}
+ return {x:854.09+(3-k)*25.95/7,z:79.57,y:1.865,yaw:PI,pitch:-.04,zoom:Math.min(1.81,1.265*innerWidth/innerHeight)}
 }
 function windowIndex(p){
- return clamp(Math.round(3-(p.x-850)*7/36),0,2)
+ return clamp(Math.round(3-(p.x-854.09)*7/25.95),0,2)
 }
 

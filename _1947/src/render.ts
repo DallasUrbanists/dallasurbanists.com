@@ -45,7 +45,29 @@ void main(){
  if(letter.x>=0.)col=texture2D(page,letter).rgb;
  // Texture coordinates on the two street grids.
  vec2 wall=vec2(location.x+location.z,location.y);
- if(letter.x< -3.5){
+ if(letter.x< -8.){
+  // Procedural bay instances use the same grid at every detail distance.
+  vec2 grid=vec2(-10.-letter.x,mod(letter.y,100.));
+  float kind=floor(letter.y/100.);
+  vec2 local=abs(fract(grid)-.5);
+  vec2 span=vec2(kind==1.?.241:kind==3.?.406:.332,kind==3.?.382:.338);
+  vec2 edge=local-span;
+  float rim=max(edge.x,edge.y);
+  if(rim>.055)discard;
+  float k=hash2(floor(grid)+floor(location.xz*.017));
+  float fade=1.-smoothstep(29.,112.,d);
+  if(rim>0.)col*=rim<.027?.59:1.094;
+  else{
+    float v=fract(grid.y);
+    col=mix(vec3(.165,.217,.246),vec3(.33,.389,.41),k*.77+v*.16);
+    col*=.89+.11*step(.065,span.x-local.x)*step(.08,span.y-local.y);
+    if(k>.69&&v>.95-k*.354)col=mix(col,vec3(.69,.576,.434),.76);
+    else if(k>.46)col+=vec3(.79,.504,.216)*(1.-day);
+    float vertical=kind==3.?abs(fract(grid.x*4.)-.5):kind==2.?min(local.x,abs(local.x-.18)):local.x;
+    if(vertical<(kind==3.?.058:.017)||abs(v-.568)<.016||kind==3.&&abs(v-.32)<.02)col=mix(col,paint*1.16,fade);
+    if(v<.187)col*=.71;
+  }
+ }else if(letter.x< -3.5){
   vec2 cob=location.xz*vec2(3.88,7.78);
   cob.x+=.5*mod(floor(cob.y),2.);
   vec2 seam=abs(fract(cob)-.5);
@@ -92,10 +114,10 @@ void main(){
  }
  if(day<.94){
   // Interior pools behind the recessed storefront windows, and a lit clock dial.
-  if(location.x>832. && location.x<868. && location.z>12. && location.z<76. && location.y<3.788){
+  if(location.x>841. && location.x<868. && location.z>12. && location.z<76. && location.y<3.788){
    res=mix(res,col*vec3(1.11,.926,.692),.86*(1.-day));
   }
-  if(location.x>905. && location.x<921. && location.z>36. && location.z<52. && location.y>108. && location.y<119. && col.r>.995){
+  if(location.x>894. && location.x<911. && location.z>36. && location.z<52. && location.y>108. && location.y<119. && col.r>.995){
    res=mix(res,vec3(1.,.787,.452),.95*(1.-day));
   }
   vec2 grid=cell;
@@ -109,7 +131,7 @@ void main(){
  res=mix(res,air,haze*(1.-.69*smoothstep(16.,88.,location.y)));
  if(paint.r>2.)res=air;
  if(paint.r>2. || location.y>92.){
-   vec3 toSign=vec3(732.,115.2,18.8)-(location-delta);
+   vec3 toSign=vec3(728.4,124.,38.9)-(location-delta);
    float off=length(ray*length(toSign)-toSign);
    res+=vec3(.345,.024,.006)*(1.-day)*exp(-off*.188)*smoothstep(5.,19.,d);
  }
@@ -213,7 +235,7 @@ function makeBlockCache(r,coarse){
   const want=[]
   for(let j=0;j<blocks.length;j++){
     let b=blocks[j],d=blockDistance(b,cam)
-    if(d>260&&base.has(j)){base.get(j).dispose();base.delete(j)}
+    if(d>364&&base.has(j)){base.get(j).dispose();base.delete(j)}
     if(d>96&&full.has(j)){full.get(j).dispose();full.delete(j)}
     if(d>84)queue.delete(j)
     if(d<73&&!full.has(j))want.push({j,d})
@@ -233,7 +255,9 @@ function makeBlockCache(r,coarse){
     }
   }
   for(let j=0;j<blocks.length;j++){
-    if(blockDistance(blocks[j],cam)>206)continue
+    const block=blocks[j],d=blockDistance(block,cam)
+    // Keep animated rooftop anchors and supporting geometry in the same view.
+    if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(coarse[j]))
     const submit=full.get(j)||base.get(j)
     submit(pos)
@@ -276,10 +300,10 @@ function graphics(useBabylon){
      draws[3]([p.x,0,p.z,train.yaw])
    }
    for(let p of cars)if(dist(cam,p)<128)draws[4+p.key]([p.x,0,p.z,p.yaw])
-   if(cam.x>413&&cam.x<1050){
+   if(blockDistance({x:792,z:44,joined:true},cam)<364){
     draws[10]([0,0,0,0]);draws[11](mount(t))
    }
-   if(cam.x>535){
+   if(blockDistance({x:924,z:44},cam)<364){
     draws[16]([0,0,0,0])
     setHands(hands,t)
     for(let p of clockPlacements(t))draws[17+p.k]([p.x,p.y,p.z,p.yaw])

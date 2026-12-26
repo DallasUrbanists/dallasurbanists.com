@@ -28,6 +28,7 @@ function curb(p){
  return Math.min(Math.abs(p.x-88*Math.round(p.x/88)),Math.abs(p.z-88*Math.round(p.z/88)))
 }
 function locationName(p){
+ if(p.x>657.45&&p.x<663.24&&p.z>96&&p.z<168)return 'Exchange Place'
  const [x,z]=offsets(p),a=avenues[row(p.z)],b=streetAt(p)
  return Math.max(Math.abs(x),Math.abs(z))<20?a+' & '+b:(Math.abs(x)<Math.abs(z)?b:a)+' Street'
 }

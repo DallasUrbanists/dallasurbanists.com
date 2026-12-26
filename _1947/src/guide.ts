@@ -29,9 +29,20 @@ const visits=[
  ['C5','Poydras to Martin','Fidelity and the Whitmore Hotel',343,97.93,2.232,.426],
  ['C6','Martin to Murphy','Rio Grande National on Main',433,97.92,2.211,.335],
  ['C7','Murphy to Field','Hotel Southland facing Main',517,97.78,2.3,.421]
+,
+ ['B7E','Exchange Place to Akard','First National and the stepped corner',660.33,97.9,.21,.46],
+ ['B8W','Akard to Stone','Kirby and the Main Street shops',717,78.7,.45,.48],
+ ['B8E','Stone to Ervay','Praetorian at the foot of Stone',798,77.94,.54,.54],
+ ['B9','Ervay to St. Paul','The Elm shop row and Volk Bros.',901,185.8,2.12,.32],
+ ['B10','St. Paul to Harwood','The White Plaza hotel and its court',1066,104,-1.08,.49],
+ ['C8','Field to Akard','The hotel arcade on Main',650,98.12,2.54,.26],
+ ['C9','Akard to Ervay','Dallas National facing Stone',784,98.11,-3.01,.48],
+ ['C10','Ervay to St. Paul','Earlier shops beside the bank',913,97.8,2.94,.32],
+ ['C11','St. Paul to Harwood','Cokesbury before the rear extension',987,97.88,2.68,.36],
+ ['C12','Harwood to Pearl','Western Union at Main and Pearl',1117,97.75,2.74,.38]
 ]
 function atTitche({x,z}){
- return x>=980&&x<=1016&&(z>97.18&&z<=100||z>=164&&z<167.85)||x>976.04&&x<=980&&z>=100&&z<=164
+ return x>=980&&x<=998.5&&(z>97.18&&z<=100||z>=161.8&&z<167.85)||x>976.04&&x<=980&&z>=100&&z<=164
 }
 function visitSite(i){
  if(mode==='intro')start()
@@ -45,20 +56,20 @@ function footprint(key){
  const rows=SECTIONS[key],p=rows.flatMap(r=>r.p)
  const x=Math.min(...p.map(v=>v[0])),w=Math.max(...p.map(v=>v[0]))-x,z=Math.max(...p.map(v=>v[1]))
  let s='<svg aria-hidden="true" viewBox="'+[x,-z,w,64].join(' ')+'">'
- for(const r of rows)s+='<polygon fill="'+(r.id.includes('-P')?'#216655':'#93a786')+'" stroke="#f9ebca" stroke-width="1.06" points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'"/>'
+ for(const r of rows)if(r.n)s+='<polygon fill="'+(r.id.includes('-P')?'#216655':'#93a786')+'" stroke="#f9ebca" stroke-width="1.06" points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'"/>'
  return s+'</svg>'
 }
 function fieldGuide(page=0){
- const bounds=[0,12,20,visits.length],tabs=['Main & Elm','South of Commerce','Traced blocks']
+ const bounds=[0,12,20,28,visits.length],tabs=['Main & Elm','South of Commerce','Lamar to Field','East survey']
  let html='<div class="micro">Dallas 1947 &nbsp; / &nbsp; On foot</div><h2 class="lineTitle">Downtown field guide</h2><div class="guideNav">'
  tabs.forEach((t,k)=>html+='<button aria-pressed="'+(k===page)+'" id="chapter'+k+'">'+t+'</button>')
  html+='</div><div class="folio">'
  for(let i=bounds[page];i<bounds[page+1];i++){
-  const [key,name,note]=visits[i],scan=page===2
-  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+key+' &nbsp; · &nbsp; '+SECTIONS[key].filter(r=>r.id.includes('-P')).length+' primary sections</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
+  const [key,name,note]=visits[i],scan=page>=2
+  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+key+' &nbsp; · &nbsp; '+new Set(SECTIONS[key].filter(r=>r.id.includes('-P')).map(r=>r.id)).size+' primary envelopes</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
  }
- html+='</div><div class="fine">Choose a sidewalk view. '+(page===2?'98 primary sections follow Sanborn outlines corrected to May 1950, including 12 added west of Exchange Place. Heights and 1947 occupants remain provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
+ html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?'18 historical blocks · 302 primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
  $('contents').innerHTML=html
- for(let k=0;k<3;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
+ for(let k=0;k<tabs.length;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
  for(let i=bounds[page];i<bounds[page+1];i++)$('view'+i).onclick=()=>visitSite(i)
 }

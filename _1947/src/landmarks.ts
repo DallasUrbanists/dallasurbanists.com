@@ -1,5 +1,5 @@
-// D48, D52. Deliberately schematic footprints. The frontage faces local -Z.
-const horseX=732, horseY=115.2,horseZ=18.8
+// D48, D52. Elevations refitted to the survey. The frontage faces local -Z.
+const horseX=728.4, horseY=124,horseZ=38.9
 const mount=t=>[horseX,horseY,horseZ,mod(t-58802,80)*PI/40+.52]
 function pegasus(){
  const g=new Batch()
@@ -41,8 +41,8 @@ function pegasus(){
  }
  return g
 }
-function akard(){
- const g=new Batch(),ivory='e7d4b2',sand='d4b994',slate='35484b',bronze='967644',wine='691c27',granite='99938a'
+function hotelStonework(g,kind,j=0){
+ const ivory='e7d4b2',sand='d4b994',slate='35484b',bronze='967644',wine='691c27',granite='99938a'
  // Draw only the visible surfaces of repeated window surrounds.
  function arch(x,y,z,r,t,col,solid=false,stretch=1){
   const pt=(i,w)=>[x+w*cos(i*PI/16),y+stretch*w*sin(i*PI/16),z]
@@ -99,21 +99,9 @@ function akard(){
   })
   g.block(x,y+h,z,w*r,.32,d*r,'597065')
  }
- // The 1917 west wing, 1926 rear tower and arcade. No postwar addition.
- for(let [x,z,w,d,h,paint] of [[648,24,40,24,40,'ae634b'],[660,49,40,26,71,'b57754']] as any){
-   g.block(x,h/2,z,w,h,d,paint)
-   faces(x,z,w,d,(a,j)=>{
-    for(let y=6.3,k=1;y<h-1.5;y+=3.29,k++)windows(a,y,Math.round(a/3.4),k,0)
-    if(j===0)for(let i=-2;i<=2;i++)portal(i*a/5,.2,4,3.1)
-   })
-   for(let y of [4.75,h-4,h])band(x,z,w,d,y)
-   g.block(x,h+1,z,w*.78,2,d*.76,'95765b')
- }
- // Historic hotel on Akard. Tapestry brick, granite base, dormers and copper crest.
- const hx=680,hz=26
- g.block(hx,35,hz,24,45,28,'b57754')
- g.block(hx,6.26,hz,24.1,12.52,28.1,granite)
- faces(hx,hz,24,28,(a,j)=>{
+
+ if(kind==='hotel'){
+  const a=j===3?28:24
   for(let k=0;k<13;k++)windows(a,14.42+k*3.27,7,k+1,1)
   for(let i=-3;i<=3;i++){
    let x=i*a/7
@@ -137,8 +125,34 @@ function akard(){
    }
    g.sign(0,8.88,-.28,w,1.21,'A D O L P H U S',ivory,'784130')
   }
- })
- for(let y of [6.88,12.36,16.17,45.5,52.07,57.46])band(hx,hz,24,28,y)
+
+  for(let y of [6.88,12.36,16.17,45.5,52.07,57.46])g.block(0,y,-.17,a+.43,.32,.62,ivory)
+ }else if(kind==='base'){
+  const w=j===0?34:32
+  for(let k=-3;k<=3;k++){
+    let x=k*w/7
+    portal(x,.23,3.05,6.58)
+    g.front(x,10.14,-.07,2.98,2.36,'394958')
+    for(let n=-1;n<=1;n++)g.front(x+n*.91,10.13,-.1,.12,2.43,ivory)
+  }
+  for(let i=-3.5;i<=3.5;i++)for(let s of [-1,1]){
+   let x=i*w/7+s*.28
+   g.pole(x,.67,-.19,.206,10.73,ivory,7,.177)
+   for(let y of [.42,1,11.13,11.59])g.block(x,y,-.18,.59,.34,.62,sand)
+  }
+  if(j===0){
+    g.block(0,5.68,-.31,7.67,11.24,.56,'b79e7b')
+    g.set(0,-.61)
+    portal(0,.18,5.91,7.01)
+    g.sign(0,10.73,-.29,7.38,.827,'M A G N O L I A',ink,ivory)
+    g.block(0,3.57,-1.019,6.56,.21,2.04,slate)
+    g.sign(0,3.65,-2.08,6.52,.58,'M A G N O L I A    B L D G .',gold,ink)
+    for(let s of [-1,1])g.pole(s*3.47,3.8,-.39,.27,.97,'fff3cb')
+  }
+
+  g.block(0,12.39,-.11,w,.42,.54,ivory)
+ }else if(kind==='dormers'){
+  const hx=680,hz=26
  roof(hx,hz,24.7,28.7,57.7,.74,8.7)
  faces(hx,hz,24,28,(w,j)=>{
   for(let k=-1;k<=1;k++){
@@ -157,78 +171,9 @@ function akard(){
   g.pole(x,66.1,z,.32,2.56,bronze,7,.064)
   g.pole(x,68.3,z,.236,.68,'607264',7,.025)
  }
- // Main Street, seen east to west. D19 provides the sequence only.
- seed=5177
- g.set(660,76,PI)
- for(const [j,label] of ['C C  LIQUOR','ELKO  CAMERA','RAGIR’S','ADOLPHUS  ARCADE','ADOLPHUS  BAR','MARQUEE'].entries()){
-  shop(g,(j-2.5)*10.666,10.64,11.34,j+1,true,label)
- }
- g.front(5.33,6.17,-.32,10.46,10.12,'e2c99c')
- for(let s of [-1,1]){
-  g.pole(5.33+s*4.78,.32,-.52,.36,10.31,ivory,7,.277)
-  g.block(5.33+s*4.78,10.47,-.51,.92,.66,.87,sand)
- }
- g.block(5.33,10.9,-.48,10.84,.69,.86,ivory)
- arch(5.33,8.38,-.46,3.7,0,slate,true,.53)
- arch(5.33,8.38,-.49,4.16,.46,sand,false,.53)
- g.set(654.67,76.58,PI)
- portal(0,.21,5.24,3.78)
- g.block(0,3.25,-1.18,8.1,.52,2.47,wine)
- g.sign(0,3.26,-2.43,8,.48,'A D O L P H U S    A R C A D E',cream,wine)
- g.set(660,76,PI)
- g.block(5.33,6.84,-.38,9.08,3.19,.67,'69252b')
- g.sign(5.33,7.42,-.733,8.83,1.62,'C E N T U R Y',cream,'69252b')
- g.sign(5.33,6.02,-.733,7.81,1.11,'R  O  O  M',gold,'69252b')
- for(let s of [-1,1]){
-   g.set(660+s*32,50,-s*PI/2)
-   for(let i=-1;i<=1;i++)shop(g,9.29*i,9.28,14.6,i+4,true,['CIGARS','FLORIST','TRAVEL'][i+1])
- }
- g.set()
 
- // Magnolia Petroleum Building, entrance on Commerce and twin wings flanking a court.
- const mx=733,mz=28,mw=34,md=32
- g.block(mx,6.6,mz,mw,13.2,md,'d7c19e')
- faces(mx,mz,mw,md,(w,j)=>{
-  for(let k=-3;k<=3;k++){
-    let x=k*w/7
-    portal(x,.23,3.05,6.58)
-    g.front(x,10.14,-.07,2.98,2.36,'394958')
-    for(let n=-1;n<=1;n++)g.front(x+n*.91,10.13,-.1,.12,2.43,ivory)
-  }
-  for(let i=-3.5;i<=3.5;i++)for(let s of [-1,1]){
-   let x=i*w/7+s*.28
-   g.pole(x,.67,-.19,.206,10.73,ivory,7,.177)
-   for(let y of [.42,1,11.13,11.59])g.block(x,y,-.18,.59,.34,.62,sand)
-  }
-  if(j===0){
-    g.block(0,5.68,-.31,7.67,11.24,.56,'b79e7b')
-    g.set(mx,11.39)
-    portal(0,.18,5.91,7.01)
-    g.sign(0,10.73,-.29,7.38,.827,'M A G N O L I A',ink,ivory)
-    g.block(0,3.57,-1.019,6.56,.21,2.04,slate)
-    g.sign(0,3.65,-2.08,6.52,.58,'M A G N O L I A    B L D G .',gold,ink)
-    for(let s of [-1,1])g.pole(s*3.47,3.8,-.39,.27,.97,'fff3cb')
-  }
- })
- band(mx,mz,mw,md,12.35,false)
- for(let [x,z,w,d] of [[mx,37,34,14],[722,21,12,18],[744,21,12,18]]){
-  g.block(x,55.47,z,w,84.94,d,'cfb99a')
-  faces(x,z,w,d,(a,j)=>{
-    if(d===18&&j===2)return
-    let n=Math.round(a/2.96)
-    for(let i=0;i<26;i++){
-     let y=14.98+i*3.21
-     windows(a,y,n,i,i===25?2:0)
-     if(i===24||i===22||i===1)g.block(0,y+1.6,0,a+.16,.24,.58,ivory)
-    }
-    for(let k=0;k<=n;k++)g.block(a*(k/n-.5),55.19,0,.39,84.3,.36,'dfcfac')
-    for(let k=0;k<n*2;k++)g.block(a*((k+.5)/(2*n)-.5),97.78,-.196,.5,.59,.48,ivory)
-    g.front(0,98.97,0,a,1.81,'89775b')
-    for(let k=0;k<=n*3;k++)g.block(a*(k/(n*3)-.5),99.05,-.19,.32,1.39,.38,ivory)
-  })
-  band(x,z,w,d,98.16,false)
-  g.block(x,99.82,z,w+.31,.31,d+.31,ivory)
- }
+ }else if(kind==='bridge'){
+  const mx=733
  // D52 §II. The court opens south, screened by the seventeenth-floor bridge.
  g.set(mx,12)
  arch(0,55.79,-.139,5.25,.91,ivory,false,.65)
@@ -243,20 +188,11 @@ function akard(){
  }
  for(let y of [60.13,63.14,64.23])g.block(0,y,.26,10.36,.36,1.28,ivory)
  g.set()
- // The 1938 air-conditioning wing adjoins the north end of the east elevation.
- g.block(752,48.38,41,4.08,69.48,6,'c5ac8b')
- faces(752,41,4,6,(a,j)=>{
-   if(j===1)return
-   for(let i=0;i<21;i++)windows(a,15.56+3.19*i,j===3?2:1,i,0)
- })
- band(752,41,4,6,83,false)
- for(let x of [722,744]){
-  g.block(x,101.87,21,10,7.39,16,'c7b08b')
-  faces(x,21,10,16,w=>windows(w,103.32,Math.floor(w/2.58),9,2))
-  roof(x,21,10.5,16.5,105.48,.36,3.1)
-  g.pole(x,108.55,21,.19,2.27,bronze,6,.02)
+
  }
- g.block(733,101.15,36,16,5.5,10,'b89c76')
+}
+function akard(){
+ const g=new Batch(),slate='35484b'
  g.block(horseX,104,horseZ,10.88,.6,8,slate)
  for(let s of [-1,1])g.block(horseX+s*4.83,101.6,horseZ,.68,4.91,7,slate)
  // Tapering steel derrick below the rotating sign.
@@ -269,12 +205,7 @@ function akard(){
    }
  }
  g.pole(horseX,111.26,horseZ,.94,.33,slate)
- // Other shopfronts north and east of the tower.
- for(let j=0;j<3;j++){
-  g.set(748-sin(j*PI/2)*32,44-cos(j*PI/2)*32,j*PI/2)
-  let n=[3,3,6,6][j]
-  for(let i=0;i<n;i++)shop(g,(j===0?7:j===1?-27: -26.667)+i*(j<2?10:10.666),j<2?9.99:10.65,11.3+3.24*((j*7+i)%5),i+4,true,namesByRow[1][(i*3+j)%12])
- }
+ for(let j=1;j<g.p.length;j+=3)g.p[j]+=8.8
  return g
 }
 function akardStart(){
@@ -284,6 +215,6 @@ function akardStart(){
 }
 function horseView(){
  // Interpretation from an elevated observation point across Commerce.
- return {x:710,y:103,z:-21,yaw:Math.atan2(horseX-710,horseZ+21),pitch:.257,zoom:Math.min(5.34,4.75*innerWidth/innerHeight)}
+ return {x:705,y:114,z:-28,yaw:Math.atan2(horseX-705,horseZ+28),pitch:.145,zoom:Math.min(5.34,4.75*innerWidth/innerHeight)}
 }
 

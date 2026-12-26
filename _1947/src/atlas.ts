@@ -1,16 +1,25 @@
+function roofOutline(g,pts,h){
+ const a=pts.slice(),turn=([x,z],[u,v],[j,k])=>(u-x)*(k-z)-(v-z)*(j-x)
+ while(a.length>2){
+  const i=a.findIndex((q,i)=>{
+   let p=a[mod(i-1,a.length)],r=a[(i+1)%a.length]
+   if(Math.abs(turn(p,q,r))<1e-6)return true
+   if(turn(p,q,r)<0)return false
+   return !a.some(t=>t!==p&&t!==q&&t!==r&&turn(p,q,t)>=-1e-7&&turn(q,r,t)>=-1e-7&&turn(r,p,t)>=-1e-7)
+  })
+  if(i<0)throw Error('Invalid roof '+JSON.stringify(pts))
+  for(let j of [i-1,i,i+1]){
+   let [x,z]=a[mod(j,a.length)]
+   g.vert([x,h,z],rgb('8a7a6b'),[-1,-1])
+  }
+  a.splice(i,1)
+ }
+}
 // B10. Original palazzo from Main to Elm. Nine / sixteen / nine bays,
 // display glazing under the second-floor arches, paired lights at the crown.
-function titche(g,close){
+function titcheFace(g,close,j){
+ const w=j===1?64:36
  const limestone='f3e4ca',shadow='b29374',wine='842d39',bottle='20504a'
- g.block(998,16.5,132,36,33,64,limestone)
- g.block(998,33.04,132,34,.18,62,'968671')
- g.block(999,34,134,15,2,26,'ba9e7c')
- for(let y of [5.57,10.76,27.66,32.33,32.76,34.13]){
-  const w=y>32?1.34:.72
-  if(y>33)continue
-  g.block(998,y,132,36+w,.25,64+w,y===32.33?shadow:bone)
- }
- elevations(g,998,132,36,64,(w,j)=>{
   const bays=w/4
   g.block(0,33.98,-.08,w+.44,.25,.48,bone)
   if(j===3)return
@@ -103,9 +112,7 @@ function titche(g,close){
   g.front(0,3.951,-2.51,2*radius+.74,.341,brass)
   g.sign(0,3.915,-2.525,2*radius+.56,.59,'T I T C H E ’ S',cream,wine)
   if(j===0||j===2)blade(g,j===0?-15.82:15.82,13.72,'TITCHE’S',wine)
- })
 }
-
 // Interpretations of the six trades flanking the entry doors (NR 96000586).
 function tradeSeal(g,x,y,k){
  fan(g,x,y,-.501,.381,.381,brass,20)
@@ -172,76 +179,6 @@ function door(g,x,w,trim){
  g.front(x,3.32,-.17,w-.16,.39,'bf9564')
 }
 const surveyNames={'B4-P01':'E. M. KAHN & CO.','B4-P02':'E. M. KAHN & CO.','B4-P04':'PRINTING','B4-P05':'STUDIO','B4-P06':'BANK','B4-P07':'HOTEL MAURICE','B5-P07':'HATS','B5-P21':'RESTAURANT','C4-P08':'LORCH','C4-P09':'HATS','C4-P12':'FOX COFFEY','C5-P01':'FIDELITY','C5-P02':'FIDELITY','C5-P08':'ST. GEORGE','C5-P09':'WHITMORE HOTEL','C6-P01':'RIO GRANDE NATIONAL','C6-P07':'CHAMBER OF COMMERCE','C7-P01':'HOTEL SOUTHLAND'}
-const surveyGrid={'3/1':'B4','4/1':'B5','6/1':'B6','7/1':'B7W','3/0':'C4','4/0':'C5','5/0':'C6','6/0':'C7'}
-// Ear clipping for the concave roof outlines. Retain collinear vertices in walls.
-function roofOutline(g,pts,h){
- const a=pts.slice(),turn=([x,z],[u,v],[j,k])=>(u-x)*(k-z)-(v-z)*(j-x)
- while(a.length>2){
-  const i=a.findIndex((q,i)=>{
-   let p=a[mod(i-1,a.length)],r=a[(i+1)%a.length]
-   if(Math.abs(turn(p,q,r))<1e-6)return true
-   if(turn(p,q,r)<0)return false
-   return !a.some(t=>t!==p&&t!==q&&t!==r&&turn(p,q,t)>=-1e-7&&turn(q,r,t)>=-1e-7&&turn(r,p,t)>=-1e-7)
-  })
-  if(i<0)throw Error('Invalid roof '+JSON.stringify(pts))
-  for(let j of [i-1,i,i+1]){
-   let [x,z]=a[mod(j,a.length)]
-   g.vert([x,h,z],rgb('8a7a6b'),[-1,-1])
-  }
-  a.splice(i,1)
- }
-}
-function traceSection(g,r,zone,close){
- const {p,n,h,id}=r,back=id.includes('-R'),k=Number(id.slice(-2)),bank=zone==='B7W'&&k>=9&&!back
- const wall=bank?'e2c79f':back?'9b765e':r.stone?stone:[terra,'a15a42','ba8964','965443','c29371','bc8160'][k%6]
- g.set()
- roofOutline(g,p,h)
- const first=Math.min(4.65,h-.35),floor=(h-first)/Math.max(1,n-1)
- for(let i=0;i<p.length;i++){
-  let [x,z]=p[i],[u,v]=p[(i+1)%p.length],w=Math.hypot(u-x,v-z),a=Math.atan2(z-v,u-x)
-  g.set((x+u)/2,(z+v)/2,a)
-  g.quad([[-w/2,0,0],[w/2,0,0],[w/2,h,0],[-w/2,h,0]],wall,.84+.14*cos(a-.6))
-  if(back||w<1.8)continue
-  const edge=(x,z)=>Math.min(Math.abs(x-(zone==='B7W'?667:1e6)),curb({x,z}))
-  const street=edge(x,z)<13.6&&edge(u,v)<13.6&&edge((x+u)/2,(z+v)/2)<14
-  if(!street&&!bank&&n<4)continue
-  const bays=Math.max(1,Math.round(w/(bank?2.64:3.06))),pitch=w/bays,detail=close&&street
-  if(detail||n>4){
-   g.block(0,h-.19,-.058,w,.285,.38,bone)
-   g.front(0,h-.53,-.064,w,.11,stone)
-  }
-  for(let b=0;b<bays;b++){
-    const x=(b-(bays-1)/2)*pitch
-    if(bank||n>=6&&detail)g.front(x,first+(h-first)/2,-.027,pitch*.76,h-first-.8,bank?'907759':'805745')
-    for(let f=1;f<n;f++){
-     let y=first+(f-.5)*floor
-     sash(g,x,y,pitch*.58,floor*.618,detail&&(f<5||bank),bank?biscuit:stone)
-     if(detail&&f===n-1&&n>2)arch(g,x,y+floor*.22,pitch*.58,.44)
-    }
-    if(street){
-     sash(g,x,1.985,pitch-.31,3.14,detail,ink)
-     if(detail&&bank)g.pole(x-pitch*.445,.19,-.14,.166,4.5,bone,8)
-    }
-  }
-  if(!street||w<3.2)continue
-  const sign=bank?'REPUBLIC NATIONAL BANK':surveyNames[id]||namesByRow[zone[0]==='B'?0:1][1+mod(k*3+i+n,11)]
-  let bg=bank?ink:palette[mod(k+n,5)]
-  g.front(0,3.98,-.16,w,.96,bg)
-  if(w>=5||!bank)g.sign(0,3.99,-.184,Math.min(w*.88,Math.max(3,sign.length*.685)),.79,sign,cream,bg)
-  if(detail){
-   door(g,0,Math.min(2.25,w*.5),bank?brass:ebony)
-   if(!bank&&k%3!==2){
-    g.block(0,3.27,-.79,w-.24,.17,1.53,bg)
-    g.front(0,3.18,-1.57,w-.24,.205,bg)
-    g.front(0,3.094,-1.588,w-.24,.048,cream)
-   }
-   if(w>6&&n>=3&&k%3===1)escapeLadder(g,0,h)
-  }
-  if(id==='B4-P07'&&cos(a)>.99)blade(g,w*.32,11,'MAURICE','832421')
-  if(id==='C7-P01'&&cos(a)<-.98)blade(g,-w*.35,12,'SOUTHLAND','832421')
- }
- g.set()
-}
 function lantern(g,x,y,z,r,c){
  g.pole(x,y,z,r*.85,r*.98,bone,12)
  for(let i=0;i<12;i++){
@@ -380,9 +317,7 @@ function oldRed(g,close){
   g.sign(0,6.21,-.25,12.4,.779,'DALLAS COUNTY',bone,'833a28')
  })
 }
-function cityHall(g,close){
- masonry(g,close,1100,44,52,54,5,24.89,'ddd0ae','civic','',1,1)
- g.set(1074,44,PI/2)
+function hallColumns(g,close){
  for(let i=0;i<14;i++)g.block(0,.16+i*.148,-5.46+i*.302,27,.22,1.02,stone)
  for(let i=-6;i<=6;i++){
   for(let m=0;m<4;m++)sash(g,i*4,4.53+m*4.45,2.58,2.986,close,brass)
@@ -400,7 +335,6 @@ function cityHall(g,close){
  g.block(0,21.15,-1.6,30.4,.474,4.62,bone)
  g.set()
 }
-
 function freightFour(g,close){
  const p=[[632,-252],[673,-252],[689,-197],[628,-189]]
  roofOutline(g,p,29.35)
@@ -424,26 +358,9 @@ function freightFour(g,close){
  }
 }
 function* heritage(g,a,b,close){
- const key=a+'/'+b,zone=surveyGrid[key]
+ const key=a+'/'+b
  const mass=(...args)=>masonry(g,close,...args)
- if(zone){
-  for(const r of SECTIONS[zone]){
-    traceSection(g,r,zone,close)
-    if(close&&r.id.includes('-P'))yield null
-  }
-  if(zone==='B7W'){
-   lantern(g,657.23,70.71,111,4.91,oxide)
-   mass(681.5,132,21,64,4,17.14,'b48761','roman')
-  }
-  return true
- }
  switch(key){
-  case '11/1':
-   titche(g,close)
-   yield null
-   mass(1030.15,114,27.63,28,3,14.34,'ca9768','roman','',0,1)
-   mass(1030.15,146,27.63,35.83,14,54.92,'ba8261','hotel','WHITE PLAZA',2,1)
-   break
   case '-1/2':
    mass(-52,212,48,48,7,29.7,'9f5337','mill','501  ELM')
    g.block(-52,5.384,187.97,48.61,.44,.873,stone)
@@ -452,17 +369,6 @@ function* heritage(g,a,b,close){
    break
   case '-1/1':county(g,close);break
   case '-1/0':oldRed(g,close);break
-  case '8/1':
-   mass(731,116,30,32,17,65.34,'e3cca5','gothic','KIRBY BUILDING')
-   yield null
-   for(let s of [-1,1]){
-    g.block(731+12*s,66.11,115,5.32,2.08,29.522,china)
-    for(let z of [101,129])g.pole(731+12*s,67.15,z,1.76,4.02,stone,4,.135)
-   }
-   mass(763.17,116,33.63,32,4,17.41,'b47858','roman')
-   mass(748,148.15,64,31.57,5,21.31,'c69976','roman')
-   break
-  case '12/0':cityHall(g,close);break
   case '5/-1':
    mass(484,-27.2,62,30.4,20,76,'c6986b','arcade','SANTA  FE',2,0)
    yield null

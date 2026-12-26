@@ -1,0 +1,234 @@
+// Check the actual baked surfaces. Windows alone must not pass for a wall.
+function checkWilson(){
+ const g=new Batch()
+ wilson(g)
+ const walls=[]
+ for(let i=0;i<g.p.length;i+=18){
+   const q=g.p.slice(i,i+18)
+   const bounds=[0,1,2].map(d=>{
+     const v=q.filter((_,j)=>j%3===d)
+     return [Math.min(...v),Math.max(...v)]
+   })
+   const [[x,X],[y,Y],[z,Z]]=bounds
+   // The projecting cornice on the faceted bend reaches 1.01 m past the walls.
+   assert(x>=817 && X<=869.1 && z>=98.9 && Z<=165 && y>=0 && Y<36,'Wilson geometry outside the Main and Ervay site')
+   if(Y-y>20)walls.push({x,X,z,Z,y,Y})
+ }
+ function checkWall(x,z){
+   for(let row=0;row<7;row++){
+     const h=7.81+3.66*row
+     assert(walls.some(w=>w.x<=x && w.X>=x && w.z<=z && w.Z>=z && w.y<h && w.Y>h),
+       'Missing Wilson wall at '+x+', '+z+', floor '+(row+2))
+   }
+ }
+ for(let z=109.5;z<164;z++){
+   const recess=(z>121&&z<129)||(z>141&&z<149)
+   checkWall(recess?859:868,z)
+ }
+ for(let z of [121,129,141,149])for(let x=859.5;x<868;x++)checkWall(x,z)
+ for(let x=818.5;x<859;x++)checkWall(x,100)
+ assert.equal(g.origin.yaw,0)
+ assert.equal(g.origin.x,0)
+ assert.equal(g.origin.z,0)
+ console.log('Wilson Building: Main, three Ervay wings, two light courts and four return walls checked on seven upper floors')
+}
+function run(){
+ checkWilson()
+ start()
+ assert.equal(cycle,864)
+ assert.equal(train.i,CORNER)
+ assert(canBoard());assert(openPoint(player))
+ for(let n=0;n<86400;n+=5){
+    let car=transit(n)
+    assert(Number.isFinite(car.x+car.z+car.yaw+car.door))
+    assert(car.s>=0&&car.s<=TRIPS.span+.001)
+    assert.equal(car.open,transit(n+cycle).open)
+    if(car.open)assert(car.waiting)
+    for(let i=0;i<stops.length;i++){
+     let v=transit(n+arrivalIn(i,n)+1)
+     assert(v.i===i&&v.open)
+    }
+ }
+ console.log('17,280 day samples and 224,640 arrival checks')
+ for(const ev of service){
+  start();sec=originTime+ev.at+1;refresh();leave(ev.i)
+  assert.equal(train.i,ev.i)
+  assert(openPoint(player));assert(canBoard())
+  assert(dist(world(train,1.204,5.7),player)<5.31)
+  interact();assert(aboard());assert(crossing)
+  for(let f=0;f<=10;f++){
+   let pos=interpolate(camera(),crossing.start+f*130)
+   assert(Number.isFinite(pos.x+pos.y+pos.z+pos.yaw+pos.pitch))
+  }
+  assert(!crossing)
+  interact();assert.equal(mode,'seat')
+  for(let q=0;q<800;q++){
+   sec+=.1;refresh()
+   assert(dist(camera(),train)<5)
+   if(train.open&&train.i===ev.next)break
+  }
+  assert(action().startsWith('Step off'))
+  interact();assert.equal(mode,'foot');assert.equal(nearPlatform(),ev.next)
+  for(let dir of [-1,1]){
+   if(ev.i+dir<0||ev.i+dir>LAST)continue
+   sec=86395;refresh()
+   meet(ev.i,dir)
+   assert(canBoard());assert.equal(train.dir,dir)
+  }
+ }
+ console.log('All 24 directions checked at 13 stops, including Sunday rollover')
+ start()
+ for(let b of benches){
+   Object.assign(player,world(b,0,1.15));sec=60001;refresh()
+   if(canBoard()) {sec=60033;refresh()}
+   assert.equal(action(),'Sit on bench')
+   interact();assert.equal(mode,'bench');interact();assert.equal(mode,'foot')
+ }
+ start(true);jump(19*3600+42);assert.equal(mode,'foot');assert.equal(sec,68442)
+ let x=player.x;keys.add('d');move(.02);assert(player.x!==x);keys.clear()
+ let min=1e6,minCar=1e6
+ for(let n=0;n<cycle*10;n++){
+  let tm=43200+n*.1,tr=transit(tm),cars=automobiles(tm)
+  for(let [j,car] of cars.entries()){
+    let q=local(tr,car)
+    min=Math.min(min,Math.hypot(Math.max(0,Math.abs(q.x)-1.27),Math.max(0,Math.abs(q.z)-7.163)))
+    for(let k=0;k<j;k++)minCar=Math.min(minCar,dist(car,cars[k]))
+  }
+ }
+ console.log('Minimum sedan center clearances, car 620 and other sedans',min,minCar)
+ assert(min>2.7&&minCar>5)
+ start();shopStart()
+ const forward=n=>{keys.add('w');for(let j=0;j<n;j++)move(.025);keys.clear()}
+ forward(240)
+ assert(inStore(player));assert.equal(action(),'Talk to Ruth')
+ assert(player.z<=18.71&&player.z>=18.64)
+ assert(!openPoint({x:14,z:12.1}))
+ interact();assert.equal(panel,'talk')
+ $('say-route').onclick();assert($('contents').innerHTML.includes('doors are open'))
+ $('say-soda').onclick();assert(served);assert(!$('contents').innerHTML.includes('say-soda'))
+ $('done').onclick();assert.equal(panel,'')
+ player.yaw=PI;forward(206);assert(!inStore(player))
+ shopStart();forward(130);player.x=15.77;interact();assert.equal(panel,'menu');resume()
+ player.x=21.03;interact();assert.equal(panel,'goods');resume()
+ player.x=18.4;interact();assert.equal(panel,'history');resume()
+ sec=61230;refresh();player.z=17.74;interact();$('say-route').onclick()
+ assert($('contents').innerHTML.includes(waitText(arrivalIn(CORNER,sec)+.69)));resume()
+ console.log('Checked store entry and exit, collision, clerk, soda, exhibits and live directions')
+ // A 1 m footpath search with the moving vehicles removed checks that every
+ // station, junction and entrance belongs to one connected walking area.
+ traffic=[];train={x:1000,z:1000,yaw:0}
+ const visited=new Set(),queue=[[0,0]]
+ const cell=(x,z)=>1000*x+z
+ for(let q=0;q<queue.length;q++){
+   let [x,z]=queue[q]
+   for(let [a,b] of [[x-1,z],[x+1,z],[x,z+1],[x,z-1]]){
+     if(visited.has(cell(a,b))||!openPoint({x:a,z:b}))continue
+     visited.add(cell(a,b));queue.push([a,b])
+   }
+ }
+ for(let i=0;i<11;i++)for(let j=0;j<5;j++)assert(visited.has(cell(i*88,88*(1-j))))
+ for(let p of [...platforms,threshold,berth,{x:695,z:26},{x:733,z:10},{x:864,z:79},{x:910,z:79},{x:889,z:44}])assert(visited.has(cell(Math.round(p.x),Math.round(p.z))))
+ assert(visited.has(cell(18,18)))
+ console.log('Connected walkable grid at 1 m resolution:',visited.size,'samples, 55 junctions, 13 car stops, Union Terminal, both pairs of landmarks and the counter')
+ start()
+ const g=town(),t=buildTram()
+ for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
+ assert(!openPoint({x:792,z:52})); assert(!openPoint({x:792,z:24}))
+ for(let t=0;t<cycle;t+=4)for(const p of people(sec+t))assert(curb(p)<12,'Pedestrian reached building interior: '+p.key)
+ const east=eastEnd(),hands=[clockHand(true),clockHand(false)]
+ for(let t of [0,43200,3*3600,6*3600,9*3600,12*3600+900,86399]){
+  setHands(hands,t)
+  for(let b of hands)assert(b.p.every(Number.isFinite))
+  assert.equal(clockPlacements(t).length,8)
+  if(t===10800){assert(hands[0].p[7]<.3);assert(hands[0].p[6]>1.8)}
+  if(t===43200){assert(hands[1].p[7]>3.9);assert(hands[0].p[7]>2.6)}
+ }
+ const drawCast=population(),towers=akard(),horse=pegasus(),station=terminal(),engine=railcar(true),coach=railcar(false)
+ sodaGlass()
+ assert.equal(cast.length,6)
+ const outfits=new Set(people(sec).map(p=>p.id+':'+p.v))
+ assert.equal(outfits.size,24)
+ for(let j=0;j<6;j++){
+   const man=actor(j,0)
+   for(let clip of Object.keys(cast[j].clips))assert(man.pose(clip,17).p.every(Number.isFinite))
+ }
+ akardStart();assert(openPoint(player));toggleView();assert.equal(camera().y,103);toggleView()
+ meetTrain();assert(openPoint(player));interact();assert.equal(mode,'coach')
+ let gap=0
+ for(let k=0;k<1200;k++){
+  let [a,b,c]=consist(k/10)
+  for(let [p,q] of [[a,b],[b,c]])gap=Math.max(gap,dist(world(p,0,-10.4),world(q,0,10.4)))
+  if(trainTime(k/10).open)assert(Math.abs(b.x+151)<.001&&Math.abs(b.z+240)<.001)
+ }
+ assert(gap<.19)
+ sec+=25;interact();assert(coachSeat);assert(coachRiders.every(([s,q])=>s!==coachSeat||Math.abs(q-coachZ)>.2));assert(Number.isFinite(camera().x));interact();assert(!coachSeat)
+ sec+=95;interact();assert.equal(mode,'foot')
+ console.log('Six animated characters, 24 outfits, Union Terminal ride and return. Max coupler separation',gap)
+ start()
+ for(let b of blocks)districtBlock(b,false)
+ const atlasSize=signs.size
+ for(let b of blocks){
+  let near=districtBlock(b,true)
+  assert(near.p.every(Number.isFinite)&&near.c.every(Number.isFinite))
+  assert.equal(near.p.length,near.c.length)
+  assert.equal(near.p.length*2,near.uv.length*3)
+  assert.equal(signs.size,atlasSize)
+ }
+ console.log('All 67 standard blocks plus the Akard and Ervay landmarks use the preloaded sign atlas')
+ console.log(g.p.length/9,'city triangles',t.p.length/9,'tram triangles',signs.size,'signs')
+ for(let b of [g,t,towers,horse,station,engine,coach,east,...hands]){assert.equal(b.p.length,b.c.length);assert.equal(b.uv.length*3,b.p.length*2);assert(b.p.every(Number.isFinite));assert(b.c.every(Number.isFinite))}
+ if(process.argv.includes('--frames')){
+ const dir='.renders/'
+ io.mkdirSync(dir,{recursive:true})
+ function capture(name){
+  const data=[]
+  function add(b,p={x:0,z:0,yaw:0},y=0){
+    const a=b.p
+    for(let i=0;i<a.length;i+=3){
+     let q=world(p,a[i],a[i+2])
+     data.push(q.x,y+a[i+1],q.z,b.c[i],b.c[i+1],b.c[i+2],b.uv[i/3*2],b.uv[i/3*2+1])
+    }
+  }
+  const sky=new Batch()
+  sky.block(0,0,0,396,396,396,'ffffff');sky.c.fill(4)
+  const cam=camera()
+  add(sky,{x:cam.x,z:cam.z,yaw:0});add(g); add(t,train)
+  for(let b of blocks)if(blockDistance(b,cam)<206)add(districtBlock(b,blockDistance(b,cam)<73))
+  if(cam.x>413){add(towers);let [x,y,z,yaw]=mount(sec);add(horse,{x,z,yaw},y)}
+  if(cam.x>535){add(east);setHands(hands,sec);for(let p of clockPlacements(sec))add(hands[p.k],p,p.y)}
+  if(cam.x<106){add(station);consist(sec).forEach((p,i)=>{add(i?coach:engine,p);if(i)add(coachDoor(),doorPose(p,sec))})}
+  if(served)add(sodaGlass(),{x:18.38,z:19.315,yaw:0},1.196)
+  for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
+   let p=world(train,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
+   add(doorPanel(),{...p,yaw:train.yaw})
+  }
+  for(let car of traffic)if(dist(cam,car)<128)add(sedan(car.key),car)
+  drawCast(sec,cam,train,travelers,(b,[x,y,z,yaw])=>add(b,{x,z,yaw},y))
+  io.writeFileSync(dir+name+'.bin',Buffer.from(new Float32Array(data).buffer))
+  io.writeFileSync(dir+name+'.json',JSON.stringify({camera:camera(),signs:[...signs.keys()]}))
+ }
+ start();mode='intro';capture('title')
+ start(true);capture('main')
+ const shot=(name,x,z,yaw,pitch)=>{mode='foot';player={x,z,yaw,pitch};capture(name)}
+ start();sec=originTime+3;refresh();ervayStart();capture('ervay')
+ shot('neiman',887.8,98.61,PI+1.038,.258)
+ shot('bank',881.28,98.53,PI-.912,.314)
+ shot('portal',911,98.23,PI+.052,.415)
+ shot('streetcar',893,97,2.109,.098)
+ sec=originTime+25.25;refresh();shot('crossing',879.5,106,PI-.162,.141)
+ sec=originTime+26.15;refresh();shot('passage',889.5,97.65,PI+.889,.208)
+ start();toggleView('bank');capture('clock')
+ sec=70200;refresh();capture('late');toggleView('bank')
+ start();visitNeiman(true);capture('dresses');browseWindows(1);capture('cases');browseWindows(1);capture('hats');toggleView('windows')
+ start();sec=58844;refresh()
+ shot('wilson',885.6,116.96,-1.337,.519)
+ shot('wings',889.14,135.36,-1.573,.536)
+ shot('curve',883,90.6,-.876,.483);sec=70200;refresh()
+ shot('wilsonNight',885.6,116.96,-1.337,.519);
+ start();akardStart();capture('akard')
+  shot('ruth',18.4,18.19,0,-.121)
+ meetTrain();capture('terminal')
+ }
+}
+run()
+

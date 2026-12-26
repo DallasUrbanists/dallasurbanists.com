@@ -1,0 +1,5 @@
+# Keep embedded data and line endings stable when rebuilding the standalone game.
+dist/index.html -text
+src/*.ts -text
+src/frame.html -text
+model/*.glb binary

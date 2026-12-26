@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dallas 1947 · Seventh Line | Ervay to Young</title>
+<style>
+:root{--ink:#182926;--paper:#fff1d3;--amber:#ffc15b;--red:#a73921;--panel:#142925f2;color:var(--paper);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{background:#223a38;margin:0;overflow:hidden;user-select:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:hover{color:var(--amber)}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+[hidden]{display:none!important}#view,section,.wash{position:absolute;inset:0;width:100%;height:100%}#view{outline:0;touch-action:none}
+.wash{pointer-events:none;background:radial-gradient(ellipse at 54% 47%,transparent 45%,#230e0640 110%)}#intro{display:flex;justify-content:center;flex-direction:column;align-items:flex-start;padding:6.2vw;background:linear-gradient(90deg,#071e20ef 0%,#0b2123cc 24%,#12242463 47%,transparent 69%),linear-gradient(0deg,#160f08ab,transparent 18%)}
+.kicker,.micro,.cap,.tbtn,kbd,.primary,.outline,.dest{font:bold 12px/1.32 'Segoe UI',Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.kicker{color:var(--amber);display:flex;align-items:center;gap:12px;font-size:clamp(11px,1.1vw,17px)}
+.kicker:before,.kicker:after{content:'';width:32px;height:3px;border-top:1px solid;border-bottom:1px solid}
+h1,h2,p,h3{margin:0}h1{font: bold clamp(72px,min(11.7vw,19vh),212px)/.84 Georgia,serif;letter-spacing:-.075em;text-shadow:0 4px 0 #3018003b;margin:2vh 0 3.2vh -.05em}
+h1 em{font:italic .96em/.9 Georgia,serif;color:var(--amber);letter-spacing:-.048em}#intro p{font:italic clamp(19px,2vw,30px) Georgia,serif}
+.actions{display:flex;gap:12px;align-items:center;margin-top:4vh;flex-wrap:wrap}
+.primary,.outline{font-size:13px;letter-spacing:.096em;padding:17px 22px;border:1px solid #ffe6b77a;border-radius:3px;min-height:52px}
+.primary{background:var(--amber);border-color:var(--amber);color:#252820;box-shadow:0 3px 0 #a45b27}.primary:hover{color:var(--ink);background:#ffdb8a}
+.outline{background:#122825b0}.outline:hover{border-color:var(--amber)}
+#intro footer{position:absolute;bottom:4.1%;left:6.2vw;right:5.3vw;display:flex;align-items:center;justify-content:space-between}
+.micro{font-size:11px;letter-spacing:.14em}.under{border-bottom:1px solid #ffedbf82;padding:5px 0}
+.seal{display:flex;align-items:center;gap:13px;position:absolute;right:4vw;top:5vh;padding:10px 15px;background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 2px 9px #0f141745;border:3px double #352715}
+.badge{font:bold 32px/1 Georgia;letter-spacing:-2px;padding-right:12px;border-right:1px solid #282d24}.dest{letter-spacing:.12em;font-size:15px}.seal .micro{font-size:9px}
+#hud{pointer-events:none}.top,.bottom{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.top{top:20px}.bottom{bottom:20px;align-items:flex-end}
+.panel,.tbtn,.tool,#prompt,.mobile button,#notify{background:var(--panel);box-shadow:0 3px 13px #11202326;border:1px solid #ffeaba54;border-radius:4px}
+.panel{padding:10px 16px;display:flex;align-items:center;gap:14px}.panel .badge{color:var(--amber);border-color:#fff2c855}
+.panel b{font: bold 19px Georgia}.panel small{display:block;margin-top:3px;color:#ecd7af;font-size:13px}
+.tools{display:flex;align-items:stretch;gap:7px;pointer-events:auto}.tbtn,.tool{padding:10px 13px;display:flex;gap:9px;align-items:center}.tool svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none}#clock{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.048em}
+kbd{display:inline-block;color:var(--paper);padding:4px 7px;border-radius:4px;background:#ffffff18;border:1px solid #fff2cc55;letter-spacing:0;font-size:12px}
+#prompt{pointer-events:auto;position:absolute;bottom:10.8%;left:50%;transform:translateX(-50%);padding:11px 16px 11px 12px;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;white-space:nowrap}
+#prompt kbd{color:var(--ink);background:var(--amber);font-size:15px;padding:5px 9px}
+#notify{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:9px 18px;text-align:center}
+.cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:100%;background:var(--paper);box-shadow:0 0 2px 1px #30271680}
+#tips{font-size:13px;display:flex;gap:9px;align-items:center;padding:7px 12px;background:#12201dc9;border-radius:3px}#tips kbd{padding:2px 5px}
+#compass{font:bold 13px Georgia;text-shadow:0 1px 4px black;letter-spacing:.16em;background:var(--panel);padding:8px 13px;border-radius:4px}
+#sheet{background:#0a161878;display:grid;place-items:center;backdrop-filter:blur(6px)}
+article{width:min(440px,94vw);max-height:94vh;overflow:auto;background:var(--paper);padding:28px;color:var(--ink);position:relative;box-shadow:0 10px 80px #0005;border:6px double #a08760}
+article .micro{color:var(--red);margin:5px 0 11px}
+article h2{font:bold 34px/1.06 Georgia;letter-spacing:-.035em;margin-bottom:18px}
+article p{font-size:15px;margin:10px 0 16px}
+article button:hover{color:var(--red)}
+#close{position:absolute;right:13px;top:10px;font-size:26px}
+article .primary{width:100%;margin-top:15px;background:var(--ink);color:var(--paper);border:0;box-shadow:none}
+article .primary:hover{background:#32514b;color:white}
+article .under{border-bottom:1px solid #735536}
+input{display:block;width:100%;border:1px solid #8a7e64;background:#fff7df;padding:10px;font-size:27px}
+.row{border-top:1px solid #1b201935;display:flex;justify-content:space-between;padding:9px 0;gap:8px;font-size:14px}article b{color:#903b27}
+#map{width:100%;background:#e7d9b7;border:1px solid #988669;max-height:43vh}
+.mobile{display:none}#load{margin-top:25px;color:#ffe0af;font-size:15px;max-width:340px}
+@media(max-width:760px),(pointer:coarse){
+ #intro{background:linear-gradient(0deg,#0d2223f5,transparent 56%),linear-gradient(125deg,#122422cf,transparent 62%);justify-content:flex-start;padding-top:9vh}
+ h1{font-size:min(20vw,15vh)}.kicker{font-size:10px;gap:6px}.kicker:after,.kicker:before{width:16px}
+ .seal{display:none}.actions{position:absolute;bottom:13%;left:6.2vw}
+ .primary,.outline{padding:13px;font-size:11px}.micro{font-size:9px}
+ #tips,#compass,.tool kbd{display:none}.panel{padding:8px;gap:8px}.panel b{font-size:15px}.panel small{font-size:11px}.top{top:10px;left:8px;right:8px;flex-wrap:wrap;gap:4px}.badge{font-size:22px;padding-right:7px}
+ .tool,.tbtn{padding:7px}.tools{gap:3px}#clock{font-size:11px}.tool svg{width:16px}#notify{max-width:86%;width:max-content;font-size:13px;top:28%}
+ .mobile{display:grid;grid-template-columns:repeat(3,44px);gap:3px;position:absolute;bottom:16px;left:16px;pointer-events:auto}.mobile button{font-size:18px;padding:9px;touch-action:none}.mobile button:first-child{grid-column:2}.mobile button:nth-child(2){grid-column:1}.mobile button:last-child{grid-column:3;grid-row:1;font-size:11px;padding:2px}
+ #prompt{bottom:22px;left:auto;right:10px;transform:none;font-size:13px;max-width:52vw;white-space:normal;padding:9px}#prompt kbd{display:none}
+}
+@media(max-height:540px){.actions{left:auto;right:5vw;bottom:14%}h1{font-size:21vh}#intro p{font-size:18px}}
+#lookBtn[aria-pressed=true]{color:var(--amber);border-color:#ffc15bb0}#lookState{font-size:13px;font-weight:600}
+#speaker[aria-pressed=false]{color:#dec3a6}
+#storeGuide{position:absolute;top:101px;left:22px;color:#fff1d3;background:#132828cf;pointer-events:auto;font-size:13px;border-left:3px solid var(--amber);padding:7px 12px;box-shadow:0 1px 10px #18291e33}
+#storeGuide:hover{color:var(--amber)}
+body:has(#sheet.conversation:not([hidden])) #hud{visibility:hidden}
+#sheet.conversation{backdrop-filter:none;background:linear-gradient(90deg,#08181950,transparent);justify-items:start;padding-left:4vw}
+#sheet.conversation article{width:min(385px,52vw);margin-top:3vh}
+.reply{display:block;text-align:left;width:100%;font-weight:600;color:#264e48;border-top:1px solid #99846485;padding:11px 4px}
+.reply:before{content:'›';padding-right:10px;color:#a44128}
+.quote{font:italic 21px/1.39 Georgia,serif!important}.tag{font-size:12px;color:#6d5540}
+#contents .nameplate{display:flex;gap:12px;align-items:center;border-bottom:3px double #987642;padding-bottom:9px}
+#contents .nameplate h2{margin:0;font-size:29px}
+#contents .nameplate i{font:italic bold 31px Georgia;background:#1f534a;color:var(--paper);padding:3px 13px;border-radius:50%}
+@media(max-width:950px){#lookState,#lookBtn kbd{display:none}#storeGuide{left:10px;top:96px}}
+@media(max-width:480px){#storeGuide{display:none}.tool{gap:4px}.panel{max-width:96vw}.top{row-gap:6px}.tools{margin-left:auto}.mobile{left:9px;bottom:10px}#prompt{max-width:48vw}}
+@media(max-width:600px){#storeGuide{top:107px;font-size:11px}.actions{right:4vw;gap:8px}.actions button{padding:10px;min-height:39px;font-size:10px}
+#sheet.conversation{align-items:end;padding:0 0 10px 5vw}#sheet.conversation article{width:90vw;max-height:58vh;padding:16px}.quote{font-size:17px!important}}
+@media(max-height:540px){.actions{flex-direction:column;align-items:stretch;bottom:15%}#storeGuide{display:none}}
+#sheet.atlas article{width:min(992px,97vw);padding:22px 26px 19px;background:linear-gradient(112deg,#fff4da,#f3e1bd);max-height:96vh}
+#sheet.atlas .micro{margin:0 0 5px}
+.lineTitle{display:flex;align-items:center;gap:13px;font-size:32px;margin-bottom:14px}
+.lineTitle span{font:bold 25px Georgia;padding:4px 10px;background:#9e3d2a;color:#fff5e0;border-radius:4px}
+.routeGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.51fr);gap:22px}
+#map{display:block;background:#fff5dc;border:1px solid #b99c6a;width:100%;max-height:min(45vh,340px)}
+.pick{display:flex;align-items:center;gap:10px;width:100%;border-top:1px solid #b99d7566;font-size:14px;padding:4px 6px;text-align:left;flex:1}
+.pick i{font:bold 14px Georgia;background:#fff6e2;border:1px solid #9f583f;color:#8e3428;border-radius:50%;display:grid;place-items:center;min-width:25px;height:25px}
+.pick small{margin-left:auto;font-size:12px;font-weight:bold;font-variant-numeric:tabular-nums}
+.pick[aria-pressed=true]{background:#184742;color:#fff5da;border-radius:3px}
+.pick[aria-pressed=true] i{background:#ffcb64}
+.pick:hover{background:#e9c58d;color:#193935}
+.stopList{display:flex;flex-direction:column}
+.legend,.fine{font-size:12px;color:#614d36}.legend{margin-top:6px;text-align:center}.legend b{color:#09655b}.legend span{color:#9e3d2a}
+.sights{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:10px}.sights button{background:#20544a;color:#fff1ce;padding:8px 10px;font-size:12px;font-weight:600;border-radius:2px}.sights button:hover{background:#94351f;color:white}
+@media(max-width:760px){.sights button{padding:6px;font-size:11px}}
+@media(min-width:761px){.actions{max-width:440px;display:grid;grid-template-columns:1fr 1fr}.actions button{font-size:12px;padding:14px}}
+body:has(#skyBtn[hidden]) #hud .cross{display:none}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 9px;border-top:3px double #a08760;margin-top:12px;font-size:14px}
+.plan small{display:block;margin-top:3px;font-size:12px}
+.choices{display:flex;gap:5px;align-items:stretch}
+.choices button{font-size:13px;white-space:nowrap;border:1px solid #9c7959;padding:9px;border-radius:3px}
+.choices .rideHere{color:#fff4d6;background:#903725;font-weight:600}
+.choices .rideHere small{font-size:10px;opacity:.94;font-weight:400}
+.choices button:hover{background:#163f3b;color:white}
+.fine{font-size:11px;border-top:1px solid #ab875866;padding-top:6px}
+#journey{position:absolute;left:22px;top:99px;background:#173632eb;color:var(--paper);padding:10px 15px;pointer-events:auto;border-left:3px solid var(--amber);text-align:left;border-radius:2px;width:258px}
+#journey label{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;cursor:pointer}
+#journey em{font-style:normal;font-size:10px;letter-spacing:.06em;color:#f4ca7b;text-transform:uppercase}
+.track{height:3px;position:relative;margin:12px 6px 7px;background:#ded6bb77}
+#routeRun{background:var(--amber);height:3px}
+.track i,#bead{position:absolute;width:8px;height:8px;top:50%;transform:translate(-50%,-50%);background:#fff5d7;border-radius:50%}
+#bead{background:var(--amber);width:14px;height:14px;border:2px solid #983d2c;box-shadow:0 0 0 1px #fff5d7}
+#intro .dest{font-size:15px}
+@media(min-width:761px) and (max-width:1110px){.top{gap:6px}.tool{gap:5px;padding:9px 8px}#lookState,.tool kbd{display:none}.panel b{font-size:17px}}
+@media(max-width:600px){#skyBtn{padding:5px}#notify{top:35%}}
+@media(max-width:760px){
+#journey{top:92px;left:9px;width:190px;padding:7px 10px}#sheet.atlas article{padding:14px}.lineTitle{font-size:24px;margin-bottom:10px}
+.routeGrid{gap:10px;grid-template-columns:1fr 1fr}.pick{font-size:12px;padding:5px;gap:4px}.pick i{font-size:12px;height:20px;min-width:20px}.pick small{font-size:10px}
+.plan{display:block;margin-top:7px;padding-top:6px}.choices{margin-top:8px}.choices button{flex:1;padding:7px 4px;font-size:12px}.legend{font-size:10px}
+}
+@media(max-width:580px){
+.routeGrid{display:block}#map{max-height:34vh}.stopList{display:grid;grid-template-columns:1fr 1fr;margin-top:7px}.pick small{display:none}.choices{flex-wrap:wrap}.pick{font-size:11px}
+#journey{top:115px;max-width:145px}#journey em{display:none}#journey label{font-size:12px}}
+@media(max-height:480px){#journey{display:none}}
+#stats{position:absolute;right:20px;bottom:63px;max-width:72vw;background:#092928e8;border:1px solid #eed4a54d;padding:6px 9px;font:12px/1.4 Consolas,monospace;color:#ffedbf}
+#journey{box-shadow:0 1px 8px #1425233d}
+@media(max-width:760px){#stats{bottom:auto;top:33%;font-size:10px}}
+#windowTour{position:absolute;left:50%;transform:translateX(-50%);bottom:21%;display:flex;align-items:center;gap:22px;pointer-events:auto;background:#381b25f5;box-shadow:0 5px 20px #22100040;border:3px double #e4b977;color:#ffedcd;text-align:center;padding:9px 13px}
+#windowTour b{font:italic bold 23px Georgia}#windowTour .micro{color:#f5c07e;font-size:10px;margin-bottom:3px}
+#windowTour button{font:23px Georgia;color:#f5c07e;background:#fff1dc12;width:40px;border-radius:50%;height:40px;line-height:26px}
+#windowTour button:hover{background:var(--paper);color:#612633}
+#windowTour:not([hidden])~.bottom,#windowTour:not([hidden])~.mobile{display:none}
+#windowTour .micro{white-space:nowrap}
+#windowTour:not([hidden])~#prompt{bottom:16px;left:auto;right:18px;transform:none}
+@media(min-width:761px){#windowTour{bottom:14px;width:322px;justify-content:space-between;gap:8px}}
+@media(min-width:761px) and (max-width:860px){#windowTour{left:43%}}
+@media(max-width:760px){#windowTour:not([hidden])~#prompt{right:50%;bottom:9px;transform:translateX(50%);white-space:nowrap;max-width:90vw}}
+@media(min-width:761px){#sheet.atlas article{width:min(1060px,97vw)}.pick{padding:3px 6px}.sights{margin-top:13px;gap:7px}.sights button{padding:9px 12px}.actions{gap:10px;max-width:454px}#intro .actions button{min-height:45px;padding:11px 15px}}
+@media(max-height:770px) and (min-width:761px){.actions{margin-top:3vh}.pick{padding:2px 6px}.pick i{height:21px;min-width:21px}.lineTitle{margin-bottom:9px}.plan{padding-top:8px}.atlas .plan{margin-top:7px}}
+@media(max-width:760px){#windowTour{width:min(92%,330px);bottom:53px;justify-content:space-between;gap:6px}#windowTour b{font-size:18px}.actions{right:5vw;display:grid;grid-template-columns:1fr 1fr}.actions button{min-height:37px;padding:8px}}
+@media(max-width:450px){.tools button{padding:6px}.tools{gap:3px}.tools kbd{display:none}}
+@media(max-height:545px){#intro .actions{position:absolute;left:48%;right:3%;bottom:18%;grid-template-columns:1fr 1fr;display:grid}#intro .actions button{min-height:34px;font-size:10px;padding:7px}.kicker{display:none}}
+</style></head>
+<body><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
+<section id="intro">
+<div class="seal"><span class="badge">16</span><div><div class="micro">Streetcar line</div><div class="dest">Seventh</div></div></div>
+<div class="kicker">Sunday &nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
+<p>Main at Ervay &nbsp;→&nbsp; Record at Young</p>
+<div id="load">Preparing the street…</div>
+<div class="actions" id="actions" hidden><button class="primary" id="ervay">Explore Ervay</button><button class="outline" id="quick">Ride all 13 stops &nbsp; →</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
+<footer><span class="micro">Phase 5 &nbsp; / &nbsp; Seventh Line</span><button class="micro under" id="about">About the reconstruction</button></footer>
+</section>
+<section id="hud" hidden>
+ <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
+ <div class="tools">
+ <button class="tool" id="bankBtn" title="Mercantile clock (C)" aria-label="Mercantile clock"><svg viewBox="0 0 24 24"><path d="M5 22V6h14v16M8 6V3h8v3M12 3V0M8 20h8"/><circle cx="12" cy="12" r="4"/><path d="M12 9v3l2 1"/></svg><kbd>C</kbd></button>
+ <button class="tool" id="skyBtn" title="View Pegasus (G)" aria-label="View Pegasus"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M2 16l3-11h5v11m4 0V5h5l3 11M10 9h4M10 14h4"/></svg><kbd>G</kbd></button>
+ <button class="tool" id="lookBtn" title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span><kbd>L</kbd></button>
+<button class="tool" id="speaker" title="Sound (V)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button class="tool" id="timeBtn" aria-label="Choose time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="clock"></span></button>
+ <button class="tool" id="mapBtn" aria-label="Route map" title="Route map (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
+ <button class="tbtn" id="helpBtn" aria-label="Controls" title="Controls (H)">?</button>
+ </div></div>
+ <button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em>Route · M</em></label><div class="track"><div id="routeRun"></div><i style="left:0.0000%"></i><i style="left:8.3333%"></i><i style="left:16.6667%"></i><i style="left:25.0000%"></i><i style="left:33.3333%"></i><i style="left:41.6667%"></i><i style="left:50.0000%"></i><i style="left:58.3333%"></i><i style="left:66.6667%"></i><i style="left:75.0000%"></i><i style="left:83.3333%"></i><i style="left:91.6667%"></i><i style="left:100.0000%"></i><span id="bead"></span></div></button>
+ <button id="storeGuide" hidden>Skillern’s • View map</button><div class="cross"></div><div id="notify" hidden></div>
+ <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection &nbsp;·&nbsp; 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
+ <button id="prompt"><kbd>E</kbd><span id="hint"></span></button>
+ <div id="stats" hidden></div><div class="bottom"><div id="tips"><kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <kbd>L</kbd> Mouse look <kbd>Esc</kbd> Cursor <kbd>M</kbd> Map <kbd>T</kbd> Time <kbd>G</kbd> Pegasus <kbd>C</kbd> Clock</div><span id="compass"></span></div>
+ <div class="mobile"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="shift">Run</button></div>
+</section>
+<section id="sheet" hidden><article role="dialog" aria-modal="true" aria-label="Visitor information"><button id="close" aria-label="Close">×</button><div id="contents"></div></article></section>
+<script>
+window.onerror=function(msg){let load=document.getElementById('load');load.hidden=false;load.textContent=String(msg).slice(0,155)}
+</script>
+<script type="module">/*GAME*/</script>
+</body></html>

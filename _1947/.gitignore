@@ -1,0 +1,10 @@
+private-glb/
+.renders/
+model/people.cache
+model/*.blend*
+model/*.xml
+model/*.sumocfg
+model/*.gpkg*
+model/*.qgz
+model/local.geojson
+__pycache__/

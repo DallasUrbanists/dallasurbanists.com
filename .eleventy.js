@@ -20,6 +20,9 @@ export default function (eleventyConfig) {
   // Maple Avenue is prebuilt in two languages. Keep its sources out of page discovery.
   eleventyConfig.ignores.add('_maple/**');
   eleventyConfig.addPassthroughCopy({ './_maple/public': 'maple' });
+  // Dallas 1947 ships as a self-contained game. Skip template processing on its sources.
+  eleventyConfig.ignores.add('_1947/**');
+  eleventyConfig.addPassthroughCopy({ './_1947/dist': '1947' });
   eleventyConfig.addPassthroughCopy('./_redirects'); // cloudflare redirects
 
   // Configure (archived) blog posts as a collection

@@ -15,12 +15,15 @@ function rail(s:number):Point{
 }
 function world(p:Pose,x:number,z:number):Point{return{x:p.x+x*cos(p.yaw)+z*sin(p.yaw),z:p.z-x*sin(p.yaw)+z*cos(p.yaw)}}
 function local(p:Pose,v:Point){return world({x:0,z:0,yaw:-p.yaw},v.x-p.x,v.z-p.z)}
-const streets=['Record','Market','Austin','Lamar','Poydras','Martin','Murphy','Field','Akard','Browder','Ervay'],avenues=['Main','Commerce','Jackson','Wood','Young']
-const extent={west:-91,east:954,north:162,south:-338}
-const col=x=>clamp(Math.round(x/88),-1,10),row=z=>clamp(Math.round(1-z/88),0,4)
-function offsets(p){return [p.x-88*col(p.x),p.z-88*(1-row(p.z))]}
+const streets=['Record','Market','Austin','Lamar','Poydras','Martin','Murphy','Field','Akard','Browder','Ervay','St. Paul','Harwood','Pearl'],avenues=['Main','Commerce','Jackson','Wood','Young']
+Object.assign(avenues,{'-1':'Elm','-2':'Pacific'})
+const extent={west:-91,east:1152,north:273,south:-338}
+const col=x=>clamp(Math.round(x/88),-1,13),row=z=>clamp(Math.round(1-z/88),-2,4)
+const closedCross=p=>(col(p.x)===5&&p.z>=88&&p.z<=176)||(col(p.x)===9&&p.z>=0&&p.z<=88)
+function offsets(p){return [closedCross(p)?88:p.x-88*col(p.x),p.z-88*(1-row(p.z))]}
 const streetAt=p=>col(p.x)===9&&p.z>44?'Stone':streets[col(p.x)]||'Houston'
 function curb(p){
+ if(p.x>364&&p.x<516&&p.z>88&&p.z<176)return Math.min(p.x-352,528-p.x,p.z-88,176-p.z)
  if(p.x>716&&p.x<868&&p.z>0&&p.z<88)return Math.min(p.x-704,880-p.x,p.z,88-p.z)
  return Math.min(Math.abs(p.x-88*Math.round(p.x/88)),Math.abs(p.z-88*Math.round(p.z/88)))
 }
@@ -32,11 +35,11 @@ const platforms=TRIPS.stations,stops=platforms.map(v=>v.name)
 const benches=platforms.map(p=>p.vertical?{x:-10.38,z:p.z+5.7,yaw:PI/2}:{x:p.x+5.7,z:p.z+1.83,yaw:PI})
 benches.push({x:-20,z:-10.38,yaw:0},{x:10.38,z:28,yaw:-PI/2},{x:235,z:10.38,yaw:PI},{x:77.62,z:38,yaw:PI/2})
 const nearest=(p:Point)=>platforms.reduce((n,q,j)=>dist(p,q)<dist(p,platforms[n])?j:n,0)
-const service=[],CORNER=9,LAST=stops.length-1
+const service=[],CORNER=10,LAST=stops.length-1
 let cycle=0
 for(let j=0;j<2*LAST;j++){
  const dir=j<LAST?1:-1,i=dir>0?j:2*LAST-j,next=i+dir,leg=TRIPS.legs[Math.min(i,next)]
- const dwell=i===CORNER?22.5:i===2?21.4:i===0||i===LAST?18.8:15
+ const dwell=i===CORNER?22.5:i===3?21.4:i===1?24:i===0||i===LAST?25:15
  const duration=Math.round((dwell+leg.duration)*10)/10
  service.push({j,i,next,dir,dwell,at:cycle,duration,leg})
  cycle=Math.round((cycle+duration)*10)/10
@@ -69,8 +72,8 @@ function carPose(tr,age){
 // would enter its swept path. This is deterministic even when seeking backwards.
 function prepareTraffic(){
  const sweep=Array.from({length:cycle*4},(_,i)=>transit(i/4))
- for(let axis=0;axis<2;axis++)for(let j=0;j<(axis?11:5);j++)for(let k=0;k<cycle/12;k++){
-  if(axis&&j===9)continue // No through movements from Browder to Stone.
+ for(let axis=0;axis<2;axis++)for(let j=axis?0:-2;j<(axis?14:5);j++)for(let k=0;k<cycle/12;k++){
+  if(axis&&(j===9||j===5))continue // No through movements from Browder to Stone.
   let path=axis?TRIPS.north:TRIPS.east,cross=axis?j*88:(1-j)*88
   let span=(path[path.length-1]-path[0])/8
   let tr={cross,axis,key:mod(j*3+k+axis,5),start:Math.round((12*k+cross/8-(axis?1.75:0))*4)/4,span,factor:(path.length-1)/10/span,night:!mod(k+j,3)}
@@ -99,12 +102,13 @@ function automobiles(t){
 }
 const gait=(key,s,t)=>{const id=mod(key+Math.floor(key/13),4);return {key,id,v:Math.floor(key/4)%6,anim:t*s/[1.54,1.43,1.48,1.36][id]+key*.317}}
 const walks=[]
-for(let x=-1;x<=10;x++)for(let z=-4;z<=1;z++)for(let j=0;j<(x===8&&z===0?20:9);j++){
- if(x===9&&z===0)continue
- let long=x===8&&z===0
+for(let x=-1;x<=13;x++)for(let z=-4;z<=3;z++){
+ if(x===9&&z===0||x===5&&z===1)continue
+ let long=x===8&&z===0||x===4&&z===1
+ for(let j=0;j<(long?20:9);j++){
  let k=walks.length
  walks.push({x:x*88+(long?88:44),long,z:z*88+44,k,speed:1.06+.048*(k%7),delay:(k*71)%271,r:34.52+.29*(j%3),dir:j%2?1:-1})
-}
+}}
 function people(t){
  let out=[],dark=phase(t)<.45
  for(let w of walks){
@@ -118,13 +122,13 @@ function people(t){
  }
  // Cross at the north curb between sedan slots. Keep clear of the two
  // approaches where the track curves over a north crosswalk.
- for(let i=0;i<11;i++)for(let j=0;j<5;j++){
-   if((!i&&j)||i===9&&j===1||i===1&&j===1||dark&&(i+j)%3)continue
+ for(let i=0;i<14;i++)for(let j=-2;j<5;j++){
+   if((!i&&j)||i===5&&j===0||i===9&&j===1||i===1&&j===1||dark&&(i+j)%3)continue
    let z=88*(1-j)+9.39,x=88*i+4.8
    let hit=i*11-1.75+(z-TRIPS.north[0])/8
    let a=mod(t-hit+6+12*(i+j),48)
    let u=a<12?a:a<36?24-a:a-48
-   out.push({x:x+u*1.43,z,yaw:a<12||a>=36?PI/2:-PI/2,...gait(1000+i*5+j,1.43,t)})
+   out.push({x:x+u*1.43,z,yaw:a<12||a>=36?PI/2:-PI/2,...gait(1500+i*7+j,1.43,t)})
  }
  for(let i=0;i<=LAST;i++){
    let p=platforms[i],side=p.vertical

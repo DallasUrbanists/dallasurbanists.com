@@ -13,7 +13,8 @@ ctx=QOpenGLContext()
 assert ctx.create() and ctx.makeCurrent(s)
 gl=ctx.functions()
 print(ctx.format().version())
-w,h=1600,944
+w=int(os.environ.get('DALLAS_TEST_WIDTH','1600'))
+h=round(w*.59)
 fb=QOpenGLFramebufferObject(w,h,QOpenGLFramebufferObject.CombinedDepthStencil)
 fb.bind()
 prog=QOpenGLShaderProgram()
@@ -22,7 +23,7 @@ for t,shader in [(QOpenGLShader.Vertex,vs),(QOpenGLShader.Fragment,fs)]:
 assert prog.link()
 gl.glViewport(0,0,w,h)
 gl.glEnable(0x0b71)
-for file in sys.argv[1:] or ['title','ervay','neiman','bank','portal','streetcar','crossing','passage','clock','late','dresses','cases','hats','wilson','wings','wilsonNight','curve','akard','main','terminal','ruth']:
+for file in sys.argv[1:] or ['titche','display','courthouse','hall','republic','santafe','interurban','row','baker','kirby','title','ervay','neiman','bank','portal','streetcar','crossing','passage','clock','late','dresses','cases','hats','wilson','wings','wilsonNight','curve','akard','main','terminal','ruth']:
  meta=json.loads(Path(file+'.json').read_text(encoding='utf-8'))
  cam=meta['camera']
  img=QImage(2048,4096,QImage.Format_RGBA8888)
@@ -30,10 +31,10 @@ for file in sys.argv[1:] or ['title','ervay','neiman','bank','portal','streetcar
  pen=QPainter(img)
  for k,line in enumerate(meta['signs']):
     txt,fg,bg,font=line.split('|')
-    r=QRect(k%6*340,k//6*96,340,96)
+    r=QRect(k%8*256,k//8*96,256,96)
     pen.fillRect(r,QColor('#'+bg))
     pen.setPen(QColor('#'+fg))
-    pen.setFont(QFont('Georgia',min(56,390//len(txt)),QFont.Bold))
+    pen.setFont(QFont('Georgia',min(56,292//len(txt)),QFont.Bold))
     pen.drawText(r,Qt.AlignCenter,txt)
  pen.end()
  tex=QOpenGLTexture(img)

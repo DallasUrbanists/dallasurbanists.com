@@ -10,7 +10,7 @@ proj=QgsProject.instance()
 crs=QgsCoordinateReferenceSystem()
 crs.createFromWkt('LOCAL_CS["Commerce and Record",LOCAL_DATUM["Prototype",0],UNIT["metre",1],AXIS["East",EAST],AXIS["North",NORTH]]')
 proj.setCrs(crs)
-for i,(kind,name) in enumerate([('Polygon','Blocks'),('LineString','Track'),('Point','Stops'),('Polygon','Sites'),('Point','Highlights'),('LineString','Terminal')]):
+for i,(kind,name) in enumerate([('Polygon','Blocks'),('LineString','Track'),('Point','Stops'),('Polygon','Sites'),('Point','Highlights'),('LineString','Terminal'),('Polygon','Sections')]):
     layer=QgsVectorLayer(kind,name,'memory')
     layer.setCrs(crs)
     dp=layer.dataProvider()
@@ -34,6 +34,6 @@ for i,(kind,name) in enumerate([('Polygon','Blocks'),('LineString','Track'),('Po
     assert result[0]==0,result
     L=QgsVectorLayer(str(Path('pilot.gpkg').resolve())+'|layername='+name,name,'ogr')
     print(name,L.featureCount())
-    assert L.isValid() and L.featureCount()==[71,1,13,9,3,10][i]
+    assert L.isValid() and L.featureCount()==[118,1,14,25,3,10,179][i]
     proj.addMapLayer(L)
 assert proj.write(str(Path('pilot.qgz').resolve()))

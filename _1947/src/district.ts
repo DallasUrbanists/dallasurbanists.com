@@ -1,12 +1,19 @@
 // Each block is regenerated from its own seed. Doorways, names and rooflines
 // stay fixed at the detail boundary. All coordinates are in the pilot grid.
-const blocks=[]
-for(let a=-1;a<=10;a++)for(let b=-4;b<=1;b++)if((b!==0||a<7)&&!(b===1&&a===9))blocks.push({a,b,x:a*88+44,z:b*88+44})
-function blockDistance(b,c){return Math.hypot(Math.max(0,Math.abs(b.x-c.x)-32),Math.max(0,Math.abs(b.z-c.z)-32))}
+const blocks=[],cells=[]
+for(let a=-1;a<=13;a++)for(let b=-4;b<=3;b++){
+ const x=a*88+44,z=b*88+44
+ cells.push({x,z})
+ if(b===0&&a>=7&&a<=10||b===1&&(a===9||a===5))continue
+ const joined=b===1&&a===4
+ blocks.push({a,b,x:joined?440:x,z,joined})
+}
+function blockDistance(b,c){return Math.hypot(Math.max(0,Math.abs(b.x-c.x)-(b.joined?76:32)),Math.max(0,Math.abs(b.z-c.z)-32))}
 const lampSites=[]
-for(let x=0;x<11;x++)for(let z=0;z<5;z++){
+for(let x=0;x<14;x++)for(let z=-2;z<5;z++){
  for(let axis=0;axis<2;axis++)for(let d of [-29,-10.6,10.6,29])for(let s of [-1,1]){
-   if(x===9&&axis&&((z===0&&d<0)||(z===1&&d>0)))continue
+   const cross=z-(d<0?0:1)
+   if(axis&&(x===9&&cross===0||x===5&&cross===-1))continue
    lampSites.push({x:x*88+(axis?s*8.34:d),z:88-z*88+(axis?d:s*8.34),axis,d,s})
  }
 }
@@ -93,6 +100,7 @@ function districtBlock(b,close){
 function* blockParts(b,close){
  let g=new Batch(),{a,x,z}=b,d=b.b
  seed=1947+113*(a+2)+2039*(d+5)
+ if(yield* heritage(g,a,d,close)){g.set();return g}
  if(a>=0&&d===0&&[1,3].includes(a)||a===2&&d===1)highRise(g,b)
  else{
    const h=(d< -1?6:12)+rand()*9

@@ -6,12 +6,12 @@ const pen=atlas.getContext('2d'),signs=new Map()
 function letters(txt,fg,bg,font){
  let key=[txt,fg,bg,font].join('|')
  if(!signs.has(key)){
-   const k=signs.size,x=k%6*340,y=Math.floor(k/6)*96
+   const k=signs.size,x=k%8*256,y=Math.floor(k/8)*96
    if(y>=4000)throw Error('Sign atlas full')
-   pen.fillStyle='#'+bg;pen.fillRect(x,y,340,96);pen.fillStyle='#'+fg
+   pen.fillStyle='#'+bg;pen.fillRect(x,y,256,96);pen.fillStyle='#'+fg
    pen.font=font;pen.textAlign='center';pen.textBaseline='middle'
-   pen.fillText(txt,x+170,y+51,328)
-   signs.set(key,[[x+2,y+94],[x+338,y+94],[x+338,y+2],[x+2,y+2]].map(q=>[q[0]/2048,q[1]/4096]))
+   pen.fillText(txt,x+128,y+51,248)
+   signs.set(key,[[x+2,y+94],[x+254,y+94],[x+254,y+2],[x+2,y+2]].map(q=>[q[0]/2048,q[1]/4096]))
  }
  return signs.get(key)
 }
@@ -184,11 +184,11 @@ function town(){
  let g=new Batch()
  buildStore(g)
  g.set()
- g.tile(342,-88,1650,1300,-.002,'7a7974')
- for(const b of [...blocks,{x:660,z:44},{x:748,z:44},{x:836,z:44},{x:924,z:44},{x:836,z:132}]){
+ g.tile(490,-30,1980,1300,-.002,'7a7974')
+ for(const b of cells){
    g.set();g.block(b.x,.055,b.z,72.6,.19,72.6,'cfbfa4')
    for(let i=0;i<4;i++){
-    if(b.z===44&&(b.x===748&&i===3||b.x===836&&i===1))continue
+    if(b.z===132&&(b.x===396&&i===3||b.x===484&&i===1)||b.z===44&&(b.x===748&&i===3||b.x===836&&i===1))continue
     g.set(b.x,b.z,i*PI/2)
     for(let j=-36;j<=36;j+=2)g.tile(j,-34.13,.022,4.3,.154,'9e9082')
     g.tile(0,-36.13,72.6,.32,.156,'ecdcbe')
@@ -197,15 +197,17 @@ function town(){
    }
  }
  g.set()
- g.block(792,.055,44,15.41,.19,72.6,'cfbfa4')
+ for(const [cx,cz] of [[440,132],[792,44]]){
+ g.block(cx,.055,cz,15.41,.19,72.6,'cfbfa4')
  for(let s of [-1,1]){
-  g.tile(792,44+s*36.13,15.41,.32,.156,'ecdcbe')
-  g.tile(792,44+s*32.24,15.41,.47,.156,'a49783')
-  for(let x=-6;x<8;x+=2)g.tile(792+x,44+s*34.13,.022,4.3,.154,'9e9082')
+  g.tile(cx,cz+s*36.13,15.41,.32,.156,'ecdcbe')
+  g.tile(cx,cz+s*32.24,15.41,.47,.156,'a49783')
+  for(let x=-6;x<8;x+=2)g.tile(cx+x,cz+s*34.13,.022,4.3,.154,'9e9082')
+ }
  }
  // A distant layer continues each street vista outside the study limits.
- for(let i=-4;i<=12;i++)for(let j=-6;j<=3;j++){
-  if(i>=-3&&i<=10&&j>=-4&&j<=1)continue
+ for(let i=-4;i<=15;i++)for(let j=-6;j<=5;j++){
+  if(i>=-3&&i<=13&&j>=-4&&j<=3)continue
   let x=88*i+44,z=88*j+44,h=15+rand()*43
   g.block(x,h/2,z,65,h,64,'af9785');g.block(x,h+1,z,44,5,47,'c6a67e')
   for(let u of [-1,1])g.block(x+u*16,h*.54,z,22,h*1.14,61,'b08065')

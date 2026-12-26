@@ -10,12 +10,12 @@ def run(*args):
 # Track chainage increases toward Young. The three curves are tangent to the straight sections.
 def arc(cx,cz,angle,sign):
     return [(round(cx+16*cos(angle+sign*pi*i/128),5),round(cz+16*sin(angle+sign*pi*i/128),5)) for i in range(65)]
-rail=[(998,90.1),*arc(101.9,74.1,pi/2,1),*arc(69.9,18.1,0,-1),*arc(13.9,-13.9,pi/2,1),(-2.1,-385)]
+rail=[(1086,90.1),*arc(101.9,74.1,pi/2,1),*arc(69.9,18.1,0,-1),*arc(13.9,-13.9,pi/2,1),(-2.1,-385)]
 length=sum(dist(a,b) for a,b in zip(rail,rail[1:]))
 offset=88
 span=length-offset-152
 # The passenger position is opposite the forward door on the outbound car.
-points=[('Main & Ervay',910,90.1),('Main & Stone',822,90.1),
+points=[('Main & St. Paul',998,90.1),('Main & Ervay',910,90.1),('Main & Stone',822,90.1),
         ('Main & Akard',734,90.1),('Main & Field',646,90.1),('Main & Murphy',558,90.1),('Main & Martin',470,90.1),
         ('Main & Poydras',382,90.1),('Main & Lamar',294,90.1),('Main & Market',119,90.1),
         ('Commerce & Record',44,2.1),('Record & Jackson',-2.1,-57),('Record & Wood',-2.1,-145),('Record & Young',-2.1,-233)]
@@ -25,16 +25,16 @@ def feature(kind,coords,**props):
     features.append(dict(type='Feature',geometry=dict(type=kind,coordinates=coords),properties=props))
 feature('LineString',rail,asset='Seventh',evidence='D22 D35 D53 D54 D78',confidence='Probable turn at Commerce and Record only. Test alignment.')
 for i,(name,x,z) in enumerate(points):
-    s=910-x if i<9 else span-233-z
-    if i==9:
+    s=998-x if i<10 else span-233-z
+    if i==10:
         s=sum(dist(a,b) for a,b in zip(rail[:131],rail[1:131]))+(69.9-x)-offset
-    px,pz=(x-5.7,z+6.45) if i<10 else (x-6.45,z-5.7)
-    stations.append(dict(name=name,s=round(s,4),x=px,z=pz,vertical=i>=10))
+    px,pz=(x-5.7,z+6.45) if i<11 else (x-6.45,z-5.7)
+    stations.append(dict(name=name,s=round(s,4),x=px,z=pz,vertical=i>=11))
     feature('Point',[px,pz],asset=name,evidence='D120 D132 - street order only' if i<6 else '',confidence='Illustrative stop')
-for a in range(-1,11):
-    for b in range(-4,2):
-        if a==9 and b==0: continue
-        end=164 if a==8 and b==0 else 76
+for a in range(-1,14):
+    for b in range(-4,4):
+        if (a,b) in [(9,0),(5,1)]: continue
+        end=164 if (a,b) in [(8,0),(4,1)] else 76
         feature('Polygon',[[[a*88+x,b*88+z] for x,z in [(12,12),(end,12),(end,76),(12,76),(12,12)]]],asset='Block',confidence='Massing only')
 # Separate test track and landmark massing for review. No survey coordinates.
 for name,x,z,w,d,ids in [('Adolphus original',680,26,24,28,'D48'),('1917 extension',648,24,40,24,'D48'),
@@ -42,8 +42,21 @@ for name,x,z,w,d,ids in [('Adolphus original',680,26,24,28,'D48'),('1917 extensi
                           ('Neiman Marcus',850,44,36,64,'D129 D130 D131 D132'),
                           ('Mercantile National Bank',910,44,36,64,'D72 D134'),
                           ('Wilson',843,131,50,62,'D132 D133'),
-                          ('Magnolia',733,28,34,32,'D52'),('Union Terminal',-116,-220,19,71,'D64 D106')]:
+                          ('Magnolia',733,28,34,32,'D52'),('Union Terminal',-116,-220,19,71,'D64 D106'),
+                          ('Titche-Goettinger',998,132,36,64,'NR 96000586'),('501 Elm',-52,212,48,48,'West End'),
+                          ('Criminal Courts',-60,116,31,32,'D63'),('County Records',-28,132,31.75,64,'D63'),
+                          ('Old Red',-44,44,40,46,'THC 5113006811'),('Kirby',731,116,30,32,'SAH DS24'),
+                          ('Municipal Building',1100,44,52,54,'D15'),('Baker Hotel',732,-44,32,64,'Ranger Daily Times'),
+                          ('Dallas Power and Light',764.12,-44,31.76,64,'SAH DS17'),('Bell',741,-132,50,59,'D15'),
+                          ('Interurban',836,-113,64,26,'D55'),('Santa Fe 1 offices',484,-27.2,62,30.4,'D99'),
+                          ('Santa Fe 1 warehouse',484,-59.3,62,33.42,'D99'),('Santa Fe 2',484,-132,62,64,'D103'),
+                          ('Santa Fe 3',484,-220,56,59,'D99')]:
     feature('Polygon',[[[x+i*w/2,z+j*d/2] for i,j in [(-1,-1),(1,-1),(1,1),(-1,1),(-1,-1)]]],asset=name,evidence=ids,confidence='Approximate game footprint',group='Sites')
+feature('Polygon',[[[632,-252],[673,-252],[689,-197],[628,-189],[632,-252]]],asset='Santa Fe 4',evidence='D99',confidence='Approximate game footprint',group='Sites')
+for parts in json.loads(Path('sections.json').read_text(encoding='utf8')).values():
+    for r in parts:
+        poly=r['p']
+        feature('Polygon',[poly+[poly[0]]],asset=r['id'],evidence='D08 May 1950',confidence='Date check' if r['check'] else 'Diagram, unverified for Sunday',group='Sections')
 feature('Point',[913,44],asset='Mercantile clock',evidence='D72 D134',confidence='Illustrative center',group='Highlights')
 feature('Point',[732,18.8],asset='Pegasus',evidence='D52',confidence='Illustrative center of rotation',group='Highlights')
 feature('Point',[-144.84,-234.8],asset='Train boarding',evidence='D64',confidence='Game only',group='Highlights')
@@ -51,7 +64,7 @@ for i in range(10):
     dx=-((i+1)//2)*12.4+(4.5 if i%2 else 0)
     feature('LineString',[[round(-151+dx-29*(max(0,z+181)/163)**2,5),z] for z in range(-344,-33,2)],asset='Terminal track '+str(i+1),evidence='D64',confidence='Illustrative axes only',group='Terminal')
 save('local.geojson',json.dumps(dict(type='FeatureCollection',features=features)))
-routes=[('seventh',rail,'tram',7.7),('commerce',[(-120,-4.8),(1000,-4.8)],'passenger',8),('record',[(4.8,-384),(4.8,208)],'passenger',8)]
+routes=[('seventh',rail,'tram',7.7),('commerce',[(-120,-4.8),(1200,-4.8)],'passenger',8),('record',[(4.8,-384),(4.8,320)],'passenger',8)]
 nodes,edges='',''
 for name,pts,kind,v in routes:
     for end,p in [('0',pts[0]),('1',pts[-1])]:
@@ -69,7 +82,7 @@ save('scenario.rou.xml',f"""<routes>
 <vehicle id="620" type="pcc" depart="0" departPos="{offset+7.163}"><route edges="seventh"/>
 {''.join('<stop lane="seventh_0" endPos="%.4f" duration="12"/>'%(offset+7.163+q["s"]) for q in stations)}
 </vehicle></routes>""")
-save('pilot.sumocfg','<configuration><input><net-file value="city.net.xml"/><route-files value="scenario.rou.xml"/></input><time><step-length value="0.1"/><end value="410"/></time></configuration>')
+save('pilot.sumocfg','<configuration><input><net-file value="city.net.xml"/><route-files value="scenario.rou.xml"/></input><time><step-length value="0.1"/><end value="480"/></time></configuration>')
 from tempfile import TemporaryDirectory
 with TemporaryDirectory() as temp:
     out=Path(temp)/'motion.xml'

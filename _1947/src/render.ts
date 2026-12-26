@@ -204,12 +204,16 @@ let detailedCount=0
 function makeBlockCache(r,coarse){
  const full=new Map()
  const pos=[0,0,0,0]
- const base=coarse.map(b=>r.create(b))
+ // Reserve sign UVs at startup, but only upload districts in sight.
+ // Compact the CPU copy for reuse after the camera returns.
+ const base=new Map()
+ for(const b of coarse)for(const key of ['p','c','uv'])b[key]=Float32Array.from(b[key])
  const queue=new Map()
  const update=cam=>{
   const want=[]
   for(let j=0;j<blocks.length;j++){
     let b=blocks[j],d=blockDistance(b,cam)
+    if(d>260&&base.has(j)){base.get(j).dispose();base.delete(j)}
     if(d>96&&full.has(j)){full.get(j).dispose();full.delete(j)}
     if(d>84)queue.delete(j)
     if(d<73&&!full.has(j))want.push({j,d})
@@ -230,7 +234,8 @@ function makeBlockCache(r,coarse){
   }
   for(let j=0;j<blocks.length;j++){
     if(blockDistance(blocks[j],cam)>206)continue
-    const submit=full.get(j)||base[j]
+    if(!full.has(j)&&!base.has(j))base.set(j,r.create(coarse[j]))
+    const submit=full.get(j)||base.get(j)
     submit(pos)
   }
   detailedCount=full.size
@@ -271,7 +276,7 @@ function graphics(useBabylon){
      draws[3]([p.x,0,p.z,train.yaw])
    }
    for(let p of cars)if(dist(cam,p)<128)draws[4+p.key]([p.x,0,p.z,p.yaw])
-   if(cam.x>413&&cam.x<977){
+   if(cam.x>413&&cam.x<1050){
     draws[10]([0,0,0,0]);draws[11](mount(t))
    }
    if(cam.x>535){

@@ -35,7 +35,7 @@ function checkWilson(){
 function run(){
  checkWilson()
  start()
- assert.equal(cycle,864)
+ assert.equal(cycle,960)
  assert.equal(train.i,CORNER)
  assert(canBoard());assert(openPoint(player))
  for(let n=0;n<86400;n+=5){
@@ -49,7 +49,7 @@ function run(){
      assert(v.i===i&&v.open)
     }
  }
- console.log('17,280 day samples and 224,640 arrival checks')
+ console.log('17,280 day samples and 241,920 arrival checks')
  for(const ev of service){
   start();sec=originTime+ev.at+1;refresh();leave(ev.i)
   assert.equal(train.i,ev.i)
@@ -76,7 +76,7 @@ function run(){
    assert(canBoard());assert.equal(train.dir,dir)
   }
  }
- console.log('All 24 directions checked at 13 stops, including Sunday rollover')
+ console.log('All 26 directions checked at 14 stops, including Sunday rollover')
  start()
  for(let b of benches){
    Object.assign(player,world(b,0,1.15));sec=60001;refresh()
@@ -126,10 +126,34 @@ function run(){
      visited.add(cell(a,b));queue.push([a,b])
    }
  }
- for(let i=0;i<11;i++)for(let j=0;j<5;j++)assert(visited.has(cell(i*88,88*(1-j))))
+ for(let i=0;i<14;i++)for(let j=-2;j<5;j++)assert(visited.has(cell(i*88,88*(1-j))))
  for(let p of [...platforms,threshold,berth,{x:695,z:26},{x:733,z:10},{x:864,z:79},{x:910,z:79},{x:889,z:44}])assert(visited.has(cell(Math.round(p.x),Math.round(p.z))))
  assert(visited.has(cell(18,18)))
- console.log('Connected walkable grid at 1 m resolution:',visited.size,'samples, 55 junctions, 13 car stops, Union Terminal, both pairs of landmarks and the counter')
+ assert.equal(visits.length,28)
+ for(let i=0;i<visits.length;i++){
+   visitSite(i)
+   const {x,z}=player
+   assert(!lampSites.some(q=>{const v=local(player,q);return v.z>0&&v.z<6&&Math.abs(v.x)<v.z*.34}),visits[i][1]+' blocked by lamp')
+   assert(curb(player)>=7.7&&openPoint(player)&&visited.has(cell(Math.round(x),Math.round(z))),visits[i][1])
+ }
+ const parts=Object.values(SECTIONS).flat()
+ assert.equal(parts.filter(r=>r.id.includes('-P')).length,98)
+ assert.equal(parts.length,179)
+ for(const r of parts){
+   const roof=new Batch()
+   roofOutline(roof,r.p,r.h)
+   const area=r.p.reduce((s,[x,z],i)=>{let [a,b]=r.p[(i+1)%r.p.length];return s+x*b-z*a},0)
+   let total=0
+   for(let i=0;i<roof.p.length;i+=9){
+    let [x,y,z,a,b,c,d,e,f]=roof.p.slice(i,i+9)
+    total+=Math.abs((a-x)*(f-z)-(c-z)*(d-x))
+   }
+   assert(area>0&&Math.abs(area-total)<.001,r.id)
+ }
+ console.log('28 guide views on walkable sidewalks, 179 traced roof areas checked')
+ assert(!openPoint({x:440,z:122}));assert.equal(locationName({x:440,z:97}),'Main Street')
+ player={x:981,z:98.12,yaw:0,pitch:.17};interact();assert.equal(panel,'titche');resume()
+ console.log('Connected walkable grid at 1 m resolution:',visited.size,'samples, 98 junctions, 14 car stops, Union Terminal, both pairs of landmarks and the counter')
  start()
  const g=town(),t=buildTram()
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
@@ -166,7 +190,7 @@ function run(){
  console.log('Six animated characters, 24 outfits, Union Terminal ride and return. Max coupler separation',gap)
  start()
  for(let b of blocks)districtBlock(b,false)
- const atlasSize=signs.size
+ const atlasSize=signs.size;assert(atlasSize<=336)
  for(let b of blocks){
   let near=districtBlock(b,true)
   assert(near.p.every(Number.isFinite)&&near.c.every(Number.isFinite))
@@ -174,7 +198,7 @@ function run(){
   assert.equal(near.p.length*2,near.uv.length*3)
   assert.equal(signs.size,atlasSize)
  }
- console.log('All 67 standard blocks plus the Akard and Ervay landmarks use the preloaded sign atlas')
+ console.log('All 114 streamed blocks plus the Akard and Ervay landmarks use the preloaded sign atlas')
  console.log(g.p.length/9,'city triangles',t.p.length/9,'tram triangles',signs.size,'signs')
  for(let b of [g,t,towers,horse,station,engine,coach,east,...hands]){assert.equal(b.p.length,b.c.length);assert.equal(b.uv.length*3,b.p.length*2);assert(b.p.every(Number.isFinite));assert(b.c.every(Number.isFinite))}
  if(process.argv.includes('--frames')){
@@ -207,16 +231,19 @@ function run(){
   io.writeFileSync(dir+name+'.bin',Buffer.from(new Float32Array(data).buffer))
   io.writeFileSync(dir+name+'.json',JSON.stringify({camera:camera(),signs:[...signs.keys()]}))
  }
- start();mode='intro';capture('title')
+ start();mode='intro';sec=originTime+3;refresh();capture('title')
  start(true);capture('main')
  const shot=(name,x,z,yaw,pitch)=>{mode='foot';player={x,z,yaw,pitch};capture(name)}
- start();sec=originTime+3;refresh();ervayStart();capture('ervay')
+ start();sec=originTime+3;refresh();visitSite(0);capture('titche')
+ shot('display',988,78,.34,.281)
+ for(let [i,name] of [[10,'courthouse'],[1,'hall'],[23,'republic'],[16,'santafe'],[15,'interurban'],[21,'row'],[12,'baker'],[5,'kirby']]){visitSite(i);capture(name)}
+ start();sec=originTime+service[1].at+3;refresh();ervayStart();capture('ervay')
  shot('neiman',887.8,98.61,PI+1.038,.258)
  shot('bank',881.28,98.53,PI-.912,.314)
  shot('portal',911,98.23,PI+.052,.415)
  shot('streetcar',893,97,2.109,.098)
- sec=originTime+25.25;refresh();shot('crossing',879.5,106,PI-.162,.141)
- sec=originTime+26.15;refresh();shot('passage',889.5,97.65,PI+.889,.208)
+ sec=originTime+service[1].at+31.25;refresh();shot('crossing',879.5,106,PI-.162,.141)
+ sec=originTime+service[1].at+32.15;refresh();shot('passage',889.5,97.65,PI+.889,.208)
  start();toggleView('bank');capture('clock')
  sec=70200;refresh();capture('late');toggleView('bank')
  start();visitNeiman(true);capture('dresses');browseWindows(1);capture('cases');browseWindows(1);capture('hats');toggleView('windows')

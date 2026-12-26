@@ -1,5 +1,5 @@
 // Map and timetable are driven by the same schedule as the wheels and doors.
-const destination=dir=>dir===1?'Young':'Ervay'
+const destination=dir=>dir===1?'Young':'St. Paul'
 function waitText(t){
  const n=Math.ceil(t)
  return n<60?n+'s':Math.floor(n/60)+'m '+String(n%60).padStart(2,'0')+'s'
@@ -41,6 +41,7 @@ function visitNeiman(tour=false){
  else notify('Neiman Marcus  ·  Press E to browse the displays')
 }
 const stopNotes=[
+ 'Titche-Goettinger is on the north side of Main. Follow its arched storefronts up St. Paul to Elm.',
  'Step off at Ervay. On the south side of Main, Neiman Marcus is west of Ervay and the Mercantile is east.',
  'Look east along Main for the Wilson Building and the display windows of Neiman Marcus.',
  'Walk south on Akard to Commerce for the Adolphus and Magnolia. Press G on foot for a close look at Pegasus.',
@@ -53,20 +54,23 @@ const stopNotes=[
  'Find Skillern’s beneath the striped awning. The track turns south at Record.',
  'Follow Record south past print shops and the first loading doors.',
  'Look for water tanks and freight sheds between Wood and Young.',
- 'Walk west via Young to Union Terminal or stay aboard to return to Ervay.'
+ 'Walk west via Young to Union Terminal or stay aboard to return to St. Paul.'
 ]
 function routeMap(chosen){
  const p=viewing?player:camera(),out=$('contents'),q=platforms[chosen]
  let line=[rail(0),...route.slice(1,-1).map(([x,z])=>({x,z})),rail(TRIPS.span)].map(p=>[p.x,p.z]).map(([x,z])=>x+','+(-z)).join(' ')
  let pick=platforms.map(s=>rail(s.s))
  let html='<div class="micro">Dallas Railway &amp; Terminal &nbsp; / &nbsp; Route study</div><h2 class="lineTitle"><span>16</span> Seventh line</h2>'
- html+='<div class="routeGrid"><div><svg id="map" viewBox="-194 -172 1166 520" aria-label="Downtown Dallas. North up. Select a stop." role="group">'
- html+='<defs><pattern id="blocks" x="0" y="0" width="88" height="88" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="70" height="70" rx="4" fill="#dbc8a2" stroke="#c2ac82"/><rect x="13" y="13" width="62" height="62" rx="2" fill="none" stroke="#cfb88e"/></pattern></defs><rect x="-90" y="-162" width="1046" height="500" fill="url(#blocks)"/><rect x="772" y="-79" width="40" height="70" fill="#dbc8a2"/>'
+ html+='<div class="routeGrid"><div><svg id="map" viewBox="-194 -282 1364 630" aria-label="Downtown Dallas. North up. Select a stop." role="group">'
+ html+='<defs><pattern id="blocks" x="0" y="0" width="88" height="88" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="70" height="70" rx="4" fill="#dbc8a2" stroke="#c2ac82"/><rect x="13" y="13" width="62" height="62" rx="2" fill="none" stroke="#cfb88e"/></pattern></defs><rect x="-90" y="-273" width="1242" height="611" fill="url(#blocks)"/><rect x="772" y="-79" width="40" height="70" fill="#dbc8a2"/>'
+ html+='<rect x="427" y="-167" width="26" height="70" fill="#dbc8a2"/>'
+ for(const area of Object.values(SECTIONS) as any[])for(const r of area)html+='<polygon points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'" fill="'+(r.id.includes('-P')?'#709f8b':'#b9c5a7')+'" stroke="#f4e4c6" stroke-width="1.6"/>'
+ html+='<rect x="980" y="-164" width="36" height="64" fill="#932f37"/><text x="998" y="-127" text-anchor="middle" fill="#fff6dd" font-size="23" font-weight="bold">T</text>'
  const label=(x,y,s,rot=0)=>'<text transform="translate('+x+' '+y+') rotate('+rot+')" font-size="17" fill="#4c463a" text-anchor="middle" font-weight="600">'+s+'</text>'
- for(let k=0;k<5;k++){
-  html+=label(k===0?240:399,88*(k-1)+4.7,avenues[k])
+ for(let k=-2;k<5;k++){
+  html+=label(k===0?240:395,88*(k-1)+4.7,avenues[k])
  }
- for(let k=0;k<11;k++)html+=label(88*k+5,143,streets[k],-90)
+ for(let k=0;k<14;k++)html+=label(88*k+5,143,streets[k],-90)
  html+=label(792,-135,'Stone')
  html+='<rect x="832" y="-76" width="36" height="64" fill="#872f37"/><rect x="892" y="-76" width="36" height="64" fill="#224943"/><g text-anchor="middle" fill="#fff6dd" font-size="22" font-weight="bold"><text x="850" y="-36">N</text><text x="910" y="-36">B</text></g>'
  html+='<path d="M-178 48 Q-151 158 -151 200L-151 306" fill="none" stroke="#2f4b48" stroke-width="5"/><rect x="-140" y="191" width="37" height="65" fill="#366558"/>'+label(-119,285,'Union')+label(-119,305,'Terminal')
@@ -81,7 +85,7 @@ function routeMap(chosen){
  }
  html+='<g pointer-events="none"><g transform="translate('+train.x+' '+(-train.z)+') rotate('+(train.yaw*180/PI)+')"><rect x="-6" y="-11" width="12" height="22" rx="4" fill="#a32818" stroke="white" stroke-width="2"/><path d="M-4 -3h8M-4 3h8" stroke="white" stroke-width="2"/></g>'
  html+='<path d="M0 -14L9 10L0 6L-9 10Z" transform="translate('+p.x+' '+(-p.z)+') rotate('+(p.yaw*180/PI)+')" fill="#006758" stroke="#fff" stroke-width="2.4"/></g></svg>'
- html+='<div class="legend"><b>▲ You</b> &nbsp; <span>▮ Car 620</span> &nbsp; · &nbsp; '+clock(sec)+'</div><div class="sights"><button id="gotoErvay">N · Neiman Marcus</button><button id="gotoBank">B · Mercantile clock</button><button id="gotoAkard">A · Adolphus</button><button id="gotoHorse">M · Pegasus</button><button id="gotoStore">Skillern’s</button><button id="gotoRail">Meet the train · Union Terminal</button></div></div><div class="stopList">'
+ html+='<div class="legend"><b>▲ You</b> &nbsp; <span>▮ Car 620</span> &nbsp; · &nbsp; '+clock(sec)+'</div><div class="sights"><button id="gotoTitche">T · Titche’s</button><button id="showGuide">Field guide · B</button><button id="gotoErvay">N · Neiman Marcus</button><button id="gotoBank">B · Mercantile clock</button><button id="gotoAkard">A · Adolphus</button><button id="gotoHorse">M · Pegasus</button><button id="gotoStore">Skillern’s</button><button id="gotoRail">Meet the train · Union Terminal</button></div></div><div class="stopList">'
  for(let i=0;i<stops.length;i++){
   html+='<button data-stop="'+i+'" id="pick'+i+'" class="pick" aria-pressed="'+(i===chosen)+'"><i>'+(i+1)+'</i>'+stops[i]+'<small>'+(train.waiting&&train.i===i?'Here':waitText(arrivalIn(i,sec)))+'</small></button>'
  }
@@ -90,9 +94,11 @@ function routeMap(chosen){
    const wait=waitUntilOpen(chosen,d)
    html+='<button class="rideHere" id="take'+d+'">Ride to '+destination(d)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400)):'Board now')+'</small></button>'
  }
- out.innerHTML=html+'</div></div><div class="fine">Illustrative stops and times · Choosing a ride loads its boarding time. The map pauses the clock.</div>'
+ out.innerHTML=html+'</div></div><div class="fine">Green outlines follow 1950 map corrections. Stops and timing are illustrative. A ride loads its boarding time.</div>'
  for(let i=0;i<stops.length;i++)for(let id of ['pick','marker'])$(id+i).onclick=()=>{routeMap(i);$('pick'+i).focus({preventScroll:true})}
  $('land').onclick=()=>{leave(chosen);resume();notify(stops[chosen])}
+ $('showGuide').onclick=()=>show('guide')
+ $('gotoTitche').onclick=()=>visitSite(0)
  $('gotoErvay').onclick=()=>{visitNeiman();resume()}
  $('gotoBank').onclick=()=>{ervayStart();player={x:910,z:79.162,pitch:.335,yaw:PI};resume();toggleView('bank')}
  $('gotoStore').onclick=()=>{viewing=false;shopStart();resume()}

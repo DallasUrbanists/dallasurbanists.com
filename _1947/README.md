@@ -1,54 +1,40 @@
-# Dallas 1947 · Phase 5
+# Dallas 1947 · Phase 6
 
-**Seventh line • Main at Ervay to Record at Young • Sunday, March 2, 1947**
+**Seventh line • Main at St. Paul to Record at Young • Sunday, March 2, 1947**
 
 [Play Dallas 1947](https://dallasurbanists.org/1947/) or open **dist/index.html** directly in a desktop WebGL browser. The offline renderer, art, controls and simulation are embedded. No installation or account is needed.
 
-**December 26, 2026 · Wilson Building correction.** All three wings now share the same world coordinates as the street-facing windows. Two recessed light courts have windows on their sides and rear walls above the continuous storefront. The shapes of the storefront entrances and the depth of the recesses are artistic estimates. This exterior has no playable interior. The route and controls are unchanged.
-
-## Publishing
-
-Eleventy copies only `_1947/dist/` to `_site/1947/`. The standalone game bypasses the site templates and needs no additional dependencies in the site build.
-
-Run these commands from the repository root with Node 24 or later to rebuild after editing the game.
-
-```sh
-cd _1947
-node build.mjs
-npm test
-```
-
-Commit the updated `dist/index.html` with the source edits. Keep the existing HTML in place during a rebuild because it supplies the embedded character data. The private character downloads and intermediate files stay outside version control. To check the whole site, run `npx @11ty/eleventy --serve` at the repository root and visit `/1947/`.
-
 ## A first trip
 
-1. Choose **Explore Ervay** and follow the clock tower south to Main. Facing south, you’ll see the Mercantile National Bank Building on your left and Neiman Marcus on your right. Look behind you at the rounded corner of the Wilson Building. The new buildings are exterior studies.
-2. Press **C** on foot for a close look at the Mercantile clock. Press **T** and load 7:30 PM. Check the hands against the time on the screen, then return with **C** or **E**.
-3. Walk west along the south side of Main from Ervay. Press **E** at the first illuminated Neiman Marcus windows. Use **← / →** to browse the dresses, luggage and hats, then **E** to continue walking. **Neiman Marcus** on the title screen opens the displays directly. The other entrances offer historical notes.
-4. Press **H** and choose **Back to title**, then **Ride all 13 stops**. You start aboard car 620 with about 17 seconds until departure. Use **W** and **S** to walk the aisle. Look toward a side window and press **E** to sit. Watch for Stone, then Akard. Step off at Akard and walk south to Commerce for the Adolphus and Magnolia, or press **G** on foot for the rotating Pegasus.
-5. At stop 10, **Commerce & Record**, press **E** while the doors are open to step off. Find the green striped awning to the west, enter Skillern’s and meet Ruth. The title screen also offers the 4:20 PM boarding window here and a start at the drugstore.
-6. Press **M** and choose a stop. **Explore on foot** preserves the time. **Ride to** loads a boarding time for that direction. Stop 13, **Record & Young**, offers the full return trip to Ervay. The camera follows your facing inside the car, so turn around at the end of the line to face the new direction.
-7. Walk west on Young across Houston to reach Union Terminal or choose **Meet the train** on the map. Press **E** to board the first coach, sit while moving, or step off when back at the station. This two-minute demonstration runs independently of the streetcar.
+1. Choose **Explore St. Paul**. Cross Main to Titche-Goettinger and press **E** beside the store. The three entrances have different medallions. The department store is an exterior study.
+2. Press **B** for the field guide. Pick any of 28 sidewalk viewpoints in three groups. The plans on the Traced blocks tab come from the same polygons used to generate the buildings. These jumps preserve the time of day.
+3. Choose **Ride all 14 stops** on the title screen. Walk the aisle with **W** and **S**. Look toward a side window and press **E** to sit. Watch for Ervay, Stone and Akard. Step off at Akard for the Adolphus and Magnolia. Press **G** on foot for Pegasus.
+4. At stop 11, Commerce & Record, step off during the boarding window. Find the green striped awning, enter Skillern’s and meet Ruth. The title screen also offers the 4:20 PM boarding window here.
+5. Press **M** to pick a stop. **Explore on foot** preserves the time. **Ride to** loads a boarding time for that direction. At Record & Young, follow Young west toward Union Terminal or choose **Meet the train** on the map.
+6. On foot at Ervay, press **C** to see the bank clock or **E** at Neiman Marcus to browse the windows. Press **T** to change the time. The clock runs at real speed during play.
+
+Eleventy copies the prebuilt game from _1947/dist/ to _site/1947/. Rebuild before committing source changes.
 
 ## Illustrative operating sheet
 
-Times run from the first arrival at Ervay. Car 620 departs at 0:18.8, reaches Young at 7:12 and returns to Ervay at 14:24. The title screen ride starts one second into the first dwell. The names refer to the nearest intersection. The actual boarding markers sit back from the corners. This timetable is a design choice. We have yet to establish the Sunday service in effect that day.
+Elapsed times count from arrival at St. Paul. The title ride begins one second into the 25-second dwell. Young is eight minutes away and the round trip takes sixteen minutes. Boarding markers sit back from the nearest intersection. Stops, times, terminals, service east of Ervay and the single-track return are game choices. Sunday service has yet to be established for March 2.
 
-| Stop | Intersection | Toward Young | Return toward Ervay |
+| Stop | Intersection | Toward Young | Return toward St. Paul |
 | --- | --- | ---: | ---: |
-| 1 | Main & Ervay | 0:00.0 | 14:24.0 |
-| 2 | Main & Stone | 0:36.6 | 13:51.2 |
-| 3 | Main & Akard | 1:09.4 | 13:12.0 |
-| 4 | Main & Field | 1:48.6 | 12:39.2 |
-| 5 | Main & Murphy | 2:21.4 | 12:06.4 |
-| 6 | Main & Martin | 2:54.2 | 11:33.6 |
-| 7 | Main & Poydras | 3:27.0 | 11:00.8 |
-| 8 | Main & Lamar | 3:59.8 | 10:28.0 |
-| 9 | Main & Market | 4:43.9 | 9:43.9 |
-| 10 | Commerce & Record | 5:24.7 | 8:55.6 |
-| 11 | Record & Jackson | 6:06.4 | 8:21.4 |
-| 12 | Record & Wood | 6:39.2 | 7:48.6 |
-| 13 | Record & Young | 7:12.0 | 7:12.0 |
+| 1 | Main & St. Paul | 0:00.0 | 16:00.0 |
+| 2 | Main & Ervay | 0:42.8 | 15:18.2 |
+| 3 | Main & Stone | 1:24.6 | 14:45.4 |
+| 4 | Main & Akard | 1:57.4 | 14:06.2 |
+| 5 | Main & Field | 2:36.6 | 13:33.4 |
+| 6 | Main & Murphy | 3:09.4 | 13:00.6 |
+| 7 | Main & Martin | 3:42.2 | 12:27.8 |
+| 8 | Main & Poydras | 4:15.0 | 11:55.0 |
+| 9 | Main & Lamar | 4:47.8 | 11:22.2 |
+| 10 | Main & Market | 5:31.9 | 10:38.1 |
+| 11 | Commerce & Record | 6:12.7 | 9:49.8 |
+| 12 | Record & Jackson | 6:54.4 | 9:15.6 |
+| 13 | Record & Wood | 7:27.2 | 8:42.8 |
+| 14 | Record & Young | 8:00.0 | 8:00.0 |
 
 ## Controls
 
@@ -65,13 +51,14 @@ Times run from the first arrival at Ervay. Car 620 departs at 0:18.8, reaches Yo
 | G / binoculars | Look at the rotating Pegasus sign on foot. G or E returns to play. |
 | ← / → inside the window viewer | Cycle through three display windows. Press E to leave. |
 | V | Toggle sound. Headphones make the changes in direction easier to hear. |
+| B | Open the downtown field guide. Select a landmark or a traced block. |
 | M / T / H | Map and location shortcuts / load a time / controls and history notes. |
 
 Menus and conversations release the pointer. Closing the panel requests capture again if it was on. Some browsers temporarily block recapture after Esc. If the badge reads **Hover look**, move over the canvas, or turn it off with L and try L again. For unlimited turns, open the downloaded file in a full browser window that supports pointer lock. Drag and arrow controls remain available. The game runs at one second per second of active play and pauses in menus and hidden tabs. An explicit clock change updates vehicle positions, pedestrians and light. Changing time aboard the car puts the player at the last stop.
 
 ## People and clothing
 
-Both renderers use the six customized character exports from the Street Life prototype. Four walkers each have six colorways. The city schedules 650 regular daytime walkers, plus crosswalk and waiting figures. A quarter of the regular walkers remain after dark. Only nearby, visible actors are animated. The pool reuses buffers by outfit as the player moves. E selects an empty seat on the side you face. The streetcar carries six seated passengers by day and two at night. Each test coach has five passengers. Riders, waiting characters and walkers have separate roles. The operator switches ends at the terminal without a walking animation. People can pass through the player.
+Both renderers use the six customized character exports from the Street Life prototype. Four walkers each have six colorways. The city schedules 1,084 regular daytime walkers, plus crosswalk and waiting figures. A quarter of the regular walkers remain after dark. Only nearby, visible actors are animated. The pool reuses buffers by outfit as the player moves. E selects an empty seat on the side you face. The streetcar carries six seated passengers by day and two at night. Each test coach has five passengers. Riders, waiting characters and walkers have separate roles. The operator switches ends at the terminal without a walking animation. People can pass through the player.
 
 Robert W. Richardson photographed passengers waiting at Jefferson and Addison in Oak Cliff on February 2, 1946. [Paula Bosse's article with enlargements](https://flashbackdallas.com/2014/10/30/waiting-for-a-streetcar-1946/) informed the silhouettes, hats and layers. The colors, uniforms, population mix and service levels are artistic choices. That picture documents a different stop and date.
 
@@ -89,16 +76,27 @@ The character downloads are used under the [Poly Molly Free License, version 1.2
 ## How the pilot works
 
 - Commerce & Record is the origin in meters. Positive X follows Commerce toward the east and positive Z follows Record north. The pilot simplifies the skewed street grid. The coordinates cannot be directly overlaid on a geographic map.
-- The main grid runs from −91 to 954 m east and −338 to 162 m north, with a walkable spur to Union Terminal. Five east–west streets meet eleven cross-street axes from Record to Ervay. Houston forms the western edge. Stone ends at Main and Browder begins at Commerce. The unbroken block between Akard and Ervay has a longer pedestrian circuit. The local QGIS model includes 71 blocks, the streetcar alignment, 13 stops, nine building footprints, three points of interest and ten schematic terminal tracks.
-- Eclipse SUMO provides twelve movement profiles and two base sedan paths at 10 Hz. The 1,214.6 m rail path has three 16 m radius curves. The game repeats the legs in reverse and uses the same 864-second cycle for each time jump. Dwell times are 15 seconds at standard stops, 21.4 at Akard, 22.5 at Commerce & Record and 18.8 at the endpoints. SUMO’s 12-second calibration stops isolate the moving portions. Sedan trips use coordinated slots, exclude runs that would conflict with the streetcar and skip the discontinuous Stone–Browder axis. Traffic is illustrative. The streetcar does not yield dynamically. Both directions use the same platform.
+- The main grid spans −91 to 1,152 m east and −338 to 273 m north, plus a walking spur to Union Terminal. Seven east–west streets meet fourteen cross-street axes from Record to Pearl. Houston forms the western edge. Stone ends at Main and Browder begins at Commerce. The Martin axis is interrupted between Main and Elm. The local QGIS model has 118 blocks, one streetcar alignment, 14 stops, 25 site polygons, 179 survey polygons, three highlights and ten schematic terminal tracks.
+- Eclipse SUMO provides thirteen movement profiles and two base sedan paths at 10 Hz. The 1,302.6 m ride has three 16 m radius curves. The game repeats the legs in reverse every 960 seconds. Dwell times are 15 seconds at standard stops, 21.4 at Akard, 22.5 at Commerce & Record, 24 at Ervay and 25 at the endpoints. SUMO’s 12-second calibration stops isolate the motion samples. Cars use coordinated slots. The game skips trips that conflict with the streetcar and omits through trips on the two discontinuous street axes. The streetcar does not yield dynamically. Both directions use the same platform.
+- src/atlas.ts builds the new exterior models. src/guide.ts contains the 28 street viewpoints. model/sections.json contains compact outlines, mapped address labels, floors, estimated heights and review flags. Its coordinates are in game meters.
 - src/ervay.ts builds the façades, three-dimensional shop windows, clock hands and close-up cameras. The four dials use the same local time as the HUD. Pedestrians continue on their routes while you browse. The renderer hides walkers immediately in front of the display camera.
 - Union Terminal uses a separate local curve in src/terminal.ts. Coach poses follow the line at truck positions, with three successive corrections to each follower’s coupler. The platform edge is about 0.2 m from the body before the steps. The train holds 22 seconds at the station, travels out for 45 seconds, holds eight seconds and returns in 45 seconds. It never connects to the streetcar track. Boarding moves the player directly into the aisle. The second coach is visible from outside only.
-- All assets and geometry recipes live in the HTML. The game draws simpler distant blocks, builds nearby storefronts in increments of three bays per frame within 73 m, and releases their buffers beyond 96 m. A jump close to an entrance fills the nearest façades immediately. This tests loading and unloading meshes locally. Network tile streaming and browser cache pressure remain untested.
+- All assets and geometry recipes live in the HTML. The game draws simpler distant blocks, uploads coarse meshes within 206 m and releases them beyond 260 m. It builds detailed local blocks within 73 m and releases them beyond 96 m. A jump close to an entrance fills the nearest façades immediately. This tests loading and unloading meshes locally. Network tile streaming and browser cache pressure remain untested.
 - Blender supplies the PCC body, seats and wheels. TypeScript adds doors and details, a local passenger camera, sidewalks, benches, storefronts and one walkable shop. The procedural meshes in src/store.ts include the display, counter and drink. The clerk and other people use the animated meshes in src/cast.ts. The floor plan uses collision boundaries. The shop and clerk are accessible all day for playtesting. The decorative stools are fixed scenery. Outdoor benches and streetcar seats work.
 - The WebGL shaders add masonry, street texture, window reflections, streetlamps and warm indoor lighting. Web Audio generates all sound locally after entry. Distance, heading and enclosure change the mix of rail noise, motors, the departure bell, doors, footsteps, chimes and the soda fountain. Dialogue appears as text.
 - Opening a downloaded file starts the embedded WebGL renderer directly. For hosted use the game tries Babylon.js 8.46.0 from jsDelivr when online. It falls back to embedded WebGL after 3.3 seconds. Append #offline to skip the request, or #babylon to try Babylon from a downloaded file. Both paths share the geometry, camera and shaders.
 
 ## Historical scope and remaining checks
+
+**Phase 6 · December 26, 2026.** The coverage chart supported preliminary exteriors in thirteen blue areas and 86 primary sections across seven green areas. The later Field to Exchange Place survey contributes twelve more. No whole block has direct coverage for this Sunday. Unsurveyed streets use procedural stand-ins. The guide follows the chart codes.
+
+- B10, D140. The 1929 Titche-Goettinger store spans Main to Elm along St. Paul. Nine bays at each end and sixteen on the west frame three large entrances. The top floor has paired arched lights. The trade symbols are original drawings based on the nomination. Exclude the 1955 enlargement. The nearby White Plaza is schematic.
+- A1, B1, C1 and C12, D63 and D141–144. Distinguish the 501 Elm warehouse, Criminal Courts and County Records. Omit the 1955 annex and Old Red’s central clock tower, removed in 1919. The Municipal Building presents its columned portico to Harwood. The rear work is simplified.
+- B8, C8–10, D143 and earlier Ervay and Akard sources. The 17-story Kirby joins the Wilson, Adolphus, Magnolia, Neiman Marcus and Mercantile. Wilson retains both recessed courts and their side walls.
+- D4, E4 and F4, D99, D103 and D147. The Santa Fe office mass uses twenty floors from D99. D147 counts eighteen. The rear ten-story warehouse, merchandise rooms, cold storage and trapezoidal Young Street block represent four separate functions. Spacing, heights and loading docks are estimates. Underground operations are unresolved.
+- D5 and E5, D15, D55, D145–146 and D148–149. The Baker faces Commerce at Akard, with the Power & Light lobby nearby and its taller wing facing Jackson. The Interurban has a Jackson frontage with rear sheds. The model follows D15’s 21 floors for Bell at 308 South Akard. D148 counts 24. The modern parcel only informs which side of Akard to use. Exclude 311 South Akard, dated 1948.
+- B4–6, C4–7 and B7W, D08, D09 and D139. The 98 primary sections and 81 secondary parts are mapped features, sometimes joined in one building. Fit each block independently to the simplified grid and retain the stepped footprints. Use the lower marked height or estimate 12 feet per floor plus 3 feet when unmarked, with explicit roof exceptions in model/trace.py. Omit ambiguous wall traces B7W-R01 and R07. Do not interpret internal details or overhangs as independent buildings. The corrected sheets reflect May 1950. Names and visible shop treatments are provisional. The bank uses its pre-1954 Republic name.
+- To regenerate the compact dataset from the project survey exports, run `python model/trace.py Dallas_1947_Lamar_Field.csv Dallas_1947_B7W.csv` with paths to the two CSVs. The included JSON suffices for rebuilding. No original Sanborn sheet, photograph or third-party illustration is distributed in the game.
 
 **Ervay Street • Reviewed December 25, 2026.** The main buildings probably stood in these forms in March 1947. Their exact dimensions and uses that Sunday are uncertain. Consult the project register for provenance, access limits and the next checks.
 
@@ -125,9 +123,9 @@ The character downloads are used under the [Poly Molly Free License, version 1.2
 
 ## Development
 
-With Node 24 or newer, run `node build.mjs` then `npm test` in `_1947`. The build reads src/frame.html, src/*.ts, model/trips.json, model/PCC620.glb and the embedded character data in dist/index.html. Keep a copy of the finished build in place for a clean rebuild. This directory omits the private GLBs and intermediate cache. Edit colorways and tailoring in src/cast.ts to change the wardrobe. For a different model export run `python model/people.py "path/to/glbs"` with the six original named GLBs, Python 3.10+, NumPy and Pillow. The converter samples the 25-joint clips and writes model/people.cache. The next build prefers that file. The Wilson regression test checks the building bounds and wall coverage on seven office floors, including the four side walls of the light courts. The tests sample the timetable every five seconds and cover boarding, seating, walking, the store threshold, dialogue, directions, drink state, connected walking routes, clock hands and animated characters. The standalone test checks the display viewer, Mercantile clock, map shortcuts, controls and audio events through simulated DOM, pointer lock, Web Audio and WebGL interfaces. For an optional offscreen check run `node tests/play.cjs --frames` and `python tests/render.py` with PySide6 and desktop OpenGL. These commands write large buffers and 21 JPEG views in the ignored `.renders/` directory. The render check approximates the text atlas with Qt and omits the HTML overlays. Verify pointer lock, audio output, frame pacing and Babylon.js in a live browser.
+With Node 24 or newer, run `node build.mjs` then `npm test` at the project root. The build reads src/frame.html, src/*.ts, model/trips.json, model/sections.json, model/PCC620.glb and the embedded character data in dist/index.html. Keep a copy of the finished build in place for a clean rebuild. The source archive omits the private GLBs and intermediate cache. Edit colorways and tailoring in src/cast.ts to change the wardrobe. For a different model export run `python model/people.py "path/to/glbs"` with the six original named GLBs, Python 3.10+, NumPy and Pillow. The converter samples the 25-joint clips and writes model/people.cache. The next build prefers that file. The Wilson regression test checks the building bounds and wall coverage on seven office floors, including the four side walls of the light courts. The tests sample the timetable every five seconds and cover boarding, seating, walking, the store threshold, dialogue, directions, drink state, connected walking routes, clock hands and animated characters. The standalone test checks the display viewer, Mercantile clock, map shortcuts, controls and audio events through simulated DOM, pointer lock, Web Audio and WebGL interfaces. For an optional offscreen check run `node tests/play.cjs --frames` and `python tests/render.py` with PySide6 and desktop OpenGL. These commands write large buffers and 31 JPEG views in .renders. The render check approximates the text atlas with Qt and omits the HTML overlays. Verify pointer lock, audio output, frame pacing and Babylon.js in a live browser.
 
-Run `node tests/standalone.cjs --soak` to step through twenty simulated minutes at four mock frame submissions per second, followed by time changes. The test checks the buffer budget, release of old block geometry, total live allocations and coverage of all 13 stops. Actor buffers are retained at their peak per outfit. It records requested geometry bytes and excludes textures, browser overhead, GPU driver allocations and Babylon.js. This accelerated regression test does not change the in-game clock rate. For a real device check, start a ride, press P, and compare the stats before and after two full round trips. Repeat at night and after visiting the store. Validation used scripted interaction and an offscreen OpenGL renderer. Browser frame rates, physical mouse capture and audio need a live check.
+Run `node tests/standalone.cjs --soak` to step through twenty simulated minutes at four mock frame submissions per second, followed by time changes. The test checks the buffer budget, release of old block geometry, total live allocations and coverage of all 14 stops. Actor buffers are retained at their peak per outfit. It records requested geometry bytes and excludes textures, browser overhead, GPU driver allocations and Babylon.js. This accelerated regression test does not change the in-game clock rate. For a real device check, start a ride, press P, and compare the stats before and after two full round trips. Repeat at night and after visiting the store. Validation used scripted interaction and an offscreen OpenGL renderer. Browser frame rates, physical mouse capture and audio need a live check.
 
 The editable source models can also be regenerated in this order.
 
@@ -137,6 +135,26 @@ The editable source models can also be regenerated in this order.
 4. Repeat the Node build and tests. Before expansion, check the ride, controls, door clearance, stable frame pacing and memory on a representative integrated-graphics laptop.
 
 ## Source references
+
+- [D08 · Corrected insurance atlas](<https://www.loc.gov/item/sanborn08492_013/>)
+- [D09 · Earlier insurance atlas](<https://www.loc.gov/item/sanborn08492_007/>)
+- [D15 · Downtown historic district](<https://npgallery.nps.gov/GetAsset/1d96136c-3f14-4ea3-984e-3cf240f0fe58/>)
+- [D55 · Interurban Building](<https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Interurban%20Building%20Landmark%20Nomination.pdf>)
+- [D63 · Dallas County buildings](<https://www.dallascounty.org/Assets/uploads/docs/plandev/historical/Chronicle/2018/spring2018chronicle.pdf>)
+- [D99 · Santa Fe terminal history](<https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Santa%20Fe%20II%20National%20Register%20Form.pdf>)
+- [D103 · Santa Fe No. 2](<https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Santa%20Fe%20II%20Landmark%20Nomination.pdf>)
+- [D138 · Main Street comparison](<https://flashbackdallas.com/2021/08/16/downtown-dallas-in-color-1940s-1950s/>)
+- [D139 · Republic National Bank](<https://atlas.thc.texas.gov/NR/pdfs/05001543/05001543.pdf>)
+- [D140 · Texas Historical Commission · Titche-Goettinger Department Store nomination](<https://atlas.thc.texas.gov/NR/pdfs/96000586/96000586.pdf>) · National Register 96000586, PDF pp. 3–4 and 13, description, entrance medallions, opening and additions. Search the PDF by street name.
+- [D141 · National Park Service · 501 Elm warehouse description](<https://npgallery.nps.gov/GetAsset/46c02f0c-eff8-4f58-8a61-f298233bd7d9/>) · NPGallery 46c02f0c, PDF p. 17, 501 Elm Street, notes 38 onward.
+- [D142 · Texas Historical Commission · Old Red Courthouse](<https://atlas.thc.texas.gov/Details?atlasnumber=5113006811&fn=print>) · Marker 5113006811, Marker Text, clock tower removal paragraph.
+- [D143 · SAH Archipedia · The Kirby (Busch Building)](<https://sah-archipedia.org/buildings/TX-02-DS24>) · TX-02-DS24, architectural description and renovation paragraph.
+- [D144 · City of Dallas · Harwood Historic District nomination](<https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf>) · PDF p. 3, continuation sheet, Municipal Building on Harwood. Compare D15.
+- [D145 · SAH Archipedia · Dallas Power and Lighting Company Building](<https://sah-archipedia.org/buildings/TX-02-DS17>) · TX-02-DS17, opening description of lobby, tower and setbacks.
+- [D146 · Ranger Daily Times · Baker Hotel opening coverage](<https://newspapers.swco.ttu.edu/bitstreams/3ce46ada-a553-44dd-ad07-8e03bdec4b31/download>) · Texas Tech Southwest Collection, Sunday edition, p. 3, Baker Hotel, search for Akard street veranda.
+- [D147 · SAH Archipedia · Santa Fe Terminal Complex](<https://sah-archipedia.org/buildings/TX-02-DS14>) · TX-02-DS14, 1114 Commerce St., both paragraphs after the architect attribution.
+- [D148 · City of Dallas · Downtown Dallas historic property inventory](<https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/DCH%20documents/Demolition_Delay/Downtown_Dallas_Historic_Survey_2003.pdf>) · Property inventory, rows 4 and 6, Akard South, 308 and 311. Compare the D15 table.
+- [D149 · City of Dallas · City Plan Commission revised docket](<https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/08-06-2020_CPC_Docket_REVISED.pdf>) · Revised docket PDF p. 128, CA 2006150001, aerial with 308 S Akard parcel.
 
 - [D72 · City of Dallas · Mercantile Bank Building nomination](<https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Mercantile%20Bank%20Building%20Landmark%20Nomination.pdf>)
 - [D60 · Dallas Municipal Archives · Street Lighting Project Photographs](<https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_2013-001.aspx>)
@@ -161,3 +179,5 @@ The editable source models can also be regenerated in this order.
 - [D53 · Trolley Wire, August 1989, Dallas section](https://www.sydneytramwaymuseum.com.au/tramway/wp-content/uploads/2023/07/238-Trolley-Wire-Aug-1989.pdf)
 - [D78 · 1953 route key](https://www.geographicus.com/P/AntiqueMap/dallas-mhwest-1953)
 - [Babylon.js](https://github.com/BabylonJS/Babylon.js) (Apache 2.0), [Eclipse SUMO](https://sumo.dlr.de/), [Blender](https://www.blender.org/), [QGIS](https://qgis.org/). No third-party photographs, historic maps or music are embedded.
+
+

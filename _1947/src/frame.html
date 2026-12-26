@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Dallas 1947 · Seventh Line | Ervay to Young</title>
+<title>Dallas 1947 · Seventh Line | St. Paul to Young</title>
 <style>
 :root{--ink:#182926;--paper:#fff1d3;--amber:#ffc15b;--red:#a73921;--panel:#142925f2;color:var(--paper);font:16px/1.45 "Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}body{background:#223a38;margin:0;overflow:hidden;user-select:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:hover{color:var(--amber)}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
@@ -138,15 +138,29 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
 @media(max-width:760px){#windowTour{width:min(92%,330px);bottom:53px;justify-content:space-between;gap:6px}#windowTour b{font-size:18px}.actions{right:5vw;display:grid;grid-template-columns:1fr 1fr}.actions button{min-height:37px;padding:8px}}
 @media(max-width:450px){.tools button{padding:6px}.tools{gap:3px}.tools kbd{display:none}}
 @media(max-height:545px){#intro .actions{position:absolute;left:48%;right:3%;bottom:18%;grid-template-columns:1fr 1fr;display:grid}#intro .actions button{min-height:34px;font-size:10px;padding:7px}.kicker{display:none}}
+.folio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-top:14px}
+.folio button{color:#193e38;background:#fff9e466;text-align:left;padding:8px 10px;border-left:4px solid #345979;display:grid;grid-template-columns:1fr 42px;align-items:center;gap:5px;min-height:60px}
+.folio button:hover,.folio button:focus-visible{background:#ffdc96;color:#432c20}
+.folio b{display:block;font:bold 17px Georgia,serif}
+.folio small{display:block;margin-top:4px;font:12px/1.3 'Segoe UI',sans-serif}
+.folio i{text-align:right;font:bold 13px Georgia;color:#794829}
+.folio svg{width:44px;height:48px}
+.folio .survey{border-color:#126756}
+.guideNav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.guideNav button{font:bold 13px 'Segoe UI',sans-serif;padding:9px 14px;border:1px solid #2e5848}
+.guideNav button[aria-pressed=true],.guideNav button:hover{background:#204e43;color:#fff2cc}
+@media(max-width:880px){.folio{grid-template-columns:repeat(2,1fr);gap:7px}.folio b{font-size:15px}}
+@media(max-width:540px){.folio{grid-template-columns:1fr}.guideNav button{padding:7px;font-size:11px}#intro .actions{gap:5px;bottom:12%}#intro .actions button{letter-spacing:.048em}}
+@media(max-height:415px){#intro .actions button{min-height:26px;padding:5px}#intro .actions{gap:4px}}
 </style></head>
 <body><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
 <section id="intro">
 <div class="seal"><span class="badge">16</span><div><div class="micro">Streetcar line</div><div class="dest">Seventh</div></div></div>
 <div class="kicker">Sunday &nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
-<p>Main at Ervay &nbsp;→&nbsp; Record at Young</p>
+<p>Main at St. Paul &nbsp;→&nbsp; Record at Young</p>
 <div id="load">Preparing the street…</div>
-<div class="actions" id="actions" hidden><button class="primary" id="ervay">Explore Ervay</button><button class="outline" id="quick">Ride all 13 stops &nbsp; →</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Phase 5 &nbsp; / &nbsp; Seventh Line</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<div class="actions" id="actions" hidden><button class="primary" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
+<footer><span class="micro">Phase 6 &nbsp; / &nbsp; Seventh Line</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
@@ -159,7 +173,7 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
  <button class="tool" id="mapBtn" aria-label="Route map" title="Route map (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
  <button class="tbtn" id="helpBtn" aria-label="Controls" title="Controls (H)">?</button>
  </div></div>
- <button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em>Route · M</em></label><div class="track"><div id="routeRun"></div><i style="left:0.0000%"></i><i style="left:8.3333%"></i><i style="left:16.6667%"></i><i style="left:25.0000%"></i><i style="left:33.3333%"></i><i style="left:41.6667%"></i><i style="left:50.0000%"></i><i style="left:58.3333%"></i><i style="left:66.6667%"></i><i style="left:75.0000%"></i><i style="left:83.3333%"></i><i style="left:91.6667%"></i><i style="left:100.0000%"></i><span id="bead"></span></div></button>
+ <button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em>Route · M</em></label><div class="track"><div id="routeRun"></div><i style="left:0.0000%"></i><i style="left:7.6923%"></i><i style="left:15.3846%"></i><i style="left:23.0769%"></i><i style="left:30.7692%"></i><i style="left:38.4615%"></i><i style="left:46.1538%"></i><i style="left:53.8462%"></i><i style="left:61.5385%"></i><i style="left:69.2308%"></i><i style="left:76.9231%"></i><i style="left:84.6154%"></i><i style="left:92.3077%"></i><i style="left:100.0000%"></i><span id="bead"></span></div></button>
  <button id="storeGuide" hidden>Skillern’s • View map</button><div class="cross"></div><div id="notify" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection &nbsp;·&nbsp; 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt"><kbd>E</kbd><span id="hint"></span></button>

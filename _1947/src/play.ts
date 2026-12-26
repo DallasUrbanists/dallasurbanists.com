@@ -27,7 +27,7 @@ function exitRide(){
  crossDoor(cam,camera(),-1)
  notify('You’re on '+stops[train.i])
 }
-let sec=16*3600+20*60+2,mode='intro',panel='',last=0,noticeEnd=0,boardedAt=-1,seatSide=1,seatZ=0
+let sec=originTime+3,mode='intro',panel='',last=0,noticeEnd=0,boardedAt=-1,seatSide=1,seatZ=0
 let player={x:34.7,z:9.01,yaw:2.202,pitch:0},rideZ=4.19,bench=null,walkCycle=0,walking=false
 let train=transit(sec),traffic=automobiles(sec),travelers=people(sec),draw,engineName=''
 let viewing=false,windowNo=0
@@ -71,7 +71,7 @@ function board(){
 function leave(i){
  viewing=false
  let s=platforms[i]
- player={x:s.x,z:s.z,yaw:i===0?PI+.947:i===1?PI-.87:i===2?PI+.68:s.vertical?1.18:PI-.48,pitch:i<=1?.17:.012};mode='foot';bench=null
+ player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
 }
 function start(direct=false){
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
@@ -102,6 +102,7 @@ function action(){
    if(canBoard())return 'Board streetcar'
    if(benches.some(q=>dist(player,q)<2.53))return 'Sit on bench'
    if(nearPlatform()>=0)return 'Show next streetcar'
+   if(atTitche(player))return 'About Titche-Goettinger'
    if(dist(player,{x:0,z:0})<6)return 'Inspect the turn'
  }
  if(mode==='bench')return 'Stand up'
@@ -116,6 +117,7 @@ function interact(){
  if(panel||mode==='intro')return
  let cmd=action()
  if(viewing){toggleView(viewing);return}
+ if(cmd==='About Titche-Goettinger'){show('titche');return}
  if(cmd==='Browse the windows'){windowNo=windowIndex(player);toggleView('windows');return}
  if(cmd==='See the Mercantile clock'){toggleView('bank');return}
  if(cmd==='About Neiman Marcus'){show('main');return}
@@ -195,7 +197,7 @@ function camera(){
  let v={...player,y:1.636+(curb(player)>7.68?.15:0)+(walking?.024*sin(walkCycle):0),zoom:1.61}
  if(mode==='intro'){
    let aspect=innerWidth/innerHeight
-   return {x:811,y:79,z:136,yaw:aspect<1?2.165:1.926,pitch:aspect<1?.031:.11,zoom:aspect<1?1.21:1.86}
+   return {x:950,y:2.59,z:85.9,yaw:aspect<1?.943:.827,pitch:aspect<1?.212:.292,zoom:aspect<1?1.15:1.57}
  }
  if(mode==='foot'&&Math.abs(player.x-704)<12&&player.z<0&&player.z> -83)v.zoom=1.61-.233*clamp((v.pitch-.2)/.3,0,1)
  if(mode==='foot'&&Math.abs(player.x-880)<13&&player.z>93)v.zoom=1.36
@@ -241,11 +243,13 @@ function updateHud(cam){
  }
  $('storeGuide').hidden=viewing||station||aboard()||mode==='bench'||inside||dist(player,threshold)<3
  $('storeGuide').textContent=(dist(player,threshold)<54?'Skillern’s · '+Math.round(dist(player,threshold))+' m':'Stop '+(i+1)+' · '+stops[i])+'  · Map [M]'
- if(player.x>791&&player.z>=-12&&player.z<164){
+ if(player.x>950&&player.x<1035&&player.z>57&&player.z<190){
+   $('storeGuide').textContent='Titche-Goettinger  ·  Field guide [B]'
+ }else if(player.x>791&&player.x<=950&&player.z>=-12&&player.z<164){
    $('storeGuide').textContent=(player.z>102?'Walk south to Main':player.x<880?'Neiman Marcus  ·  1618 Main':'Mercantile  ·  C for clock')+'  ·  M'
  }else if(player.x>667&&player.z>39&&player.z<111){
    $('storeGuide').textContent=(player.x>716?'West to Akard':player.x<692?'East to Akard':'South to Commerce')+'  ·  Adolphus & Magnolia  ·  M'
- }else if(player.x>662&&player.z>=-77&&player.z<=39){
+ }else if(player.x>662&&player.x<810&&player.z>=-77&&player.z<=39){
    $('storeGuide').textContent='Adolphus & Magnolia  ·  G for Pegasus'
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
@@ -271,12 +275,15 @@ function show(which){
  keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='talk'?'conversation':which==='map'?'atlas':''
+ $('sheet').className=which==='talk'?'conversation':which==='map'||which==='guide'?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; March 2</div>'
- if(['talk','menu','goods','history'].includes(which)){
+ if(which==='guide'){fieldGuide()}
+ else if(which==='titche'){
+  out.innerHTML=kicker+'<h2>Titche-Goettinger</h2><p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
+ }else if(['talk','menu','goods','history'].includes(which)){
    shopPage(which)
  }else if(which==='main'){
   out.innerHTML=kicker+'<h2>Main at Ervay</h2><p><b>Neiman-Marcus</b> moved to this corner in 1914. New space opened in 1927 and 1928. From the Main Street sidewalk, look for four floors of cream terra cotta. The two extra stories came in the 1950s.</p><p><b>Across Ervay</b>, the Mercantile National Bank rose in 1943. Its pink granite entrances face Main and Commerce. The clock still had wooden faces in 1947. The weather spire came in 1958.</p><p>The two exteriors are interpretations. The merchandise and signs are original designs for this scene. Sunday opening hours are unknown.</p><button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
@@ -295,11 +302,11 @@ function show(which){
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Walk / run','W A S D / Shift'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
-  $('home').onclick=()=>{viewing=false;mode='intro';sec=16*3600+1202;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
+  $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
- out.innerHTML=kicker+'<h2>Following the Seventh</h2><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. The game does not portray segregation and its effects on access and travel.</p><p><b>The timetable.</b> Thirteen illustrative stops connect Main at Ervay to Record at Young on a 1.21 km reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134</div><small>Phase 5 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML=kicker+'<h2>Following the Seventh</h2><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. The game does not portray segregation and its effects on access and travel.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a 1.30 km reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134</div><small>Phase 6 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  $('close').focus()
 }
@@ -313,7 +320,9 @@ $('skyBtn').onclick=()=>toggleView()
 $('bankBtn').onclick=()=>toggleView('bank')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
-$('ervay').onclick=()=>{start();sec=originTime+3;refresh();ervayStart()}
+$('stpaul').onclick=()=>{start();sec=originTime+3;refresh();visitSite(0)}
+$('guide').onclick=()=>show('guide')
+$('ervay').onclick=()=>{start();sec=originTime+service[1].at+3;refresh();ervayStart()}
 $('shopWindows').onclick=()=>{start();visitNeiman(true)}
 $('akard').onclick=()=>{start();akardStart()}
 exitButton.onclick=()=>{if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
@@ -326,6 +335,7 @@ $('close').onclick=resume
 addEventListener('keydown',(e:KeyboardEvent)=>{
  let k=e.key.toLowerCase()
  if(k==='escape'){if(panel)resume();else if(mode!=='intro')releaseLook();return}
+ if(panel==='guide'&&k==='b'){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
  if(mode==='intro')return
  if(e.altKey||e.metaKey||e.ctrlKey)return
@@ -333,7 +343,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
   diagnostics=!diagnostics;framesMs=[];slow=0;runSeconds=0;reportAt=0
   $('stats').hidden=!diagnostics;$('stats').textContent='Sampling frames…'
  }
- if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','m','h','t','x','g','c'].includes(k)){
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','m','h','t','x','g','c','b'].includes(k)){
    e.preventDefault()
    if(e.repeat)return
    keys.add(k)
@@ -343,6 +353,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='e'&&!crossing)interact()
    if(k==='x')exitButton.onclick()
    if(k==='m')show('map')
+   if(k==='b')show('guide')
    if(k==='t')show('time')
    if(k==='h')show('help')
  }

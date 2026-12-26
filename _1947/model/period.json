@@ -3,6 +3,7 @@
   "include_undated_1947_office": false,
   "wilson_1513": "predecessor",
   "predecessor_infill": true,
-  "hold": [],
-  "grid": {}
+  "hold": ["E4Ca-P03", "E4Ca-X01"],
+  "grid": {"F5W":[8,-3,64],"F5E":[9,-3,64],"F6":[10,-3,64],"F7W":[11,-3,28],"F7E":[11,-3,30,34],"F8":[12,-3,64]},
+  "D6E_comparison": true
 }

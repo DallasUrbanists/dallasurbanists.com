@@ -118,7 +118,7 @@ function run(){
  for(let i=0;i<14;i++)for(let j=-2;j<5;j++)assert(visited.has(cell(i*88,88*(1-j))))
  for(let p of [...platforms,threshold,berth,{x:695,z:26},{x:733,z:10},{x:864,z:79},{x:910,z:79},{x:889,z:44}])assert(visited.has(cell(Math.round(p.x),Math.round(p.z))))
  assert(visited.has(cell(18,18)))
- assert.equal(visits.length,38)
+ assert.equal(visits.length,72)
  for(let i=0;i<visits.length;i++){
    visitSite(i)
    const {x,z}=player
@@ -130,7 +130,7 @@ function run(){
  assert.equal(Object.keys(SECTIONS).length,manifest.count.traced_blocks)
  assert.equal(manifest.features.length,manifest.count.feature_rows)
  for(const f of manifest.features){
-  if(f.disposition==='excluded'||f.disposition==='withheld')assert(!parts.some(p=>p.id===f.id))
+  if(['excluded','withheld','metadata'].includes(f.disposition))assert(!parts.some(p=>p.id===f.id))
   else if('PR'.includes(f.role))assert(parts.some(p=>p.id===f.id),f.id)
  }
  for(const r of parts){
@@ -144,6 +144,33 @@ function run(){
   assert(target>0&&Math.abs(target-total)<.001,r.id)
  }
  for(let z=96;z<168;z++)assert(visited.has(cell(660,z)))
+ for(let z=-80;z<=0;z++)assert(visited.has(cell(227,z)),'Greyhound drive')
+ for(let z=180;z<=260;z++)assert(visited.has(cell(1100,z)),'Olive Street')
+ for(const [x,name] of [[837,'Lane'],[928,'Prather'],[528,'Kendall']])
+  for(let z=-80;z<=-8;z++)assert(visited.has(cell(x,z)),name+' passage '+z)
+ for(let z=-165;z<=-115;z++)assert(visited.has(cell(818,z)),'terminal aisle '+z)
+ for(const p of [[756,-35],[738,-113],[395,-60]])assert(visited.has(cell(...p)),'court/lot '+p)
+ for(const x of [485,491,476])for(let z=-166;z< -155;z++)assert(visited.has(cell(x,z)),'Wood freight bay '+x+','+z)
+ for(let z=-99;z>=-108;z--)assert(visited.has(cell(485,z)),'Jackson freight bay '+z)
+ for(const xy of [[395,-118],[685,-146],[653,-119]])assert(visited.has(cell(...xy)),'E4 yard '+xy)
+ assert(!blocks.some(v=>v.b===-2&&[5,6].includes(v.a)))
+ assert(!parts.some(v=>['E4Ca-P02','E4Ca-P03','E4E-P07'].includes(v.id)))
+ for(let x=1034;x<=1045;x++)assert(openPoint({x,z:-133}),'gas link '+x)
+ assert(!SECTIONS.E8.some(q=>q.id==='E8-O01'))
+ assert(!SECTIONS.D6E.some(x=>x.id==='D6E-P01'))
+ for(let i=5;i<=10;i++)assert(SECTIONS.E5E.some(r=>r.id==='E5E-R'+String(i).padStart(2,'0')&&r.y>4))
+ assert(SECTIONS.D4C.some(r=>r.id==='D4Ca-P01')&&SECTIONS.D4C.some(r=>r.id==='D4Cb-P01'))
+ console.log('Terminal aisle, yard roofs, three courts, Lane, Prather, Kendall and two-sheet join passed')
+ for(let z=-255;z<=-185;z++)assert(visited.has(cell(1011,z)),'Park Ave '+z)
+ for(let x=980;x<=1008;x++)assert(visited.has(cell(x,-220)),'F7W alley '+x)
+ for(const xy of [[905,-214],[933,-220],[1085,-217],[1019,-241],[1003,-196]])assert(visited.has(cell(...xy)),'F court '+xy)
+ for(const k of ['F7W-P02','F7E-P03','F7E-R01','F7E-O03','F6-P12','F6-R06','F8-P08','F8-R03'])assert(!parts.some(v=>v.id===k))
+ const ports=SECTIONS.F7E.filter(r=>r.f==='portico')
+ assert.equal(ports.length,2)
+ for(const p of ports)for(const [x,z] of p.columns)assert(!openPoint({x,z}))
+ for(const xy of [[841,-211],[822,-203],[751,-200],[741,-225]])assert(visited.has(cell(...xy)),'F5 opening '+xy)
+ assert.equal(SECTIONS.F5W.find(r=>r.id==='F5W-I01').h,30.48)
+ console.log('Six Wood–Young blocks, both porticoes, Park Avenue, alleys, parking and exclusions passed')
  const check={}
  for(const b in PARCELS.frames){
   const [left,low,right,high]=PARCELS.frames[b]

@@ -27,9 +27,11 @@ for(const [b,shapes] of Object.entries(PARCELS.collision) as any){
   }
  }
 }
+const woodSupports=['F5E','F5W','F6','F7E','F8'].flatMap(k=>SECTIONS[k].flatMap(r=>r.columns?r.columns.map(([x,z])=>[x,z,.61]):r.f==='motor'||r.id==='F5E-P06'?r.p.map(([x,z])=>[x,z,.31]):[]))
 function surveyWalk({x,z}){
+ if(z< -188&&x>715&&woodSupports.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d)) return false
  const a=Math.floor(x/88),b=Math.floor(z/88)
- if(!byCell.has(a+'/'+b)&&!(b===1&&a===5||b===0&&a===9))return false
+ if(!(b===2&&(a===5||a===9))&&!byCell.has(a+'/'+b)&&!(b===-2&&(a===5||a===6)||Math.abs(b)===1&&a===5||b===0&&a===9))return false
  if(x>1067.53&&x<1071&&z>30.7&&z<57.7)return false
  for(const row of shellCells.get(Math.floor(x/8)*1000+Math.floor(z/4))||[]){
   let inside=false
@@ -56,12 +58,12 @@ function veneer(g,key,w,designW,dy,fn,raise=0,depth=1){
   g.c.push(q.c[i],q.c[i+1],q.c[i+2]);g.uv.push(q.uv[j],q.uv[j+1])
  }
 }
-const streetNames={...surveyNames,'B7W-P11':'REPUBLIC NATIONAL BANK','B7E-P06':'FIRST NATIONAL BANK','B7E-P02':'KRESS',
+const streetNames={'A1-P01':'501 ELM','B1-P01':'CRIMINAL COURTS','B1-P04':'COUNTY RECORDS','B11-P01':'CAMPBELL HOTEL','B11-P16':'CARSON MANOR','A10-P08':'MAJESTIC','A10-P05':'MELBA','D3E-P03':'GREYHOUND','B3E-P03':'SANGER BROTHERS','A8-P06':'TELENEWS','A8-P08':'CAPITOL','A8-P09':'RIALTO',...surveyNames,'B7W-P11':'REPUBLIC NATIONAL BANK','B7E-P06':'FIRST NATIONAL BANK','B7E-P02':'KRESS',
  'B8W-P10':'KIRBY BUILDING','B8W-P12':'A. HARRIS & CO.','B8E-P11':'PRAETORIAN',
  'B8E-P06':'WILSON','B10-P16':'WHITE PLAZA','C8-P09':'ADOLPHUS ARCADE','C8-P12':'ANDREWS',
  'C9-P01':'SOUTHWESTERN LIFE','C9-P08':'DALLAS NATIONAL BANK','C9-P31':'SAM HOUSTON',
  'C10-P21':'METROPOLITAN BUSINESS COLLEGE','C11-P04':'COKESBURY','C12-P08':'WESTERN UNION'}
-const stoneByStyle={ashlar:'dec6a3',titche:'f3e2c4',plaza:'b67b58',kirby:'e5cba0',wilson:'c9ab82',harris:'d3b38e',
+const stoneByStyle={concreteblock:'aba393',...southernStone,ashlar:'dec6a3',titche:'f3e2c4',plaza:'b67b58',kirby:'e5cba0',wilson:'c9ab82',harris:'d3b38e',
   mercantile:'d5bd95',magnolia:'d9bc96',neiman:'e4d1ad',adolphus:'b57754',municipal:'dacfae',western:'dfcba9',
   cokesbury:'b17551',first:'caac85',states:'cd966b',republic:'d9b480',praetorian:'b4815d',dallas:'c9ae88',
   life:'c79f74',arcade:'c88461',kress:'ecd8b1',volk:'dcbd8d',sumpter:'dfcbaa',maurice:'b57758',southland:'b06b4c',
@@ -80,9 +82,36 @@ function trimEdge(g,a,b,c,d){
 function surround(g,r){
  const [x,z,u,v]=surveyBounds(r),w=u-x,d=v-z,h=r.h,y=r.y||0
  if(r.f==='dome'){lantern(g,(x+u)/2,y,(z+v)/2,Math.min(w*.61,(h-y)*.5),oxide);return}
+ if(r.f==='motor'){
+  slab(g,r,h,'736458');slab(g,r,y,'ab9276')
+  for(let i=0;i<r.p.length;i++){
+   const a=r.p[i];g.pole(a[0],y/2,a[1],.074,y,ink,6)
+   let span=trimEdge(g,...a,...r.p[(i+1)%r.p.length])
+   g.front(0,y+.09,0,span,.18,'785341');g.set()
+  }
+  return
+ }
+ if(r.f==='gaslink'||r.f==='glass'){
+  slab(g,r,h,r.f==='gaslink'?'af8b74':'678082');slab(g,r,y,'927059')
+  for(let i=0;i<r.p.length;i++){
+   const span=trimEdge(g,...r.p[i],...r.p[(i+1)%r.p.length])
+   g.front(0,(y+h)/2,0,span,h-y,'bc9368')
+   if(r.f==='gaslink'&&span>2)lights(g,span,y+.33,h-.31,Math.round(span/1.62),1,1,'486259')
+  }
+  return
+ }
  if(r.f==='parking'){
   slab(g,r,h,'867e71')
   return
+ }
+ if(r.id==='E4W-X02'||r.id.startsWith('E4E-X')){
+  const cx=(x+u)/2
+  for(let i=0;i<=6;i++){
+   const cz=z+.69+(d-1.38)*i/6
+   if(r.id==='E4E-X03'&&i>4)continue
+   for(const side of [-1,1])g.block(cx+side*w*.312,y/2,cz,.115,y,.115,ink)
+   g.block(cx,y-.09,cz,.79*w,.18,.11,ink)
+  }
  }
  if(r.f==='escape'){
   g.set((x+u)/2,(z+v)/2,d>w?PI/2:0)
@@ -236,8 +265,32 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
   }
   return
  }
+ if(f==='hallroof'){panel(lo,hi);return}
+ if(f==='oldred'){
+  g.front(0,hi/2,0,w,hi,'a84229')
+  if(w>2){
+   let bays=Math.max(1,Math.floor(w/3.5))
+   for(let a=0;a<bays;a++)for(let j=0;j<4;j++){
+    const x=w*((a+.5)/bays-.5)
+    sash(g,x,3+j*5.2,1.31,2.65,close,'d89069')
+    arch(g,x,4.34+j*5.2,1.31,.66,stone)
+   }
+  }
+  if(w>11){
+   const a=w*.49
+   g.quad([[-a,21.8,-.17],[a,21.8,-.17],[0,29.8,-.17],[0,29.8,-.17]],'a84229')
+   for(let s of [-1,1])oblique(g,[s*a,21.7],[0,30],.48,'3c4b54',-.21)
+   rosette(g,0,24.7,-.23,1.42)
+   for(let y of [1.6,6.36,11.56,16.36,21.55])g.block(0,y,-.09,w,.29,.34,'d89069')
+   for(let k=-1;k<=1;k++){arch(g,k*3.5,3.57,3.2,1.7,stone);door(g,k*3.5,3.1,terra)}
+   g.sign(0,6.21,-.29,10.45,.78,'DALLAS COUNTY',bone,'833a28')
+  }
+  return
+ }
  panel(lo,hi)
+ if(r.id.startsWith('F')&&woodFace(g,r,w,j,close,lo,hi,front))return
  if(w<.715||hi-lo<1.2)return
+ if((front||publicSide&&lo>4&&f==='santatwo')&&southFront(g,r,w,j,close))return
  const special=front?landmarkFront(g,r,w,j,close):false
  if(special===true)return
  const trim=f==='kirby'||west||ash?'f3e4cf':hash%2?'dfc79f':'e1c9a7'
@@ -266,8 +319,13 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  let n=Math.max(0,Math.min(r.n-1,Math.round((top-bottom)/((h-4.24)/Math.max(1,r.n-1)))))
  if(first&&!special)n=r.n-1
  let bays=Math.max(1,Math.round(w/(publicSide?2.21+hash%4*.22:3.55)))
+ if(f==='interurban'&&r.id==='E5E-I25'&&w>10)bays=7
  if(west&&front&&w>8)bays=j===2?6:5
  if(r.id==='C11-P04')bays=3
+ if(r.id==='D4W-P03'&&j===2&&w>30){
+  bays=21
+  for(let k=1;k<7;k++)g.block(w*(k/7-.5),h/2,-.105,.45,h,.26,'b69269')
+ }
  let step=w/bays
  if(front&&gothic&&w>3.1&&h>14){
    const stride=w/Math.max(1,Math.round(w/3.94))
@@ -317,6 +375,16 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
   brow(g,w,h-.105,trim,close&&publicSide)
   if(publicSide&&close&&hash%3!==0)for(let a=-w/2+.26;a<w/2-.1;a+=.61)g.front(a,h-.473,-.112,.169,.25,trim)
  }
+ if(front&&j===0&&w>4){
+  if(r.id==='A10-P03')blade(g,w*.23,11,'TOWER','883126')
+  if(r.id==='A8-P15')blade(g,0,9.35,'PALACE','174c51')
+  if(r.id==='B3E-P03')blade(g,w*.32,13,'SANGER','8b2921')
+  if(r.id==='A1-P01')for(let y of [5.38,28.46])g.block(0,y,-.14,w,.43,.65,stone)
+  if(r.id==='B1-P01'||r.id==='B1-P03')for(let k=-2;k<=2;k++){
+   g.pole(k*w/5.4,4.91,-.412,.434,12.76,bone,10,.341)
+   for(let y of [5.13,17.69])g.block(k*w/5.4,y,-.422,1.03,.47,1.05,bone)
+  }
+ }
  if(front&&j===2&&r.id==='C11-P04'){
   for(let a of [-2.41,2.41])g.block(a,h+1.075,0,.12,2.19,.117,ink)
   g.sign(0,h+1.438,-.184,6.88,1.29,'COKESBURY',cream,'702f26')
@@ -329,6 +397,27 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
 }
 function* districtSurvey(g,zones,close){
  for(const zone of zones){
+  if(zone==='D5C'||zone==='D6W'){
+   const cx=zone==='D5C'?837:928
+   g.set();g.tile(cx,-44,5.94,72.6,.163,'79746e')
+   for(const side of [-1,1])g.tile(cx+side*2.71,-44,.18,72.6,.171,'c6b89e')
+  }
+  if(zone==='F7W'){g.set();g.tile(1011,-220,5.21,72.6,.163,'7a7974');for(const x of [1008.5,1013.5])g.tile(x,-220,.17,72.6,.171,'c6b89e')}
+  if(zone==='A11W'){g.set();g.tile(1100,220,5.2,72.6,.163,'7a7974')}
+  if(zone==='A9N'){g.set();g.quad([[890,.163,188],[898,.163,188],[953,.163,252],[945,.163,252]],'7a7974')}
+  if(zone==='E5E'){
+   g.set()
+   g.tile(822.44,-119.52,17.24,15.1,.163,'b2a686')
+   for(let x=815;x<831;x+=3.64)for(let z=-125;z<=-113;z+=5.22){
+    g.pole(x,4.76,z,.024,1.04,ink,5)
+    g.pole(x,4.57,z,.234,.26,'fff2c7',8,.149)
+   }
+   for(let x of [814.37,827.38]){
+    g.block(x,2.92,-126,.42,5.73,.47,'938566')
+    g.block(x,1.39,-126,.47,2.5,.54,'51645c')
+   }
+  }
+  if(zone==='A1'){g.set();roofTank(g,-65,207,31.09)}
   if(zone==='B7W'){
    g.set();g.tile(660.345,132,5.79,64,.163,'7a7974')
    for(let x of [657.76,662.94])g.tile(x,132,.15,64,.176,'aa9d89')
@@ -337,6 +426,12 @@ function* districtSurvey(g,zones,close){
   let progress=0
   for(const r of SECTIONS[zone]){
    g.set()
+   if(r.f==='reserveEntry'){reserveEntry(g,r);continue}
+   if(r.f==='attic'){slab(g,r,r.h,'998e7e');for(let k=0;k<r.p.length;k++){const w=trimEdge(g,...r.p[k],...r.p[(k+1)%r.p.length]);g.front(0,(r.h+r.y)/2,0,w,r.h-r.y,'d1c3ae')}continue}
+   if(r.f==='portico'){portico(g,r);continue}
+   if(r.f==='sanctuaryRoof'){sanctuaryRoof(g,r);continue}
+   if(r.f==='shed'||r.f==='link'){terminalCover(g,r,close);continue}
+   if(r.f==='skybridge'||r.f==='studio'){freightRoof(g,r);continue}
    if(!r.n){surround(g,r);continue}
    const k=hashLot(r.id)
    slab(g,r,r.h,['897b6c','897d70','998978','847a70'][k%4])
@@ -344,6 +439,31 @@ function* districtSurvey(g,zones,close){
    for(const [x,z,u,v,y,h,street] of r.edges){
     const w=trimEdge(g,x,z,u,v)
     streetFace(g,r,w,y,h,street,close,k)
+   }
+   if(r.id==='F5E-P06'){
+    g.set()
+    for(const [x,z] of r.p)g.pole(x,.15,z,.12,r.y,ink,8)
+   }
+   if(r.turrets){
+    g.set()
+    const corners=[[-70,22,39],[-18,22,39],[-18,22,69],[-70,22,69]]
+    const ridge=p=>[p[0]<-44?-55:-33,30,54]
+    for(let j=0;j<4;j++){
+     const a=corners[j],b=corners[(j+1)%4]
+     g.quad([a,b,ridge(b),ridge(a)],'3c4b54',.75+.1*j)
+    }
+    for(const [x,z,rad] of r.turrets){
+     g.set();g.pole(x,0,z,rad,23.32,'a84229',16)
+     for(let y of [1.4,5.14,10.6,16.21,21.5,23.31])g.pole(x,y,z,rad+.12,.36,y>20?'d89069':'877c73',16)
+     for(let k=0;k<10;k++){
+      const a=k*PI/5
+      g.set(x-sin(a)*rad,z-cos(a)*rad,a)
+      for(let j=0;j<4;j++){sash(g,0,3.1+j*5.3,1.14,2.64,close,'d89069');arch(g,0,4.44+j*5.3,1.14,.57,stone)}
+     }
+     g.set();g.pole(x,23.66,z,rad+.24,1.85,'3c4b54',16,rad*.82)
+     g.pole(x,25.51,z,rad*.82,9.14,'3c4b54',16,.05)
+     g.pole(x,34.65,z,.108,1.36,brass)
+    }
    }
    if(r.wg){
     const [x,z,rad]=r.wg

@@ -19,15 +19,27 @@ const streets=['Record','Market','Austin','Lamar','Poydras','Martin','Murphy','F
 Object.assign(avenues,{'-1':'Elm','-2':'Pacific'})
 const extent={west:-91,east:1152,north:273,south:-338}
 const col=x=>clamp(Math.round(x/88),-1,13),row=z=>clamp(Math.round(1-z/88),-2,4)
-const closedCross=p=>(col(p.x)===5&&p.z>=88&&p.z<=176)||(col(p.x)===9&&p.z>=0&&p.z<=88)
+const closedCross=p=>(p.z<-88&&p.z>-176&&[5,6].includes(col(p.x)))||(col(p.x)===5&&p.z<0&&p.z>-88)||(p.z>176&&p.z<264&&[5,9].includes(col(p.x)))||(col(p.x)===5&&p.z>=88&&p.z<=176)||(col(p.x)===9&&p.z>=0&&p.z<=88)
 function offsets(p){return [closedCross(p)?88:p.x-88*col(p.x),p.z-88*(1-row(p.z))]}
-const streetAt=p=>col(p.x)===9&&p.z>44?'Stone':streets[col(p.x)]||'Houston'
+const streetAt=p=>col(p.x)===6&&p.z<0&&p.z>-88?'Kendall':col(p.x)===9&&p.z>44?'Stone':streets[col(p.x)]||'Houston'
 function curb(p){
+ if(p.x>364&&p.x<604&&p.z>-176&&p.z< -88)return Math.min(p.x-352,616-p.x,-p.z-88,p.z+176)
+ if(p.x>364&&p.x<516&&p.z>-88&&p.z<0)return Math.min(p.x-352,528-p.x,-p.z,p.z+88)
+ if(p.z>176&&p.z<264)for(let a of [352,704])if(p.x>a+12&&p.x<a+164)return Math.min(p.x-a,a+176-p.x,p.z-176,264-p.z)
  if(p.x>364&&p.x<516&&p.z>88&&p.z<176)return Math.min(p.x-352,528-p.x,p.z-88,176-p.z)
  if(p.x>716&&p.x<868&&p.z>0&&p.z<88)return Math.min(p.x-704,880-p.x,p.z,88-p.z)
  return Math.min(Math.abs(p.x-88*Math.round(p.x/88)),Math.abs(p.z-88*Math.round(p.z/88)))
 }
 function locationName(p){
+ if(p.z< -184&&p.z> -256&&Math.abs(p.x-1011)<3)return 'Park Avenue'
+ if(p.z< -8&&p.z> -80){
+  if(Math.abs(p.x-837)<4)return 'Lane Street'
+  if(Math.abs(p.x-928)<4)return 'Prather Street'
+ }
+ if(p.x>813.6&&p.x<832&&p.z< -112&&p.z> -131)return 'Interurban concourse'
+ if(p.x>809&&p.x<840&&p.z< -131&&p.z> -164)return 'Interurban yard'
+ if(p.x>1097&&p.x<1103&&p.z>185&&p.z<255)return 'Olive Street'
+ if(p.x>892&&p.x<948&&p.z>188&&p.z<252&&Math.abs(p.z-p.x+703)<8)return 'Live Oak Street'
  if(p.x>657.45&&p.x<663.24&&p.z>96&&p.z<168)return 'Exchange Place'
  const [x,z]=offsets(p),a=avenues[row(p.z)],b=streetAt(p)
  return Math.max(Math.abs(x),Math.abs(z))<20?a+' & '+b:(Math.abs(x)<Math.abs(z)?b:a)+' Street'
@@ -74,7 +86,7 @@ function carPose(tr,age){
 function prepareTraffic(){
  const sweep=Array.from({length:cycle*4},(_,i)=>transit(i/4))
  for(let axis=0;axis<2;axis++)for(let j=axis?0:-2;j<(axis?14:5);j++)for(let k=0;k<cycle/12;k++){
-  if(axis&&(j===9||j===5))continue // No through movements from Browder to Stone.
+  if(axis&&(j===9||j===5||j===6))continue // No through movements from Browder to Stone.
   let path=axis?TRIPS.north:TRIPS.east,cross=axis?j*88:(1-j)*88
   let span=(path[path.length-1]-path[0])/8
   let tr={cross,axis,key:mod(j*3+k+axis,5),start:Math.round((12*k+cross/8-(axis?1.75:0))*4)/4,span,factor:(path.length-1)/10/span,night:!mod(k+j,3)}
@@ -104,18 +116,19 @@ function automobiles(t){
 const gait=(key,s,t)=>{const id=mod(key+Math.floor(key/13),4);return {key,id,v:Math.floor(key/4)%6,anim:t*s/[1.54,1.43,1.48,1.36][id]+key*.317}}
 const walks=[]
 for(let x=-1;x<=13;x++)for(let z=-4;z<=3;z++){
- if(x===9&&z===0||x===5&&z===1)continue
- let long=x===8&&z===0||x===4&&z===1
- for(let j=0;j<(long?20:9);j++){
+ if(z===-2&&(x===5||x===6)||z===2&&(x===5||x===9)||x===9&&z===0||x===5&&Math.abs(z)===1)continue
+ const triple=z===-2&&x===4
+ let long=z===2&&(x===4||x===8)||x===8&&z===0||x===4&&Math.abs(z)===1
+ for(let j=0;j<(triple?27:long?20:9);j++){
  let k=walks.length
- walks.push({x:x*88+(long?88:44),long,z:z*88+44,k,speed:1.06+.048*(k%7),delay:(k*71)%271,r:34.52+.29*(j%3),dir:j%2?1:-1})
+ walks.push({x:x*88+(triple?132:long?88:44),triple,long,z:z*88+44,k,speed:1.06+.048*(k%7),delay:(k*71)%271,r:34.52+.29*(j%3),dir:j%2?1:-1})
 }}
 function people(t){
  let out=[],dark=phase(t)<.45
  for(let w of walks){
   if(w.k%4&&dark)continue
   let {x,z,r,dir,k}=w
-  let a=r+(w.long?44:0),half=2*(r+a),u=mod(t*w.speed*dir+w.delay,half*2)
+  let a=r+(w.triple?88:w.long?44:0),half=2*(r+a),u=mod(t*w.speed*dir+w.delay,half*2)
   let side=u<2*a?0:u<half?1:u<half+2*a?2:3
   let f=u%half
   let p={x:x+[f-a,a,a-f,-a][side],z:z+[-r,f-2*a-r,r,r+2*a-f][side],yaw:(1-side)*PI/2+(dir<0?PI:0),...gait(k,w.speed,t)}
@@ -124,7 +137,7 @@ function people(t){
  // Cross at the north curb between sedan slots. Keep clear of the two
  // approaches where the track curves over a north crosswalk.
  for(let i=0;i<14;i++)for(let j=-2;j<5;j++){
-   if((!i&&j)||i===5&&j===0||i===9&&j===1||i===1&&j===1||dark&&(i+j)%3)continue
+   if((i===5||i===6)&&j===3||(!i&&j)||i===5&&(j===0||j===2)||i===9&&j===1||i===1&&j===1||dark&&(i+j)%3)continue
    let z=88*(1-j)+9.39,x=88*i+4.8
    let hit=i*11-1.75+(z-TRIPS.north[0])/8
    let a=mod(t-hit+6+12*(i+j),48)

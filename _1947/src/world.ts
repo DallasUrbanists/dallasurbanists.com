@@ -188,7 +188,7 @@ function town(){
  for(const b of cells){
    g.set();g.block(b.x,.055,b.z,72.6,.19,72.6,'cfbfa4')
    for(let i=0;i<4;i++){
-    if(b.z===132&&(b.x===396&&i===3||b.x===484&&i===1)||b.z===44&&(b.x===748&&i===3||b.x===836&&i===1))continue
+    if(b.z===-132&&([396,484].includes(b.x)&&i===3||[484,572].includes(b.x)&&i===1)||b.z===220&&([396,748].includes(b.x)&&i===3||[484,836].includes(b.x)&&i===1)||(b.z===132||b.z===-44)&&(b.x===396&&i===3||b.x===484&&i===1)||b.z===44&&(b.x===748&&i===3||b.x===836&&i===1))continue
     g.set(b.x,b.z,i*PI/2)
     for(let j=-36;j<=36;j+=2)g.tile(j,-34.13,.022,4.3,.154,'9e9082')
     g.tile(0,-36.13,72.6,.32,.156,'ecdcbe')
@@ -197,7 +197,7 @@ function town(){
    }
  }
  g.set()
- for(const [cx,cz] of [[440,132],[792,44]]){
+ for(const [cx,cz] of [[440,-132],[528,-132],[440,-44],[440,132],[792,44],[440,220],[792,220]]){
  g.block(cx,.055,cz,15.41,.19,72.6,'cfbfa4')
  for(let s of [-1,1]){
   g.tile(cx,cz+s*36.13,15.41,.32,.156,'ecdcbe')

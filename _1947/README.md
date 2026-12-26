@@ -1,4 +1,4 @@
-# Dallas 1947 · Phase 7
+# Dallas 1947 · Phase 7 · Building Sync 003
 
 **Seventh line • Main at St. Paul to Record at Young • Sunday, March 2, 1947**
 
@@ -7,7 +7,7 @@
 ## A first trip
 
 1. Choose **Explore St. Paul**. Cross Main to Titche-Goettinger and press **E** beside the store. The three entrances have different medallions. The department store is an exterior study.
-2. Press **B** for the field guide. Pick any of 38 sidewalk viewpoints in four groups. Select **East survey** for Exchange Place, Cokesbury and the newer viewpoints. These jumps preserve the time of day.
+2. Press **B** for the field guide. Choose among 72 viewpoints in seven groups. **Commerce & Jackson** includes the Santa Fe terminals and Interurban yard. Choose **Wood & Young** for First Presbyterian, Film Row and the Federal Reserve Bank. These jumps preserve the time of day.
 3. Choose **Ride all 14 stops** on the title screen. Walk the aisle with **W** and **S**. Look toward a side window and press **E** to sit. Watch for Ervay, Stone and Akard. Step off at Akard for the Adolphus and Magnolia. Press **G** on foot for Pegasus.
 4. At stop 11, Commerce & Record, step off during the boarding window. Find the green striped awning, enter Skillern’s and meet Ruth. The title screen also offers the 4:20 PM boarding window here.
 5. Press **M** to pick a stop. **Explore on foot** preserves the time. **Ride to** loads a boarding time for that direction. At Record & Young, follow Young west toward Union Terminal or choose **Meet the train** on the map.
@@ -76,9 +76,9 @@ The character downloads are used under the [Poly Molly Free License, version 1.2
 ## How the pilot works
 
 - Commerce & Record is the origin in meters. Positive X follows Commerce toward the east and positive Z follows Record north. The pilot simplifies the skewed street grid. The coordinates cannot be directly overlaid on a geographic map.
-- The main grid spans −91 to 1,152 m east and −338 to 273 m north, plus a walking spur to Union Terminal. Seven east–west streets meet fourteen cross-street axes from Record to Pearl. Houston forms the western edge. Stone ends at Main and Browder begins at Commerce. The Martin axis is interrupted between Main and Elm. The local QGIS model has 118 blocks, one streetcar alignment, 14 stops, 25 site polygons, 179 survey polygons, three highlights and ten schematic terminal tracks.
-- Eclipse SUMO provides thirteen movement profiles and two base sedan paths at 10 Hz. The 1,302.6 m ride has three 16 m radius curves. The game repeats the legs in reverse every 960 seconds. Dwell times are 15 seconds at standard stops, 21.4 at Akard, 22.5 at Commerce & Record, 24 at Ervay and 25 at the endpoints. SUMO’s 12-second calibration stops isolate the motion samples. Cars use coordinated slots. The game skips trips that conflict with the streetcar and omits through trips on the two discontinuous street axes. The streetcar does not yield dynamically. Both directions use the same platform.
-- src/survey.ts and src/atlas.ts build the survey and landmark exteriors. src/guide.ts defines 38 viewpoints. model/sections.json contains the generated section geometry and model/parcels.json holds the collision outlines, block frames and street grid locations. Coordinates are in game meters.
+- The main grid spans −91 to 1,152 m east and −338 to 273 m north, plus a walking spur to Union Terminal. Seven east–west streets meet fourteen cross-street axes from Record to Pearl. Houston forms the western edge. Stone ends at Main and Browder begins at Commerce. The connected Santa Fe properties interrupt the street grid. Park Avenue divides the two blocks between St. Paul and Harwood south of Wood. The local map export is a schematic reference. Use the section geometry for building footprints.
+- Eclipse SUMO provides thirteen movement profiles and two base sedan paths at 10 Hz. The 1,302.6 m ride has three 16 m radius curves. The game repeats the legs in reverse every 960 seconds. Dwell times are 15 seconds at standard stops, 21.4 at Akard, 22.5 at Commerce & Record, 24 at Ervay and 25 at the endpoints. SUMO’s 12-second calibration stops isolate the motion samples. Cars use coordinated slots. The game skips trips that conflict with the streetcar and omits through trips on discontinuous street axes. The streetcar does not yield dynamically. Both directions use the same platform.
+- src/survey.ts, src/atlas.ts, src/south.ts and src/wood.ts build the survey and landmark exteriors. src/guide.ts defines 72 viewpoints. model/sections.json contains the generated section geometry and model/parcels.json holds the collision outlines, block frames and street grid locations. Coordinates are in game meters.
 - src/ervay.ts builds the façades, three-dimensional shop windows, clock hands and close-up cameras. The four dials use the same local time as the HUD. Pedestrians continue on their routes while you browse. The renderer hides walkers immediately in front of the display camera.
 - Union Terminal uses a separate local curve in src/terminal.ts. Coach poses follow the line at truck positions, with three successive corrections to each follower’s coupler. The platform edge is about 0.2 m from the body before the steps. The train holds 22 seconds at the station, travels out for 45 seconds, holds eight seconds and returns in 45 seconds. It never connects to the streetcar track. Boarding moves the player directly into the aisle. The second coach is visible from outside only.
 - All assets and geometry recipes live in the HTML. The game draws simpler distant blocks, uploads coarse meshes within 206 m and releases them beyond 260 m. It builds detailed local blocks within 73 m and releases them beyond 96 m. A jump close to an entrance fills the nearest façades immediately. This tests loading and unloading meshes locally. Network tile streaming and browser cache pressure remain untested.
@@ -88,13 +88,17 @@ The character downloads are used under the [Poly Molly Free License, version 1.2
 
 ## Historical scope and remaining checks
 
-**Phase 7 · December 26, 2026.** The C12 survey checkpoint covers 18 historic blocks in 16 study areas. The new meshes replace schematic parcels in B4–B6, B7W and B7E, B8W and B8E, B9–B10 and C4–C12. Walk Exchange Place or the alley off Pearl to see the openings between sections. The district uses the original streetcar clock and tracks.
+**Building Sync 003 · December 26, 2026.** Survey checkpoint 21 covers 70 historical blocks in 51 of 58 study areas. The 3,284 feature decisions include 792 primary sections. Accessory volumes, open shelters, wells, annotations and unresolved sites have separate treatments. Both panels of D4C count as one historic block, as do the two panels of E4C. The field guide now reaches Wood and Young. Look for the two terminals linked above Jackson, the open Interurban sheds, and the stepped gas offices on Harwood.
+
+The game fits mapped footprints to its existing street grid. Several roofs and facades remain estimates. A traced footprint alone cannot establish occupancy or appearance for the 1947 weekend. The model omits dated later additions, including the Mercantile Commerce building, Lorch–Westway factory, W&M tower and later Federal Reserve annex. The service and weather remain illustrative.
+
+**Initial Phase 7 · December 26, 2026.** The C12 survey checkpoint covers 18 historic blocks in 16 study areas. The new meshes replace schematic parcels in B4–B6, B7W and B7E, B8W and B8E, B9–B10 and C4–C12. Walk Exchange Place or the alley off Pearl to see the openings between sections. The district uses the original streetcar clock and tracks.
 
 There are 1,275 decisions across 302 primary sections, 250 secondary parts, 585 nested details, 57 projections and 81 openings. Of the primary sections, 298 use mapped masses. The 1513–15 Main site uses a provisional earlier building. Mercantile Securities and the 1949 Cokesbury rear addition are excluded. A year-only 1947 office near City Hall is withheld by default. Settings live in model/period.json. Earlier buildings in cleared areas are provisional. The Sanborn sheets carry corrections through May 1950. No block has been verified for the entire target weekend. Heights use printed values where available, then related roof profiles or estimated story heights. Many storefront and window details are interpretations.
 
 ### Earlier releases and evidence
 
-The following notes describe the earlier releases. Phase 7 supersedes their survey boundaries and geometry decisions.
+The following notes describe the earlier releases. The integrated survey supersedes their survey boundaries and geometry decisions.
 
 **Phase 6 · December 26, 2026.** The coverage chart supported preliminary exteriors in thirteen blue areas and 86 primary sections across seven green areas. The later Field to Exchange Place survey contributes twelve more. No whole block has direct coverage for this Sunday. Unsurveyed streets use procedural stand-ins. The guide follows the chart codes.
 

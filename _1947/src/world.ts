@@ -77,8 +77,6 @@ function buildTram(){
  g.set()
  for(let z of [-4,-2,0,2,4])g.block(0,2.99,z,.25,.08,.87,'fff5c5')
  for(let x of [-1,1]) for(let i=-4;i<=4;i++)g.block(x*.694,2.56,i+.35,.032,.38,.042,'694735')
- g.cable([0,3.51,-1.85],[0,5.7,-6.46],.072,ink)
- g.block(0,5.66,-6.46,.24,.094,.25,ink)
  for(let e of [-1,1]){
    g.set(0,0,e===1?0:PI)
    g.block(-.47,1.139,6.46,.57,.6,.37,'53534b')
@@ -183,21 +181,22 @@ function shop(g:Batch,x,w,h,k,detailed=true,custom=""){
 function town(){
  let g=new Batch()
  buildStore(g)
+ g.set();localWires(g);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(g)
  g.set()
  g.tile(490,-30,1980,1300,-.002,'7a7974')
  for(const b of cells){
-   g.set();g.block(b.x,.055,b.z,72.6,.19,72.6,'cfbfa4')
+   g.set();roundedWalk(g,b)
    for(let i=0;i<4;i++){
-    if(b.z===-132&&([396,484].includes(b.x)&&i===3||[484,572].includes(b.x)&&i===1)||b.z===220&&([396,748].includes(b.x)&&i===3||[484,836].includes(b.x)&&i===1)||(b.z===132||b.z===-44)&&(b.x===396&&i===3||b.x===484&&i===1)||b.z===44&&(b.x===748&&i===3||b.x===836&&i===1))continue
+    if((b.z===-132||b.z===-220)&&([396,484].includes(b.x)&&i===3||[484,572].includes(b.x)&&i===1)||b.z===220&&([396,748].includes(b.x)&&i===3||[484,836].includes(b.x)&&i===1)||(b.z===132||b.z===-44)&&(b.x===396&&i===3||b.x===484&&i===1)||b.z===44&&(b.x===748&&i===3||b.x===836&&i===1))continue
     g.set(b.x,b.z,i*PI/2)
-    for(let j=-36;j<=36;j+=2)g.tile(j,-34.13,.022,4.3,.154,'9e9082')
-    g.tile(0,-36.13,72.6,.32,.156,'ecdcbe')
+    for(let j=-34;j<=34;j+=2)g.tile(j,-34.13,.022,4.3,.154,'9e9082')
+    // Continuous curb and gutter are swept around the measured block above.
     g.tile(0,-32.24,64,.47,.156,'a49783')
-    g.tile(0,-36.57,72.6,.36,.006,'665f56')
+
    }
  }
  g.set()
- for(const [cx,cz] of [[440,-132],[528,-132],[440,-44],[440,132],[792,44],[440,220],[792,220]]){
+ for(const [cx,cz] of [[440,-220],[528,-220],[440,-132],[528,-132],[440,-44],[440,132],[792,44],[440,220],[792,220]]){
  g.block(cx,.055,cz,15.41,.19,72.6,'cfbfa4')
  for(let s of [-1,1]){
   g.tile(cx,cz+s*36.13,15.41,.32,.156,'ecdcbe')
@@ -233,19 +232,7 @@ function town(){
      g.cable([p.x,5.79,p.z],end,.028,ink)
    }
  }
- // Short samples on curves and longer ones on tangents.
- for(let i=-80;i<TRIPS.span+119;){
-   let p=rail(i),far=rail(i+4),m=rail(i+2)
-   let step=Math.hypot(far.x+p.x-2*m.x,far.z+p.z-2*m.z)>.001?.67:4
-   let q=rail(i+step),l=Math.hypot(q.x-p.x,q.z-p.z)
-   g.set((p.x+q.x)/2,(p.z+q.z)/2,Math.atan2(q.x-p.x,q.z-p.z))
-   for(let side of [-.718,.718]){
-    g.tile(side,0,.166,l+.067,.009,'3a3a36')
-    g.tile(side-.02,0,.066,l+.067,.014,'ddcdb0')
-   }
-   g.block(0,5.74,0,.042,.045,l+.03,ink)
-   i+=step
- }
+ drawReferenceRails(g)
  for(let i=0;i<platforms.length;i++){
    let p=platforms[i]
    g.set(p.x,p.z,p.vertical?PI/2:PI)

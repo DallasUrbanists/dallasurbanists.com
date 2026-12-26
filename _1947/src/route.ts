@@ -11,8 +11,8 @@ function nextArrival(i,t){
  return {dir,seconds:arrivalIn(i,t,dir)}
 }
 function waitUntilOpen(i,dir=0){
- // Open the chosen stop one second after arrival. A repeated Sunday is
- // used if the next boarding window falls after midnight.
+ // Open the chosen stop one second after arrival. Advance civil dates
+ // on rollover. The reference shuttle repeats its 960 s cycle.
  if(train.i===i&&(!dir||dir===train.dir)&&train.open&&train.left>4)return 0
  if(train.i===i&&(!dir||dir===train.dir)&&train.sec<1)return 1-train.sec
  return arrivalIn(i,sec,dir)+1
@@ -66,6 +66,8 @@ function routeMap(chosen){
  html+='<rect x="427" y="-167" width="26" height="70" fill="#dbc8a2"/>'
  html+='<rect x="427" y="9" width="26" height="70" fill="#dbc8a2"/><path d="M837 9v70 M928 9v70" stroke="#f4e4c6" stroke-width="5"/>'
  for(const x of [440,528])html+='<rect x="'+(x-13)+'" y="97" width="26" height="70" fill="#dbc8a2"/>'
+ for(const x of [440,528])html+='<rect x="'+(x-13)+'" y="185" width="26" height="70" fill="#dbc8a2"/>'
+ html+='<polyline points="'+PARCELS.marilla.map(([x,z])=>x+','+-z).join(' ')+'" fill="none" stroke="#f4e4c6" stroke-width="4"/><rect x="-76" y="188" width="64" height="64" fill="#a1b981"/><circle cx="-44.75" cy="219.85" r="7.2" fill="#517a80"/>'
  for(const x of [440,792])html+='<rect x="'+(x-13)+'" y="-255" width="26" height="70" fill="#dbc8a2"/>'
  html+='<path d="M1011 184v72" stroke="#f4e4c6" stroke-width="5"/>'
  for(const area of Object.values(SECTIONS) as any[])for(const r of area)if(r.n)html+='<polygon points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'" fill="'+(r.id.includes('-P')?'#709f8b':'#b9c5a7')+'" stroke="#f4e4c6" stroke-width=".53"/>'
@@ -98,7 +100,8 @@ function routeMap(chosen){
    const wait=waitUntilOpen(chosen,d)
    html+='<button class="rideHere" id="take'+d+'">Ride to '+destination(d)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400)):'Board now')+'</small></button>'
  }
- out.innerHTML=html+'</div></div><div class="fine">Green outlines follow 1950 map corrections. Stops and timing are illustrative. A ride loads its boarding time.</div>'
+ out.innerHTML='<button id="linesMap" class="under">All city lines &amp; terminals →</button>'+html+'</div></div><div class="fine">Green outlines follow 1950 map corrections. Stops and timing are illustrative. A ride loads its boarding time.</div>'
+ $('linesMap').onclick=()=>show('lines')
  for(let i=0;i<stops.length;i++)for(let id of ['pick','marker'])$(id+i).onclick=()=>{routeMap(i);$('pick'+i).focus({preventScroll:true})}
  $('land').onclick=()=>{leave(chosen);resume();notify(stops[chosen])}
  $('showGuide').onclick=()=>show('guide')

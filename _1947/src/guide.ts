@@ -73,7 +73,19 @@ const visits=[
  ['F8','Paramount exchange','Harwood front · Vaults toward Young',1046,-238,1.82,.187],
  ['F8','Film Row','Young Street · Gap at 2017',1110,-273.4,-.36,.115],
  ['F5W','Federal Reserve Bank','Akard at Wood · 1940 upper addition',694,-198,1.67,.459],
- ['F5E','Browder at Wood','Open yard and parking sheds',814,-166,2.91,.095]
+ ['F5E','Browder at Wood','Open yard and parking sheds',814,-166,2.91,.095],
+ ['F1','Ferris Plaza','Waiting station estimated from photographs',-77.9,-216.8,1.64,.081],
+ ['E1','Hotel Jefferson','Stepped towers north of the plaza',-61,-185.8,.64,.55],
+ ['E2','Jackson at Record','Printing, film vaults and tire service',-9.9,-105,1.91,.12],
+ ['E3W','Perkins Dry Goods','Ten floors and a rooftop house',185.9,-101,-1.89,.455],
+ ['E3E','Jackson factories','Five and eight floors facing Jackson',210,-78.1,2.83,.407],
+ ['F2','Electric Express','Shed date uncertain · Open court',98,-226,-1.6,.108],
+ ['F3W','Wyatt warehouse','Glazed truss above the two floors',78,-195,1.99,.197],
+ ['F3E','Young at Lamar','Open filling station · Operator uncertain',273.9,-251,-1.24,.09],
+ ['F4W','Wood warehouses','Stepped roofs and loading platform',279,-166.1,2.54,.18],
+ ['F4C','Santa Fe No. 4','Six bays and paired drives on Young',489,-274,.76,.47],
+ ['F4N','Santa Fe No. 3','East drive and cold storage on Wood',571,-166,-2.11,.324],
+ ['F4E','Mike H. Thomas','Former Cotton Exchange to the east',640,-166,2.35,.405]
 ]
 function atTitche({x,z}){
  return x>=980&&x<=998.5&&(z>97.18&&z<=100||z>=161.8&&z<167.85)||x>976.04&&x<=980&&z>=100&&z<=164
@@ -86,24 +98,37 @@ function visitSite(i){
  resume()
  notify(title+'  ·  '+(i===0?'Cross Main for the display windows':note))
 }
+// Match the rendered street fit once, with negative SVG y for north.
 function footprint(key){
- const rows=SECTIONS[key],p=rows.flatMap(r=>r.p)
- const x=Math.min(...p.map(v=>v[0])),w=Math.max(...p.map(v=>v[0]))-x,z=Math.max(...p.map(v=>v[1]))
- let s='<svg aria-hidden="true" viewBox="'+[x,-z,w,64].join(' ')+'">'
- for(const r of rows)if(r.n)s+='<polygon fill="'+(r.id.includes('-P')?'#216655':'#93a786')+'" stroke="#f9ebca" stroke-width="1.06" points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'"/>'
+ const rows=SECTIONS[key].filter(r=>r.n)
+ const paths=rows.map(r=>[r.p,...(r.holes||[])].map(ring=>ring.map(([x,z])=>{
+   const p=metres({x,z});return [+p.x.toFixed(3),-p.z.toFixed(3)]
+ })))
+ const pts=paths.flat(2),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1])
+ if(!pts.length)return ''
+ const x=Math.min(...xs)-1,y=Math.min(...ys)-1
+ let s='<svg aria-hidden="true" viewBox="'+[x,y,Math.max(...xs)-x+1,Math.max(...ys)-y+1].join(' ')+'">'
+ paths.forEach((rings,i)=>{
+  s+='<path fill-rule="evenodd" fill="'+(rows[i].id.includes('-P')?'#216655':'#93a786')+'" stroke="#f9ebca" stroke-width="0.7" d="'+rings.map(r=>'M'+r.join('L')+'Z').join('')+'"/>'
+ })
  return s+'</svg>'
 }
+function buildingNote(key){
+ const b=BLOCK_INDEX[key]
+ return [key,b.shown+' of '+b.total+' primary sections shown',b.uncertain&&b.uncertain+' with uncertain dates',b.excluded&&b.excluded+' excluded',b.held&&b.held+' held for review'].filter(Boolean).join(' · ')
+}
 function fieldGuide(page=0){
- const bounds=[0,12,20,28,38,46,64,visits.length],tabs=['Main & Elm','South of Commerce','Lamar to Field','East survey','New blocks','Commerce & Jackson','Wood & Young']
- let html='<div class="micro">Dallas 1947 &nbsp; / &nbsp; On foot</div><h2 class="lineTitle">Downtown field guide</h2><div class="guideNav">'
+ const bounds=[0,12,20,28,38,46,64,72,visits.length],tabs=['Main & Elm','South of Commerce','Lamar to Field','East survey','New blocks','Commerce & Jackson','Wood & Young','Ferris & Marilla']
+ let html='<div class="micro">Dallas 1947 &nbsp; / &nbsp; On foot</div><h2 class="lineTitle">Downtown field guide</h2><button id="netGuide" class="under">Transportation · City lines, route evidence &amp; terminal board →</button><div class="guideNav">'
  tabs.forEach((t,k)=>html+='<button aria-pressed="'+(k===page)+'" id="chapter'+k+'">'+t+'</button>')
  html+='</div><div class="folio">'
  for(let i=bounds[page];i<bounds[page+1];i++){
   const [key,name,note]=visits[i],scan=page>=2
-  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+key+' &nbsp; · &nbsp; '+new Set(SECTIONS[key].filter(r=>r.id.includes('-P')).map(r=>r.id)).size+' primary envelopes</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
+  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+buildingNote(key)+'</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
  }
- html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?'70 historical blocks · 792 primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
+ html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?''+Object.keys(BLOCK_INDEX).length+' historical blocks · '+Object.values(BLOCK_INDEX).reduce((n,b)=>n+b.total,0)+' primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
  $('contents').innerHTML=html
+ $('netGuide').onclick=()=>{if(mode==='intro')start();show('lines')}
  for(let k=0;k<tabs.length;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
  for(let i=bounds[page];i<bounds[page+1];i++)$('view'+i).onclick=()=>visitSite(i)
 }

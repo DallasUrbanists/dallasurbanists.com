@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Dallas 1947 · Seventh Line | St. Paul to Young</title>
+<title>Dallas 1947 · City lines & weekend timetables</title>
 <style>
 :root{--ink:#182926;--paper:#fff1d3;--amber:#ffc15b;--red:#a73921;--panel:#142925f2;color:var(--paper);font:16px/1.45 "Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}body{background:#223a38;margin:0;overflow:hidden;user-select:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:hover{color:var(--amber)}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
@@ -152,15 +152,26 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
 @media(max-width:880px){.folio{grid-template-columns:repeat(2,1fr);gap:7px}.folio b{font-size:15px}}
 @media(max-width:540px){.folio{grid-template-columns:1fr}.guideNav button{padding:7px;font-size:11px}#intro .actions{gap:5px;bottom:12%}#intro .actions button{letter-spacing:.048em}}
 @media(max-height:415px){#intro .actions button{min-height:26px;padding:5px}#intro .actions{gap:4px}}
+.selectors,.navBar,.keyline{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:7px 0}.selectors{font:13px system-ui;color:#24554e}
+.navBar,.keyline{justify-content:space-between;gap:8px}.navBar h2,.navBar h3{font:bold 29px Georgia;margin:1px auto 2px 0}.navBar h3{font-size:23px}.keyline{font:12px system-ui;color:#057485}
+button.chip{padding:6px 9px;border:1px solid #a59374;color:#214740;background:#fff6d952;border-radius:3px;font:600 13px system-ui;min-height:28px}
+button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#17433c}
+.dispatchMap{display:block;width:100%;height:auto;max-height:31vh;fill:#193e38;font:bold 13px Georgia}
+#sheet details{font:14px/1.45 system-ui;margin-top:14px}summary{cursor:pointer;color:#693e23;font-weight:bold}
+#sheet .notice{font:14px/1.45 system-ui;padding:9px 12px;border-left:3px solid #a84425;background:#fff7de85;margin:12px 0}
+#sheet .dep{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:9px 0;align-items:center;border-bottom:1px solid #ae967f80;font:14px system-ui}
+#sheet .dep b{display:block;color:#1b423d}#sheet .dep small{font-size:12px}#sheet .dep button{white-space:nowrap}
+@media(max-width:800px){#sheet .dep{grid-template-columns:78px 1fr auto;font-size:12px}#sheet .dep .chip{font-size:11px;padding:5px}#networkBtn{font-size:12px;padding:5px;display:block}#sheet .navBar h2{font-size:22px}.selectors{max-height:15vh;overflow:auto}#sheet .chip{padding:4px 6px;font-size:12px}}
+@media(max-height:705px) and (min-width:761px){#intro .actions{grid-template-columns:repeat(3,1fr);max-width:600px;margin-top:9px}#intro .actions button{padding:6px;min-height:34px}#intro h1{font-size:15vh}}
 </style></head>
 <body><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
 <section id="intro">
 <div class="seal"><span class="badge">16</span><div><div class="micro">Streetcar line</div><div class="dest">Seventh</div></div></div>
-<div class="kicker">Sunday &nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
-<p>Main at St. Paul &nbsp;→&nbsp; Record at Young</p>
+<div class="kicker">Feb 28 &nbsp;–&nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
+<p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
-<div class="actions" id="actions" hidden><button class="primary" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Phase 7 · Sync 003 &nbsp; / &nbsp; Seventh Line</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
+<footer><span class="micro">Building Sync 005 · Transport 01 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
@@ -169,7 +180,7 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
  <button class="tool" id="skyBtn" title="View Pegasus (G)" aria-label="View Pegasus"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M2 16l3-11h5v11m4 0V5h5l3 11M10 9h4M10 14h4"/></svg><kbd>G</kbd></button>
  <button class="tool" id="lookBtn" title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span><kbd>L</kbd></button>
 <button class="tool" id="speaker" title="Sound (V)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
-<button class="tool" id="timeBtn" aria-label="Choose time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="clock"></span></button>
+<button class="tool" aria-label="City lines and terminals (N)" id="networkBtn" title="City lines and terminals (N)">Lines <kbd>N</kbd></button><button class="tool" id="timeBtn" aria-label="Choose time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="clock"></span></button>
  <button class="tool" id="mapBtn" aria-label="Route map" title="Route map (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
  <button class="tbtn" id="helpBtn" aria-label="Controls" title="Controls (H)">?</button>
  </div></div>

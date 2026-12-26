@@ -29,9 +29,10 @@ for(const [b,shapes] of Object.entries(PARCELS.collision) as any){
 }
 const woodSupports=['F5E','F5W','F6','F7E','F8'].flatMap(k=>SECTIONS[k].flatMap(r=>r.columns?r.columns.map(([x,z])=>[x,z,.61]):r.f==='motor'||r.id==='F5E-P06'?r.p.map(([x,z])=>[x,z,.31]):[]))
 function surveyWalk({x,z}){
+ if(z< -184&&x<260&&plazaObstacles.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d))return false
  if(z< -188&&x>715&&woodSupports.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d)) return false
  const a=Math.floor(x/88),b=Math.floor(z/88)
- if(!(b===2&&(a===5||a===9))&&!byCell.has(a+'/'+b)&&!(b===-2&&(a===5||a===6)||Math.abs(b)===1&&a===5||b===0&&a===9))return false
+ if(!(b===2&&(a===5||a===9))&&!byCell.has(a+'/'+b)&&!((b===-2||b===-3)&&(a===5||a===6)||Math.abs(b)===1&&a===5||b===0&&a===9))return false
  if(x>1067.53&&x<1071&&z>30.7&&z<57.7)return false
  for(const row of shellCells.get(Math.floor(x/8)*1000+Math.floor(z/4))||[]){
   let inside=false
@@ -287,6 +288,9 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
   }
   return
  }
+ if(['stationBay','stationOffice','terminal3','terminal4','jefferson'].includes(f)){
+  westWall(g,r,w,lo,hi,j,close);return
+ }
  panel(lo,hi)
  if(r.id.startsWith('F')&&woodFace(g,r,w,j,close,lo,hi,front))return
  if(w<.715||hi-lo<1.2)return
@@ -402,6 +406,7 @@ function* districtSurvey(g,zones,close){
    g.set();g.tile(cx,-44,5.94,72.6,.163,'79746e')
    for(const side of [-1,1])g.tile(cx+side*2.71,-44,.18,72.6,.171,'c6b89e')
   }
+  if(zone==='F4C')marillaRoad(g)
   if(zone==='F7W'){g.set();g.tile(1011,-220,5.21,72.6,.163,'7a7974');for(const x of [1008.5,1013.5])g.tile(x,-220,.17,72.6,.171,'c6b89e')}
   if(zone==='A11W'){g.set();g.tile(1100,220,5.2,72.6,.163,'7a7974')}
   if(zone==='A9N'){g.set();g.quad([[890,.163,188],[898,.163,188],[953,.163,252],[945,.163,252]],'7a7974')}
@@ -426,6 +431,7 @@ function* districtSurvey(g,zones,close){
   let progress=0
   for(const r of SECTIONS[zone]){
    g.set()
+   if(westernDetail(g,r,close))continue
    if(r.f==='reserveEntry'){reserveEntry(g,r);continue}
    if(r.f==='attic'){slab(g,r,r.h,'998e7e');for(let k=0;k<r.p.length;k++){const w=trimEdge(g,...r.p[k],...r.p[(k+1)%r.p.length]);g.front(0,(r.h+r.y)/2,0,w,r.h-r.y,'d1c3ae')}continue}
    if(r.f==='portico'){portico(g,r);continue}

@@ -4,9 +4,9 @@ const blocks=[],cells=[]
 for(let a=-1;a<=13;a++)for(let b=-4;b<=3;b++){
  const x=a*88+44,z=b*88+44
  cells.push({x,z})
- if(b===-2&&(a===5||a===6)||b===2&&(a===5||a===9)||b===0&&a===9||(b===1||b===-1)&&a===5)continue
+ if((b===-2||b===-3)&&(a===5||a===6)||b===2&&(a===5||a===9)||b===0&&a===9||(b===1||b===-1)&&a===5)continue
  const joined=b===2&&(a===4||a===8)||(b===1||b===-1)&&a===4||b===0&&a===8
- const triple=b===-2&&a===4
+ const triple=(b===-2||b===-3)&&a===4
  blocks.push({a,b,x:triple?x+88:joined?x+44:x,z,joined,triple})
 }
 function blockDistance(b,c){return Math.hypot(Math.max(0,Math.abs(b.x-c.x)-(b.triple?120:b.joined?76:32)),Math.max(0,Math.abs(b.z-c.z)-32))}
@@ -14,7 +14,7 @@ const lampSites=[]
 for(let x=0;x<14;x++)for(let z=-2;z<5;z++){
  for(let axis=0;axis<2;axis++)for(let d of [-29,-10.6,10.6,29])for(let s of [-1,1]){
    const cross=z-(d<0?0:1)
-   if(axis&&(cross===2&&(x===5||x===6)||cross===-2&&(x===5||x===9)||x===9&&cross===0||x===5&&Math.abs(cross)===1))continue
+   if(axis&&((cross===2||cross===3)&&(x===5||x===6)||cross===-2&&(x===5||x===9)||x===9&&cross===0||x===5&&Math.abs(cross)===1))continue
    lampSites.push({x:x*88+(axis?s*8.34:d),z:88-z*88+(axis?d:s*8.34),axis,d,s})
  }
 }

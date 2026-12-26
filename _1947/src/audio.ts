@@ -36,6 +36,8 @@ function makeAudio(Ctx){
  }
  const own=channel(),street=channel(),motor=channel(),bell=channel(),road=channel(),room=channel()
  own.place(0,1)
+ const traction=channel(),whine=traction.loop('sine',89,.07,760)
+ traction.loop('noise',0,.134,790)
  street.loop('noise',0,.097,440);street.loop('noise',0,.017,1450)
  const engine=road.loop('triangle',65,.121,120),gears=road.loop('sawtooth',82,.041,230)
  road.loop('noise',0,.3,425)
@@ -57,7 +59,15 @@ function makeAudio(Ctx){
    let speedScale=Math.min(1,speed/7.7)
    motor.place(riding?0:bearing(passenger?consist(sec)[1]:train),k*(passenger?.21+.72*speedScale:speedScale))
    rail(passenger?39+speed*4:62+speed*23);wheel(passenger?61+speed*7:39+speed*6.5)
-   let nearest=traffic.reduce((a,b)=>!a||dist(b,cam)<dist(a,cam)?b:a,null)
+   const nearby=services.reduce((a,b)=>!a||dist(b,cam)<dist(a,cam)?b:a,null)
+   if(nearby){
+     const d=dist(cam,nearby),r=localRoutes[nearby.route]
+     const q=localPose(r,Math.min(r.duration,nearby.age+.05)),dv=(q.s-nearby.s)*20
+     traction.place(mode==='local'?0:bearing(nearby),Math.min(.79,7/(d+1))*(inside?.14:1)*(.18+dv*.09))
+     whine((nearby.kind==='bus'?47:91)+dv*(nearby.kind==='bus'?5:17))
+     if(nearby.open&&nearby.left<=1.25&&nearby.left+sec-prev>1.25&&sec-prev<.35&&d<36)traction.event('noise',0,.38,.47,0,2740)
+   }else traction.place(0,0)
+   let nearest=traffic.filter(p=>!p.parked&&p.key!==7).reduce((a,b)=>!a||dist(b,cam)<dist(a,cam)?b:a,null)
    if(nearest){
      let closing=dist(nearest,cam)-dist(world(nearest,0,1),cam)
      engine(64+closing*6);gears(114+closing*11)

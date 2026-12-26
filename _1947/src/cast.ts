@@ -116,7 +116,7 @@ function population(){
  function renderPeople(t,cam,tr,persons,submit){
   const sy=sin(cam.yaw),cy=cos(cam.yaw),spread=Math.min(1.53,Math.atan(innerWidth/innerHeight/cam.zoom)+Math.abs(cam.pitch)*.66+.16)
   const cosView=cos(spread),slots=new Map()
-  function show(key,id,v,clip,time,x,y,z,yaw,shadow=false){
+  function show(key,id,v,clip,time,x,y,z,yaw,shadow=false,metric=null){
    let dx=x-cam.x,dz=z-cam.z,d=Math.hypot(dx,dz)
    if(d>83||d>.9&&dx*sy+dz*cy<cosView*d-1.65)return
    if(shadow&&d<.42)return
@@ -125,7 +125,7 @@ function population(){
    slots.set(style,slot+1);key=style+32*slot
    if(!pool.has(key))pool.set(key,actor(id,v))
    let a=pool.get(key)
-   submit(a.pose(clip,time,d),[x,y,z,yaw])
+   submit(a.pose(clip,time,d),metric||[x,y,z,yaw])
    if(shadow&&y>.1&&d<26)submit(shade,[x,.159,z,yaw])
   }
   for(const p of persons){
@@ -133,6 +133,20 @@ function population(){
    if(viewing==='windows' && dist(p,cam)<4)continue
    let id=p.id, ground=curb(p)<7.7?.013:.155
    show('street'+p.key,id,p.v,p.idle?'idle':'walk',p.anim,p.x,ground,p.z,p.yaw,true)
+  }
+  // Sample the modeled load on fixed seats. Keep the player's seat and aisle free.
+  // Culling uses reference coordinates, placement follows the rigid truck chord in metres.
+  const localSeats=[[1,2],[-1,4],[-1,-2],[1,0],[-1,1],[1,4],[1,-2],[-1,3],[1,1],[-1,-1]]
+  for(const vehicle of services){
+   if(dist(cam,vehicle)>45)continue
+   const p=poseM(vehicle),seed=vehicle.route+Number(vehicle.key.split('@')[1])/5
+   const count=Math.min(localSeats.length,Math.max(1,Math.round(vehicle.load/vehicle.capacity*12)))
+   for(let j=0;j<count;j++){
+    const [s,i]=localSeats[j],x=s*.72,z=-1.9+i*.888
+    const q=world(vehicle,x,z),actual=world(p,x,z)
+    show('local'+j,mod(seed+3*j,4),mod(seed+j,6),'sit',t+1.317*j,q.x,1.396,q.z,vehicle.yaw,false,
+      [actual.x,1.396,actual.z,p.yaw,1])
+   }
   }
   const ruth=clerkPose(t,cam)
   show('ruth',4,0,'idle',t,ruth.x,.169,ruth.z,ruth.yaw)
@@ -154,4 +168,3 @@ function population(){
  }
  return renderPeople
 }
-

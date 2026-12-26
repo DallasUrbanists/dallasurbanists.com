@@ -1,3 +1,15 @@
+# Dallas 1947 · Transportation 01 · Building Sync 005
+
+[Play this snapshot](https://dallasurbanists.org/1947/) · [Latest game](https://dallas1947.com/) · [Pinned release source](https://github.com/DallasUrbanists/dallas1947/tree/1e30e98a2a3b2a4766e556414b9c1777161a8f53)
+
+This one-time mirror uses survey v26. Future game development and releases continue in [DallasUrbanists/dallas1947](https://github.com/DallasUrbanists/dallas1947).
+
+From `_1947`, run `npm test` with Node.js 24 or newer to rebuild and smoke-test the standalone game. Eleventy copies `dist/index.html` to `/1947/`. The standalone SHA-256 for this release is `3c2bd62d351ce2811c8d530c889fd6ab58247120f281f77f7e9a90bf3671822b`.
+
+[Previous Sync 003 snapshot](https://github.com/DallasUrbanists/dallasurbanists.com/tree/7b42beadf233770ba725fd5b9acf2366ba7e2401/_1947). The notes below describe the earlier release.
+
+---
+
 # Dallas 1947 · Phase 7 · Building Sync 003
 
 **Seventh line • Main at St. Paul to Record at Young • Sunday, March 2, 1947**

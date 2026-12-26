@@ -51,7 +51,12 @@ function clock(t,seconds=true){
 function notify(msg){
  $('notify').textContent=msg;$('notify').hidden=false;noticeEnd=performance.now()+3200
 }
-function refresh(){train=transit(sec);traffic=automobiles(sec);travelers=people(sec)}
+function refresh(){
+ train=transit(sec);services=localTraffic(sec,activeDay)
+ regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
+ syncRider()
+ streetFlow(sec)
+}
 function nearPlatform(){
  return platforms.findIndex(s=>dist(player,s)<5.12)
 }
@@ -84,12 +89,15 @@ function start(direct=false){
 }
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
+ if(mode==='local')return rideChoice()
  if(mode==='coach')return trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
  if(mode==='foot'){
    if(player.x< -91){
     if(dist(player,berth)<5.6)return trainTime(sec).open?'Board passenger train':'Meet the train'
     return ''
    }
+   const a=openCar()
+   if(a)return 'Board '+a.line+' · '+a.destination
    if(dist(player,{x:694.8,z:26})<5.1||dist(player,{x:680,z:9})<5.1)return 'Read about the Adolphus'
    if(dist(player,{x:728.4,z:9})<5.8)return 'Read about Magnolia'
    if(player.z>=76&&player.z<81.53&&player.x>852.38&&player.x<868.42)return 'Browse the windows'
@@ -102,6 +110,7 @@ function action(){
    if(canBoard())return 'Board streetcar'
    if(benches.some(q=>dist(player,q)<2.53))return 'Sit on bench'
    if(nearPlatform()>=0)return 'Show next streetcar'
+   if(nearestConnection(player,4))return 'See local departures'
    if(atTitche(player))return 'About Titche-Goettinger'
    if(dist(player,{x:0,z:0})<6)return 'Inspect the turn'
  }
@@ -117,6 +126,13 @@ function interact(){
  if(panel||mode==='intro')return
  let cmd=action()
  if(viewing){toggleView(viewing);return}
+ if(mode==='local'){
+   if(cmd.startsWith('Step off'))stepDown()
+   else {satDown=!satDown;player.yaw=satDown?-1.19:0;player.pitch=-.035}
+   return
+ }
+ if(cmd==='See local departures'){show('lines');return}
+ if(cmd.startsWith('Board ')&&cmd.includes(' · ')){joinCar(openCar());return}
  if(cmd==='About Titche-Goettinger'){show('titche');return}
  if(cmd==='Browse the windows'){windowNo=windowIndex(player);toggleView('windows');return}
  if(cmd==='See the Mercantile clock'){toggleView('bank');return}
@@ -145,6 +161,7 @@ function interact(){
  }
 }
 function openPoint(p){
+ if(blockedByTransport(p))return false
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return storeWalk(p)
@@ -153,7 +170,7 @@ function openPoint(p){
  if(benches.some(b=>{let q=local(b,p);return Math.abs(q.z)<.614&&Math.abs(q.x)<1.32}))return false
  let q=local(train,p)
  if(Math.abs(q.x)<1.56&&Math.abs(q.z)<7.48)return false
- for(let a of traffic){let q=local(a,p);if(Math.abs(q.x)<1.22&&Math.abs(q.z)<2.67)return false}
+ // Street traffic is tested in physical metres in blockedByTransport.
  const [u,v]=offsets(p),dx=Math.abs(u),dz=Math.abs(v)
  for(let k of [10.6,29])if(Math.hypot(dx-8.34,dz-k)<.44||Math.hypot(dz-8.34,dx-k)<.44)return false
  return true
@@ -165,21 +182,23 @@ function move(dt){
  player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1,-1.32,1.3)
  let f=axis('w','s'),s=axis('d','a'),speed=keys.has('shift')?4.9:1.88
  walking=false
- if(mode==='coach'&&!coachSeat){
+ if(mode==='local'){
+  if(!satDown)aisle=clamp(aisle+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.42,-riding.half+1.55,riding.door-.62)
+ }else if(mode==='coach'&&!coachSeat){
    coachZ=clamp(coachZ+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.5,-8.7,8.7)
  }else if(mode==='ride'){
   rideZ=clamp(rideZ+(f*(cos(player.yaw)>=0?1:-1)-s*sin(player.yaw))*dt*1.35,-5.74,5.74)
  }else if(mode==='foot'){
    let interior=inStore(player)
    let v=speed*dt/Math.max(1,Math.hypot(s,f))
-   let pos=world(player,s*v,f*v)
+   let pos=fromMetres(world({...metres(player),yaw:player.yaw},s*v,f*v))
    if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
    if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
    if(!openPoint(player)){
-    for(let veh of [train,...traffic]){
-     const q=local(veh,player),isTrain=veh===train,w=isTrain?1.6:1.27
-     if(Math.abs(q.x)<w&&Math.abs(q.z)<(isTrain?7.52:2.7)){
-      let dest=world(veh,q.x<0?-w:w,q.z)
+    for(let veh of [train,...services,...regional.filter(v=>v.kind!=='person'),...traffic]){
+     const pose=poseM(veh),q=local(pose,metres(player)),isTrain=veh===train,w=isTrain?1.72:(veh.halfW||veh.width/2||1.12)+.35
+     if(Math.abs(q.x)<w&&Math.abs(q.z)<(isTrain?7.68:(veh.halfL||veh.half||2.74)+.37)){
+      let dest=fromMetres(world(pose,q.x<0?-w:w,q.z))
       if(openPoint(dest))Object.assign(player,dest)
      }
     }
@@ -202,6 +221,7 @@ function camera(){
  }
  if(mode==='foot'&&Math.abs(player.x-704)<12&&player.z<0&&player.z> -83)v.zoom=1.61-.233*clamp((v.pitch-.2)/.3,0,1)
  if(mode==='foot'&&Math.abs(player.x-880)<13&&player.z>93)v.zoom=1.36
+ if(mode==='local')return passengerCamera(v)
  if(mode==='coach')return coachCamera(v)
  if(mode==='bench')return {...v,x:bench.x,z:bench.z,y:1.391}
  if(aboard()){
@@ -212,9 +232,9 @@ function camera(){
 }
 function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
- $('clock').textContent=clock(sec)
+ $('clock').textContent=(activeDay===3?'':dayLabel[activeDay].slice(0,3)+'  ')+clock(sec)
  $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
- const d=Math.round(dist(player,platforms[i]))
+ const d=Math.round(dist(metres(player),metres(platforms[i])))
  $('where').textContent=aboard()?'Car 620  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
  $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' m to stop  ·  '+countdown(i)
  const inside=inStore(player)&&mode==='foot'&&!viewing
@@ -255,7 +275,7 @@ function updateHud(cam){
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
  $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&train.j===boardedAt)
- routeStrip()
+ routeStrip();connectionHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
 }
 function resume(){
@@ -264,24 +284,28 @@ function resume(){
  soundAndLookOnClose()
 }
 function jump(t,i=-1){
+ if(mode==='local')stepDown()
  keys.clear()
  if(i>=0)leave(i)
  else if(aboard())leave(train.i)
  else if(mode==='coach')atTerminal()
+ if(t>=86400&&activeDay<3)activeDay++
  sec=mod(t,86400);refresh()
  if(mode==='foot'&&!openPoint(player))leave(nearest(player))
- resume();notify('Sunday, March 2  ·  '+clock(sec,false))
+ resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
 function show(which){
  keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='talk'?'conversation':which==='map'||which==='guide'?'atlas':''
+ $('sheet').className=which==='talk'?'conversation':['map','guide','lines','departures'].includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
- let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; March 2</div>'
- if(which==='guide'){fieldGuide()}
+ let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
+ if(which==='lines'){networkPage()}
+ else if(which==='departures'){regionalPage()}
+ else if(which==='guide'){fieldGuide()}
  else if(which==='titche'){
   out.innerHTML=kicker+'<h2>Titche-Goettinger</h2><p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
  }else if(['talk','menu','goods','history'].includes(which)){
@@ -294,20 +318,21 @@ function show(which){
   out.innerHTML=kicker+'<h2>Commerce at Akard</h2><p><b>The Adolphus</b> opened in 1912. Look up from Akard at the granite base, patterned brick, dormers and steep slate roof. The later wings extend toward Field and Main.</p><p><b>Magnolia Building</b> opened in 1922. By 1934, a rotating oil derrick sign crowned the tower. Two red enameled horses, each about 40 feet long, stood 14 feet apart.</p><p>These exterior studies follow the Dallas landmark nominations. The dimensions of the surrounding blocks and details of the signs are approximate.</p><button id="seeHorse" class="primary">View the flying red horse</button>'
   $('seeHorse').onclick=()=>{resume();toggleView()}
  }else if(which==='time'){
-  out.innerHTML=kicker+'<h2>Choose a time</h2><p>The day runs in real time. Loading a time resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':'')+'</p><input aria-label="Time of day" type="time" id="picker" required value="'+String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec/60)%60).padStart(2,'0')+'"><button class="primary" id="go">Load time</button><p>Or start at the next boarding window.</p><button class="under" id="next">Meet the car at '+stops[i]+' →</button>'
-  $('go').onclick=()=>{let val=$('picker').valueAsNumber;if(Number.isFinite(val))jump(val/1000);else $('picker').reportValidity()}
+  out.innerHTML='<div class="micro">Dallas 1947 &nbsp; / &nbsp; Central time</div><h2>Day &amp; time</h2>'+calendarTabs()+'<p>The day runs in real time. Loading a time resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':'')+'</p><input aria-label="Time of day" type="time" id="picker" required value="'+String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec/60)%60).padStart(2,'0')+'"><button class="primary" id="go">Load time</button><p>Or start at the next boarding window.</p><button class="under" id="next">Meet the car at '+stops[i]+' →</button>'
+  bindCalendar()
+  $('go').onclick=()=>{let val=$('picker').valueAsNumber;if(Number.isFinite(val)){activeDay=markedDay;jump(val/1000)}else $('picker').reportValidity()}
   if(mode==='coach'||player.x< -91){
    $('next').textContent='Meet the train at Union Terminal →'
-   $('next').onclick=meetTrain
-  }else $('next').onclick=()=>meet(i)
+   $('next').onclick=()=>{activeDay=markedDay;meetTrain()}
+  }else $('next').onclick=()=>{activeDay=markedDay;meet(i)}
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
- out.innerHTML=kicker+'<h2>Following the Seventh</h2><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. The game does not portray segregation and its effects on access and travel.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a 1.30 km reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Phase 7 · Sync 003 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML=kicker+'<h2>Dallas in motion</h2><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Transport 01 · Private &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  $('close').focus()
 }
@@ -316,7 +341,10 @@ const exitButton=document.createElement('button')
 exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='X · Exit'
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
-$('journey').onclick=()=>show('map')
+$('journey').onclick=()=>show(mode==='local'?'lines':'map')
+$('networkBtn').onclick=()=>show('lines')
+$('tour').onclick=()=>{start();show('lines')}
+$('dates').onclick=()=>{start();show('time')}
 $('skyBtn').onclick=()=>toggleView()
 $('bankBtn').onclick=()=>toggleView('bank')
 $('windowPrev').onclick=()=>browseWindows(-1)
@@ -326,7 +354,7 @@ $('guide').onclick=()=>show('guide')
 $('ervay').onclick=()=>{start();sec=originTime+service[1].at+3;refresh();ervayStart()}
 $('shopWindows').onclick=()=>{start();visitNeiman(true)}
 $('akard').onclick=()=>{start();akardStart()}
-exitButton.onclick=()=>{if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
+exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
 $('enter').onclick=()=>start()
 $('quick').onclick=()=>start(true)
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
@@ -344,7 +372,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
   diagnostics=!diagnostics;framesMs=[];slow=0;runSeconds=0;reportAt=0
   $('stats').hidden=!diagnostics;$('stats').textContent='Sampling frames…'
  }
- if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','m','h','t','x','g','c','b'].includes(k)){
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','n','m','h','t','x','g','c','b'].includes(k)){
    e.preventDefault()
    if(e.repeat)return
    keys.add(k)
@@ -354,6 +382,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='e'&&!crossing)interact()
    if(k==='x')exitButton.onclick()
    if(k==='m')show('map')
+   if(k==='n')show('lines')
    if(k==='b')show('guide')
    if(k==='t')show('time')
    if(k==='h')show('help')
@@ -405,8 +434,7 @@ function tick(now){
  let delta=Math.max(0,(now-last)/1000);last=now
  if(!panel&&!document.hidden){
   if(mode!=='intro'){
-    sec+=delta
-    if(sec>=86400){sec=86399;show('time')}
+    changeClock(delta)
     refresh()
     let dt=Math.min(delta,.16)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
@@ -429,6 +457,7 @@ async function boot(){
   })
  }
  function prepare(enabled){
+   refresh()
    draw=graphics(enabled)
    engineName=enabled?'Babylon.js':'WebGL offline renderer'
    draw(sec,camera(),train,travelers,traffic)

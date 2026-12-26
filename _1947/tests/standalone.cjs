@@ -21,8 +21,9 @@ const el=()=>({style:{},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
 for(let i=0;i<14;i++){ids['marker'+i]=el();ids['pick'+i]=el()}
 for(let name of ['take1','take-1','land','gotoTitche','showGuide','gotoErvay','gotoBank','gotoStore','gotoHorse','gotoAkard','gotoRail'])ids[name]=el()
-for(let i=0;i<7;i++)ids['chapter'+i]=el()
-for(let i=0;i<72;i++)ids['view'+i]=el()
+for(let i=0;i<4;i++)ids['day'+i]=el()
+for(let i=0;i<8;i++)ids['chapter'+i]=el()
+for(let i=0;i<84;i++)ids['view'+i]=el()
 let document={getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
 function changeLock(e){document.pointerLockElement=e;docs.pointerlockchange.forEach(f=>f())}
 ids.view.requestPointerLock=()=>changeLock(ids.view)
@@ -109,7 +110,7 @@ assert.match(ids.where.textContent,/Commerce/)
 
 ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
-press('b');ids.chapter2.onclick();assert.match(ids.contents.innerHTML,/Hotel Southland/)
+press('b');ids.chapter7.onclick();assert.match(ids.contents.innerHTML,/Ferris Plaza/);ids.chapter2.onclick();assert.match(ids.contents.innerHTML,/Hotel Southland/)
 ids.chapter6.onclick();assert.match(ids.contents.innerHTML,/First Presbyterian/);ids.chapter5.onclick();assert.match(ids.contents.innerHTML,/Interurban yard/);ids.chapter3.onclick();assert.match(ids.contents.innerHTML,/Cokesbury/);ids.chapter2.onclick();ids.view23.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');ids.showGuide.onclick();ids.chapter1.onclick();ids.view19.onclick();frame(t+=25)
 press('m');ids.gotoTitche.onclick();frame(t+=25);assert.match(ids.storeGuide.textContent,/Titche/)

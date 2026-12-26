@@ -89,7 +89,7 @@ void main(){
  light+=warm*day*vec3(.061,-.02,-.08);
  float lamps=letter.y< -7.?0.:smoothstep(.784,.95,col.r)*smoothstep(.73,.91,col.g);
  vec3 res=col*light;
- vec2 cell=abs(mod(location.xz+44.,88.)-44.);
+ vec2 cell=abs(mod(vec2(${shadeAxis(0)},${shadeAxis(1)})+44.,88.)-44.);
  if(location.y<.177){
   float edge=max(abs(location.x),abs(location.z));
   float shade=smoothstep(9.,9.5,cell.x)*smoothstep(6.,6.6,cell.y);
@@ -114,10 +114,10 @@ void main(){
  }
  if(day<.94){
   // Interior pools behind the recessed storefront windows, and a lit clock dial.
-  if(location.x>841. && location.x<868. && location.z>12. && location.z<76. && location.y<3.788){
+  if(location.x>892. && location.x<937. && location.z>12. && location.z<76. && location.y<3.788){
    res=mix(res,col*vec3(1.11,.926,.692),.86*(1.-day));
   }
-  if(location.x>894. && location.x<911. && location.z>36. && location.z<52. && location.y>108. && location.y<119. && col.r>.995){
+  if(location.x>959. && location.x<1002. && location.z>36. && location.z<52. && location.y>108. && location.y<119. && col.r>.995){
    res=mix(res,vec3(1.,.787,.452),.95*(1.-day));
   }
   vec2 grid=cell;
@@ -131,7 +131,7 @@ void main(){
  res=mix(res,air,haze*(1.-.69*smoothstep(16.,88.,location.y)));
  if(paint.r>2.)res=air;
  if(paint.r>2. || location.y>92.){
-   vec3 toSign=vec3(728.4,124.,38.9)-(location-delta);
+   vec3 toSign=vec3(${coord(0,728.4,38.9).toFixed(3)},124.,${coord(1,38.9,728.4).toFixed(3)})-(location-delta);
    float off=length(ray*length(toSign)-toSign);
    res+=vec3(.345,.024,.006)*(1.-day)*exp(-off*.188)*smoothstep(5.,19.,d);
  }
@@ -250,7 +250,7 @@ function makeBlockCache(r,coarse){
     while(d<=16||budget>0){
       let part=queue.get(j).next();budget--
       if(part.done){
-        full.set(j,r.create(part.value));queue.delete(j);break
+        full.set(j,r.create(projectBatch(part.value)));queue.delete(j);break
       }
     }
   }
@@ -258,7 +258,7 @@ function makeBlockCache(r,coarse){
     const block=blocks[j],d=blockDistance(block,cam)
     // Keep animated rooftop anchors and supporting geometry in the same view.
     if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
-    if(!full.has(j)&&!base.has(j))base.set(j,r.create(coarse[j]))
+    if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     const submit=full.get(j)||base.get(j)
     submit(pos)
   }
@@ -275,16 +275,39 @@ function graphics(useBabylon){
  const hands=[clockHand(true),clockHand(false)]
  setHands(hands,0)
  const models=[sky,town(),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
+ for(let k of [1,10,12,16])projectBatch(models[k])
+ const body=new Map()
+ for(const r of localRoutes)for(let open of [true,false]){
+   const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
+   body.set(r.index*2+Number(open),b)
+ }
+ if(MILESTONE>=4)for(let kind of ['train','coach','interurban','lorry','handcart']){
+   const b=new Batch();drawRegional(b,kind)
+   body.set(kind,b)
+ }
+ for(let key of [5,6,7])body.set('auto'+key,roadModel(key))
  const drawCast=population(),castBatches=new Map()
  function submit(b,place){
    if(!castBatches.has(b))castBatches.set(b,r.create(b))
-   castBatches.get(b)(place)
+   let q=place[4]===1?place.slice(0,4):placement(place)
+   if(place[1]===1.355){
+    let pt=inCarM({x:place[0],z:place[2],yaw:place[3]},train)
+    q=[pt.x,place[1],pt.z,pt.yaw]
+   }
+   castBatches.get(b)(q)
  }
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
  const r=useBabylon?babylon((window as any).BABYLON):direct()
  const draws=models.map(b=>r.create(b))
+ const vehicles=new Map()
+ function moving(k,v){
+   const q=poseM(v)
+   if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k)))
+   vehicles.get(k)([q.x,0,q.z,q.yaw])
+ }
+ const wires=new Map(),signals=new Map()
  const neighborhoods=makeBlockCache(r,coarse)
  function resize(){
    let factor=Math.min(window.devicePixelRatio,1.5,1950/innerWidth)
@@ -293,20 +316,21 @@ function graphics(useBabylon){
  resize();addEventListener('resize',resize)
  return (t,cam,train,persons,cars)=>{
    let bright=phase(t),warm=1-clamp(1.25-Math.abs(12-t/3600)*.206,0,1)
-   r.start([cam.x,cam.y,cam.z,cam.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0])
-   draws[0]([cam.x,cam.y,cam.z,0]);draws[1]([0,0,0,0]);neighborhoods(cam);draws[2]([train.x,0,train.z,train.yaw])
+   let eye=projectedCamera(cam,train),tr=poseM(train)
+   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0])
+   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);neighborhoods(cam);draws[2]([tr.x,0,tr.z,tr.yaw])
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
-     let p=world(train,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
-     draws[3]([p.x,0,p.z,train.yaw])
+     let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
+     draws[3]([p.x,0,p.z,tr.yaw])
    }
-   for(let p of cars)if(dist(cam,p)<128)draws[4+p.key]([p.x,0,p.z,p.yaw])
+   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]))}
    if(blockDistance({x:792,z:44,joined:true},cam)<364){
-    draws[10]([0,0,0,0]);draws[11](mount(t))
+    draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
    }
    if(blockDistance({x:924,z:44},cam)<364){
     draws[16]([0,0,0,0])
     setHands(hands,t)
-    for(let p of clockPlacements(t))draws[17+p.k]([p.x,p.y,p.z,p.yaw])
+    for(let p of clockPlacements(t))draws[17+p.k](placement([p.x,p.y,p.z,p.yaw]))
    }
    if(cam.x<106){
     draws[12]([0,0,0,0])
@@ -315,8 +339,31 @@ function graphics(useBabylon){
       if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw])}
     }
    }
+   const nearby=services.filter(v=>dist(v,cam)<188)
+   for(let v of nearby)moving(v.route*2+Number(v.open),v)
+   for(let a of regional)if(a.kind!=='person'&&dist(a,cam)<155){
+     if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]))
+     else moving(a.kind,a)
+   }
+   if(typeof drawSignalPhase==='function'){
+    const aspect=motorAspect(t,true)*3+motorAspect(t,false)
+    if(!signals.has(aspect)){
+      const heads=new Batch();drawSignalPhase(heads,t,null)
+      signals.set(aspect,r.create(projectBatch(heads)))
+    }
+    signals.get(aspect)([0,0,0,0])
+   }
+   const g=new Batch();drawLocalPoles(g,nearby,train)
+   const id=g.p.length
+   if(id){
+     if(!wires.has(id)){
+      const b={...g,p:new Float32Array(g.p),dynamic:true,dirty:false}
+      wires.set(id,[b,r.create(b)])
+     }
+     const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0])
+   }
    drawCast(t,cam,train,persons,submit)
-   if(served)draws[9]([18.062,1.196,19.315,0])
+   if(served)draws[9](placement([18.062,1.196,19.315,0]))
    r.end()
  }
 }

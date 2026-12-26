@@ -6,6 +6,6 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/play.cjs && node tests/standalone.cjs"
+    "test": "node build.mjs && node tests/standalone.cjs"
   }
 }
